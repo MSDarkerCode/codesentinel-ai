@@ -13,6 +13,25 @@ DATA = os.path.join(ROOT, "tools", "delivery", "tasks_data.py")
 ALLOWED = {"todo", "in_progress", "review", "blocked", "done"}
 
 
+def call_end(s, i):
+    """Return the index just past the ')' that closes a call whose '(' is at s[i - 1]."""
+    depth = 1
+    while i < len(s):
+        ch = s[i]
+        if ch in "\"'":
+            i += 1
+            while i < len(s) and s[i] != ch:
+                i += 2 if s[i] == "\\" else 1
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    sys.exit("Unbalanced parentheses in tasks_data.py")
+
+
 def main():
     if len(sys.argv) != 3 or sys.argv[2] not in ALLOWED:
         sys.exit(__doc__)
@@ -23,11 +42,9 @@ def main():
     if not m:
         sys.exit(f"Unknown task {tid}")
     start = m.start() + 1
-    nxt = s.find("\nt(", start)
-    end = nxt if nxt != -1 else len(s)
+    end = call_end(s, start + len("t("))
     block = s[start:end]
-    # the call ends at the last ')' of the block
-    close = block.rstrip().rfind(")")
+    close = len(block) - 1
     call = block[:close]
     call = re.sub(r',\s*"(todo|in_progress|review|blocked|done)"\s*$', "", call)
     call = re.sub(r',\s*status="(todo|in_progress|review|blocked|done)"\s*$', "", call)
