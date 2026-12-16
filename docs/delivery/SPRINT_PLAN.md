@@ -99,7 +99,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-GW-001 | Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation | DA-BE | M | T-INF-001, T-CON-001 | ⬜ |
 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | M | T-INF-001 | ⬜ |
 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | DA-INFRA | M | T-HUM-001 | ✅ |
-| T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | DA-INFRA | S | T-INF-001 | ⬜ |
+| T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | DA-INFRA | S | T-INF-001 | 🟦 |
 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | DA-INFRA | M | T-GW-001, T-MLS-001, T-WEB-001 | ⬜ |
 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | M | T-INF-001, T-INF-002 | ⬜ |
 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | M | T-MLS-001, T-HUM-001 | ⬜ |

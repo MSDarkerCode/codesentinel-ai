@@ -1,0 +1,35 @@
+[project]
+name = "codesentinel-ml-research"
+version = "0.0.0"
+description = "Training, export and evaluation for CodeSentinel AI (not deployed)"
+requires-python = ">=3.13,<3.14"
+dependencies = ["codesentinel-ml"]
+
+[dependency-groups]
+dev = [
+  "mypy>=2.5.0,<3",
+  "pytest>=9.2.0,<10",
+  "ruff>=0.17.7,<0.18",
+]
+
+[tool.uv]
+package = false
+
+# Shared preprocessing comes from the serving code, never a copy (ML_ARCHITECTURE AR-1).
+[tool.uv.sources]
+codesentinel-ml = { path = "../apps/ml", editable = true }
+
+[tool.ruff]
+extend = "../apps/ml/pyproject.toml"
+
+# Paths in the extended file resolve against apps/ml, so repeat the test exception here.
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
