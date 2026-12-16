@@ -1915,14 +1915,12 @@
     },
     {
       "id": "T-HUM-011",
-      "title": "Decide OQ-24 (promote AI explanations to R2) and OQ-26 KB licences",
+      "title": "Decide OQ-24 (promote AI explanations to R2): answered by D-010 (AI off); OQ-26 moved to T-HUM-013",
       "ws": "HUM",
       "agent": "HU-OWNER",
       "sprint": "S7",
       "size": "H1",
-      "deps": [
-        "T-HUM-010"
-      ],
+      "deps": [],
       "refs": [
         "OQ-24",
         "OQ-26",
@@ -1930,7 +1928,7 @@
       ],
       "deliverable": "DECISIONS.md entries",
       "acceptance": "Scope confirmed for S8–S9",
-      "status": "todo",
+      "status": "done",
       "hours": 1.0
     },
     {
@@ -2313,7 +2311,7 @@
     },
     {
       "id": "T-HUM-013",
-      "title": "Create Anthropic API key (eval + prod workspaces, spend limits) and Atlas model API key for Voyage",
+      "title": "Deferred (D-010). On AI re-enable: Anthropic API key with spend limits, OQ-26 KB licences; embeddings via local voyage-4-nano",
       "ws": "HUM",
       "agent": "HU-OWNER",
       "sprint": "S7",
@@ -2328,7 +2326,7 @@
       ],
       "deliverable": "Keys in secret stores",
       "acceptance": "Console spend limit set",
-      "status": "todo",
+      "status": "blocked",
       "hours": 1.0
     },
     {
@@ -2351,7 +2349,7 @@
       ],
       "deliverable": "ml-research/kb/*",
       "acceptance": "Ingest report; kbVersion activated",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2370,7 +2368,7 @@
       ],
       "deliverable": "migrations/00xx_search_indexes.ts",
       "acceptance": "Indexes READY; owner filter test",
-      "status": "todo",
+      "status": "blocked",
       "hours": 2.0
     },
     {
@@ -2390,7 +2388,7 @@
       ],
       "deliverable": "modules/assist/retrieval/*",
       "acceptance": "Rule doc always included; unit tests",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2412,7 +2410,7 @@
       ],
       "deliverable": "modules/assist/llm/*, packages/prompts",
       "acceptance": "FakeProvider tests for F1–F11",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2433,7 +2431,7 @@
       ],
       "deliverable": "ml-research/evals/*, report",
       "acceptance": "Bake-off table filled; decision proposed",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2456,7 +2454,7 @@
       ],
       "deliverable": "modules/assist/workflows/explain.ts",
       "acceptance": "Fallback on every failure path (tests)",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2479,7 +2477,7 @@
       ],
       "deliverable": "modules/assist/guardrails/*",
       "acceptance": "Code never sent without consent (test)",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2500,7 +2498,7 @@
       ],
       "deliverable": "modules/assist/budget.ts",
       "acceptance": "Concurrent reservations never overshoot cap",
-      "status": "todo",
+      "status": "blocked",
       "hours": 4.0
     },
     {
@@ -2572,7 +2570,7 @@
       ],
       "deliverable": "components/assist/*",
       "acceptance": "Labels on every AI and fallback output",
-      "status": "todo",
+      "status": "blocked",
       "hours": 4.0
     },
     {
@@ -2594,7 +2592,7 @@
       ],
       "deliverable": "evals suites + report",
       "acceptance": "Gates evaluated; baselines recorded",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2615,7 +2613,7 @@
       ],
       "deliverable": "assist telemetry + admin page",
       "acceptance": "No content in logs (capture test)",
-      "status": "todo",
+      "status": "blocked",
       "hours": 4.0
     },
     {
@@ -2696,11 +2694,8 @@
       "deps": [
         "T-INT-002",
         "T-GW-015",
-        "T-WEB-017",
-        "T-AI-007",
         "T-GW-016",
         "T-GW-017",
-        "T-AI-006",
         "T-WEB-013",
         "T-WEB-014",
         "T-WEB-015",
@@ -2719,14 +2714,13 @@
     },
     {
       "id": "T-OBS-002",
-      "title": "Production dashboards and alerts (platform + AI)",
+      "title": "Production dashboards and alerts (platform; AI panels deferred, D-010)",
       "ws": "OBS",
       "agent": "DA-INFRA",
       "sprint": "S10",
       "size": "M",
       "deps": [
-        "T-OBS-001",
-        "T-AI-008"
+        "T-OBS-001"
       ],
       "refs": [
         "NFR-OBS-03",
@@ -2915,7 +2909,7 @@
       ],
       "deliverable": "api/v1/verify_patch.py",
       "acceptance": "Banned-construct fixtures rejected",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2936,7 +2930,7 @@
       ],
       "deliverable": "modules/assist/agents/*, tools/*",
       "acceptance": "Out-of-scope IDs blocked; caps enforced",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2957,7 +2951,7 @@
       ],
       "deliverable": "agents/fix.ts + eval report",
       "acceptance": "Verified rate measured; forged verification rejected",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -2977,7 +2971,7 @@
       ],
       "deliverable": "components/assist/fix/*",
       "acceptance": "Never auto-applies",
-      "status": "todo",
+      "status": "blocked",
       "hours": 4.0
     },
     {
@@ -2997,7 +2991,7 @@
       ],
       "deliverable": "workflows/summary.ts",
       "acceptance": "0 unsupported numbers on EV-SUMMARY",
-      "status": "todo",
+      "status": "blocked",
       "hours": 4.0
     },
     {
@@ -3017,7 +3011,7 @@
       ],
       "deliverable": "agents/triage.ts",
       "acceptance": "Acceptance checks on cluster IDs/counts",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -3037,7 +3031,7 @@
       ],
       "deliverable": "agents/chat.ts + UI",
       "acceptance": "EV-CHAT and EV-INJ gates",
-      "status": "todo",
+      "status": "blocked",
       "hours": 8.0
     },
     {
@@ -3057,7 +3051,7 @@
       ],
       "deliverable": "jobs/lessons.ts + admin review",
       "acceptance": "Unreviewed lessons never shown",
-      "status": "todo",
+      "status": "blocked",
       "hours": 4.0
     },
     {
@@ -3075,7 +3069,7 @@
       ],
       "deliverable": "Published lessons",
       "acceptance": "Each lesson approved",
-      "status": "todo",
+      "status": "blocked",
       "hours": 2.0
     },
     {
@@ -3097,7 +3091,7 @@
       ],
       "deliverable": "routes/v1/search/similar + UI",
       "acceptance": "Never returns other users' units (test)",
-      "status": "todo",
+      "status": "blocked",
       "hours": 4.0
     },
     {
@@ -3108,19 +3102,14 @@
       "sprint": "S12",
       "size": "S",
       "deps": [
-        "T-WEB-019",
-        "T-AI-012",
-        "T-AI-013",
-        "T-AI-014",
-        "T-HUM-016",
-        "T-AI-016"
+        "T-REL-003"
       ],
       "refs": [
         "SCOPE",
         "DEPLOYMENT"
       ],
       "deliverable": "Tag v0.3.0",
-      "acceptance": "Smoke + AI gates pass",
+      "acceptance": "Smoke passes (AI gates deferred with the AI track, D-010)",
       "status": "todo",
       "hours": 2.0
     }
