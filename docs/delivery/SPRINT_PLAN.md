@@ -108,7 +108,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S | — | ⬜ |
 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S | T-INF-004 | ⬜ |
 | T-HUM-001 | Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity | HU-OWNER | H2 | — | ✅ |
-| T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | H1 | — | ⬜ |
+| T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | H1 | — | ✅ |
 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | H1 | T-INF-005 | ⬜ |
 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | H1 | T-RUL-001, T-MLD-001 | ⬜ |
 
@@ -220,8 +220,8 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 
 | ID | Task | Agent | Size | Depends on | Status |
 |---|---|---|---|---|---|
-| T-AI-002 | LLM client: provider adapter, models.yaml, prompt registry, structured outputs, caching, cost accounting | DA-AI | L | T-GW-001, T-HUM-013 | ⬜ |
-| T-KB-002 | Atlas indexes kb_vec, kb_text, cu_vec via migrations; code_units collection | DA-AI | S | T-DB-001 | ⬜ |
+| T-AI-002 | LLM client: provider adapter, models.yaml, prompt registry, structured outputs, caching, cost accounting | DA-AI | L | T-GW-001, T-HUM-013 | 🟥 |
+| T-KB-002 | Atlas indexes kb_vec, kb_text, cu_vec via migrations; code_units collection | DA-AI | S | T-DB-001 | 🟥 |
 | T-GW-010 | Uploads: upload token, multipart, ZIP safety checks, allow-listed extensions | DA-BE | L | T-WRK-001, T-GW-003 | ⬜ |
 | T-GW-011 | SSE broker, stream tokens, job status polling endpoint | DA-BE | M | T-WRK-001, T-INF-006 | ⬜ |
 | T-INT-001 | GitHub connect flow, installation linking, repos/branches endpoints | DA-BE | M | T-HUM-012, T-DB-003 | ⬜ |
@@ -232,9 +232,9 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-WEB-014 | Repos page + repository risk heatmap (treemap) | DA-FE | M | T-WRK-003 | ⬜ |
 | T-MLS-007 | /v1/analyze/batch, /v1/segment and async deep-rules engine (Semgrep/Bandit, approved sources) | DA-ML | L | T-MLS-005, T-HUM-004 | ⬜ |
 | T-QA-004 | k6 load scenarios L1–L6 (initial) and resilience tests (worker kill, ML stop) | DA-QA | M | T-WRK-002, T-INF-007 | ⬜ |
-| T-HUM-011 | Decide OQ-24 (promote AI explanations to R2) and OQ-26 KB licences | HU-OWNER | H1 | T-HUM-010 | ⬜ |
+| T-HUM-011 | Decide OQ-24 (promote AI explanations to R2): answered by D-010 (AI off); OQ-26 moved to T-HUM-013 | HU-OWNER | H1 | — | ✅ |
 | T-HUM-012 | Register GitHub App (permissions per INTEGRATIONS §3) and store keys | HU-OWNER | H1 | T-HUM-009 | ⬜ |
-| T-HUM-013 | Create Anthropic API key (eval + prod workspaces, spend limits) and Atlas model API key for Voyage | HU-OWNER | H1 | T-HUM-011 | ⬜ |
+| T-HUM-013 | Deferred (D-010). On AI re-enable: Anthropic API key with spend limits, OQ-26 KB licences; embeddings via local voyage-4-nano | HU-OWNER | H1 | T-HUM-011 | 🟥 |
 
 *Load:* DA-AI 10 h · DA-BE 32 h · DA-FE 8 h · DA-ML 8 h · DA-QA 4 h · HU-OWNER 3 h · **owner time (own tasks + reviews) ≈ 10.8 h / 20 h**
 
@@ -245,11 +245,11 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 
 | ID | Task | Agent | Size | Depends on | Status |
 |---|---|---|---|---|---|
-| T-AI-001 | Retrieval service: query builder, hybrid search, RRF, rerank, MMR, packing, caches | DA-AI | L | T-KB-001, T-KB-002 | ⬜ |
-| T-AI-003 | Eval harness + EV-RAG suite + embedding bake-off (OQ-27) | DA-AI | L | T-AI-001 | ⬜ |
-| T-AI-004 | AF-1 Explain workflow: P-EXPLAIN, SSE streaming, grounding checks, deterministic fallback | DA-AI | L | T-AI-001, T-AI-002 | ⬜ |
-| T-AI-005 | Guardrails: consent service, secret masking, injection screen, output checks O-1–O-12 | DA-AI | L | T-AI-002 | ⬜ |
-| T-KB-001 | KB ingestion pipeline: source registry, licence gate, chunking, headers, dedupe, sanitize, embed, upsert | DA-AI | L | T-RUL-002, T-HUM-013, T-HUM-011 | ⬜ |
+| T-AI-001 | Retrieval service: query builder, hybrid search, RRF, rerank, MMR, packing, caches | DA-AI | L | T-KB-001, T-KB-002 | 🟥 |
+| T-AI-003 | Eval harness + EV-RAG suite + embedding bake-off (OQ-27) | DA-AI | L | T-AI-001 | 🟥 |
+| T-AI-004 | AF-1 Explain workflow: P-EXPLAIN, SSE streaming, grounding checks, deterministic fallback | DA-AI | L | T-AI-001, T-AI-002 | 🟥 |
+| T-AI-005 | Guardrails: consent service, secret masking, injection screen, output checks O-1–O-12 | DA-AI | L | T-AI-002 | 🟥 |
+| T-KB-001 | KB ingestion pipeline: source registry, licence gate, chunking, headers, dedupe, sanitize, embed, upsert | DA-AI | L | T-RUL-002, T-HUM-013, T-HUM-011 | 🟥 |
 | T-GW-012 | Explain endpoint with explanation cache and code availability rules | DA-BE | S | T-MLS-008, T-GW-006 | ⬜ |
 | T-GW-013 | Feedback, suppression, weaknesses aggregation job, insights API | DA-BE | M | T-WRK-001, T-GW-006 | ⬜ |
 | T-GW-014 | Re-scan diff endpoint + diff view | DA-BE | M | T-GW-006 | ⬜ |
@@ -266,16 +266,16 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 
 | ID | Task | Agent | Size | Depends on | Status |
 |---|---|---|---|---|---|
-| T-AI-006 | AI budgets, kill switch and assist rate limits | DA-AI | M | T-AI-002, T-DB-002 | ⬜ |
-| T-AI-007 | EV-EXPLAIN, EV-INJ, EV-POLICY, EV-SECRETS suites + judge calibration | DA-AI | L | T-AI-004, T-AI-005 | ⬜ |
-| T-AI-008 | AI observability: spans, metrics, ai_interactions, admin AI view | DA-AI | M | T-AI-004, T-OBS-001 | ⬜ |
+| T-AI-006 | AI budgets, kill switch and assist rate limits | DA-AI | M | T-AI-002, T-DB-002 | 🟥 |
+| T-AI-007 | EV-EXPLAIN, EV-INJ, EV-POLICY, EV-SECRETS suites + judge calibration | DA-AI | L | T-AI-004, T-AI-005 | 🟥 |
+| T-AI-008 | AI observability: spans, metrics, ai_interactions, admin AI view | DA-AI | M | T-AI-004, T-OBS-001 | 🟥 |
 | T-GW-015 | Exports: JSON, SARIF 2.1.0 (schema-validated), PDF (PDFKit) + export menu | DA-BE | L | T-GW-006 | ⬜ |
 | T-GW-016 | Admin: queues/DLQ retry, users disable/quota, model metrics + pages | DA-BE | M | T-WRK-001, T-GW-009 | ⬜ |
 | T-GW-017 | Account deletion purge job + danger-zone UI | DA-BE | M | T-WRK-001, T-AUTH-001 | ⬜ |
 | T-INT-002 | Webhook receiver, PR scan job, summary/inline PR comments | DA-BE | L | T-INT-001, T-WRK-002 | ⬜ |
-| T-WEB-017 | AI UI: streaming explain panel, consent dialog, AI labels, 👍/👎, fallback labels | DA-FE | M | T-AI-004, T-AI-005 | ⬜ |
+| T-WEB-017 | AI UI: streaming explain panel, consent dialog, AI labels, 👍/👎, fallback labels | DA-FE | M | T-AI-004, T-AI-005 | 🟥 |
 | T-WEB-018 | Command palette and keyboard shortcuts | DA-FE | S | T-WEB-009 | ⬜ |
-| T-REL-002 | R2 release: deploy, smoke tests, release notes | DA-INFRA | M | T-INT-002, T-GW-015, T-WEB-017, T-AI-007, T-GW-016, T-GW-017, T-AI-006, T-WEB-013, T-WEB-014, T-WEB-015, T-WEB-016 | ⬜ |
+| T-REL-002 | R2 release: deploy, smoke tests, release notes | DA-INFRA | M | T-INT-002, T-GW-015, T-GW-016, T-GW-017, T-WEB-013, T-WEB-014, T-WEB-015, T-WEB-016 | ⬜ |
 
 *Load:* DA-AI 16 h · DA-BE 24 h · DA-FE 6 h · DA-INFRA 4 h · **owner time (own tasks + reviews) ≈ 6.2 h / 20 h**
 
@@ -287,7 +287,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | ID | Task | Agent | Size | Depends on | Status |
 |---|---|---|---|---|---|
 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | DA-DOC | M | T-REL-002 | ⬜ |
-| T-OBS-002 | Production dashboards and alerts (platform + AI) | DA-INFRA | M | T-OBS-001, T-AI-008 | ⬜ |
+| T-OBS-002 | Production dashboards and alerts (platform; AI panels deferred, D-010) | DA-INFRA | M | T-OBS-001 | ⬜ |
 | T-REL-003 | Beta launch: invite 10–20 users, feedback survey, monitoring plan | DA-LEAD | S | T-QA-005, T-SEC-003, T-HUM-014 | ⬜ |
 | T-MLD-008 | Model cards and final benchmark report | DA-ML | S | T-HUM-008 | ⬜ |
 | T-QA-005 | Full regression: E2E, cross-browser, final load tests vs. NFR targets | DA-QA | L | T-REL-002, T-QA-004 | ⬜ |
@@ -303,11 +303,11 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 
 | ID | Task | Agent | Size | Depends on | Status |
 |---|---|---|---|---|---|
-| T-AI-010 | Agent runner + tool layer (scoped, strict schemas, caps, acceptance checks) | DA-AI | L | T-AI-002, T-AI-005 | ⬜ |
-| T-AI-011 | AF-2 Fix Agent with Sonnet escalation + EV-FIX suite | DA-AI | L | T-AI-009, T-AI-010 | ⬜ |
-| T-AI-012 | AF-3 Summary with number checks; PR comment integration | DA-AI | M | T-AI-002, T-INT-002 | ⬜ |
-| T-WEB-019 | Fix UI: diff view, verification badge, copy patch | DA-FE | M | T-AI-011, T-WEB-017 | ⬜ |
-| T-AI-009 | ML /v1/verify-patch (parse, same unit, target resolved, no new serious, banned constructs, diff size) | DA-ML | L | T-MLS-005 | ⬜ |
+| T-AI-010 | Agent runner + tool layer (scoped, strict schemas, caps, acceptance checks) | DA-AI | L | T-AI-002, T-AI-005 | 🟥 |
+| T-AI-011 | AF-2 Fix Agent with Sonnet escalation + EV-FIX suite | DA-AI | L | T-AI-009, T-AI-010 | 🟥 |
+| T-AI-012 | AF-3 Summary with number checks; PR comment integration | DA-AI | M | T-AI-002, T-INT-002 | 🟥 |
+| T-WEB-019 | Fix UI: diff view, verification badge, copy patch | DA-FE | M | T-AI-011, T-WEB-017 | 🟥 |
+| T-AI-009 | ML /v1/verify-patch (parse, same unit, target resolved, no new serious, banned constructs, diff size) | DA-ML | L | T-MLS-005 | 🟥 |
 
 *Load:* DA-AI 20 h · DA-FE 4 h · DA-ML 8 h · **owner time (own tasks + reviews) ≈ 4.0 h / 20 h**
 
@@ -318,12 +318,12 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 
 | ID | Task | Agent | Size | Depends on | Status |
 |---|---|---|---|---|---|
-| T-AI-013 | AF-4 Triage Agent (assist queue) with deterministic fallback | DA-AI | L | T-AI-010, T-WRK-001 | ⬜ |
-| T-AI-014 | AF-5 Ask CodeSentinel: router, chat agent, thread memory + chat UI | DA-AI | L | T-AI-010 | ⬜ |
-| T-AI-015 | AF-6 Lessons batch generation + admin review UI | DA-AI | M | T-AI-002, T-KB-001 | ⬜ |
-| T-AI-016 | Similar-code search (FR-SRCH) on code_units with voyage-code-4 | DA-AI | M | T-KB-002, T-AI-003 | ⬜ |
-| T-REL-004 | R3 release | DA-INFRA | S | T-WEB-019, T-AI-012, T-AI-013, T-AI-014, T-HUM-016, T-AI-016 | ⬜ |
-| T-HUM-016 | Review and publish lessons | HU-OWNER | H2 | T-AI-015 | ⬜ |
+| T-AI-013 | AF-4 Triage Agent (assist queue) with deterministic fallback | DA-AI | L | T-AI-010, T-WRK-001 | 🟥 |
+| T-AI-014 | AF-5 Ask CodeSentinel: router, chat agent, thread memory + chat UI | DA-AI | L | T-AI-010 | 🟥 |
+| T-AI-015 | AF-6 Lessons batch generation + admin review UI | DA-AI | M | T-AI-002, T-KB-001 | 🟥 |
+| T-AI-016 | Similar-code search (FR-SRCH) on code_units with voyage-code-4 | DA-AI | M | T-KB-002, T-AI-003 | 🟥 |
+| T-REL-004 | R3 release | DA-INFRA | S | T-REL-003 | ⬜ |
+| T-HUM-016 | Review and publish lessons | HU-OWNER | H2 | T-AI-015 | 🟥 |
 
 *Load:* DA-AI 24 h · DA-INFRA 2 h · HU-OWNER 2 h · **owner time (own tasks + reviews) ≈ 5.2 h / 20 h**
 <!-- /GENERATED:sprints -->

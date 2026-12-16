@@ -191,7 +191,7 @@ Anthropic API terms at the time of writing: retained API data is not used for mo
 | Explain: time to first token | ≤ 2 s p95 | NFR-AI-01 |
 | Explain: complete | ≤ 6 s p95 | NFR-AI-01 |
 | Fix agent end-to-end | ≤ 45 s p95 | NFR-AI-02 |
-| Monthly AI spend (beta) | ≤ USD 8 | NFR-AI-03 |
+| Monthly AI spend (beta) | USD 0: LLM features off ([D-010](../delivery/DECISIONS.md)) | NFR-AI-03 |
 | Faithfulness / citation precision | ≥ 0.90 / ≥ 0.90 | NFR-AI-04 |
 | Displayed fixes verified | 100% | NFR-AI-05 |
 | Injection resistance | ≥ 95% | NFR-AI-06 |

@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**127 tasks** · agent effort ≈ **586 h** · owner tasks ≈ **29 h** · ✅ done: 5 · ⬜ todo: 122
+**127 tasks** · agent effort ≈ **586 h** · owner tasks ≈ **29 h** · ✅ done: 7 · ⬜ todo: 98 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -131,9 +131,9 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-WEB-014 | Repos page + repository risk heatmap (treemap) | DA-FE | S7 | M | T-WRK-003 | FR-DASH-05, US-030, RESPONSIVE_DESIGN | ⬜ |
 | T-WEB-015 | Explain tab: SHAP chart and token heatmap | DA-FE | S8 | M | T-GW-012, T-WEB-006 | US-016, US-017, FR-RES-05, FR-RES-06 | ⬜ |
 | T-WEB-016 | Feedback bar (optimistic + undo) and Insights page | DA-FE | S8 | M | T-GW-013 | US-025, US-026, STATE_MANAGEMENT | ⬜ |
-| T-WEB-017 | AI UI: streaming explain panel, consent dialog, AI labels, 👍/👎, fallback labels | DA-FE | S9 | M | T-AI-004, T-AI-005 | FR-AI-07, FR-AI-08, FR-AI-09, GUARDRAILS, FRONTEND_API_INTEGRATION | ⬜ |
+| T-WEB-017 | AI UI: streaming explain panel, consent dialog, AI labels, 👍/👎, fallback labels | DA-FE | S9 | M | T-AI-004, T-AI-005 | FR-AI-07, FR-AI-08, FR-AI-09, GUARDRAILS, FRONTEND_API_INTEGRATION | 🟥 |
 | T-WEB-018 | Command palette and keyboard shortcuts | DA-FE | S9 | S | T-WEB-009 | FR-UX-01, FR-UX-02, US-018, US-037, UI_UX_SPECIFICATION | ⬜ |
-| T-WEB-019 | Fix UI: diff view, verification badge, copy patch | DA-FE | S11 | M | T-AI-011, T-WEB-017 | FR-AI-02, FR-AI-08 | ⬜ |
+| T-WEB-019 | Fix UI: diff view, verification badge, copy patch | DA-FE | S11 | M | T-AI-011, T-WEB-017 | FR-AI-02, FR-AI-08 | 🟥 |
 
 ### MLD: ML data, training & benchmarks (8)
 
@@ -172,36 +172,36 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
-| T-KB-001 | KB ingestion pipeline: source registry, licence gate, chunking, headers, dedupe, sanitize, embed, upsert | DA-AI | S8 | L | T-RUL-002, T-HUM-013, T-HUM-011 | RAG_ARCHITECTURE, CHUNKING_STRATEGY, OQ-26, A-29 | ⬜ |
-| T-KB-002 | Atlas indexes kb_vec, kb_text, cu_vec via migrations; code_units collection | DA-AI | S7 | S | T-DB-001 | ADR-0030, VECTOR_DATABASE | ⬜ |
+| T-KB-001 | KB ingestion pipeline: source registry, licence gate, chunking, headers, dedupe, sanitize, embed, upsert | DA-AI | S8 | L | T-RUL-002, T-HUM-013, T-HUM-011 | RAG_ARCHITECTURE, CHUNKING_STRATEGY, OQ-26, A-29 | 🟥 |
+| T-KB-002 | Atlas indexes kb_vec, kb_text, cu_vec via migrations; code_units collection | DA-AI | S7 | S | T-DB-001 | ADR-0030, VECTOR_DATABASE | 🟥 |
 
 ### AI: AI assistance layer (16)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
-| T-AI-001 | Retrieval service: query builder, hybrid search, RRF, rerank, MMR, packing, caches | DA-AI | S8 | L | T-KB-001, T-KB-002 | RETRIEVAL_STRATEGY, NFR-AI-07 | ⬜ |
-| T-AI-002 | LLM client: provider adapter, models.yaml, prompt registry, structured outputs, caching, cost accounting | DA-AI | S7 | L | T-GW-001, T-HUM-013 | LLM_SPECIFICATION, MODEL_CONFIG, ADR-0028, ADR-0034 | ⬜ |
-| T-AI-003 | Eval harness + EV-RAG suite + embedding bake-off (OQ-27) | DA-AI | S8 | L | T-AI-001 | EVALUATION, OQ-27, ADR-0029, NFR-AI-07 | ⬜ |
-| T-AI-004 | AF-1 Explain workflow: P-EXPLAIN, SSE streaming, grounding checks, deterministic fallback | DA-AI | S8 | L | T-AI-001, T-AI-002 | FR-AI-01, FR-AI-11, NFR-AI-01, NFR-AI-09, HALLUCINATION_CONTROL | ⬜ |
-| T-AI-005 | Guardrails: consent service, secret masking, injection screen, output checks O-1–O-12 | DA-AI | S8 | L | T-AI-002 | FR-AI-07, FR-AI-08, NFR-AI-06, NFR-AI-08, GUARDRAILS, ADR-0035 | ⬜ |
-| T-AI-006 | AI budgets, kill switch and assist rate limits | DA-AI | S9 | M | T-AI-002, T-DB-002 | FR-AI-10, NFR-AI-03, AI_COST_OPTIMIZATION | ⬜ |
-| T-AI-007 | EV-EXPLAIN, EV-INJ, EV-POLICY, EV-SECRETS suites + judge calibration | DA-AI | S9 | L | T-AI-004, T-AI-005 | EVALUATION, NFR-AI-04, NFR-AI-06, A-24 | ⬜ |
-| T-AI-008 | AI observability: spans, metrics, ai_interactions, admin AI view | DA-AI | S9 | M | T-AI-004, T-OBS-001 | FR-AI-12, AI_OBSERVABILITY, NFR-AI-08 | ⬜ |
-| T-AI-009 | ML /v1/verify-patch (parse, same unit, target resolved, no new serious, banned constructs, diff size) | DA-ML | S11 | L | T-MLS-005 | ADR-0031, NFR-AI-05, TOOL_DEFINITIONS | ⬜ |
-| T-AI-010 | Agent runner + tool layer (scoped, strict schemas, caps, acceptance checks) | DA-AI | S11 | L | T-AI-002, T-AI-005 | ADR-0032, AGENT_DESIGN, TOOL_DEFINITIONS | ⬜ |
-| T-AI-011 | AF-2 Fix Agent with Sonnet escalation + EV-FIX suite | DA-AI | S11 | L | T-AI-009, T-AI-010 | FR-AI-02, A-25, AGENT_WORKFLOWS | ⬜ |
-| T-AI-012 | AF-3 Summary with number checks; PR comment integration | DA-AI | S11 | M | T-AI-002, T-INT-002 | FR-AI-03, HALLUCINATION_CONTROL | ⬜ |
-| T-AI-013 | AF-4 Triage Agent (assist queue) with deterministic fallback | DA-AI | S12 | L | T-AI-010, T-WRK-001 | FR-AI-04, AGENT_WORKFLOWS | ⬜ |
-| T-AI-014 | AF-5 Ask CodeSentinel: router, chat agent, thread memory + chat UI | DA-AI | S12 | L | T-AI-010 | FR-AI-05, MEMORY_DESIGN, EVALUATION | ⬜ |
-| T-AI-015 | AF-6 Lessons batch generation + admin review UI | DA-AI | S12 | M | T-AI-002, T-KB-001 | FR-AI-06, GUARDRAILS | ⬜ |
-| T-AI-016 | Similar-code search (FR-SRCH) on code_units with voyage-code-4 | DA-AI | S12 | M | T-KB-002, T-AI-003 | FR-SRCH-01, FR-SRCH-02, FR-ML-12, ADR-0029 | ⬜ |
+| T-AI-001 | Retrieval service: query builder, hybrid search, RRF, rerank, MMR, packing, caches | DA-AI | S8 | L | T-KB-001, T-KB-002 | RETRIEVAL_STRATEGY, NFR-AI-07 | 🟥 |
+| T-AI-002 | LLM client: provider adapter, models.yaml, prompt registry, structured outputs, caching, cost accounting | DA-AI | S7 | L | T-GW-001, T-HUM-013 | LLM_SPECIFICATION, MODEL_CONFIG, ADR-0028, ADR-0034 | 🟥 |
+| T-AI-003 | Eval harness + EV-RAG suite + embedding bake-off (OQ-27) | DA-AI | S8 | L | T-AI-001 | EVALUATION, OQ-27, ADR-0029, NFR-AI-07 | 🟥 |
+| T-AI-004 | AF-1 Explain workflow: P-EXPLAIN, SSE streaming, grounding checks, deterministic fallback | DA-AI | S8 | L | T-AI-001, T-AI-002 | FR-AI-01, FR-AI-11, NFR-AI-01, NFR-AI-09, HALLUCINATION_CONTROL | 🟥 |
+| T-AI-005 | Guardrails: consent service, secret masking, injection screen, output checks O-1–O-12 | DA-AI | S8 | L | T-AI-002 | FR-AI-07, FR-AI-08, NFR-AI-06, NFR-AI-08, GUARDRAILS, ADR-0035 | 🟥 |
+| T-AI-006 | AI budgets, kill switch and assist rate limits | DA-AI | S9 | M | T-AI-002, T-DB-002 | FR-AI-10, NFR-AI-03, AI_COST_OPTIMIZATION | 🟥 |
+| T-AI-007 | EV-EXPLAIN, EV-INJ, EV-POLICY, EV-SECRETS suites + judge calibration | DA-AI | S9 | L | T-AI-004, T-AI-005 | EVALUATION, NFR-AI-04, NFR-AI-06, A-24 | 🟥 |
+| T-AI-008 | AI observability: spans, metrics, ai_interactions, admin AI view | DA-AI | S9 | M | T-AI-004, T-OBS-001 | FR-AI-12, AI_OBSERVABILITY, NFR-AI-08 | 🟥 |
+| T-AI-009 | ML /v1/verify-patch (parse, same unit, target resolved, no new serious, banned constructs, diff size) | DA-ML | S11 | L | T-MLS-005 | ADR-0031, NFR-AI-05, TOOL_DEFINITIONS | 🟥 |
+| T-AI-010 | Agent runner + tool layer (scoped, strict schemas, caps, acceptance checks) | DA-AI | S11 | L | T-AI-002, T-AI-005 | ADR-0032, AGENT_DESIGN, TOOL_DEFINITIONS | 🟥 |
+| T-AI-011 | AF-2 Fix Agent with Sonnet escalation + EV-FIX suite | DA-AI | S11 | L | T-AI-009, T-AI-010 | FR-AI-02, A-25, AGENT_WORKFLOWS | 🟥 |
+| T-AI-012 | AF-3 Summary with number checks; PR comment integration | DA-AI | S11 | M | T-AI-002, T-INT-002 | FR-AI-03, HALLUCINATION_CONTROL | 🟥 |
+| T-AI-013 | AF-4 Triage Agent (assist queue) with deterministic fallback | DA-AI | S12 | L | T-AI-010, T-WRK-001 | FR-AI-04, AGENT_WORKFLOWS | 🟥 |
+| T-AI-014 | AF-5 Ask CodeSentinel: router, chat agent, thread memory + chat UI | DA-AI | S12 | L | T-AI-010 | FR-AI-05, MEMORY_DESIGN, EVALUATION | 🟥 |
+| T-AI-015 | AF-6 Lessons batch generation + admin review UI | DA-AI | S12 | M | T-AI-002, T-KB-001 | FR-AI-06, GUARDRAILS | 🟥 |
+| T-AI-016 | Similar-code search (FR-SRCH) on code_units with voyage-code-4 | DA-AI | S12 | M | T-KB-002, T-AI-003 | FR-SRCH-01, FR-SRCH-02, FR-ML-12, ADR-0029 | 🟥 |
 
 ### OBS: Observability (2)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | DA-INFRA | S3 | M | T-GW-001, T-MLS-001, T-WEB-001 | NFR-OBS-01, NFR-OBS-02, NFR-PRIV-03, ADR-0023, SECRET_DETECTION | ⬜ |
-| T-OBS-002 | Production dashboards and alerts (platform + AI) | DA-INFRA | S10 | M | T-OBS-001, T-AI-008 | NFR-OBS-03, NFR-OBS-04, LOGGING_MONITORING, AI_OBSERVABILITY, MODEL_DRIFT_MONITORING, FAILURE_HANDLING | ⬜ |
+| T-OBS-002 | Production dashboards and alerts (platform; AI panels deferred, D-010) | DA-INFRA | S10 | M | T-OBS-001 | NFR-OBS-03, NFR-OBS-04, LOGGING_MONITORING, AI_OBSERVABILITY, MODEL_DRIFT_MONITORING, FAILURE_HANDLING | ⬜ |
 
 ### QA: Quality & testing (5)
 
@@ -232,16 +232,16 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-REL-001 | R1 release: prod deploy, smoke tests, demo script, release notes | DA-INFRA | S6 | M | T-WEB-009, T-WEB-010, T-WEB-011, T-QA-002, T-QA-003, T-SEC-002 | SM-01, SCOPE, DEPLOYMENT, ROLLBACK_PLAN, BACKUP_AND_RECOVERY | ⬜ |
-| T-REL-002 | R2 release: deploy, smoke tests, release notes | DA-INFRA | S9 | M | T-INT-002, T-GW-015, T-WEB-017, T-AI-007, T-GW-016, T-GW-017, T-AI-006, T-WEB-013, T-WEB-014, T-WEB-015, T-WEB-016 | SM-02, SCOPE, DEPLOYMENT, ROLLBACK_PLAN | ⬜ |
+| T-REL-002 | R2 release: deploy, smoke tests, release notes | DA-INFRA | S9 | M | T-INT-002, T-GW-015, T-GW-016, T-GW-017, T-WEB-013, T-WEB-014, T-WEB-015, T-WEB-016 | SM-02, SCOPE, DEPLOYMENT, ROLLBACK_PLAN | ⬜ |
 | T-REL-003 | Beta launch: invite 10–20 users, feedback survey, monitoring plan | DA-LEAD | S10 | S | T-QA-005, T-SEC-003, T-HUM-014 | A-05, OQ-20, SM-18 | ⬜ |
-| T-REL-004 | R3 release | DA-INFRA | S12 | S | T-WEB-019, T-AI-012, T-AI-013, T-AI-014, T-HUM-016, T-AI-016 | SCOPE, DEPLOYMENT | ⬜ |
+| T-REL-004 | R3 release | DA-INFRA | S12 | S | T-REL-003 | SCOPE, DEPLOYMENT | ⬜ |
 
 ### HUM: Human-owned tasks (16)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-HUM-001 | Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity | HU-OWNER | S1 | H2 | — | C-BUD-02, ADR-0021 | ✅ |
-| T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | S1 | H1 | — | OQ-01, C-BUD-01, NFR-AI-03 | ⬜ |
+| T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | S1 | H1 | — | OQ-01, C-BUD-01, NFR-AI-03 | ✅ |
 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | S1 | H1 | T-INF-005 | ADR-0021, OQ-09 | ⬜ |
 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | S1 | H1 | T-RUL-001, T-MLD-001 | A-12, C-BUS-04, ADR-0012, DATASET_LICENSES | ⬜ |
 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | S2 | H1 | T-HUM-001 | C-BUS-02, A-16, AUTHENTICATION | ⬜ |
@@ -250,12 +250,12 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-HUM-008 | Review benchmark report; accept ensemble method (ADR-0010) and datasets (ADR-0011) | HU-OWNER | S4 | H2 | T-MLD-006, T-MLD-007 | ADR-0010, ADR-0011, SM-07, MODEL_EVALUATION | ⬜ |
 | T-HUM-009 | Provision staging/prod secrets: Atlas per-service users, Redis, host, Vercel env | HU-OWNER | S5 | H2 | T-HUM-003 | SECURITY, NFR-SEC-08 | ⬜ |
 | T-HUM-010 | Approve R1 release (go/no-go) | HU-OWNER | S6 | H1 | T-REL-001 | SM-01, ACCEPTANCE_CRITERIA | ⬜ |
-| T-HUM-011 | Decide OQ-24 (promote AI explanations to R2) and OQ-26 KB licences | HU-OWNER | S7 | H1 | T-HUM-010 | OQ-24, OQ-26, ADR-0027 | ⬜ |
+| T-HUM-011 | Decide OQ-24 (promote AI explanations to R2): answered by D-010 (AI off); OQ-26 moved to T-HUM-013 | HU-OWNER | S7 | H1 | — | OQ-24, OQ-26, ADR-0027 | ✅ |
 | T-HUM-012 | Register GitHub App (permissions per INTEGRATIONS §3) and store keys | HU-OWNER | S7 | H1 | T-HUM-009 | ADR-0013, C-BUS-03 | ⬜ |
-| T-HUM-013 | Create Anthropic API key (eval + prod workspaces, spend limits) and Atlas model API key for Voyage | HU-OWNER | S7 | H1 | T-HUM-011 | NFR-AI-03, LLM_SPECIFICATION, EMBEDDING_STRATEGY | ⬜ |
+| T-HUM-013 | Deferred (D-010). On AI re-enable: Anthropic API key with spend limits, OQ-26 KB licences; embeddings via local voyage-4-nano | HU-OWNER | S7 | H1 | T-HUM-011 | NFR-AI-03, LLM_SPECIFICATION, EMBEDDING_STRATEGY | 🟥 |
 | T-HUM-014 | Privacy notice / terms review; move Google consent screen to production | HU-OWNER | S10 | H2 | T-DOC-001 | OQ-17, C-BUS-02, C-BUS-06 | ⬜ |
 | T-HUM-015 | Recruit beta users; record demo video | HU-OWNER | S10 | H4 | T-REL-002 | A-05, OQ-20, SM-26 | ⬜ |
-| T-HUM-016 | Review and publish lessons | HU-OWNER | S12 | H2 | T-AI-015 | FR-AI-06 | ⬜ |
+| T-HUM-016 | Review and publish lessons | HU-OWNER | S12 | H2 | T-AI-015 | FR-AI-06 | 🟥 |
 <!-- /GENERATED:inventory -->
 
 ## 3. Changing the Inventory

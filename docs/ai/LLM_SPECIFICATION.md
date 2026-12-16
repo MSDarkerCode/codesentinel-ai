@@ -17,7 +17,7 @@
 |---|---|---|
 | LR-1 | Strong code understanding (C, C++, Python, JavaScript) and security reasoning | Explanations and fixes must be correct |
 | LR-2 | **Structured outputs** (JSON schema) and **tool use** | Machine-checkable outputs; agent loops |
-| LR-3 | **Low cost per call**; prompt caching | NFR-AI-03 (≤ USD 8/month) |
+| LR-3 | **Low cost per call**; prompt caching | NFR-AI-03 (cap currently USD 0, LLM features off: [D-010](../delivery/DECISIONS.md)) |
 | LR-4 | Fast first token (streaming) | NFR-AI-01 |
 | LR-5 | Clear data terms: no training on our data by default; no mandatory long retention | NFR-PRIV-06, FR-AI-07 |
 | LR-6 | Stable, pinned model IDs with published retirement dates | Reproducible evals |

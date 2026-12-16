@@ -91,7 +91,7 @@ t("T-PLN-004", "Phase 4 delivery plan, task inventory and agent workflow", "PLN"
 t("T-HUM-001", "Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity", "HUM", "HU-OWNER", "S1", "H2", [],
   ["C-BUD-02", "ADR-0021"], "Accounts + repo with branch protection on main", "Repo exists; main protected; accounts recorded in a private vault", "done")
 t("T-HUM-002", "Decide monthly budget ceiling (OQ-01) and AI spend cap", "HUM", "HU-OWNER", "S1", "H1", [],
-  ["OQ-01", "C-BUD-01", "NFR-AI-03"], "Decision recorded in DECISIONS.md", "Budget figure and AI cap recorded")
+  ["OQ-01", "C-BUD-01", "NFR-AI-03"], "Decision recorded in DECISIONS.md", "Budget figure and AI cap recorded", "done")
 t("T-INF-001", "Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout", "INF", "DA-INFRA", "S1", "M", ["T-HUM-001"],
   ["ADR-0004", "ADR-0026", "SYSTEM_DESIGN"], "Root config, apps/*, packages/*", "`pnpm i && pnpm turbo lint` passes on empty apps")
 t("T-INF-002", "Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest", "INF", "DA-INFRA", "S1", "S", ["T-INF-001"],
@@ -236,8 +236,8 @@ t("T-HUM-010", "Approve R1 release (go/no-go)", "HUM", "HU-OWNER", "S6", "H1", [
   ["SM-01", "ACCEPTANCE_CRITERIA"], "Go/no-go note", "Decision recorded")
 
 # ───────────────────────── S7 ─────────────────────────
-t("T-HUM-011", "Decide OQ-24 (promote AI explanations to R2) and OQ-26 KB licences", "HUM", "HU-OWNER", "S7", "H1", ["T-HUM-010"],
-  ["OQ-24", "OQ-26", "ADR-0027"], "DECISIONS.md entries", "Scope confirmed for S8–S9")
+t("T-HUM-011", "Decide OQ-24 (promote AI explanations to R2): answered by D-010 (AI off); OQ-26 moved to T-HUM-013", "HUM", "HU-OWNER", "S7", "H1", [],
+  ["OQ-24", "OQ-26", "ADR-0027"], "DECISIONS.md entries", "Scope confirmed for S8–S9", "done")
 t("T-WRK-001", "BullMQ queues, worker process, job state model, DLQ handling", "WRK", "DA-BE", "S7", "M", ["T-DB-002", "T-DB-003"],
   ["FR-ANL-08", "ADR-0007", "NFR-AVL-04", "API_CONTRACTS", "SERVICE_COMMUNICATION"], "queues/*, worker.ts", "Killed worker resumes job (test)")
 t("T-GW-010", "Uploads: upload token, multipart, ZIP safety checks, allow-listed extensions", "GW", "DA-BE", "S7", "L", ["T-WRK-001", "T-GW-003"],
@@ -274,24 +274,24 @@ t("T-WEB-016", "Feedback bar (optimistic + undo) and Insights page", "WEB", "DA-
   ["US-025", "US-026", "STATE_MANAGEMENT"], "components/feedback, app/(app)/insights", "Undo restores state")
 t("T-GW-014", "Re-scan diff endpoint + diff view", "GW", "DA-BE", "S8", "M", ["T-GW-006"],
   ["FR-HIST-05", "US-027", "BUSINESS_LOGIC"], "routes/v1/scans/diff + DiffSummary", "Fixed/New/Persisting correct on fixtures")
-t("T-HUM-013", "Create Anthropic API key (eval + prod workspaces, spend limits) and Atlas model API key for Voyage", "HUM", "HU-OWNER", "S7", "H1", ["T-HUM-011"],
-  ["NFR-AI-03", "LLM_SPECIFICATION", "EMBEDDING_STRATEGY"], "Keys in secret stores", "Console spend limit set")
+t("T-HUM-013", "Deferred (D-010). On AI re-enable: Anthropic API key with spend limits, OQ-26 KB licences; embeddings via local voyage-4-nano", "HUM", "HU-OWNER", "S7", "H1", ["T-HUM-011"],
+  ["NFR-AI-03", "LLM_SPECIFICATION", "EMBEDDING_STRATEGY"], "Keys in secret stores", "Console spend limit set", "blocked")
 t("T-KB-001", "KB ingestion pipeline: source registry, licence gate, chunking, headers, dedupe, sanitize, embed, upsert", "KB", "DA-AI", "S8", "L", ["T-RUL-002", "T-HUM-013", "T-HUM-011"],
-  ["RAG_ARCHITECTURE", "CHUNKING_STRATEGY", "OQ-26", "A-29"], "ml-research/kb/*", "Ingest report; kbVersion activated")
+  ["RAG_ARCHITECTURE", "CHUNKING_STRATEGY", "OQ-26", "A-29"], "ml-research/kb/*", "Ingest report; kbVersion activated", "blocked")
 t("T-KB-002", "Atlas indexes kb_vec, kb_text, cu_vec via migrations; code_units collection", "KB", "DA-AI", "S7", "S", ["T-DB-001"],
-  ["ADR-0030", "VECTOR_DATABASE"], "migrations/00xx_search_indexes.ts", "Indexes READY; owner filter test")
+  ["ADR-0030", "VECTOR_DATABASE"], "migrations/00xx_search_indexes.ts", "Indexes READY; owner filter test", "blocked")
 t("T-AI-001", "Retrieval service: query builder, hybrid search, RRF, rerank, MMR, packing, caches", "AI", "DA-AI", "S8", "L", ["T-KB-001", "T-KB-002"],
-  ["RETRIEVAL_STRATEGY", "NFR-AI-07"], "modules/assist/retrieval/*", "Rule doc always included; unit tests")
+  ["RETRIEVAL_STRATEGY", "NFR-AI-07"], "modules/assist/retrieval/*", "Rule doc always included; unit tests", "blocked")
 t("T-AI-002", "LLM client: provider adapter, models.yaml, prompt registry, structured outputs, caching, cost accounting", "AI", "DA-AI", "S7", "L", ["T-GW-001", "T-HUM-013"],
-  ["LLM_SPECIFICATION", "MODEL_CONFIG", "ADR-0028", "ADR-0034"], "modules/assist/llm/*, packages/prompts", "FakeProvider tests for F1–F11")
+  ["LLM_SPECIFICATION", "MODEL_CONFIG", "ADR-0028", "ADR-0034"], "modules/assist/llm/*, packages/prompts", "FakeProvider tests for F1–F11", "blocked")
 t("T-AI-003", "Eval harness + EV-RAG suite + embedding bake-off (OQ-27)", "AI", "DA-AI", "S8", "L", ["T-AI-001"],
-  ["EVALUATION", "OQ-27", "ADR-0029", "NFR-AI-07"], "ml-research/evals/*, report", "Bake-off table filled; decision proposed")
+  ["EVALUATION", "OQ-27", "ADR-0029", "NFR-AI-07"], "ml-research/evals/*, report", "Bake-off table filled; decision proposed", "blocked")
 t("T-AI-004", "AF-1 Explain workflow: P-EXPLAIN, SSE streaming, grounding checks, deterministic fallback", "AI", "DA-AI", "S8", "L", ["T-AI-001", "T-AI-002"],
-  ["FR-AI-01", "FR-AI-11", "NFR-AI-01", "NFR-AI-09", "HALLUCINATION_CONTROL"], "modules/assist/workflows/explain.ts", "Fallback on every failure path (tests)")
+  ["FR-AI-01", "FR-AI-11", "NFR-AI-01", "NFR-AI-09", "HALLUCINATION_CONTROL"], "modules/assist/workflows/explain.ts", "Fallback on every failure path (tests)", "blocked")
 t("T-AI-005", "Guardrails: consent service, secret masking, injection screen, output checks O-1–O-12", "AI", "DA-AI", "S8", "L", ["T-AI-002"],
-  ["FR-AI-07", "FR-AI-08", "NFR-AI-06", "NFR-AI-08", "GUARDRAILS", "ADR-0035"], "modules/assist/guardrails/*", "Code never sent without consent (test)")
+  ["FR-AI-07", "FR-AI-08", "NFR-AI-06", "NFR-AI-08", "GUARDRAILS", "ADR-0035"], "modules/assist/guardrails/*", "Code never sent without consent (test)", "blocked")
 t("T-AI-006", "AI budgets, kill switch and assist rate limits", "AI", "DA-AI", "S9", "M", ["T-AI-002", "T-DB-002"],
-  ["FR-AI-10", "NFR-AI-03", "AI_COST_OPTIMIZATION"], "modules/assist/budget.ts", "Concurrent reservations never overshoot cap")
+  ["FR-AI-10", "NFR-AI-03", "AI_COST_OPTIMIZATION"], "modules/assist/budget.ts", "Concurrent reservations never overshoot cap", "blocked")
 
 # ───────────────────────── S9 (R2) ─────────────────────────
 t("T-INT-002", "Webhook receiver, PR scan job, summary/inline PR comments", "INT", "DA-BE", "S9", "L", ["T-INT-001", "T-WRK-002"],
@@ -299,22 +299,22 @@ t("T-INT-002", "Webhook receiver, PR scan job, summary/inline PR comments", "INT
 t("T-GW-015", "Exports: JSON, SARIF 2.1.0 (schema-validated), PDF (PDFKit) + export menu", "GW", "DA-BE", "S9", "L", ["T-GW-006"],
   ["FR-EXP-01", "FR-EXP-02", "FR-EXP-03", "US-032", "US-033", "US-034", "ADR-0019", "BUSINESS_LOGIC", "API_RESPONSE_FORMAT"], "modules/exports/*", "SARIF validates; PDF renders")
 t("T-WEB-017", "AI UI: streaming explain panel, consent dialog, AI labels, 👍/👎, fallback labels", "WEB", "DA-FE", "S9", "M", ["T-AI-004", "T-AI-005"],
-  ["FR-AI-07", "FR-AI-08", "FR-AI-09", "GUARDRAILS", "FRONTEND_API_INTEGRATION"], "components/assist/*", "Labels on every AI and fallback output")
+  ["FR-AI-07", "FR-AI-08", "FR-AI-09", "GUARDRAILS", "FRONTEND_API_INTEGRATION"], "components/assist/*", "Labels on every AI and fallback output", "blocked")
 t("T-AI-007", "EV-EXPLAIN, EV-INJ, EV-POLICY, EV-SECRETS suites + judge calibration", "AI", "DA-AI", "S9", "L", ["T-AI-004", "T-AI-005"],
-  ["EVALUATION", "NFR-AI-04", "NFR-AI-06", "A-24"], "evals suites + report", "Gates evaluated; baselines recorded")
+  ["EVALUATION", "NFR-AI-04", "NFR-AI-06", "A-24"], "evals suites + report", "Gates evaluated; baselines recorded", "blocked")
 t("T-AI-008", "AI observability: spans, metrics, ai_interactions, admin AI view", "AI", "DA-AI", "S9", "M", ["T-AI-004", "T-OBS-001"],
-  ["FR-AI-12", "AI_OBSERVABILITY", "NFR-AI-08"], "assist telemetry + admin page", "No content in logs (capture test)")
+  ["FR-AI-12", "AI_OBSERVABILITY", "NFR-AI-08"], "assist telemetry + admin page", "No content in logs (capture test)", "blocked")
 t("T-WEB-018", "Command palette and keyboard shortcuts", "WEB", "DA-FE", "S9", "S", ["T-WEB-009"],
   ["FR-UX-01", "FR-UX-02", "US-018", "US-037", "UI_UX_SPECIFICATION"], "components/command/*", "Shortcuts documented under ?")
 t("T-GW-016", "Admin: queues/DLQ retry, users disable/quota, model metrics + pages", "GW", "DA-BE", "S9", "M", ["T-WRK-001", "T-GW-009"],
   ["FR-ADM-02", "FR-ADM-03", "FR-ADM-04", "US-039", "US-040", "AUTHORIZATION_RULES"], "routes/v1/admin/*", "Actions audited")
 t("T-GW-017", "Account deletion purge job + danger-zone UI", "GW", "DA-BE", "S9", "M", ["T-WRK-001", "T-AUTH-001"],
   ["FR-AUTH-06", "NFR-PRIV-02", "US-003", "BUSINESS_LOGIC"], "workers/purge.ts + settings UI", "All data removed in test")
-t("T-REL-002", "R2 release: deploy, smoke tests, release notes", "REL", "DA-INFRA", "S9", "M", ["T-INT-002", "T-GW-015", "T-WEB-017", "T-AI-007", "T-GW-016", "T-GW-017", "T-AI-006", "T-WEB-013", "T-WEB-014", "T-WEB-015", "T-WEB-016"],
+t("T-REL-002", "R2 release: deploy, smoke tests, release notes", "REL", "DA-INFRA", "S9", "M", ["T-INT-002", "T-GW-015", "T-GW-016", "T-GW-017", "T-WEB-013", "T-WEB-014", "T-WEB-015", "T-WEB-016"],
   ["SM-02", "SCOPE", "DEPLOYMENT", "ROLLBACK_PLAN"], "Tag v0.2.0", "Smoke tests pass in prod")
 
 # ───────────────────────── S10 (hardening, beta) ─────────────────────────
-t("T-OBS-002", "Production dashboards and alerts (platform + AI)", "OBS", "DA-INFRA", "S10", "M", ["T-OBS-001", "T-AI-008"],
+t("T-OBS-002", "Production dashboards and alerts (platform; AI panels deferred, D-010)", "OBS", "DA-INFRA", "S10", "M", ["T-OBS-001"],
   ["NFR-OBS-03", "NFR-OBS-04", "LOGGING_MONITORING", "AI_OBSERVABILITY", "MODEL_DRIFT_MONITORING", "FAILURE_HANDLING"], "Dashboards + alert rules", "Test alert fires")
 t("T-QA-005", "Full regression: E2E, cross-browser, final load tests vs. NFR targets", "QA", "DA-QA", "S10", "L", ["T-REL-002", "T-QA-004"],
   ["NFR-CMP-01", "NFR-PERF-01", "NFR-PERF-02", "SM-12", "ACCEPTANCE_CRITERIA", "E2E_TEST_PLAN", "PERFORMANCE_TEST_PLAN"], "Test report", "All release gates evaluated")
@@ -333,27 +333,27 @@ t("T-HUM-015", "Recruit beta users; record demo video", "HUM", "HU-OWNER", "S10"
 
 # ───────────────────────── S11–S12 (R3 AI) ─────────────────────────
 t("T-AI-009", "ML /v1/verify-patch (parse, same unit, target resolved, no new serious, banned constructs, diff size)", "AI", "DA-ML", "S11", "L", ["T-MLS-005"],
-  ["ADR-0031", "NFR-AI-05", "TOOL_DEFINITIONS"], "api/v1/verify_patch.py", "Banned-construct fixtures rejected")
+  ["ADR-0031", "NFR-AI-05", "TOOL_DEFINITIONS"], "api/v1/verify_patch.py", "Banned-construct fixtures rejected", "blocked")
 t("T-AI-010", "Agent runner + tool layer (scoped, strict schemas, caps, acceptance checks)", "AI", "DA-AI", "S11", "L", ["T-AI-002", "T-AI-005"],
-  ["ADR-0032", "AGENT_DESIGN", "TOOL_DEFINITIONS"], "modules/assist/agents/*, tools/*", "Out-of-scope IDs blocked; caps enforced")
+  ["ADR-0032", "AGENT_DESIGN", "TOOL_DEFINITIONS"], "modules/assist/agents/*, tools/*", "Out-of-scope IDs blocked; caps enforced", "blocked")
 t("T-AI-011", "AF-2 Fix Agent with Sonnet escalation + EV-FIX suite", "AI", "DA-AI", "S11", "L", ["T-AI-009", "T-AI-010"],
-  ["FR-AI-02", "A-25", "AGENT_WORKFLOWS"], "agents/fix.ts + eval report", "Verified rate measured; forged verification rejected")
+  ["FR-AI-02", "A-25", "AGENT_WORKFLOWS"], "agents/fix.ts + eval report", "Verified rate measured; forged verification rejected", "blocked")
 t("T-WEB-019", "Fix UI: diff view, verification badge, copy patch", "WEB", "DA-FE", "S11", "M", ["T-AI-011", "T-WEB-017"],
-  ["FR-AI-02", "FR-AI-08"], "components/assist/fix/*", "Never auto-applies")
+  ["FR-AI-02", "FR-AI-08"], "components/assist/fix/*", "Never auto-applies", "blocked")
 t("T-AI-012", "AF-3 Summary with number checks; PR comment integration", "AI", "DA-AI", "S11", "M", ["T-AI-002", "T-INT-002"],
-  ["FR-AI-03", "HALLUCINATION_CONTROL"], "workflows/summary.ts", "0 unsupported numbers on EV-SUMMARY")
+  ["FR-AI-03", "HALLUCINATION_CONTROL"], "workflows/summary.ts", "0 unsupported numbers on EV-SUMMARY", "blocked")
 t("T-AI-013", "AF-4 Triage Agent (assist queue) with deterministic fallback", "AI", "DA-AI", "S12", "L", ["T-AI-010", "T-WRK-001"],
-  ["FR-AI-04", "AGENT_WORKFLOWS"], "agents/triage.ts", "Acceptance checks on cluster IDs/counts")
+  ["FR-AI-04", "AGENT_WORKFLOWS"], "agents/triage.ts", "Acceptance checks on cluster IDs/counts", "blocked")
 t("T-AI-014", "AF-5 Ask CodeSentinel: router, chat agent, thread memory + chat UI", "AI", "DA-AI", "S12", "L", ["T-AI-010"],
-  ["FR-AI-05", "MEMORY_DESIGN", "EVALUATION"], "agents/chat.ts + UI", "EV-CHAT and EV-INJ gates")
+  ["FR-AI-05", "MEMORY_DESIGN", "EVALUATION"], "agents/chat.ts + UI", "EV-CHAT and EV-INJ gates", "blocked")
 t("T-AI-015", "AF-6 Lessons batch generation + admin review UI", "AI", "DA-AI", "S12", "M", ["T-AI-002", "T-KB-001"],
-  ["FR-AI-06", "GUARDRAILS"], "jobs/lessons.ts + admin review", "Unreviewed lessons never shown")
+  ["FR-AI-06", "GUARDRAILS"], "jobs/lessons.ts + admin review", "Unreviewed lessons never shown", "blocked")
 t("T-HUM-016", "Review and publish lessons", "HUM", "HU-OWNER", "S12", "H2", ["T-AI-015"],
-  ["FR-AI-06"], "Published lessons", "Each lesson approved")
+  ["FR-AI-06"], "Published lessons", "Each lesson approved", "blocked")
 t("T-AI-016", "Similar-code search (FR-SRCH) on code_units with voyage-code-4", "AI", "DA-AI", "S12", "M", ["T-KB-002", "T-AI-003"],
-  ["FR-SRCH-01", "FR-SRCH-02", "FR-ML-12", "ADR-0029"], "routes/v1/search/similar + UI", "Never returns other users' units (test)")
-t("T-REL-004", "R3 release", "REL", "DA-INFRA", "S12", "S", ["T-WEB-019", "T-AI-012", "T-AI-013", "T-AI-014", "T-HUM-016", "T-AI-016"],
-  ["SCOPE", "DEPLOYMENT"], "Tag v0.3.0", "Smoke + AI gates pass")
+  ["FR-SRCH-01", "FR-SRCH-02", "FR-ML-12", "ADR-0029"], "routes/v1/search/similar + UI", "Never returns other users' units (test)", "blocked")
+t("T-REL-004", "R3 release", "REL", "DA-INFRA", "S12", "S", ["T-REL-003"],
+  ["SCOPE", "DEPLOYMENT"], "Tag v0.3.0", "Smoke passes (AI gates deferred with the AI track, D-010)")
 
 # Epic → (name, goal, task ids). Every task must belong to exactly one epic (validated).
 EPICS = {

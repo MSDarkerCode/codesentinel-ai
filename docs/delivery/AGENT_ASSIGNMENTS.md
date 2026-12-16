@@ -138,7 +138,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S5 | T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | L | ⬜ |
 | S6 | T-REL-001 | R1 release: prod deploy, smoke tests, demo script, release notes | M | ⬜ |
 | S9 | T-REL-002 | R2 release: deploy, smoke tests, release notes | M | ⬜ |
-| S10 | T-OBS-002 | Production dashboards and alerts (platform + AI) | M | ⬜ |
+| S10 | T-OBS-002 | Production dashboards and alerts (platform; AI panels deferred, D-010) | M | ⬜ |
 | S12 | T-REL-004 | R3 release | S | ⬜ |
 
 ### DA-FE: Frontend agent (Next.js) (20 tasks, 94 h)
@@ -162,9 +162,9 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S7 | T-WEB-014 | Repos page + repository risk heatmap (treemap) | M | ⬜ |
 | S8 | T-WEB-015 | Explain tab: SHAP chart and token heatmap | M | ⬜ |
 | S8 | T-WEB-016 | Feedback bar (optimistic + undo) and Insights page | M | ⬜ |
-| S9 | T-WEB-017 | AI UI: streaming explain panel, consent dialog, AI labels, 👍/👎, fallback labels | M | ⬜ |
+| S9 | T-WEB-017 | AI UI: streaming explain panel, consent dialog, AI labels, 👍/👎, fallback labels | M | 🟥 |
 | S9 | T-WEB-018 | Command palette and keyboard shortcuts | S | ⬜ |
-| S11 | T-WEB-019 | Fix UI: diff view, verification badge, copy patch | M | ⬜ |
+| S11 | T-WEB-019 | Fix UI: diff view, verification badge, copy patch | M | 🟥 |
 
 ### DA-BE: Backend agent (Express gateway, worker, data) (29 tasks, 124 h)
 
@@ -220,29 +220,29 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S7 | T-MLS-007 | /v1/analyze/batch, /v1/segment and async deep-rules engine (Semgrep/Bandit, approved sources) | L | ⬜ |
 | S8 | T-MLS-008 | Explainability: SHAP for tree models; IG in separate ml-explain image | L | ⬜ |
 | S10 | T-MLD-008 | Model cards and final benchmark report | S | ⬜ |
-| S11 | T-AI-009 | ML /v1/verify-patch (parse, same unit, target resolved, no new serious, banned constructs, diff size) | L | ⬜ |
+| S11 | T-AI-009 | ML /v1/verify-patch (parse, same unit, target resolved, no new serious, banned constructs, diff size) | L | 🟥 |
 
 ### DA-AI: AI/LLM agent (assist layer, RAG, prompts, evals) (17 tasks, 110 h)
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
-| S7 | T-AI-002 | LLM client: provider adapter, models.yaml, prompt registry, structured outputs, caching, cost accounting | L | ⬜ |
-| S7 | T-KB-002 | Atlas indexes kb_vec, kb_text, cu_vec via migrations; code_units collection | S | ⬜ |
-| S8 | T-AI-001 | Retrieval service: query builder, hybrid search, RRF, rerank, MMR, packing, caches | L | ⬜ |
-| S8 | T-AI-003 | Eval harness + EV-RAG suite + embedding bake-off (OQ-27) | L | ⬜ |
-| S8 | T-AI-004 | AF-1 Explain workflow: P-EXPLAIN, SSE streaming, grounding checks, deterministic fallback | L | ⬜ |
-| S8 | T-AI-005 | Guardrails: consent service, secret masking, injection screen, output checks O-1–O-12 | L | ⬜ |
-| S8 | T-KB-001 | KB ingestion pipeline: source registry, licence gate, chunking, headers, dedupe, sanitize, embed, upsert | L | ⬜ |
-| S9 | T-AI-006 | AI budgets, kill switch and assist rate limits | M | ⬜ |
-| S9 | T-AI-007 | EV-EXPLAIN, EV-INJ, EV-POLICY, EV-SECRETS suites + judge calibration | L | ⬜ |
-| S9 | T-AI-008 | AI observability: spans, metrics, ai_interactions, admin AI view | M | ⬜ |
-| S11 | T-AI-010 | Agent runner + tool layer (scoped, strict schemas, caps, acceptance checks) | L | ⬜ |
-| S11 | T-AI-011 | AF-2 Fix Agent with Sonnet escalation + EV-FIX suite | L | ⬜ |
-| S11 | T-AI-012 | AF-3 Summary with number checks; PR comment integration | M | ⬜ |
-| S12 | T-AI-013 | AF-4 Triage Agent (assist queue) with deterministic fallback | L | ⬜ |
-| S12 | T-AI-014 | AF-5 Ask CodeSentinel: router, chat agent, thread memory + chat UI | L | ⬜ |
-| S12 | T-AI-015 | AF-6 Lessons batch generation + admin review UI | M | ⬜ |
-| S12 | T-AI-016 | Similar-code search (FR-SRCH) on code_units with voyage-code-4 | M | ⬜ |
+| S7 | T-AI-002 | LLM client: provider adapter, models.yaml, prompt registry, structured outputs, caching, cost accounting | L | 🟥 |
+| S7 | T-KB-002 | Atlas indexes kb_vec, kb_text, cu_vec via migrations; code_units collection | S | 🟥 |
+| S8 | T-AI-001 | Retrieval service: query builder, hybrid search, RRF, rerank, MMR, packing, caches | L | 🟥 |
+| S8 | T-AI-003 | Eval harness + EV-RAG suite + embedding bake-off (OQ-27) | L | 🟥 |
+| S8 | T-AI-004 | AF-1 Explain workflow: P-EXPLAIN, SSE streaming, grounding checks, deterministic fallback | L | 🟥 |
+| S8 | T-AI-005 | Guardrails: consent service, secret masking, injection screen, output checks O-1–O-12 | L | 🟥 |
+| S8 | T-KB-001 | KB ingestion pipeline: source registry, licence gate, chunking, headers, dedupe, sanitize, embed, upsert | L | 🟥 |
+| S9 | T-AI-006 | AI budgets, kill switch and assist rate limits | M | 🟥 |
+| S9 | T-AI-007 | EV-EXPLAIN, EV-INJ, EV-POLICY, EV-SECRETS suites + judge calibration | L | 🟥 |
+| S9 | T-AI-008 | AI observability: spans, metrics, ai_interactions, admin AI view | M | 🟥 |
+| S11 | T-AI-010 | Agent runner + tool layer (scoped, strict schemas, caps, acceptance checks) | L | 🟥 |
+| S11 | T-AI-011 | AF-2 Fix Agent with Sonnet escalation + EV-FIX suite | L | 🟥 |
+| S11 | T-AI-012 | AF-3 Summary with number checks; PR comment integration | M | 🟥 |
+| S12 | T-AI-013 | AF-4 Triage Agent (assist queue) with deterministic fallback | L | 🟥 |
+| S12 | T-AI-014 | AF-5 Ask CodeSentinel: router, chat agent, thread memory + chat UI | L | 🟥 |
+| S12 | T-AI-015 | AF-6 Lessons batch generation + admin review UI | M | 🟥 |
+| S12 | T-AI-016 | Similar-code search (FR-SRCH) on code_units with voyage-code-4 | M | 🟥 |
 
 ### DA-QA: QA & test automation agent (5 tasks, 24 h)
 
@@ -278,7 +278,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
 | S1 | T-HUM-001 | Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity | H2 | ✅ |
-| S1 | T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | H1 | ⬜ |
+| S1 | T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | H1 | ✅ |
 | S1 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | H1 | ⬜ |
 | S1 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | H1 | ⬜ |
 | S2 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | H1 | ⬜ |
@@ -287,10 +287,10 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S4 | T-HUM-008 | Review benchmark report; accept ensemble method (ADR-0010) and datasets (ADR-0011) | H2 | ⬜ |
 | S5 | T-HUM-009 | Provision staging/prod secrets: Atlas per-service users, Redis, host, Vercel env | H2 | ⬜ |
 | S6 | T-HUM-010 | Approve R1 release (go/no-go) | H1 | ⬜ |
-| S7 | T-HUM-011 | Decide OQ-24 (promote AI explanations to R2) and OQ-26 KB licences | H1 | ⬜ |
+| S7 | T-HUM-011 | Decide OQ-24 (promote AI explanations to R2): answered by D-010 (AI off); OQ-26 moved to T-HUM-013 | H1 | ✅ |
 | S7 | T-HUM-012 | Register GitHub App (permissions per INTEGRATIONS §3) and store keys | H1 | ⬜ |
-| S7 | T-HUM-013 | Create Anthropic API key (eval + prod workspaces, spend limits) and Atlas model API key for Voyage | H1 | ⬜ |
+| S7 | T-HUM-013 | Deferred (D-010). On AI re-enable: Anthropic API key with spend limits, OQ-26 KB licences; embeddings via local voyage-4-nano | H1 | 🟥 |
 | S10 | T-HUM-014 | Privacy notice / terms review; move Google consent screen to production | H2 | ⬜ |
 | S10 | T-HUM-015 | Recruit beta users; record demo video | H4 | ⬜ |
-| S12 | T-HUM-016 | Review and publish lessons | H2 | ⬜ |
+| S12 | T-HUM-016 | Review and publish lessons | H2 | 🟥 |
 <!-- /GENERATED:per-agent -->

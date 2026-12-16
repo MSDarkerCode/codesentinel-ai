@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DEL-09 |
 | Owner | DA-LEAD (triage) · Manav Sharma (resolution of owner items) |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-17 |
 | Related | [PROGRESS](PROGRESS.md) · [HANDOFF](HANDOFF.md) · [DECISIONS](DECISIONS.md) · [requirements/OPEN_QUESTIONS](../requirements/OPEN_QUESTIONS.md) |
 
 ---
@@ -34,8 +34,7 @@ Rules:
 | B-003 | ⚪ Watch | T-MLD-002, T-MLS-003, T-MLS-007 | Dataset and rule-set licences not yet approved (A-12, C-BUS-04) | HU-OWNER (DA-SEC prepares memo) | T-RUL-001 memo → T-HUM-004 approval | 2026-12-27 | 2026-12-16 |
 | B-004 | ⚪ Watch | T-INF-006, T-INF-007 and deploys | Container host not chosen (OQ-09) | HU-OWNER | Hosting spike T-INF-005 → decision T-HUM-003 | 2026-12-27 | 2026-12-16 |
 | B-005 | ⚪ Watch | T-MLD-006, T-MLD-007 → M1 | Free GPU notebook access/quota for CodeBERT training unconfirmed (A-06) | HU-OWNER | Confirm notebook account + quota before S3; plan sessions | 2027-01-03 | 2026-12-16 |
-| B-006 | ⚪ Watch | T-KB-001, T-AI-* (S7–S9) | AI scope (OQ-24) and KB licences (OQ-26) undecided | HU-OWNER | T-HUM-011 at start of S7 | 2027-02-01 | 2026-12-16 |
-| B-007 | ⚪ Watch | T-AI-002 onward | Anthropic API credits/key and Atlas model API key not set up | HU-OWNER | T-HUM-013 in S7 (minimum credit purchase applies) | 2027-02-03 | 2026-12-16 |
+| B-008 | ⚪ Watch | T-KB-001, T-KB-002, T-AI-001 – T-AI-016, T-WEB-017, T-WEB-019, T-HUM-013, T-HUM-016 (all `blocked`) | AI track deferred by owner decision: budget ₹0 and AI spend cap USD 0, LLM features off, embeddings and similar-code search deferred ([D-010](DECISIONS.md)). Not a defect: no release depends on these tasks | HU-OWNER | Revisit only if the owner changes D-010; on re-enable start with T-HUM-013 (embeddings via local voyage-4-nano) | — | 2026-12-17 |
 
 No blockers are currently stopping work (implementation has not started). B-001 becomes 🔴 if not cleared on 2026-12-21.
 
@@ -59,7 +58,8 @@ BLOCKED T-XXX-nnn since <time>: <reason>. Tried: <what>. Need: <decision/access/
 
 | ID | Resolved | Resolution | Link |
 |---|---|---|---|
-| — | — | — | — |
+| B-006 | 2026-12-17 | OQ-24 answered by D-010 (AI off); T-HUM-011 folded into D-010; OQ-26 moved to T-HUM-013 (deferred, B-008) | [D-010](DECISIONS.md) |
+| B-007 | 2026-12-17 | Superseded: no Anthropic or Atlas model API key while the AI track is deferred (B-008) | [D-010](DECISIONS.md) |
 
 ---
 

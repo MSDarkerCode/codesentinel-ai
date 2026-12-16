@@ -46,7 +46,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | EP-09 | AI assistance | 20 | 126 | 0 | S7–S12 |
 | EP-10 | Admin & account | 3 | 10 | 0 | S6–S9 |
 | EP-11 | Quality, security & release | 13 | 50 | 0 | S1–S12 |
-| EP-12 | Owner decisions & accounts | 16 | 29 | 1 | S1–S12 |
+| EP-12 | Owner decisions & accounts | 16 | 29 | 3 | S1–S12 |
 
 ### EP-00: Planning
 
@@ -237,7 +237,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | T-QA-004 | k6 load scenarios L1–L6 (initial) and resilience tests (worker kill, ML stop) | DA-QA | S7 | M |
 | T-REL-002 | R2 release: deploy, smoke tests, release notes | DA-INFRA | S9 | M |
 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | DA-DOC | S10 | M |
-| T-OBS-002 | Production dashboards and alerts (platform + AI) | DA-INFRA | S10 | M |
+| T-OBS-002 | Production dashboards and alerts (platform; AI panels deferred, D-010) | DA-INFRA | S10 | M |
 | T-QA-005 | Full regression: E2E, cross-browser, final load tests vs. NFR targets | DA-QA | S10 | L |
 | T-REL-003 | Beta launch: invite 10–20 users, feedback survey, monitoring plan | DA-LEAD | S10 | S |
 | T-SEC-003 | Final security review: ZAP, Trivy, pip-audit, threat-model and AI guardrail review | DA-SEC | S10 | M |
@@ -259,9 +259,9 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | T-HUM-008 | Review benchmark report; accept ensemble method (ADR-0010) and datasets (ADR-0011) | HU-OWNER | S4 | H2 |
 | T-HUM-009 | Provision staging/prod secrets: Atlas per-service users, Redis, host, Vercel env | HU-OWNER | S5 | H2 |
 | T-HUM-010 | Approve R1 release (go/no-go) | HU-OWNER | S6 | H1 |
-| T-HUM-011 | Decide OQ-24 (promote AI explanations to R2) and OQ-26 KB licences | HU-OWNER | S7 | H1 |
+| T-HUM-011 | Decide OQ-24 (promote AI explanations to R2): answered by D-010 (AI off); OQ-26 moved to T-HUM-013 | HU-OWNER | S7 | H1 |
 | T-HUM-012 | Register GitHub App (permissions per INTEGRATIONS §3) and store keys | HU-OWNER | S7 | H1 |
-| T-HUM-013 | Create Anthropic API key (eval + prod workspaces, spend limits) and Atlas model API key for Voyage | HU-OWNER | S7 | H1 |
+| T-HUM-013 | Deferred (D-010). On AI re-enable: Anthropic API key with spend limits, OQ-26 KB licences; embeddings via local voyage-4-nano | HU-OWNER | S7 | H1 |
 | T-HUM-014 | Privacy notice / terms review; move Google consent screen to production | HU-OWNER | S10 | H2 |
 | T-HUM-015 | Recruit beta users; record demo video | HU-OWNER | S10 | H4 |
 | T-HUM-016 | Review and publish lessons | HU-OWNER | S12 | H2 |
