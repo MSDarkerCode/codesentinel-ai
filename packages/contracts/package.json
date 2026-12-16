@@ -3,14 +3,35 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Placeholder from T-INF-001 (owner exception); replaced by its skeleton task",
+  "description": "OpenAPI 3.1 contracts (source of truth, ADR-0024), generated TypeScript types and the contract-test harness",
+  "exports": {
+    ".": "./src/index.ts",
+    "./harness": "./src/harness.ts",
+    "./gateway": "./src/generated/gateway.ts",
+    "./ml": "./src/generated/ml.ts",
+    "./gateway.yaml": "./gateway.yaml",
+    "./ml.yaml": "./ml.yaml"
+  },
   "scripts": {
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "build": "openapi-typescript gateway.yaml -o src/generated/gateway.ts && openapi-typescript ml.yaml -o src/generated/ml.ts && prettier --write src/generated --log-level warn",
+    "check:generated": "pnpm run build && git diff --exit-code -- src/generated",
+    "lint": "eslint . && redocly lint --config redocly.lint.yaml gateway.yaml ml.yaml",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ajv": "catalog:",
+    "ajv-formats": "catalog:",
+    "yaml": "catalog:"
   },
   "devDependencies": {
     "@codesentinel/config": "workspace:*",
+    "@redocly/cli": "catalog:",
+    "@types/node": "^24.0.0",
     "eslint": "catalog:",
-    "typescript": "catalog:"
+    "openapi-typescript": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

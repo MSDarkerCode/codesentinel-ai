@@ -1,0 +1,645 @@
+openapi: 3.1.0
+info:
+  title: CodeSentinel ML API
+  version: 1.0.0
+  description: >-
+    Private ML service API (C-04, C-05). snake_case JSON, same error envelope as the Gateway in
+    snake_case (ADR-0024). Field detail follows INFERENCE_PIPELINE §5–7 and MODEL_SERVING §1–3.
+    Remaining endpoints are added contract-first by the task that implements them.
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: "{origin}"
+    description: Private network only; no public ingress
+    variables:
+      origin:
+        default: http://localhost:8000
+security:
+  - serviceJwt: []
+tags:
+  - name: analysis
+    description: Scoring and findings
+  - name: operational
+    description: Probes and model metadata
+
+paths:
+  /healthz:
+    get:
+      operationId: getHealthz
+      tags: [operational]
+      summary: "Liveness: 200 while the process runs"
+      security: []
+      responses:
+        "200":
+          description: Process is up
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthResponse" }
+              example: { status: ok }
+
+  /readyz:
+    get:
+      operationId: getReadyz
+      tags: [operational]
+      summary: "Readiness: model set loaded and warm-up done (MODEL_SERVING §2, §6)"
+      security: []
+      responses:
+        "200":
+          description: Ready
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReadyResponse" }
+              example: { status: ready, model_set: "2027.01.0", explain: ready }
+        "503":
+          description: Loading or failed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NotReadyResponse" }
+              example: { status: loading, reason: Loading model set 2027.01.0 }
+
+  /v1/models:
+    get:
+      operationId: getModels
+      tags: [operational]
+      summary: Active model set, versions, thresholds and benchmark reference (API_SPECIFICATION §8.4)
+      parameters:
+        - $ref: "#/components/parameters/XRequestId"
+      responses:
+        "200":
+          description: Active model set
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelsResponse" }
+              example:
+                model_set: "2027.01.0"
+                models:
+                  codebert: { version: 1.0.0, format: onnx-int8 }
+                  xgboost: { version: 1.0.0 }
+                  gboost: { version: 1.0.0 }
+                ensemble:
+                  method: weighted_average
+                  weights: { codebert: 0.5, xgboost: 0.3, gboost: 0.2 }
+                  thresholds: { balanced: 0.47, precision: 0.66, recall: 0.31 }
+                rules: { pack_version: "2027.01", packs: [c-core, py-core, js-core] }
+                languages: [c, cpp, python, javascript]
+                metrics:
+                  test_split: devign-test
+                  f1: { codebert: null, xgboost: null, gboost: null, ensemble: null }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+
+  /v1/analyze:
+    post:
+      operationId: analyze
+      tags: [analysis]
+      summary: Analyze one snippet or file (pure function of body + model set)
+      parameters:
+        - $ref: "#/components/parameters/XRequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnalyzeRequest" }
+            example:
+              code: "void copy(char *d, const char *s) {\n  strcpy(d, s);\n}\n"
+              language: auto
+              file: null
+              rule_packs: [c-core]
+              return_unit_code: false
+      responses:
+        "200":
+          description: Units, findings and timings
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnalyzeResponse" }
+              example:
+                language: c
+                language_confidence: 0.98
+                model_set: "2027.01.0"
+                units:
+                  - id: u_1-3
+                    name: copy
+                    kind: function
+                    start_line: 1
+                    end_line: 3
+                    unit_hash: 9f2c1a7e
+                    scored: true
+                    partial: false
+                    scores:
+                      codebert:
+                        {
+                          prob_raw: 0.91,
+                          prob_cal: 0.88,
+                          latency_ms: 41,
+                          windows: 1,
+                          top_window: 0,
+                        }
+                      xgboost: { prob_raw: 0.83, prob_cal: 0.79, latency_ms: 2 }
+                      gboost: { prob_raw: 0.77, prob_cal: 0.74, latency_ms: 3 }
+                    ensemble:
+                      prob: 0.83
+                      weights_used: { codebert: 0.5, xgboost: 0.3, gboost: 0.2 }
+                      thresholds: { balanced: 0.47, precision: 0.66, recall: 0.31 }
+                      agreement: 3
+                      agreement_ratio: 1.0
+                    risk: 83
+                    features_digest: 5b1e04c2
+                    experimental: false
+                findings:
+                  - source: rule
+                    rule_id: c.unsafe-strcpy
+                    cwe: CWE-120
+                    category: memory-safety
+                    severity: high
+                    confidence: 0.95
+                    message: strcpy does not check the destination size.
+                    remediation: Use a bounded copy such as strlcpy or snprintf.
+                    range: { start_line: 2, start_col: 3, end_line: 2, end_col: 15 }
+                    unit_id: u_1-3
+                    fingerprint: fp1_ABCDEFGHIJKLMNOPQRSTUVWXYZ
+                  - source: ensemble
+                    min_policy: precision
+                    category: memory-safety
+                    severity: high
+                    confidence: 0.83
+                    message: "High defect risk; top signals: unbounded copy, pointer arithmetic, no length check."
+                    range: { start_line: 1, start_col: 1, end_line: 3, end_col: 1 }
+                    unit_id: u_1-3
+                    fingerprint: fp1_ZYXWVUTSRQPONMLKJIHGFEDCBA
+                skipped: []
+                units_truncated: false
+                timings_ms:
+                  {
+                    detect: 3,
+                    parse: 6,
+                    rules: 12,
+                    features: 4,
+                    trees: 2,
+                    codebert: 41,
+                    post: 2,
+                    total: 72,
+                  }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+
+components:
+  securitySchemes:
+    serviceJwt:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >-
+        Service JWT from the Gateway (HS256, iss codesentinel-gateway, aud codesentinel-ml,
+        exp ≤ 60 s; AUTHENTICATION §5.2).
+
+  parameters:
+    XRequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      schema: { $ref: "#/components/schemas/RequestId" }
+
+  responses:
+    BadRequest:
+      description: VALIDATION_ERROR or MALFORMED_JSON
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              code: VALIDATION_ERROR
+              message: Some fields are invalid.
+              details: { fields: [{ path: language, issue: invalid_enum }] }
+              retryable: false
+              request_id: req_01JF5W3Q8M2Z
+    Unauthorized:
+      description: Missing or invalid service JWT
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              {
+                code: UNAUTHENTICATED,
+                message: Invalid service token.,
+                retryable: false,
+                request_id: req_01JF5W3Q8M2Z,
+              }
+    PayloadTooLarge:
+      description: Snippet over the limits
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              code: PAYLOAD_TOO_LARGE
+              message: Snippet too large (max 2,000 lines).
+              details: { limitLines: 2000 }
+              retryable: false
+              request_id: req_01JF5W3Q8M2Z
+    Unprocessable:
+      description: UNSUPPORTED_LANGUAGE, LANGUAGE_AMBIGUOUS or PARSE_ERROR
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              code: LANGUAGE_AMBIGUOUS
+              message: Please confirm the language.
+              details: { candidates: [c, cpp] }
+              retryable: false
+              request_id: req_01JF5W3Q8M2Z
+    InternalError:
+      description: INTERNAL
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              {
+                code: INTERNAL,
+                message: Something went wrong.,
+                retryable: true,
+                request_id: req_01JF5W3Q8M2Z,
+              }
+    ServiceUnavailable:
+      description: MODELS_NOT_READY or ML_OVERLOADED
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              code: ML_OVERLOADED
+              message: No inference slot was free before the deadline.
+              retryable: true
+              request_id: req_01JF5W3Q8M2Z
+
+  schemas:
+    RequestId:
+      type: string
+      pattern: "^[A-Za-z0-9_-]{1,64}$"
+
+    ErrorCode:
+      description: Codes the ML service emits; a subset of the Gateway catalogue (ERROR_HANDLING §3).
+      type: string
+      enum:
+        - VALIDATION_ERROR
+        - MALFORMED_JSON
+        - UNAUTHENTICATED
+        - PAYLOAD_TOO_LARGE
+        - UNSUPPORTED_LANGUAGE
+        - LANGUAGE_AMBIGUOUS
+        - PARSE_ERROR
+        - INTERNAL
+        - MODELS_NOT_READY
+        - ML_OVERLOADED
+
+    ErrorEnvelope:
+      description: The shared error envelope in snake_case (FR-SYS-02, MODEL_SERVING SV-5).
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message, retryable, request_id]
+          properties:
+            code: { $ref: "#/components/schemas/ErrorCode" }
+            message: { type: string, minLength: 1 }
+            details: { type: object, additionalProperties: true }
+            retryable: { type: boolean }
+            request_id: { $ref: "#/components/schemas/RequestId" }
+            docs: { type: string, format: uri }
+
+    Language:
+      type: string
+      enum: [c, cpp, python, javascript]
+    ModelName:
+      type: string
+      enum: [codebert, xgboost, gboost]
+    Probability:
+      type: number
+      minimum: 0
+      maximum: 1
+    Thresholds:
+      type: object
+      additionalProperties: false
+      required: [balanced, precision, recall]
+      properties:
+        balanced: { $ref: "#/components/schemas/Probability" }
+        precision: { $ref: "#/components/schemas/Probability" }
+        recall: { $ref: "#/components/schemas/Probability" }
+    ModelWeights:
+      description: Weights per model; on partial units only the available models appear (re-normalized).
+      type: object
+      additionalProperties: false
+      properties:
+        codebert: { type: number, minimum: 0, maximum: 1 }
+        xgboost: { type: number, minimum: 0, maximum: 1 }
+        gboost: { type: number, minimum: 0, maximum: 1 }
+
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { type: string, const: ok }
+
+    ReadyResponse:
+      type: object
+      additionalProperties: false
+      required: [status, model_set, explain]
+      properties:
+        status: { type: string, const: ready }
+        model_set: { type: string }
+        explain: { type: string, enum: [ready, "off", down] }
+
+    NotReadyResponse:
+      type: object
+      additionalProperties: false
+      required: [status, reason]
+      properties:
+        status: { type: string, enum: [loading, failed] }
+        reason: { type: string }
+
+    ModelsResponse:
+      type: object
+      additionalProperties: false
+      required: [model_set, models, ensemble, rules, languages, metrics]
+      properties:
+        model_set: { type: string }
+        models:
+          type: object
+          additionalProperties: false
+          required: [codebert, xgboost, gboost]
+          properties:
+            codebert:
+              type: object
+              additionalProperties: false
+              required: [version]
+              properties:
+                version: { type: string }
+                format: { type: string }
+            xgboost:
+              type: object
+              additionalProperties: false
+              required: [version]
+              properties:
+                version: { type: string }
+            gboost:
+              type: object
+              additionalProperties: false
+              required: [version]
+              properties:
+                version: { type: string }
+        ensemble:
+          type: object
+          additionalProperties: false
+          required: [method, weights, thresholds]
+          properties:
+            method: { type: string, const: weighted_average }
+            weights: { $ref: "#/components/schemas/ModelWeights" }
+            thresholds: { $ref: "#/components/schemas/Thresholds" }
+        rules:
+          type: object
+          additionalProperties: false
+          required: [pack_version, packs]
+          properties:
+            pack_version: { type: string }
+            packs: { type: array, items: { type: string } }
+        languages:
+          type: array
+          items: { $ref: "#/components/schemas/Language" }
+        metrics:
+          description: Values come from the benchmark report and stay null until measured (C-BUS-07).
+          type: object
+          additionalProperties: false
+          required: [test_split, f1]
+          properties:
+            test_split: { type: string }
+            f1:
+              type: object
+              additionalProperties: false
+              required: [codebert, xgboost, gboost, ensemble]
+              properties:
+                codebert: { type: [number, "null"], minimum: 0, maximum: 1 }
+                xgboost: { type: [number, "null"], minimum: 0, maximum: 1 }
+                gboost: { type: [number, "null"], minimum: 0, maximum: 1 }
+                ensemble: { type: [number, "null"], minimum: 0, maximum: 1 }
+
+    AnalyzeRequest:
+      description: MODEL_SERVING §3.1 (extra fields forbidden, SV-1).
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code: { type: string, minLength: 1, maxLength: 204800 }
+        language:
+          default: auto
+          oneOf:
+            - { type: string, const: auto }
+            - $ref: "#/components/schemas/Language"
+        file: { type: [string, "null"], maxLength: 500, default: null }
+        rule_packs:
+          description: Null means the core pack for the detected language.
+          type: [array, "null"]
+          maxItems: 10
+          items: { type: string }
+          default: null
+        return_unit_code: { type: boolean, default: false }
+
+    TreeScore:
+      type: object
+      additionalProperties: false
+      required: [prob_raw, prob_cal, latency_ms]
+      properties:
+        prob_raw: { $ref: "#/components/schemas/Probability" }
+        prob_cal: { $ref: "#/components/schemas/Probability" }
+        latency_ms: { type: number, minimum: 0 }
+
+    CodebertScore:
+      type: object
+      additionalProperties: false
+      required: [prob_raw, prob_cal, latency_ms, windows]
+      properties:
+        prob_raw: { $ref: "#/components/schemas/Probability" }
+        prob_cal: { $ref: "#/components/schemas/Probability" }
+        latency_ms: { type: number, minimum: 0 }
+        windows: { type: integer, minimum: 1 }
+        top_window: { type: integer, minimum: 0 }
+
+    Ensemble:
+      type: object
+      additionalProperties: false
+      required: [prob, weights_used, thresholds, agreement, agreement_ratio]
+      properties:
+        prob: { $ref: "#/components/schemas/Probability" }
+        weights_used: { $ref: "#/components/schemas/ModelWeights" }
+        thresholds: { $ref: "#/components/schemas/Thresholds" }
+        agreement: { type: integer, minimum: 0, maximum: 3 }
+        agreement_ratio: { $ref: "#/components/schemas/Probability" }
+
+    Unit:
+      description: INFERENCE_PIPELINE §7. A model missing for the unit is null and makes the unit partial.
+      type: object
+      additionalProperties: false
+      required:
+        [
+          id,
+          name,
+          kind,
+          start_line,
+          end_line,
+          unit_hash,
+          scored,
+          partial,
+          scores,
+          ensemble,
+          risk,
+          features_digest,
+          experimental,
+        ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        kind: { type: string, enum: [function, method, module] }
+        start_line: { type: integer, minimum: 1 }
+        end_line: { type: integer, minimum: 1 }
+        unit_hash: { type: string }
+        scored: { type: boolean }
+        partial: { type: boolean }
+        scores:
+          type: object
+          additionalProperties: false
+          required: [codebert, xgboost, gboost]
+          properties:
+            codebert:
+              oneOf:
+                - $ref: "#/components/schemas/CodebertScore"
+                - type: "null"
+            xgboost:
+              oneOf:
+                - $ref: "#/components/schemas/TreeScore"
+                - type: "null"
+            gboost:
+              oneOf:
+                - $ref: "#/components/schemas/TreeScore"
+                - type: "null"
+        ensemble:
+          description: Null when every model is missing for the unit (rules-only risk).
+          oneOf:
+            - $ref: "#/components/schemas/Ensemble"
+            - type: "null"
+        risk: { type: integer, minimum: 0, maximum: 100 }
+        features_digest: { type: string }
+        experimental: { type: boolean }
+        code:
+          type: string
+          description: Unit source, present only when the request set return_unit_code (SV-3).
+
+    Range:
+      description: 1-based, inclusive.
+      type: object
+      additionalProperties: false
+      required: [start_line, start_col, end_line, end_col]
+      properties:
+        start_line: { type: integer, minimum: 1 }
+        start_col: { type: integer, minimum: 1 }
+        end_line: { type: integer, minimum: 1 }
+        end_col: { type: integer, minimum: 1 }
+
+    FindingBase:
+      description: Fields shared by every finding (INFERENCE_PIPELINE §6.2).
+      type: object
+      required: [category, severity, confidence, message, range, unit_id, fingerprint]
+      properties:
+        category: { type: string }
+        severity: { type: string, enum: [low, medium, high, critical] }
+        confidence: { $ref: "#/components/schemas/Probability" }
+        message: { type: string }
+        range: { $ref: "#/components/schemas/Range" }
+        unit_id: { type: string }
+        fingerprint: { type: string, pattern: "^fp1_[A-Z2-7]{26}$" }
+        experimental: { type: boolean }
+
+    RuleFinding:
+      description: A fast-rule hit (or Semgrep/Bandit hit on engine full).
+      allOf:
+        - $ref: "#/components/schemas/FindingBase"
+      type: object
+      unevaluatedProperties: false
+      required: [source, rule_id]
+      properties:
+        source: { type: string, const: rule }
+        rule_id: { type: string }
+        cwe: { type: string, pattern: "^CWE-[0-9]+$" }
+        remediation: { type: string }
+
+    EnsembleFinding:
+      description: >-
+        Ensemble candidate for a model-scored unit; min_policy is the strictest policy it passes, and
+        the Gateway keeps it only if the user's policy allows (BR-1.7).
+      allOf:
+        - $ref: "#/components/schemas/FindingBase"
+      type: object
+      unevaluatedProperties: false
+      required: [source, min_policy]
+      properties:
+        source: { type: string, const: ensemble }
+        min_policy: { type: string, enum: [balanced, precision, recall] }
+
+    Finding:
+      oneOf:
+        - $ref: "#/components/schemas/RuleFinding"
+        - $ref: "#/components/schemas/EnsembleFinding"
+      discriminator:
+        propertyName: source
+        mapping:
+          rule: "#/components/schemas/RuleFinding"
+          ensemble: "#/components/schemas/EnsembleFinding"
+
+    SkippedModel:
+      type: object
+      additionalProperties: false
+      required: [model, reason]
+      properties:
+        model: { $ref: "#/components/schemas/ModelName" }
+        reason: { type: string }
+
+    AnalyzeResponse:
+      description: MODEL_SERVING §3.1 AnalyzeResponse; units and findings per INFERENCE_PIPELINE §7.
+      type: object
+      additionalProperties: false
+      required:
+        [
+          language,
+          language_confidence,
+          model_set,
+          units,
+          findings,
+          skipped,
+          units_truncated,
+          timings_ms,
+        ]
+      properties:
+        language: { $ref: "#/components/schemas/Language" }
+        language_confidence: { $ref: "#/components/schemas/Probability" }
+        model_set: { type: string }
+        units: { type: array, items: { $ref: "#/components/schemas/Unit" } }
+        findings: { type: array, items: { $ref: "#/components/schemas/Finding" } }
+        skipped: { type: array, items: { $ref: "#/components/schemas/SkippedModel" } }
+        units_truncated: { type: boolean }
+        timings_ms:
+          description: Milliseconds per stage; keys vary by pipeline, total always present (SV-4).
+          type: object
+          required: [total]
+          properties:
+            total: { type: number, minimum: 0 }
+          additionalProperties: { type: number, minimum: 0 }

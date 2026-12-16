@@ -1,0 +1,600 @@
+openapi: 3.1.0
+info:
+  title: CodeSentinel Gateway API
+  version: 1.0.0
+  description: >-
+    Public API of the Gateway (C-02, C-03). camelCase JSON, one error envelope, cursor pagination
+    (ADR-0024). Source of truth for generated types; endpoints are added contract-first by the task
+    that implements them (API_CONTRACTS §8, §10).
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: "{origin}/api/v1"
+    description: Versioned business API (FR-SYS-06)
+    variables:
+      origin:
+        default: http://localhost:8080
+security:
+  - bearerJwt: []
+tags:
+  - name: identity
+    description: Current user and public configuration
+  - name: operational
+    description: Probes and version (not under /api/v1)
+
+paths:
+  /me:
+    get:
+      operationId: getMe
+      tags: [identity]
+      summary: Current user, limits, preferences and recent scans
+      parameters:
+        - $ref: "#/components/parameters/XRequestId"
+      responses:
+        "200":
+          description: Current user
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MeResponse" }
+              example:
+                user:
+                  {
+                    id: "u8Kx2LqP0",
+                    name: Asha Rao,
+                    email: asha@example.com,
+                    image: null,
+                    role: user,
+                  }
+                limits: { dailyQuota: 100, usedToday: 3, resetsAt: "2027-01-21T00:00:00Z" }
+                preferences:
+                  defaultLanguage: auto
+                  policy: balanced
+                  minSeverity: low
+                  rulePacks: [c-core, py-core, js-core]
+                  theme: system
+                  saveCode: false
+                  prBot: { minSeverity: medium, maxInlineComments: 25 }
+                recent:
+                  - id: scn_01JF6Q2W8M
+                    title: copy() in buffer.c
+                    source: snippet
+                    language: c
+                    status: completed
+                    degraded: false
+                    cached: false
+                    riskScore: 82
+                    issueCounts: { critical: 0, high: 1, medium: 0, low: 0, suppressed: 0 }
+                    createdAt: "2027-01-20T10:00:00Z"
+                    completedAt: "2027-01-20T10:00:01Z"
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "500": { $ref: "#/components/responses/InternalError" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+
+  /config:
+    get:
+      operationId: getConfig
+      tags: [identity]
+      summary: Public feature flags, limits and supported languages
+      description: Guests may call this without a token (AUTHENTICATION_FLOW §6).
+      security:
+        - bearerJwt: []
+        - {}
+      parameters:
+        - $ref: "#/components/parameters/XRequestId"
+      responses:
+        "200":
+          description: Public configuration
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ConfigResponse" }
+              example:
+                flags:
+                  uploads: true
+                  repoScan: true
+                  prBot: false
+                  mlExplain: true
+                  semanticSearch: false
+                  llmFix: false
+                  guestMode: true
+                  maintenance: false
+                  statusBanner: false
+                limits:
+                  {
+                    snippetMaxLines: 2000,
+                    snippetMaxBytes: 204800,
+                    uploadMaxFiles: 50,
+                    uploadMaxZipBytes: 10485760,
+                  }
+                languages:
+                  - { id: c, label: C, experimental: false }
+                  - { id: cpp, label: C++, experimental: false }
+                  - { id: python, label: Python, experimental: true }
+                  - { id: javascript, label: JavaScript, experimental: true }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "500": { $ref: "#/components/responses/InternalError" }
+
+  /healthz:
+    servers:
+      - url: "{origin}"
+        variables:
+          origin:
+            default: http://localhost:8080
+    get:
+      operationId: getHealthz
+      tags: [operational]
+      summary: "Liveness: 200 while the process runs"
+      security: []
+      responses:
+        "200":
+          description: Process is up
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthResponse" }
+              example: { status: ok }
+
+  /readyz:
+    servers:
+      - url: "{origin}"
+        variables:
+          origin:
+            default: http://localhost:8080
+    get:
+      operationId: getReadyz
+      tags: [operational]
+      summary: Readiness of MongoDB, Redis and ML
+      description: >-
+        200 when MongoDB and Redis respond. ML down keeps the Gateway ready in degraded mode, so
+        `ml: down` can appear with 200 (BACKEND_ARCHITECTURE §6).
+      security: []
+      responses:
+        "200":
+          description: Ready (possibly degraded)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReadyResponse" }
+              example: { mongo: ok, redis: ok, ml: ok }
+        "503":
+          description: MongoDB or Redis unreachable
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReadyResponse" }
+              example: { mongo: ok, redis: down, ml: ok }
+
+  /version:
+    servers:
+      - url: "{origin}"
+        variables:
+          origin:
+            default: http://localhost:8080
+    get:
+      operationId: getVersion
+      tags: [operational]
+      summary: Deployed git SHA and model set (DEPLOYMENT §5)
+      security: []
+      responses:
+        "200":
+          description: Version information
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/VersionResponse" }
+              example: { sha: 4acebdd9f1c2, modelSet: "2027.01.0", builtAt: "2027-01-20T09:00:00Z" }
+
+components:
+  securitySchemes:
+    bearerJwt:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Gateway JWT minted per request by the Web BFF (5 min, aud codesentinel-gateway).
+    streamToken:
+      type: apiKey
+      in: query
+      name: st
+      description: Single-use SSE stream token (60 s).
+
+  parameters:
+    XRequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      description: Caller-supplied request ID; generated when absent and always echoed.
+      schema: { $ref: "#/components/schemas/RequestId" }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Required on POST /analyze, /jobs, /uploads (API_CONTRACTS §6).
+      schema: { type: string, format: uuid }
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      description: Opaque cursor from a previous page's nextCursor.
+      schema: { type: string, maxLength: 512 }
+
+  headers:
+    XRequestId:
+      description: Request ID (also in error bodies).
+      schema: { $ref: "#/components/schemas/RequestId" }
+    RateLimitLimit:
+      schema: { type: integer, minimum: 0 }
+    RateLimitRemaining:
+      schema: { type: integer, minimum: 0 }
+    RateLimitReset:
+      description: Seconds until the window resets.
+      schema: { type: integer, minimum: 0 }
+    RetryAfter:
+      description: Seconds to wait before retrying.
+      schema: { type: integer, minimum: 0 }
+
+  responses:
+    BadRequest:
+      description: VALIDATION_ERROR or MALFORMED_JSON
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              code: VALIDATION_ERROR
+              message: Some fields are invalid.
+              details:
+                fields:
+                  [
+                    {
+                      path: options.policy,
+                      issue: invalid_enum,
+                      expected: [balanced, precision, recall],
+                    },
+                  ]
+              retryable: false
+              requestId: req_01JF5W3Q8M2Z
+    Unauthorized:
+      description: UNAUTHENTICATED, TOKEN_EXPIRED or TOKEN_REUSED
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              {
+                code: UNAUTHENTICATED,
+                message: Please sign in again.,
+                retryable: false,
+                requestId: req_01JF5W3Q8M2Z,
+              }
+    Forbidden:
+      description: FORBIDDEN or ACCOUNT_DISABLED
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              code: ACCOUNT_DISABLED
+              message: This account is disabled. Contact support.
+              retryable: false
+              requestId: req_01JF5W3Q8M2Z
+    NotFound:
+      description: Missing or not owned
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              {
+                code: NOT_FOUND,
+                message: We couldn't find that.,
+                retryable: false,
+                requestId: req_01JF5W3Q8M2Z,
+              }
+    TooManyRequests:
+      description: RATE_LIMITED, QUOTA_EXCEEDED or GUEST_LIMIT_REACHED
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+        RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+        RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+        RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              code: RATE_LIMITED
+              message: You're going a bit fast. Try again in 12 s.
+              details: { retryAfter: 12 }
+              retryable: true
+              requestId: req_01JF5W3Q8M2Z
+    InternalError:
+      description: INTERNAL
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              code: INTERNAL
+              message: Something went wrong on our side. Please try again.
+              retryable: true
+              requestId: req_01JF5W3Q8M2Z
+    ServiceUnavailable:
+      description: DEPENDENCY_UNAVAILABLE, ML_UNAVAILABLE or similar
+      headers:
+        X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ErrorEnvelope" }
+          example:
+            error:
+              code: DEPENDENCY_UNAVAILABLE
+              message: Service temporarily unavailable.
+              retryable: true
+              requestId: req_01JF5W3Q8M2Z
+
+  schemas:
+    RequestId:
+      type: string
+      pattern: "^[A-Za-z0-9_-]{1,64}$"
+      examples: [req_01JF5W3Q8M2Z]
+
+    ErrorCode:
+      description: >-
+        HTTP error codes from ERROR_HANDLING §3.1–3.2. A new code is added there and here before use.
+        Job failure codes (§3.3) belong to the job/event schemas; AI codes are excluded while D-010
+        keeps AI off.
+      type: string
+      enum:
+        - VALIDATION_ERROR
+        - MALFORMED_JSON
+        - UNAUTHENTICATED
+        - TOKEN_EXPIRED
+        - TOKEN_REUSED
+        - FORBIDDEN
+        - ACCOUNT_DISABLED
+        - NOT_FOUND
+        - CONFLICT
+        - IDEMPOTENCY_IN_PROGRESS
+        - PAYLOAD_TOO_LARGE
+        - UPLOAD_TOO_LARGE
+        - TOO_MANY_FILES
+        - UNSUPPORTED_LANGUAGE
+        - LANGUAGE_AMBIGUOUS
+        - PARSE_ERROR
+        - ZIP_UNSAFE
+        - NO_SUPPORTED_FILES
+        - IDEMPOTENCY_KEY_REUSED
+        - EXPLAIN_UNAVAILABLE
+        - RATE_LIMITED
+        - QUOTA_EXCEEDED
+        - GUEST_LIMIT_REACHED
+        - INTERNAL
+        - ML_UNAVAILABLE
+        - MODELS_NOT_READY
+        - ML_OVERLOADED
+        - DEPENDENCY_UNAVAILABLE
+        - GITHUB_UNAVAILABLE
+        - GITHUB_RATE_LIMITED
+        - ML_TIMEOUT
+        - UPSTREAM_TIMEOUT
+
+    ErrorEnvelope:
+      description: The one error shape for every non-2xx JSON response (FR-SYS-02, ERROR_HANDLING §2).
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message, retryable, requestId]
+          properties:
+            code: { $ref: "#/components/schemas/ErrorCode" }
+            message: { type: string, minLength: 1 }
+            details:
+              type: object
+              description: Code-specific, safe hints (fields, limitLines, retryAfter, resetAt, candidates, line, reason).
+              additionalProperties: true
+            retryable: { type: boolean }
+            requestId: { $ref: "#/components/schemas/RequestId" }
+            docs: { type: string, format: uri }
+
+    Language:
+      type: string
+      enum: [c, cpp, python, javascript]
+    Severity:
+      type: string
+      enum: [low, medium, high, critical]
+    Policy:
+      type: string
+      enum: [balanced, precision, recall]
+    ScanId:
+      type: string
+      pattern: "^scn_[A-Za-z0-9]+$"
+    NextCursor:
+      description: Opaque cursor for the next page, null on the last page.
+      type: [string, "null"]
+
+    IssueCounts:
+      type: object
+      additionalProperties: false
+      required: [critical, high, medium, low, suppressed]
+      properties:
+        critical: { type: integer, minimum: 0 }
+        high: { type: integer, minimum: 0 }
+        medium: { type: integer, minimum: 0 }
+        low: { type: integer, minimum: 0 }
+        suppressed: { type: integer, minimum: 0 }
+
+    ScanSummary:
+      description: API_SPECIFICATION §4 ScanSummary.
+      type: object
+      additionalProperties: false
+      required:
+        [id, title, source, language, status, degraded, cached, riskScore, issueCounts, createdAt]
+      properties:
+        id: { $ref: "#/components/schemas/ScanId" }
+        title: { type: string }
+        source: { type: string, enum: [snippet, upload, repo, pr] }
+        language:
+          oneOf:
+            - $ref: "#/components/schemas/Language"
+            - { type: string, const: mixed }
+        status: { type: string, enum: [queued, running, completed, failed, cancelled] }
+        degraded: { type: boolean }
+        cached: { type: boolean }
+        riskScore: { type: [integer, "null"], minimum: 0, maximum: 100 }
+        issueCounts: { $ref: "#/components/schemas/IssueCounts" }
+        createdAt: { type: string, format: date-time }
+        completedAt: { type: string, format: date-time }
+
+    Preferences:
+      description: User preferences (DATABASE_SCHEMA §6.1) without storage fields.
+      type: object
+      additionalProperties: false
+      required: [defaultLanguage, policy, minSeverity, rulePacks, theme, saveCode, prBot]
+      properties:
+        defaultLanguage:
+          oneOf:
+            - { type: string, const: auto }
+            - $ref: "#/components/schemas/Language"
+        policy: { $ref: "#/components/schemas/Policy" }
+        minSeverity: { $ref: "#/components/schemas/Severity" }
+        rulePacks: { type: array, items: { type: string } }
+        theme: { type: string, enum: [system, light, dark] }
+        saveCode: { type: boolean }
+        prBot:
+          type: object
+          additionalProperties: false
+          required: [minSeverity, maxInlineComments]
+          properties:
+            minSeverity: { type: string, enum: [medium, high, critical] }
+            maxInlineComments: { type: integer, minimum: 0 }
+
+    MeResponse:
+      type: object
+      additionalProperties: false
+      required: [user, limits, preferences, recent]
+      properties:
+        user:
+          type: object
+          additionalProperties: false
+          required: [id, name, email, image, role]
+          properties:
+            id: { type: string, description: Better Auth user ID }
+            name: { type: string }
+            email: { type: string, format: email }
+            image: { type: [string, "null"], format: uri }
+            role: { type: string, enum: [user, admin] }
+        limits:
+          type: object
+          additionalProperties: false
+          required: [dailyQuota, usedToday, resetsAt]
+          properties:
+            dailyQuota: { type: integer, minimum: 0 }
+            usedToday: { type: integer, minimum: 0 }
+            resetsAt: { type: string, format: date-time, description: Next 00:00 UTC (BR-8.1) }
+        preferences: { $ref: "#/components/schemas/Preferences" }
+        recent:
+          type: array
+          items: { $ref: "#/components/schemas/ScanSummary" }
+
+    ConfigResponse:
+      type: object
+      additionalProperties: false
+      required: [flags, limits, languages]
+      properties:
+        flags:
+          description: Feature flags (SYSTEM_DESIGN §10). Flags hide UI; the Gateway enforces them.
+          type: object
+          additionalProperties: false
+          required:
+            [
+              uploads,
+              repoScan,
+              prBot,
+              mlExplain,
+              semanticSearch,
+              llmFix,
+              guestMode,
+              maintenance,
+              statusBanner,
+            ]
+          properties:
+            uploads: { type: boolean }
+            repoScan: { type: boolean }
+            prBot: { type: boolean }
+            mlExplain: { type: boolean }
+            semanticSearch: { type: boolean }
+            llmFix: { type: boolean }
+            guestMode: { type: boolean }
+            maintenance: { type: boolean }
+            statusBanner: { type: boolean }
+        limits:
+          type: object
+          additionalProperties: false
+          required: [snippetMaxLines, snippetMaxBytes, uploadMaxFiles, uploadMaxZipBytes]
+          properties:
+            snippetMaxLines: { type: integer, minimum: 1 }
+            snippetMaxBytes: { type: integer, minimum: 1 }
+            uploadMaxFiles: { type: integer, minimum: 1 }
+            uploadMaxZipBytes: { type: integer, minimum: 1 }
+        languages:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, label, experimental]
+            properties:
+              id: { $ref: "#/components/schemas/Language" }
+              label: { type: string }
+              experimental: { type: boolean }
+
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { type: string, const: ok }
+
+    DependencyStatus:
+      type: string
+      enum: [ok, down]
+
+    ReadyResponse:
+      type: object
+      additionalProperties: false
+      required: [mongo, redis, ml]
+      properties:
+        mongo: { $ref: "#/components/schemas/DependencyStatus" }
+        redis: { $ref: "#/components/schemas/DependencyStatus" }
+        ml: { $ref: "#/components/schemas/DependencyStatus" }
+
+    VersionResponse:
+      type: object
+      additionalProperties: false
+      required: [sha, modelSet, builtAt]
+      properties:
+        sha: { type: string, pattern: "^[0-9a-f]{7,40}$" }
+        modelSet:
+          { type: [string, "null"], description: Null when the ML service has not reported one yet }
+        builtAt: { type: string, format: date-time }
