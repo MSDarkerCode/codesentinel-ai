@@ -1,0 +1,4 @@
+{
+  "extends": "@codesentinel/config/tsconfig/next.json",
+  "include": ["src"]
+}

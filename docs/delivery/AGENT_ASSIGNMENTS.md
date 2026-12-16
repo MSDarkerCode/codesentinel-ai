@@ -128,7 +128,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
-| S1 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | M | ⬜ |
+| S1 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | M | 🟦 |
 | S1 | T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | S | ⬜ |
 | S1 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | M | ⬜ |
 | S1 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | M | ⬜ |

@@ -1,0 +1,27 @@
+{
+  "name": "codesentinel-ai",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:int": "turbo run test:int",
+    "test:contract": "turbo run test:contract",
+    "e2e": "turbo run e2e",
+    "e2e:smoke": "turbo run e2e:smoke",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "prettier": "@codesentinel/config/prettier",
+  "devDependencies": {
+    "@codesentinel/config": "workspace:*",
+    "prettier": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  }
+}
