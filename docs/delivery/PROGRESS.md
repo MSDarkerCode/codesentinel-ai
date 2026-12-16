@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 7/127 tasks done · 52/615 effort-hours (8%)
+**Overall:** 8/127 tasks done · 56/615 effort-hours (9%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 2 | 1 | 0 | 6% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 3 | 0 | 0 | 15% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 15 | 0 | 0 | 0 | 0% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 11 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -50,7 +50,7 @@
 | Workstream | Tasks | Done | % effort |
 |---|---|---|---|
 | PLN Planning & documentation | 4 | 4 | 100% |
-| INF Infrastructure, CI/CD, hosting | 7 | 0 | 0% |
+| INF Infrastructure, CI/CD, hosting | 7 | 1 | 14% |
 | CON API contracts & shared packages | 1 | 0 | 0% |
 | DB Data layer (MongoDB, Redis) | 3 | 0 | 0% |
 | AUTH Authentication & authorization | 4 | 0 | 0% |
@@ -70,10 +70,13 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 3 | 14% |
 
-**Ready to start now (2):** all dependencies done
+**Ready to start now (5):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
+| T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | DA-INFRA | S1 |
+| T-CON-001 | OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness | DA-BE | S1 |
+| T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | S1 |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |
 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | S2 |
 <!-- /GENERATED:progress -->
