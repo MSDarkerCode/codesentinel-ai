@@ -1,0 +1,126 @@
+# Progress: CodeSentinel AI
+
+| Field | Value |
+|---|---|
+| Document ID | DEL-08 |
+| Owner | DA-LEAD (updates) · Manav Sharma (accountable) |
+| Last updated | 2026-12-16 (end of S0 planning) |
+| Current sprint | **S0 Planning** → next: **S1 Foundations** starts 2026-12-21 |
+| Related | [SPRINT_PLAN](SPRINT_PLAN.md) · [BLOCKERS](BLOCKERS.md) · [CHANGELOG](CHANGELOG.md) |
+
+---
+
+## 1. Status at a Glance
+
+| Area | Status | Note |
+|---|---|---|
+| Requirements (Phase 1) | ✅ Done | 12 documents; IDs validated |
+| Architecture (Phase 2) | ✅ Done | 14 documents + ADR-0001–0026 |
+| AI design (Phase 3) | ✅ Done | 20 documents + ADR-0027–0035 |
+| Delivery plan (Phase 4) | ✅ Done | This folder + generator |
+| Implementation | ⬜ Not started | Starts S1 (2026-12-21) |
+| Milestones | M0 due 2026-12-27 | — |
+| Open decisions blocking S1 | 1 | T-HUM-001 accounts ([BLOCKERS](BLOCKERS.md) B-001) |
+
+**Health:** 🟢 On track. Planning complete; no implementation risks realized yet.
+
+---
+
+## 2. Generated Progress
+
+<!-- GENERATED:progress -->
+**Overall:** 4/127 tasks done · 48/615 effort-hours (8%)
+
+| Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
+|---|---|---|---|---|---|---|---|
+| S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 0 | 0 | 0 | 0% | M0 |
+| S2 | 2026-12-28 → 2027-01-03 | 15 | 0 | 0 | 0 | 0% | — |
+| S3 | 2027-01-04 → 2027-01-10 | 11 | 0 | 0 | 0 | 0% | — |
+| S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
+| S5 | 2027-01-18 → 2027-01-24 | 8 | 0 | 0 | 0 | 0% | M2 |
+| S6 | 2027-01-25 → 2027-01-31 | 11 | 0 | 0 | 0 | 0% | M3 |
+| S7 | 2027-02-01 → 2027-02-07 | 15 | 0 | 0 | 0 | 0% | — |
+| S8 | 2027-02-08 → 2027-02-14 | 11 | 0 | 0 | 0 | 0% | M4 |
+| S9 | 2027-02-15 → 2027-02-21 | 10 | 0 | 0 | 0 | 0% | M5 |
+| S10 | 2027-02-22 → 2027-02-28 | 8 | 0 | 0 | 0 | 0% | M6 |
+| S11 | 2027-03-01 → 2027-03-07 | 5 | 0 | 0 | 0 | 0% | — |
+| S12 | 2027-03-08 → 2027-03-14 | 6 | 0 | 0 | 0 | 0% | M7 |
+
+| Workstream | Tasks | Done | % effort |
+|---|---|---|---|
+| PLN Planning & documentation | 4 | 4 | 100% |
+| INF Infrastructure, CI/CD, hosting | 7 | 0 | 0% |
+| CON API contracts & shared packages | 1 | 0 | 0% |
+| DB Data layer (MongoDB, Redis) | 3 | 0 | 0% |
+| AUTH Authentication & authorization | 4 | 0 | 0% |
+| GW Gateway API | 17 | 0 | 0% |
+| WRK Worker & async jobs | 3 | 0 | 0% |
+| INT GitHub integration | 2 | 0 | 0% |
+| WEB Web frontend | 19 | 0 | 0% |
+| MLD ML data, training & benchmarks | 8 | 0 | 0% |
+| MLS ML service | 8 | 0 | 0% |
+| RUL Static rules & rule docs | 2 | 0 | 0% |
+| KB Knowledge base (RAG data) | 2 | 0 | 0% |
+| AI AI assistance layer | 16 | 0 | 0% |
+| OBS Observability | 2 | 0 | 0% |
+| QA Quality & testing | 5 | 0 | 0% |
+| SEC Security | 3 | 0 | 0% |
+| DOC Documentation & release content | 1 | 0 | 0% |
+| REL Releases | 4 | 0 | 0% |
+| HUM Human-owned tasks | 16 | 0 | 0% |
+
+**Ready to start now (3):** all dependencies done
+
+| ID | Task | Agent | Sprint |
+|---|---|---|---|
+| T-HUM-001 | Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity | HU-OWNER | S1 |
+| T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | S1 |
+| T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |
+<!-- /GENERATED:progress -->
+
+---
+
+## 3. Milestones
+
+| Milestone | Target | Status | Evidence |
+|---|---|---|---|
+| M0 Walking skeleton | 2026-12-27 (S1) | ⬜ | — |
+| M1 Models benchmarked | 2027-01-17 (S4) | ⬜ | — |
+| M2 Snippet E2E in staging | 2027-01-24 (S5) | ⬜ | — |
+| M3 R1 live | 2027-01-31 (S6) | ⬜ | — |
+| M4 AI explanations behind flag | 2027-02-14 (S8) | ⬜ | — |
+| M5 R2 deployed | 2027-02-21 (S9) | ⬜ | — |
+| M6 Beta launched | 2027-02-28 (S10) | ⬜ | — |
+| M7 R3 released | 2027-03-14 (S12) | ⬜ | — |
+
+---
+
+## 4. Key Metrics (filled as work lands)
+
+| Metric | Target | Current | Source |
+|---|---|---|---|
+| Must FRs implemented & verified (SM-03) | 100% by release | 0% | FR traceability |
+| CI on main | Green | — | GitHub Actions |
+| Snippet p95 uncached (NFR-PERF-01) | ≤ 3 s | — | k6 / traces |
+| Benchmark table filled (SM-06) | Complete | — | reports/benchmark |
+| Coverage gateway/ML/web (SM-15) | 80/80/70% | — | CI |
+| Open high/critical security findings (SM-16) | 0 | — | Security CI |
+| Monthly AI spend (NFR-AI-03) | ≤ USD 8 | USD 0 | AI cost dashboard |
+
+---
+
+## 5. Sprint Log
+
+| Sprint | Planned | Done | Carried over | Notes |
+|---|---|---|---|---|
+| S0 | 4 | 4 | 0 | Requirements, architecture, AI design, delivery plan completed |
+
+---
+
+## 6. How This File Is Updated
+
+1. Agents change task status in `tools/delivery/tasks_data.py` within their PRs.
+2. After merges (daily) DA-LEAD runs `python3 tools/delivery/build_delivery.py` and commits the regenerated §2.
+3. At sprint end DA-LEAD updates §1 (health), §3 (milestones), §4 (metrics) and adds a §5 row.
+4. Health colours: 🟢 on track · 🟡 critical-path task late ≤ 2 days or a milestone criterion at risk · 🔴 milestone will slip.

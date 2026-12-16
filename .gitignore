@@ -1,0 +1,45 @@
+# secrets and local env (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Claude Code personal files
+CLAUDE.local.md
+.claude/settings.local.json
+
+# dependencies and builds
+node_modules/
+.pnpm-store/
+.turbo/
+.next/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# ML artefacts and data (kept in the model store / downloaded, never in git)
+ml-research/data/raw/
+ml-research/data/processed/
+ml-research/mlruns/
+ml-research/build/
+models/
+!apps/ml/tests/models/
+*.onnx
+*.ckpt
+*.safetensors
+
+# OS / editor
+.DS_Store
+Thumbs.db

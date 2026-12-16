@@ -1,0 +1,3128 @@
+{
+  "generated_from": "tools/delivery/tasks_data.py",
+  "sprints": {
+    "S0": [
+      "2026-12-14",
+      "2026-12-20",
+      "Planning: requirements, architecture, AI design, delivery plan",
+      null
+    ],
+    "S1": [
+      "2026-12-21",
+      "2026-12-27",
+      "Foundations: monorepo, skeletons, CI, spikes",
+      "M0"
+    ],
+    "S2": [
+      "2026-12-28",
+      "2027-01-03",
+      "Auth, app shell, parsing; data pipeline starts",
+      null
+    ],
+    "S3": [
+      "2027-01-04",
+      "2027-01-10",
+      "Training, fast rules, editor, platform middleware",
+      null
+    ],
+    "S4": [
+      "2027-01-11",
+      "2027-01-17",
+      "Benchmarks, ONNX, ML analyze, gateway orchestration",
+      "M1"
+    ],
+    "S5": [
+      "2027-01-18",
+      "2027-01-24",
+      "End-to-end snippet analysis with results and models views",
+      "M2"
+    ],
+    "S6": [
+      "2027-01-25",
+      "2027-01-31",
+      "History, memory, dashboard; R1 release",
+      "M3"
+    ],
+    "S7": [
+      "2027-02-01",
+      "2027-02-07",
+      "Async jobs, uploads, live progress, GitHub repos",
+      null
+    ],
+    "S8": [
+      "2027-02-08",
+      "2027-02-14",
+      "Explainability, feedback, KB + retrieval + AI explain",
+      "M4"
+    ],
+    "S9": [
+      "2027-02-15",
+      "2027-02-21",
+      "PR bot, exports, AI UI and evals, admin; R2 release",
+      "M5"
+    ],
+    "S10": [
+      "2027-02-22",
+      "2027-02-28",
+      "Hardening, observability, docs; beta launch",
+      "M6"
+    ],
+    "S11": [
+      "2027-03-01",
+      "2027-03-07",
+      "R3: verified fixes, summaries, agent runtime",
+      null
+    ],
+    "S12": [
+      "2027-03-08",
+      "2027-03-14",
+      "R3: triage, chat, lessons, semantic search; R3 release",
+      "M7"
+    ]
+  },
+  "milestones": {
+    "M0": "Walking skeleton: all services start with one command; CI green",
+    "M1": "Models benchmarked; ML /v1/analyze returns real predictions",
+    "M2": "Snippet analysis end to end in staging (paste → results → model outputs)",
+    "M3": "R1 (MVP) live: history, dashboard, guest mode (SM-01)",
+    "M4": "AI explanations grounded by RAG behind flag; feedback and memory live",
+    "M5": "R2 deployed: uploads, repos, PR bot, exports, AI safety (SM-02)",
+    "M6": "Beta launched; release gates met (NFR, SM-16, SM-17)",
+    "M7": "R3: verified fixes, triage, chat, lessons, semantic search"
+  },
+  "agents": {
+    "DA-LEAD": "Lead / integrator agent",
+    "DA-INFRA": "DevOps & platform agent",
+    "DA-FE": "Frontend agent (Next.js)",
+    "DA-BE": "Backend agent (Express gateway, worker, data)",
+    "DA-ML": "ML engineer agent (training, FastAPI ML service)",
+    "DA-AI": "AI/LLM agent (assist layer, RAG, prompts, evals)",
+    "DA-QA": "QA & test automation agent",
+    "DA-SEC": "Security review agent",
+    "DA-DOC": "Documentation agent",
+    "HU-OWNER": "Manav Sharma (human owner)"
+  },
+  "workstreams": {
+    "PLN": "Planning & documentation",
+    "INF": "Infrastructure, CI/CD, hosting",
+    "CON": "API contracts & shared packages",
+    "DB": "Data layer (MongoDB, Redis)",
+    "AUTH": "Authentication & authorization",
+    "GW": "Gateway API",
+    "WRK": "Worker & async jobs",
+    "INT": "GitHub integration",
+    "WEB": "Web frontend",
+    "MLD": "ML data, training & benchmarks",
+    "MLS": "ML service",
+    "RUL": "Static rules & rule docs",
+    "KB": "Knowledge base (RAG data)",
+    "AI": "AI assistance layer",
+    "OBS": "Observability",
+    "QA": "Quality & testing",
+    "SEC": "Security",
+    "DOC": "Documentation & release content",
+    "REL": "Releases",
+    "HUM": "Human-owned tasks"
+  },
+  "epics": {
+    "EP-00": [
+      "Planning",
+      "Requirements, architecture, AI design and delivery plan",
+      [
+        "T-PLN-001",
+        "T-PLN-002",
+        "T-PLN-003",
+        "T-PLN-004"
+      ]
+    ],
+    "EP-01": [
+      "Platform foundations",
+      "Monorepo, skeletons, contracts, data access, CI/CD, observability, hosting",
+      [
+        "T-INF-001",
+        "T-INF-002",
+        "T-CON-001",
+        "T-GW-001",
+        "T-MLS-001",
+        "T-WEB-001",
+        "T-INF-003",
+        "T-INF-004",
+        "T-INF-005",
+        "T-INF-006",
+        "T-INF-007",
+        "T-DB-001",
+        "T-DB-002",
+        "T-DB-003",
+        "T-OBS-001",
+        "T-QA-001"
+      ]
+    ],
+    "EP-02": [
+      "Identity & access",
+      "Google sign-in, sessions, Gateway JWTs, roles, bans",
+      [
+        "T-AUTH-001",
+        "T-AUTH-002",
+        "T-AUTH-003",
+        "T-AUTH-004",
+        "T-GW-002"
+      ]
+    ],
+    "EP-03": [
+      "Detection models",
+      "Datasets, features, training, calibration, ONNX, benchmarks, model cards",
+      [
+        "T-MLD-001",
+        "T-MLD-002",
+        "T-MLD-003",
+        "T-MLD-004",
+        "T-MLD-005",
+        "T-MLD-006",
+        "T-MLD-007",
+        "T-MLD-008"
+      ]
+    ],
+    "EP-04": [
+      "Analysis engine",
+      "Parsing, rules, rule docs, inference runners, analyze and batch APIs, performance",
+      [
+        "T-MLS-002",
+        "T-MLS-003",
+        "T-RUL-001",
+        "T-RUL-002",
+        "T-MLS-004",
+        "T-MLS-005",
+        "T-MLS-006",
+        "T-MLS-007"
+      ]
+    ],
+    "EP-05": [
+      "Snippet analysis experience",
+      "Gateway orchestration, limits, results and model views, guest mode",
+      [
+        "T-GW-003",
+        "T-GW-004",
+        "T-GW-005",
+        "T-GW-006",
+        "T-WEB-002",
+        "T-WEB-003",
+        "T-WEB-004",
+        "T-WEB-005",
+        "T-WEB-006",
+        "T-WEB-007",
+        "T-WEB-008",
+        "T-WEB-012"
+      ]
+    ],
+    "EP-06": [
+      "History, memory & dashboard",
+      "Preferences, trends, unified dashboard, feedback, insights, diffs",
+      [
+        "T-GW-007",
+        "T-GW-008",
+        "T-WEB-009",
+        "T-WEB-010",
+        "T-WEB-011",
+        "T-GW-013",
+        "T-WEB-016",
+        "T-GW-014",
+        "T-WEB-018"
+      ]
+    ],
+    "EP-07": [
+      "Async scanning & GitHub",
+      "Queues, uploads, live progress, repo scans, heatmap, PR bot",
+      [
+        "T-WRK-001",
+        "T-GW-010",
+        "T-WRK-002",
+        "T-GW-011",
+        "T-WEB-013",
+        "T-INT-001",
+        "T-WRK-003",
+        "T-WEB-014",
+        "T-INT-002"
+      ]
+    ],
+    "EP-08": [
+      "Explainability & exports",
+      "SHAP and IG explanations, exports",
+      [
+        "T-MLS-008",
+        "T-GW-012",
+        "T-WEB-015",
+        "T-GW-015"
+      ]
+    ],
+    "EP-09": [
+      "AI assistance",
+      "KB, retrieval, LLM client, explain, guardrails, budgets, evals, agents, R3 AI features",
+      [
+        "T-KB-001",
+        "T-KB-002",
+        "T-AI-001",
+        "T-AI-002",
+        "T-AI-003",
+        "T-AI-004",
+        "T-AI-005",
+        "T-AI-006",
+        "T-AI-007",
+        "T-AI-008",
+        "T-WEB-017",
+        "T-AI-009",
+        "T-AI-010",
+        "T-AI-011",
+        "T-WEB-019",
+        "T-AI-012",
+        "T-AI-013",
+        "T-AI-014",
+        "T-AI-015",
+        "T-AI-016"
+      ]
+    ],
+    "EP-10": [
+      "Admin & account",
+      "Admin console, account deletion",
+      [
+        "T-GW-009",
+        "T-GW-016",
+        "T-GW-017"
+      ]
+    ],
+    "EP-11": [
+      "Quality, security & release",
+      "Tests, security reviews, observability, docs, releases, beta",
+      [
+        "T-SEC-001",
+        "T-QA-002",
+        "T-QA-003",
+        "T-SEC-002",
+        "T-REL-001",
+        "T-QA-004",
+        "T-REL-002",
+        "T-OBS-002",
+        "T-QA-005",
+        "T-SEC-003",
+        "T-DOC-001",
+        "T-REL-003",
+        "T-REL-004"
+      ]
+    ],
+    "EP-12": [
+      "Owner decisions & accounts",
+      "Human-only steps: accounts, secrets, approvals, GPU runs, beta, reviews",
+      [
+        "T-HUM-001",
+        "T-HUM-002",
+        "T-HUM-003",
+        "T-HUM-004",
+        "T-HUM-005",
+        "T-HUM-006",
+        "T-HUM-007",
+        "T-HUM-008",
+        "T-HUM-009",
+        "T-HUM-010",
+        "T-HUM-011",
+        "T-HUM-012",
+        "T-HUM-013",
+        "T-HUM-014",
+        "T-HUM-015",
+        "T-HUM-016"
+      ]
+    ]
+  },
+  "tasks": [
+    {
+      "id": "T-PLN-001",
+      "title": "Phase 1 requirements documents",
+      "ws": "PLN",
+      "agent": "DA-DOC",
+      "sprint": "S0",
+      "size": "L",
+      "deps": [],
+      "refs": [
+        "OBJ-1"
+      ],
+      "deliverable": "docs/requirements/* (12 files)",
+      "acceptance": "IDs cross-validated",
+      "status": "done",
+      "hours": 8.0
+    },
+    {
+      "id": "T-PLN-002",
+      "title": "Phase 2 architecture documents + ADRs 0001–0026",
+      "ws": "PLN",
+      "agent": "DA-DOC",
+      "sprint": "S0",
+      "size": "XL",
+      "deps": [
+        "T-PLN-001"
+      ],
+      "refs": [
+        "ADR-0001"
+      ],
+      "deliverable": "docs/architecture/*",
+      "acceptance": "Links and IDs validated",
+      "status": "done",
+      "hours": 16.0
+    },
+    {
+      "id": "T-PLN-003",
+      "title": "Phase 3 AI/LLM documents + ADRs 0027–0035",
+      "ws": "PLN",
+      "agent": "DA-DOC",
+      "sprint": "S0",
+      "size": "XL",
+      "deps": [
+        "T-PLN-002"
+      ],
+      "refs": [
+        "ADR-0027"
+      ],
+      "deliverable": "docs/ai/*",
+      "acceptance": "Links and IDs validated",
+      "status": "done",
+      "hours": 16.0
+    },
+    {
+      "id": "T-PLN-004",
+      "title": "Phase 4 delivery plan, task inventory and agent workflow",
+      "ws": "PLN",
+      "agent": "DA-LEAD",
+      "sprint": "S0",
+      "size": "L",
+      "deps": [
+        "T-PLN-003"
+      ],
+      "refs": [],
+      "deliverable": "docs/delivery/*, tools/delivery/*",
+      "acceptance": "Generator validation passes",
+      "status": "done",
+      "hours": 8.0
+    },
+    {
+      "id": "T-HUM-001",
+      "title": "Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S1",
+      "size": "H2",
+      "deps": [],
+      "refs": [
+        "C-BUD-02",
+        "ADR-0021"
+      ],
+      "deliverable": "Accounts + repo with branch protection on main",
+      "acceptance": "Repo exists; main protected; accounts recorded in a private vault",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-HUM-002",
+      "title": "Decide monthly budget ceiling (OQ-01) and AI spend cap",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S1",
+      "size": "H1",
+      "deps": [],
+      "refs": [
+        "OQ-01",
+        "C-BUD-01",
+        "NFR-AI-03"
+      ],
+      "deliverable": "Decision recorded in DECISIONS.md",
+      "acceptance": "Budget figure and AI cap recorded",
+      "status": "todo",
+      "hours": 1.0
+    },
+    {
+      "id": "T-INF-001",
+      "title": "Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S1",
+      "size": "M",
+      "deps": [
+        "T-HUM-001"
+      ],
+      "refs": [
+        "ADR-0004",
+        "ADR-0026",
+        "SYSTEM_DESIGN"
+      ],
+      "deliverable": "Root config, apps/*, packages/*",
+      "acceptance": "`pnpm i && pnpm turbo lint` passes on empty apps",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-INF-002",
+      "title": "Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S1",
+      "size": "S",
+      "deps": [
+        "T-INF-001"
+      ],
+      "refs": [
+        "ADR-0026",
+        "TECH_STACK"
+      ],
+      "deliverable": "pyproject + uv.lock",
+      "acceptance": "`uv run pytest` and `ruff check` pass",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-CON-001",
+      "title": "OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness",
+      "ws": "CON",
+      "agent": "DA-BE",
+      "sprint": "S1",
+      "size": "M",
+      "deps": [
+        "T-INF-001"
+      ],
+      "refs": [
+        "FR-SYS-02",
+        "FR-SYS-06",
+        "FR-SYS-07",
+        "ADR-0024",
+        "API_SPECIFICATION",
+        "API_CONTRACTS"
+      ],
+      "deliverable": "packages/contracts",
+      "acceptance": "Types generate; harness validates a sample response",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-GW-001",
+      "title": "Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S1",
+      "size": "M",
+      "deps": [
+        "T-INF-001",
+        "T-CON-001"
+      ],
+      "refs": [
+        "FR-SYS-01",
+        "FR-SYS-02",
+        "FR-SYS-03",
+        "SYSTEM_DESIGN",
+        "BACKEND_ARCHITECTURE",
+        "API_RESPONSE_FORMAT"
+      ],
+      "deliverable": "apps/gateway",
+      "acceptance": "Health endpoints respond; invalid env refuses to boot",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-MLS-001",
+      "title": "ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S1",
+      "size": "M",
+      "deps": [
+        "T-INF-002",
+        "T-CON-001"
+      ],
+      "refs": [
+        "FR-SYS-01",
+        "NFR-SEC-03",
+        "ERROR_HANDLING",
+        "ML_ARCHITECTURE",
+        "MODEL_SERVING"
+      ],
+      "deliverable": "apps/ml",
+      "acceptance": "Requests without a valid service JWT get 401; health OK",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-001",
+      "title": "Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S1",
+      "size": "M",
+      "deps": [
+        "T-INF-001"
+      ],
+      "refs": [
+        "DESIGN_SYSTEM",
+        "ADR-0022",
+        "FRONTEND_ARCHITECTURE"
+      ],
+      "deliverable": "apps/web, packages/ui-tokens",
+      "acceptance": "Builds; light/dark tokens render",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-INF-003",
+      "title": "Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector)",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S1",
+      "size": "M",
+      "deps": [
+        "T-GW-001",
+        "T-MLS-001",
+        "T-WEB-001"
+      ],
+      "refs": [
+        "NFR-PORT-01",
+        "NFR-PORT-02",
+        "US-044",
+        "DOCKER_ARCHITECTURE",
+        "ENVIRONMENT_CONFIGURATION"
+      ],
+      "deliverable": "infra/docker-compose.yml, Dockerfiles",
+      "acceptance": "Fresh clone → all healthy in ≤ 3 min",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-INF-004",
+      "title": "CI pipeline: lint, typecheck, test per app with Turborepo affected graph",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S1",
+      "size": "M",
+      "deps": [
+        "T-INF-001",
+        "T-INF-002"
+      ],
+      "refs": [
+        "NFR-PORT-03",
+        "NFR-MNT-01",
+        "NFR-MNT-03",
+        "CI_CD_PIPELINE"
+      ],
+      "deliverable": ".github/workflows/ci.yml",
+      "acceptance": "PRs show required checks",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-SEC-001",
+      "title": "Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md",
+      "ws": "SEC",
+      "agent": "DA-SEC",
+      "sprint": "S1",
+      "size": "S",
+      "deps": [
+        "T-INF-004"
+      ],
+      "refs": [
+        "NFR-SEC-08",
+        "NFR-SEC-10",
+        "SECURITY",
+        "SECRET_DETECTION",
+        "DEPENDENCY_SECURITY"
+      ],
+      "deliverable": "CI jobs + SECURITY.md",
+      "acceptance": "A planted fake secret fails CI",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-INF-005",
+      "title": "Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S1",
+      "size": "M",
+      "deps": [
+        "T-MLS-001",
+        "T-HUM-001"
+      ],
+      "refs": [
+        "OQ-09",
+        "ADR-0021",
+        "A-13",
+        "A-14",
+        "DEPLOYMENT"
+      ],
+      "deliverable": "Spike report in docs/delivery/spikes/",
+      "acceptance": "Report compares hosts on the ADR-0021 criteria",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-HUM-003",
+      "title": "Choose container host from spike; accept or amend ADR-0021",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S1",
+      "size": "H1",
+      "deps": [
+        "T-INF-005"
+      ],
+      "refs": [
+        "ADR-0021",
+        "OQ-09"
+      ],
+      "deliverable": "ADR-0021 status updated",
+      "acceptance": "Host chosen; DECISIONS.md entry",
+      "status": "todo",
+      "hours": 1.0
+    },
+    {
+      "id": "T-RUL-001",
+      "title": "Licence review of Semgrep rule sets and Bandit; recommend rule sources",
+      "ws": "RUL",
+      "agent": "DA-SEC",
+      "sprint": "S1",
+      "size": "S",
+      "deps": [],
+      "refs": [
+        "A-12",
+        "ADR-0012",
+        "C-BUS-05",
+        "DATASET_LICENSES"
+      ],
+      "deliverable": "Licence memo",
+      "acceptance": "Each candidate rule source has licence + allowed/not allowed",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-MLD-001",
+      "title": "Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums",
+      "ws": "MLD",
+      "agent": "DA-ML",
+      "sprint": "S1",
+      "size": "M",
+      "deps": [
+        "T-INF-002"
+      ],
+      "refs": [
+        "ADR-0011",
+        "C-BUS-04",
+        "A-07",
+        "DATASET_SPECIFICATION",
+        "DATA_PREPROCESSING",
+        "DATASET_LICENSES"
+      ],
+      "deliverable": "ml-research/data/download_*.py",
+      "acceptance": "Scripts reproduce files with matching checksums",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-HUM-004",
+      "title": "Approve dataset and rule-source licences (A-12, C-BUS-04)",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S1",
+      "size": "H1",
+      "deps": [
+        "T-RUL-001",
+        "T-MLD-001"
+      ],
+      "refs": [
+        "A-12",
+        "C-BUS-04",
+        "ADR-0012",
+        "DATASET_LICENSES"
+      ],
+      "deliverable": "Approval in DECISIONS.md",
+      "acceptance": "Approved list recorded",
+      "status": "todo",
+      "hours": 1.0
+    },
+    {
+      "id": "T-HUM-005",
+      "title": "Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode)",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S2",
+      "size": "H1",
+      "deps": [
+        "T-HUM-001"
+      ],
+      "refs": [
+        "C-BUS-02",
+        "A-16",
+        "AUTHENTICATION"
+      ],
+      "deliverable": "Client IDs/secrets in secret stores",
+      "acceptance": "Dev sign-in possible",
+      "status": "todo",
+      "hours": 1.0
+    },
+    {
+      "id": "T-DB-001",
+      "title": "MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits)",
+      "ws": "DB",
+      "agent": "DA-BE",
+      "sprint": "S2",
+      "size": "M",
+      "deps": [
+        "T-GW-001"
+      ],
+      "refs": [
+        "DATABASE_SCHEMA",
+        "ADR-0005"
+      ],
+      "deliverable": "data/mongo.ts, migrations/",
+      "acceptance": "`pnpm migrate` idempotent; indexes created",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-DB-002",
+      "title": "Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper",
+      "ws": "DB",
+      "agent": "DA-BE",
+      "sprint": "S2",
+      "size": "S",
+      "deps": [
+        "T-GW-001"
+      ],
+      "refs": [
+        "REDIS_DESIGN",
+        "DATABASE_SCHEMA",
+        "ADR-0005"
+      ],
+      "deliverable": "data/redis.ts",
+      "acceptance": "Unit tests: every non-queue key gets a TTL",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-AUTH-001",
+      "title": "Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config",
+      "ws": "AUTH",
+      "agent": "DA-BE",
+      "sprint": "S2",
+      "size": "M",
+      "deps": [
+        "T-WEB-001",
+        "T-HUM-005",
+        "T-DB-002"
+      ],
+      "refs": [
+        "FR-AUTH-01",
+        "FR-AUTH-02",
+        "FR-AUTH-03",
+        "ADR-0006",
+        "US-001",
+        "US-002",
+        "AUTHENTICATION_FLOW"
+      ],
+      "deliverable": "apps/web/lib/auth.ts",
+      "acceptance": "Sign-in/out works locally; cookie flags correct",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-AUTH-002",
+      "title": "JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist",
+      "ws": "AUTH",
+      "agent": "DA-BE",
+      "sprint": "S2",
+      "size": "M",
+      "deps": [
+        "T-AUTH-001",
+        "T-GW-001"
+      ],
+      "refs": [
+        "ADR-0006",
+        "NFR-SEC-02",
+        "AUTHENTICATION",
+        "AUTHENTICATION_FLOW"
+      ],
+      "deliverable": "auth middleware + tests",
+      "acceptance": "Tampered/expired/wrong-aud tokens rejected (tests)",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-AUTH-003",
+      "title": "Roles and bans: admin plugin, requireAdmin, disabled-user handling",
+      "ws": "AUTH",
+      "agent": "DA-BE",
+      "sprint": "S2",
+      "size": "S",
+      "deps": [
+        "T-AUTH-002"
+      ],
+      "refs": [
+        "FR-AUTH-05",
+        "FR-AUTH-07",
+        "US-040",
+        "AUTHORIZATION_RULES"
+      ],
+      "deliverable": "Middleware + tests",
+      "acceptance": "Non-admin 403; disabled user 403 within one request",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-AUTH-004",
+      "title": "Route protection (proxy.ts), login page, return-to, sign-out UI",
+      "ws": "AUTH",
+      "agent": "DA-FE",
+      "sprint": "S2",
+      "size": "S",
+      "deps": [
+        "T-AUTH-001"
+      ],
+      "refs": [
+        "FR-AUTH-04",
+        "US-001"
+      ],
+      "deliverable": "app/(auth)/login, proxy.ts",
+      "acceptance": "Protected pages redirect and return correctly",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-HUM-006",
+      "title": "Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S2",
+      "size": "H1",
+      "deps": [
+        "T-AUTH-002"
+      ],
+      "refs": [
+        "ADR-0006",
+        "OQ-04"
+      ],
+      "deliverable": "ADR-0006 → Accepted",
+      "acceptance": "DECISIONS.md entry",
+      "status": "todo",
+      "hours": 1.0
+    },
+    {
+      "id": "T-WEB-002",
+      "title": "App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S2",
+      "size": "M",
+      "deps": [
+        "T-WEB-001"
+      ],
+      "refs": [
+        "DESIGN_SYSTEM",
+        "NFR-USE-06",
+        "NFR-A11Y-02",
+        "ROUTING_SPECIFICATION",
+        "RESPONSIVE_DESIGN"
+      ],
+      "deliverable": "app/(app)/layout.tsx",
+      "acceptance": "Keyboard navigable; collapses below lg",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-003",
+      "title": "Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S2",
+      "size": "L",
+      "deps": [
+        "T-WEB-001"
+      ],
+      "refs": [
+        "DESIGN_SYSTEM",
+        "NFR-A11Y-03",
+        "COMPONENT_ARCHITECTURE"
+      ],
+      "deliverable": "components/* + stories/tests",
+      "acceptance": "Contrast tokens used; icon+label for severity",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-WEB-004",
+      "title": "BFF proxy route with allow-list + typed Gateway client (openapi-typescript)",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S2",
+      "size": "M",
+      "deps": [
+        "T-CON-001",
+        "T-AUTH-002"
+      ],
+      "refs": [
+        "SYSTEM_DESIGN",
+        "ADR-0003",
+        "FRONTEND_API_INTEGRATION"
+      ],
+      "deliverable": "app/api/bff/[...path]/route.ts, lib/gateway.ts",
+      "acceptance": "JWT never reaches the browser (test)",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-GW-002",
+      "title": "/me and /config endpoints; lazy preferences creation",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S2",
+      "size": "S",
+      "deps": [
+        "T-AUTH-002",
+        "T-DB-001"
+      ],
+      "refs": [
+        "FR-AUTH-03",
+        "FR-PREF-01",
+        "API_SPECIFICATION"
+      ],
+      "deliverable": "routes/v1/me, config",
+      "acceptance": "First call creates default preferences",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-INF-006",
+      "title": "SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S2",
+      "size": "S",
+      "deps": [
+        "T-HUM-003"
+      ],
+      "refs": [
+        "A-18",
+        "ADR-0008",
+        "OQ-07"
+      ],
+      "deliverable": "Spike report",
+      "acceptance": "Recommendation to accept/amend ADR-0008",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-MLS-002",
+      "title": "Language detection, tree-sitter parsing and unit segmentation (functions/methods/module)",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S2",
+      "size": "L",
+      "deps": [
+        "T-MLS-001"
+      ],
+      "refs": [
+        "FR-ML-01",
+        "FR-ANL-02",
+        "A-11",
+        "DATA_PREPROCESSING"
+      ],
+      "deliverable": "pipeline/detect.py, parse.py, segment.py",
+      "acceptance": "Golden tests for C, C++, Python, JS incl. macros",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-MLD-002",
+      "title": "Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only",
+      "ws": "MLD",
+      "agent": "DA-ML",
+      "sprint": "S2",
+      "size": "L",
+      "deps": [
+        "T-MLD-001",
+        "T-HUM-004"
+      ],
+      "refs": [
+        "ADR-0011",
+        "NFR-ML-01",
+        "DATASET_SPECIFICATION"
+      ],
+      "deliverable": "ml-research/data/prepare.py + report",
+      "acceptance": "No test-split duplicates in train (asserted)",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-MLD-003",
+      "title": "Feature extractor v1 (FEATURE_SPEC) shared by training and service",
+      "ws": "MLD",
+      "agent": "DA-ML",
+      "sprint": "S3",
+      "size": "L",
+      "deps": [
+        "T-MLS-002"
+      ],
+      "refs": [
+        "FR-ML-03",
+        "SYSTEM_DESIGN",
+        "ML_MODEL_SPECIFICATION",
+        "FEATURE_ENGINEERING"
+      ],
+      "deliverable": "pipeline/features.py + features/v1.json",
+      "acceptance": "Deterministic; unit tests per feature group",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-MLD-004",
+      "title": "Train XGBoost and Gradient Boosting with Optuna; MLflow tracking",
+      "ws": "MLD",
+      "agent": "DA-ML",
+      "sprint": "S3",
+      "size": "L",
+      "deps": [
+        "T-MLD-002",
+        "T-MLD-003"
+      ],
+      "refs": [
+        "FR-ML-05",
+        "FR-ML-06",
+        "NFR-ML-05",
+        "SM-06",
+        "ML_MODEL_SPECIFICATION",
+        "XGBOOST_SPECIFICATION",
+        "GRADIENT_BOOSTING_SPECIFICATION",
+        "MODEL_TRAINING"
+      ],
+      "deliverable": "training/train_trees.py + MLflow runs",
+      "acceptance": "Runs reproducible from seed + commit",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-MLD-005",
+      "title": "CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper",
+      "ws": "MLD",
+      "agent": "DA-ML",
+      "sprint": "S3",
+      "size": "L",
+      "deps": [
+        "T-MLD-002"
+      ],
+      "refs": [
+        "FR-ML-04",
+        "A-06",
+        "C-TEC-07",
+        "ML_MODEL_SPECIFICATION",
+        "CODEBERT_SPECIFICATION",
+        "MODEL_TRAINING"
+      ],
+      "deliverable": "training/train_codebert.py + notebook",
+      "acceptance": "1-epoch dry run on a subset completes; resume works",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-HUM-007",
+      "title": "Run CodeBERT training sessions on free GPU notebooks; upload checkpoints",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S3",
+      "size": "H6",
+      "deps": [
+        "T-MLD-005"
+      ],
+      "refs": [
+        "A-06",
+        "C-TEC-07"
+      ],
+      "deliverable": "Checkpoints in model storage",
+      "acceptance": "Best checkpoint + training log available",
+      "status": "todo",
+      "hours": 6.0
+    },
+    {
+      "id": "T-MLS-003",
+      "title": "Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S3",
+      "size": "L",
+      "deps": [
+        "T-MLS-002",
+        "T-HUM-004"
+      ],
+      "refs": [
+        "FR-ML-02",
+        "ADR-0012",
+        "ADR-0025"
+      ],
+      "deliverable": "pipeline/rules/ + rule metadata",
+      "acceptance": "Positive/negative fixtures per rule pass",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-RUL-002",
+      "title": "Rule docs (overview, why, safe patterns, false positives) for every fast rule",
+      "ws": "RUL",
+      "agent": "DA-DOC",
+      "sprint": "S3",
+      "size": "L",
+      "deps": [
+        "T-MLS-003"
+      ],
+      "refs": [
+        "RAG_ARCHITECTURE",
+        "CHUNKING_STRATEGY",
+        "FR-RES-04"
+      ],
+      "deliverable": "rules/docs/*.md",
+      "acceptance": "One doc per rule; schema-validated front matter",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-GW-003",
+      "title": "Rate limiting (sliding window Lua), daily quotas, idempotency middleware",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S3",
+      "size": "M",
+      "deps": [
+        "T-DB-002",
+        "T-AUTH-002"
+      ],
+      "refs": [
+        "FR-SYS-04",
+        "FR-SYS-05",
+        "FR-GST-01",
+        "NFR-SEC-11",
+        "BUSINESS_LOGIC",
+        "REQUEST_VALIDATION"
+      ],
+      "deliverable": "middleware/rateLimit, quota, idempotency",
+      "acceptance": "429 + Retry-After; replay returns same response",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-DB-003",
+      "title": "Scans, issues, feedback, suppressions, scan_sources models + index migrations",
+      "ws": "DB",
+      "agent": "DA-BE",
+      "sprint": "S3",
+      "size": "M",
+      "deps": [
+        "T-DB-001"
+      ],
+      "refs": [
+        "DATABASE_SCHEMA",
+        "FR-HIST-01",
+        "NFR-DATA-02"
+      ],
+      "deliverable": "data/models/*",
+      "acceptance": "Indexes match DATABASE_SCHEMA §6",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-005",
+      "title": "Analyze page: Monaco (dynamic), language selector, example snippets, keyboard analyze",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S3",
+      "size": "L",
+      "deps": [
+        "T-WEB-003",
+        "T-WEB-004"
+      ],
+      "refs": [
+        "FR-ANL-01",
+        "FR-ANL-02",
+        "FR-GST-03",
+        "US-004",
+        "US-005",
+        "US-042",
+        "UI_UX_SPECIFICATION",
+        "RESPONSIVE_DESIGN"
+      ],
+      "deliverable": "app/(app)/analyze",
+      "acceptance": "Editor loads client-side only; examples load",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-QA-001",
+      "title": "Test infrastructure: Vitest, Supertest, Testcontainers, pytest fixtures, Playwright with seeded session",
+      "ws": "QA",
+      "agent": "DA-QA",
+      "sprint": "S3",
+      "size": "M",
+      "deps": [
+        "T-GW-001",
+        "T-MLS-001",
+        "T-AUTH-001"
+      ],
+      "refs": [
+        "NFR-MNT-02",
+        "SYSTEM_DESIGN",
+        "TESTING_STRATEGY",
+        "UNIT_TEST_PLAN",
+        "INTEGRATION_TEST_PLAN"
+      ],
+      "deliverable": "test configs + sample tests",
+      "acceptance": "CI runs all suites; coverage reported",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-OBS-001",
+      "title": "Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests",
+      "ws": "OBS",
+      "agent": "DA-INFRA",
+      "sprint": "S3",
+      "size": "M",
+      "deps": [
+        "T-GW-001",
+        "T-MLS-001",
+        "T-WEB-001"
+      ],
+      "refs": [
+        "NFR-OBS-01",
+        "NFR-OBS-02",
+        "NFR-PRIV-03",
+        "ADR-0023",
+        "SECRET_DETECTION"
+      ],
+      "deliverable": "otel setup + redaction test",
+      "acceptance": "One trace spans web→gateway→ml locally",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-MLD-006",
+      "title": "Calibration, ensemble weights/thresholds and benchmark report (Devign test split)",
+      "ws": "MLD",
+      "agent": "DA-ML",
+      "sprint": "S4",
+      "size": "L",
+      "deps": [
+        "T-MLD-004",
+        "T-HUM-007"
+      ],
+      "refs": [
+        "FR-ML-07",
+        "FR-ML-08",
+        "ADR-0010",
+        "SM-06",
+        "SM-07",
+        "SM-08",
+        "SM-09",
+        "MODEL_EVALUATION",
+        "MODEL_COMPARISON"
+      ],
+      "deliverable": "reports/benchmark-*.md + manifest thresholds",
+      "acceptance": "Table filled from real runs; ECE reported",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-MLD-007",
+      "title": "ONNX export + dynamic INT8 quantization; F1 and latency comparison",
+      "ws": "MLD",
+      "agent": "DA-ML",
+      "sprint": "S4",
+      "size": "M",
+      "deps": [
+        "T-HUM-007"
+      ],
+      "refs": [
+        "ADR-0009",
+        "NFR-ML-04",
+        "NFR-PERF-03",
+        "SM-10",
+        "A-09",
+        "MODEL_EVALUATION",
+        "CODEBERT_SPECIFICATION"
+      ],
+      "deliverable": "model.int8.onnx + report",
+      "acceptance": "F1 drop and p95 per-window latency recorded",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-HUM-008",
+      "title": "Review benchmark report; accept ensemble method (ADR-0010) and datasets (ADR-0011)",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S4",
+      "size": "H2",
+      "deps": [
+        "T-MLD-006",
+        "T-MLD-007"
+      ],
+      "refs": [
+        "ADR-0010",
+        "ADR-0011",
+        "SM-07",
+        "MODEL_EVALUATION"
+      ],
+      "deliverable": "ADR statuses updated",
+      "acceptance": "DECISIONS.md entries",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-MLS-004",
+      "title": "Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S4",
+      "size": "L",
+      "deps": [
+        "T-MLD-006",
+        "T-MLD-007"
+      ],
+      "refs": [
+        "FR-ML-04",
+        "FR-ML-05",
+        "FR-ML-06",
+        "FR-ML-10",
+        "FR-ML-11",
+        "MODEL_REGISTRY",
+        "MODEL_VERSIONING"
+      ],
+      "deliverable": "models/*.py, /v1/models",
+      "acceptance": "Loads manifest; versions exposed",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-MLS-005",
+      "title": "/v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S4",
+      "size": "L",
+      "deps": [
+        "T-MLS-003",
+        "T-MLS-004"
+      ],
+      "refs": [
+        "FR-ANL-05",
+        "FR-ML-07",
+        "FR-ML-09",
+        "ADR-0015",
+        "ADR-0016",
+        "ML_MODEL_SPECIFICATION",
+        "INFERENCE_PIPELINE"
+      ],
+      "deliverable": "api/v1/analyze.py",
+      "acceptance": "Contract test passes; golden outputs stable",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-GW-004",
+      "title": "ML client: undici pool, service JWT, retries, circuit breaker, in-process fallback rules",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S4",
+      "size": "M",
+      "deps": [
+        "T-CON-001",
+        "T-MLS-001"
+      ],
+      "refs": [
+        "FR-ANL-12",
+        "NFR-AVL-03",
+        "NFR-AVL-05",
+        "ERROR_HANDLING",
+        "SERVICE_COMMUNICATION"
+      ],
+      "deliverable": "modules/ml/*",
+      "acceptance": "Breaker opens/closes per spec (fake clock tests)",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-GW-005",
+      "title": "Analysis orchestrator: normalize, hash, cache, personalize, persist; POST /analyze (sync + guest)",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S4",
+      "size": "L",
+      "deps": [
+        "T-GW-004",
+        "T-GW-003",
+        "T-DB-003"
+      ],
+      "refs": [
+        "FR-ANL-03",
+        "FR-ANL-04",
+        "FR-ANL-05",
+        "FR-ANL-11",
+        "FR-HIST-01",
+        "FR-GST-02",
+        "US-011",
+        "US-012",
+        "BUSINESS_LOGIC",
+        "REQUEST_VALIDATION"
+      ],
+      "deliverable": "modules/analysis/*, routes/v1/analyze",
+      "acceptance": "Cached p95 ≤ 150 ms locally; degraded path works",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-MLS-006",
+      "title": "ML performance: window batching, warm-up, readiness, memory budget validation",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S5",
+      "size": "M",
+      "deps": [
+        "T-MLS-005"
+      ],
+      "refs": [
+        "NFR-PERF-01",
+        "NFR-PERF-03",
+        "A-10",
+        "MODEL_SERVING"
+      ],
+      "deliverable": "Benchmark script + settings",
+      "acceptance": "p95 per window and RSS per worker reported",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-GW-006",
+      "title": "Scans list/detail/issues, reevaluate policy, delete scan endpoints",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S5",
+      "size": "M",
+      "deps": [
+        "T-GW-005"
+      ],
+      "refs": [
+        "FR-HIST-02",
+        "FR-HIST-06",
+        "FR-ML-08",
+        "FR-RES-03",
+        "US-021",
+        "US-023",
+        "US-028",
+        "AUTHORIZATION_RULES"
+      ],
+      "deliverable": "routes/v1/scans*",
+      "acceptance": "Ownership: foreign IDs return 404",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-006",
+      "title": "Results panel: virtualized issue list, grouping/filters, Monaco markers + hover, issue detail drawer",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S5",
+      "size": "L",
+      "deps": [
+        "T-WEB-005",
+        "T-GW-005"
+      ],
+      "refs": [
+        "FR-RES-01",
+        "FR-RES-02",
+        "FR-RES-03",
+        "FR-RES-04",
+        "FR-RES-07",
+        "US-013",
+        "US-014",
+        "US-015",
+        "COMPONENT_ARCHITECTURE",
+        "STATE_MANAGEMENT"
+      ],
+      "deliverable": "components/issues/*, editor markers",
+      "acceptance": "1,000 issues scroll smoothly",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-WEB-007",
+      "title": "Models tab: model cards, agreement matrix, ensemble breakdown, policy switch",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S5",
+      "size": "L",
+      "deps": [
+        "T-WEB-006",
+        "T-GW-006"
+      ],
+      "refs": [
+        "FR-MOD-01",
+        "FR-MOD-02",
+        "FR-MOD-03",
+        "FR-MOD-04",
+        "US-019",
+        "US-020",
+        "US-021",
+        "UI_UX_SPECIFICATION",
+        "STATE_MANAGEMENT"
+      ],
+      "deliverable": "components/models/*",
+      "acceptance": "Direct labels + table view (DESIGN_SYSTEM §2.5)",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-WEB-008",
+      "title": "Guest mode: demo page, guest limits UX, sign-in prompts",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S5",
+      "size": "M",
+      "deps": [
+        "T-WEB-005",
+        "T-GW-005"
+      ],
+      "refs": [
+        "FR-GST-01",
+        "FR-GST-02",
+        "FR-GST-03",
+        "US-041",
+        "ROUTING_SPECIFICATION"
+      ],
+      "deliverable": "app/(marketing)/demo",
+      "acceptance": "6th guest scan shows the limit message",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-QA-002",
+      "title": "Contract tests gateway↔ML; E2E snippet flow (US-004–006, 011–014)",
+      "ws": "QA",
+      "agent": "DA-QA",
+      "sprint": "S5",
+      "size": "M",
+      "deps": [
+        "T-QA-001",
+        "T-GW-005",
+        "T-WEB-006"
+      ],
+      "refs": [
+        "NFR-MNT-04",
+        "US-004",
+        "US-006",
+        "TESTING_STRATEGY",
+        "API_TEST_PLAN",
+        "E2E_TEST_PLAN"
+      ],
+      "deliverable": "e2e/analyze.spec.ts, contract tests",
+      "acceptance": "Green in CI",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-HUM-009",
+      "title": "Provision staging/prod secrets: Atlas per-service users, Redis, host, Vercel env",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S5",
+      "size": "H2",
+      "deps": [
+        "T-HUM-003"
+      ],
+      "refs": [
+        "SECURITY",
+        "NFR-SEC-08"
+      ],
+      "deliverable": "Secrets in stores",
+      "acceptance": "Staging deploy can start",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-INF-007",
+      "title": "Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S5",
+      "size": "L",
+      "deps": [
+        "T-INF-003",
+        "T-HUM-009"
+      ],
+      "refs": [
+        "NFR-PORT-03",
+        "NFR-PORT-04",
+        "ADR-0021",
+        "DEPLOYMENT",
+        "CI_CD_PIPELINE",
+        "ENVIRONMENT_CONFIGURATION",
+        "ROLLBACK_PLAN"
+      ],
+      "deliverable": ".github/workflows/deploy.yml",
+      "acceptance": "Main → staging automatically; smoke tests pass",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-GW-007",
+      "title": "Preferences API with Redis write-through snapshot",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S6",
+      "size": "S",
+      "deps": [
+        "T-GW-002"
+      ],
+      "refs": [
+        "FR-PREF-01",
+        "FR-PREF-02",
+        "US-036",
+        "BUSINESS_LOGIC"
+      ],
+      "deliverable": "routes/v1/preferences",
+      "acceptance": "Changes apply to next scan",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-GW-008",
+      "title": "Trends, dashboard summary aggregations, recent-scans cache",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S6",
+      "size": "M",
+      "deps": [
+        "T-GW-006"
+      ],
+      "refs": [
+        "FR-HIST-03",
+        "FR-HIST-04",
+        "FR-DASH-03",
+        "US-024",
+        "BUSINESS_LOGIC"
+      ],
+      "deliverable": "routes/v1/dashboard, history",
+      "acceptance": "Aggregations use indexes (explain)",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-009",
+      "title": "Unified dashboard: KPI row, three linked views, URL-synced filters",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S6",
+      "size": "L",
+      "deps": [
+        "T-WEB-007",
+        "T-GW-008"
+      ],
+      "refs": [
+        "FR-DASH-01",
+        "FR-DASH-02",
+        "FR-DASH-03",
+        "FR-DASH-04",
+        "US-029",
+        "ADR-0022",
+        "UI_UX_SPECIFICATION",
+        "STATE_MANAGEMENT"
+      ],
+      "deliverable": "app/(app)/dashboard",
+      "acceptance": "Cross-filter + URL restore E2E",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-WEB-010",
+      "title": "History page + trend charts (data-viz rules, table views)",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S6",
+      "size": "M",
+      "deps": [
+        "T-GW-008"
+      ],
+      "refs": [
+        "FR-HIST-02",
+        "FR-HIST-03",
+        "US-023",
+        "US-024",
+        "UI_UX_SPECIFICATION"
+      ],
+      "deliverable": "app/(app)/history",
+      "acceptance": "Empty states; 7/30/90 d ranges",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-011",
+      "title": "Settings page: preferences and theme",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S6",
+      "size": "S",
+      "deps": [
+        "T-GW-007"
+      ],
+      "refs": [
+        "FR-PREF-01",
+        "FR-PREF-03",
+        "US-036",
+        "UI_UX_SPECIFICATION"
+      ],
+      "deliverable": "app/(app)/settings",
+      "acceptance": "Save code with history defaults to off",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-WEB-012",
+      "title": "Landing page with live demo entry and architecture overview",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S6",
+      "size": "M",
+      "deps": [
+        "T-WEB-008"
+      ],
+      "refs": [
+        "NFR-USE-01",
+        "US-041",
+        "UI_UX_SPECIFICATION"
+      ],
+      "deliverable": "app/(marketing)/page.tsx",
+      "acceptance": "First result ≤ 60 s for a new visitor (manual)",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-GW-009",
+      "title": "Admin overview endpoint (health, RPM, error rate, active users) + admin page",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S6",
+      "size": "S",
+      "deps": [
+        "T-AUTH-003",
+        "T-OBS-001"
+      ],
+      "refs": [
+        "FR-ADM-01",
+        "US-038",
+        "AUTHORIZATION_RULES"
+      ],
+      "deliverable": "routes/v1/admin/overview + page",
+      "acceptance": "Non-admin gets 403",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-QA-003",
+      "title": "Accessibility (axe) and Lighthouse CI on landing, dashboard, analyze",
+      "ws": "QA",
+      "agent": "DA-QA",
+      "sprint": "S6",
+      "size": "M",
+      "deps": [
+        "T-WEB-009",
+        "T-WEB-012"
+      ],
+      "refs": [
+        "NFR-A11Y-01",
+        "NFR-A11Y-05",
+        "SM-17",
+        "E2E_TEST_PLAN",
+        "PERFORMANCE_TEST_PLAN"
+      ],
+      "deliverable": "CI job",
+      "acceptance": "A11y ≥ 90; no critical axe issues",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-SEC-002",
+      "title": "R1 security review: ownership tests for every resource, headers/CSP, ZAP baseline on staging",
+      "ws": "SEC",
+      "agent": "DA-SEC",
+      "sprint": "S6",
+      "size": "M",
+      "deps": [
+        "T-GW-006",
+        "T-INF-007"
+      ],
+      "refs": [
+        "NFR-SEC-04",
+        "NFR-SEC-09",
+        "NFR-SEC-13",
+        "SECURITY",
+        "THREAT_MODEL",
+        "SECURITY_TEST_PLAN",
+        "AUTH_TESTING"
+      ],
+      "deliverable": "Review report + tests",
+      "acceptance": "0 high findings open",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-REL-001",
+      "title": "R1 release: prod deploy, smoke tests, demo script, release notes",
+      "ws": "REL",
+      "agent": "DA-INFRA",
+      "sprint": "S6",
+      "size": "M",
+      "deps": [
+        "T-WEB-009",
+        "T-WEB-010",
+        "T-WEB-011",
+        "T-QA-002",
+        "T-QA-003",
+        "T-SEC-002"
+      ],
+      "refs": [
+        "SM-01",
+        "SCOPE",
+        "DEPLOYMENT",
+        "ROLLBACK_PLAN",
+        "BACKUP_AND_RECOVERY"
+      ],
+      "deliverable": "Tag v0.1.0 + CHANGELOG entry",
+      "acceptance": "Smoke tests pass in prod",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-HUM-010",
+      "title": "Approve R1 release (go/no-go)",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S6",
+      "size": "H1",
+      "deps": [
+        "T-REL-001"
+      ],
+      "refs": [
+        "SM-01",
+        "ACCEPTANCE_CRITERIA"
+      ],
+      "deliverable": "Go/no-go note",
+      "acceptance": "Decision recorded",
+      "status": "todo",
+      "hours": 1.0
+    },
+    {
+      "id": "T-HUM-011",
+      "title": "Decide OQ-24 (promote AI explanations to R2) and OQ-26 KB licences",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S7",
+      "size": "H1",
+      "deps": [
+        "T-HUM-010"
+      ],
+      "refs": [
+        "OQ-24",
+        "OQ-26",
+        "ADR-0027"
+      ],
+      "deliverable": "DECISIONS.md entries",
+      "acceptance": "Scope confirmed for S8–S9",
+      "status": "todo",
+      "hours": 1.0
+    },
+    {
+      "id": "T-WRK-001",
+      "title": "BullMQ queues, worker process, job state model, DLQ handling",
+      "ws": "WRK",
+      "agent": "DA-BE",
+      "sprint": "S7",
+      "size": "M",
+      "deps": [
+        "T-DB-002",
+        "T-DB-003"
+      ],
+      "refs": [
+        "FR-ANL-08",
+        "ADR-0007",
+        "NFR-AVL-04",
+        "API_CONTRACTS",
+        "SERVICE_COMMUNICATION"
+      ],
+      "deliverable": "queues/*, worker.ts",
+      "acceptance": "Killed worker resumes job (test)",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-GW-010",
+      "title": "Uploads: upload token, multipart, ZIP safety checks, allow-listed extensions",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S7",
+      "size": "L",
+      "deps": [
+        "T-WRK-001",
+        "T-GW-003"
+      ],
+      "refs": [
+        "FR-ANL-06",
+        "FR-ANL-07",
+        "US-007",
+        "SECURITY",
+        "REQUEST_VALIDATION",
+        "BUSINESS_LOGIC"
+      ],
+      "deliverable": "routes/v1/uploads",
+      "acceptance": "Zip-bomb/traversal/symlink fixtures rejected",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-MLS-007",
+      "title": "/v1/analyze/batch, /v1/segment and async deep-rules engine (Semgrep/Bandit, approved sources)",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S7",
+      "size": "L",
+      "deps": [
+        "T-MLS-005",
+        "T-HUM-004"
+      ],
+      "refs": [
+        "FR-ANL-08",
+        "FR-ML-02",
+        "ADR-0012",
+        "INFERENCE_PIPELINE",
+        "CODE_EXECUTION_SANDBOX"
+      ],
+      "deliverable": "api/v1/batch.py, segment.py",
+      "acceptance": "Per-file errors don't fail the batch",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-WRK-002",
+      "title": "Upload/repo scan processor: batching, checkpoints, cancel, aggregation",
+      "ws": "WRK",
+      "agent": "DA-BE",
+      "sprint": "S7",
+      "size": "L",
+      "deps": [
+        "T-WRK-001",
+        "T-MLS-007"
+      ],
+      "refs": [
+        "FR-ANL-08",
+        "FR-ANL-13",
+        "US-008",
+        "US-010",
+        "BUSINESS_LOGIC"
+      ],
+      "deliverable": "workers/analysisWorker.ts",
+      "acceptance": "No duplicate issues after retry",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-GW-011",
+      "title": "SSE broker, stream tokens, job status polling endpoint",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S7",
+      "size": "M",
+      "deps": [
+        "T-WRK-001",
+        "T-INF-006"
+      ],
+      "refs": [
+        "FR-ANL-09",
+        "ADR-0008",
+        "AUTHENTICATION",
+        "SERVICE_COMMUNICATION",
+        "AUTHENTICATION_FLOW",
+        "RATE_LIMITING"
+      ],
+      "deliverable": "modules/sse, routes/v1/jobs",
+      "acceptance": "Reconnect resumes; token single-use",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-013",
+      "title": "Upload UI + JobProgress with SSE and polling fallback",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S7",
+      "size": "M",
+      "deps": [
+        "T-GW-010",
+        "T-GW-011"
+      ],
+      "refs": [
+        "US-007",
+        "US-008",
+        "US-010",
+        "FR-ANL-09",
+        "FRONTEND_API_INTEGRATION"
+      ],
+      "deliverable": "components/jobs/*",
+      "acceptance": "Fallback to polling when stream blocked",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-HUM-012",
+      "title": "Register GitHub App (permissions per INTEGRATIONS §3) and store keys",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S7",
+      "size": "H1",
+      "deps": [
+        "T-HUM-009"
+      ],
+      "refs": [
+        "ADR-0013",
+        "C-BUS-03"
+      ],
+      "deliverable": "App ID, private key, webhook secret",
+      "acceptance": "Test installation on a sandbox repo",
+      "status": "todo",
+      "hours": 1.0
+    },
+    {
+      "id": "T-INT-001",
+      "title": "GitHub connect flow, installation linking, repos/branches endpoints",
+      "ws": "INT",
+      "agent": "DA-BE",
+      "sprint": "S7",
+      "size": "M",
+      "deps": [
+        "T-HUM-012",
+        "T-DB-003"
+      ],
+      "refs": [
+        "FR-INT-01",
+        "US-009",
+        "ADR-0013",
+        "AUTHENTICATION_FLOW"
+      ],
+      "deliverable": "modules/github/*",
+      "acceptance": "Installed repos listed for the right user only",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WRK-003",
+      "title": "Repo scan source adapter: tree/tarball fetch, ignore globs, file cap, rate-limit handling",
+      "ws": "WRK",
+      "agent": "DA-BE",
+      "sprint": "S7",
+      "size": "M",
+      "deps": [
+        "T-INT-001",
+        "T-WRK-002"
+      ],
+      "refs": [
+        "FR-ANL-10",
+        "US-009",
+        "C-BUS-03"
+      ],
+      "deliverable": "sources/github.ts",
+      "acceptance": "500-file cap and plan preview work",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-014",
+      "title": "Repos page + repository risk heatmap (treemap)",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S7",
+      "size": "M",
+      "deps": [
+        "T-WRK-003"
+      ],
+      "refs": [
+        "FR-DASH-05",
+        "US-030",
+        "RESPONSIVE_DESIGN"
+      ],
+      "deliverable": "app/(app)/repos",
+      "acceptance": "Treemap has legend + table view",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-QA-004",
+      "title": "k6 load scenarios L1–L6 (initial) and resilience tests (worker kill, ML stop)",
+      "ws": "QA",
+      "agent": "DA-QA",
+      "sprint": "S7",
+      "size": "M",
+      "deps": [
+        "T-WRK-002",
+        "T-INF-007"
+      ],
+      "refs": [
+        "NFR-PERF-01",
+        "NFR-SCAL-01",
+        "NFR-AVL-02",
+        "SCALABILITY",
+        "PERFORMANCE_TEST_PLAN",
+        "FAILURE_HANDLING"
+      ],
+      "deliverable": "infra/k6/*, reports/load/",
+      "acceptance": "Report with measured numbers",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-MLS-008",
+      "title": "Explainability: SHAP for tree models; IG in separate ml-explain image",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S8",
+      "size": "L",
+      "deps": [
+        "T-MLS-005"
+      ],
+      "refs": [
+        "FR-RES-05",
+        "FR-RES-06",
+        "ADR-0017",
+        "NFR-PERF-08",
+        "MODEL_SERVING",
+        "CODEBERT_SPECIFICATION"
+      ],
+      "deliverable": "explain/*, Dockerfile.explain",
+      "acceptance": "Latency targets measured",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-GW-012",
+      "title": "Explain endpoint with explanation cache and code availability rules",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S8",
+      "size": "S",
+      "deps": [
+        "T-MLS-008",
+        "T-GW-006"
+      ],
+      "refs": [
+        "US-016",
+        "US-017",
+        "ADR-0014",
+        "BUSINESS_LOGIC"
+      ],
+      "deliverable": "routes/v1/issues/explain",
+      "acceptance": "EXPLAIN_UNAVAILABLE when code expired",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-WEB-015",
+      "title": "Explain tab: SHAP chart and token heatmap",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S8",
+      "size": "M",
+      "deps": [
+        "T-GW-012",
+        "T-WEB-006"
+      ],
+      "refs": [
+        "US-016",
+        "US-017",
+        "FR-RES-05",
+        "FR-RES-06"
+      ],
+      "deliverable": "components/explain/*",
+      "acceptance": "Legend + accessible table view",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-GW-013",
+      "title": "Feedback, suppression, weaknesses aggregation job, insights API",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S8",
+      "size": "M",
+      "deps": [
+        "T-WRK-001",
+        "T-GW-006"
+      ],
+      "refs": [
+        "FR-MEM-01",
+        "FR-MEM-02",
+        "FR-MEM-03",
+        "FR-MEM-04",
+        "US-025",
+        "US-026",
+        "BUSINESS_LOGIC"
+      ],
+      "deliverable": "modules/feedback, memory, insights",
+      "acceptance": "Suppressed fingerprints hidden in next scan",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-016",
+      "title": "Feedback bar (optimistic + undo) and Insights page",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S8",
+      "size": "M",
+      "deps": [
+        "T-GW-013"
+      ],
+      "refs": [
+        "US-025",
+        "US-026",
+        "STATE_MANAGEMENT"
+      ],
+      "deliverable": "components/feedback, app/(app)/insights",
+      "acceptance": "Undo restores state",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-GW-014",
+      "title": "Re-scan diff endpoint + diff view",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S8",
+      "size": "M",
+      "deps": [
+        "T-GW-006"
+      ],
+      "refs": [
+        "FR-HIST-05",
+        "US-027",
+        "BUSINESS_LOGIC"
+      ],
+      "deliverable": "routes/v1/scans/diff + DiffSummary",
+      "acceptance": "Fixed/New/Persisting correct on fixtures",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-HUM-013",
+      "title": "Create Anthropic API key (eval + prod workspaces, spend limits) and Atlas model API key for Voyage",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S7",
+      "size": "H1",
+      "deps": [
+        "T-HUM-011"
+      ],
+      "refs": [
+        "NFR-AI-03",
+        "LLM_SPECIFICATION",
+        "EMBEDDING_STRATEGY"
+      ],
+      "deliverable": "Keys in secret stores",
+      "acceptance": "Console spend limit set",
+      "status": "todo",
+      "hours": 1.0
+    },
+    {
+      "id": "T-KB-001",
+      "title": "KB ingestion pipeline: source registry, licence gate, chunking, headers, dedupe, sanitize, embed, upsert",
+      "ws": "KB",
+      "agent": "DA-AI",
+      "sprint": "S8",
+      "size": "L",
+      "deps": [
+        "T-RUL-002",
+        "T-HUM-013",
+        "T-HUM-011"
+      ],
+      "refs": [
+        "RAG_ARCHITECTURE",
+        "CHUNKING_STRATEGY",
+        "OQ-26",
+        "A-29"
+      ],
+      "deliverable": "ml-research/kb/*",
+      "acceptance": "Ingest report; kbVersion activated",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-KB-002",
+      "title": "Atlas indexes kb_vec, kb_text, cu_vec via migrations; code_units collection",
+      "ws": "KB",
+      "agent": "DA-AI",
+      "sprint": "S7",
+      "size": "S",
+      "deps": [
+        "T-DB-001"
+      ],
+      "refs": [
+        "ADR-0030",
+        "VECTOR_DATABASE"
+      ],
+      "deliverable": "migrations/00xx_search_indexes.ts",
+      "acceptance": "Indexes READY; owner filter test",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-AI-001",
+      "title": "Retrieval service: query builder, hybrid search, RRF, rerank, MMR, packing, caches",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S8",
+      "size": "L",
+      "deps": [
+        "T-KB-001",
+        "T-KB-002"
+      ],
+      "refs": [
+        "RETRIEVAL_STRATEGY",
+        "NFR-AI-07"
+      ],
+      "deliverable": "modules/assist/retrieval/*",
+      "acceptance": "Rule doc always included; unit tests",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-002",
+      "title": "LLM client: provider adapter, models.yaml, prompt registry, structured outputs, caching, cost accounting",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S7",
+      "size": "L",
+      "deps": [
+        "T-GW-001",
+        "T-HUM-013"
+      ],
+      "refs": [
+        "LLM_SPECIFICATION",
+        "MODEL_CONFIG",
+        "ADR-0028",
+        "ADR-0034"
+      ],
+      "deliverable": "modules/assist/llm/*, packages/prompts",
+      "acceptance": "FakeProvider tests for F1–F11",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-003",
+      "title": "Eval harness + EV-RAG suite + embedding bake-off (OQ-27)",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S8",
+      "size": "L",
+      "deps": [
+        "T-AI-001"
+      ],
+      "refs": [
+        "EVALUATION",
+        "OQ-27",
+        "ADR-0029",
+        "NFR-AI-07"
+      ],
+      "deliverable": "ml-research/evals/*, report",
+      "acceptance": "Bake-off table filled; decision proposed",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-004",
+      "title": "AF-1 Explain workflow: P-EXPLAIN, SSE streaming, grounding checks, deterministic fallback",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S8",
+      "size": "L",
+      "deps": [
+        "T-AI-001",
+        "T-AI-002"
+      ],
+      "refs": [
+        "FR-AI-01",
+        "FR-AI-11",
+        "NFR-AI-01",
+        "NFR-AI-09",
+        "HALLUCINATION_CONTROL"
+      ],
+      "deliverable": "modules/assist/workflows/explain.ts",
+      "acceptance": "Fallback on every failure path (tests)",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-005",
+      "title": "Guardrails: consent service, secret masking, injection screen, output checks O-1–O-12",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S8",
+      "size": "L",
+      "deps": [
+        "T-AI-002"
+      ],
+      "refs": [
+        "FR-AI-07",
+        "FR-AI-08",
+        "NFR-AI-06",
+        "NFR-AI-08",
+        "GUARDRAILS",
+        "ADR-0035"
+      ],
+      "deliverable": "modules/assist/guardrails/*",
+      "acceptance": "Code never sent without consent (test)",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-006",
+      "title": "AI budgets, kill switch and assist rate limits",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S9",
+      "size": "M",
+      "deps": [
+        "T-AI-002",
+        "T-DB-002"
+      ],
+      "refs": [
+        "FR-AI-10",
+        "NFR-AI-03",
+        "AI_COST_OPTIMIZATION"
+      ],
+      "deliverable": "modules/assist/budget.ts",
+      "acceptance": "Concurrent reservations never overshoot cap",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-INT-002",
+      "title": "Webhook receiver, PR scan job, summary/inline PR comments",
+      "ws": "INT",
+      "agent": "DA-BE",
+      "sprint": "S9",
+      "size": "L",
+      "deps": [
+        "T-INT-001",
+        "T-WRK-002"
+      ],
+      "refs": [
+        "FR-INT-02",
+        "FR-INT-03",
+        "FR-INT-04",
+        "US-031",
+        "BUSINESS_LOGIC"
+      ],
+      "deliverable": "routes/webhooks/github, workers/pr.ts",
+      "acceptance": "Duplicate delivery processed once; comment updated not duplicated",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-GW-015",
+      "title": "Exports: JSON, SARIF 2.1.0 (schema-validated), PDF (PDFKit) + export menu",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S9",
+      "size": "L",
+      "deps": [
+        "T-GW-006"
+      ],
+      "refs": [
+        "FR-EXP-01",
+        "FR-EXP-02",
+        "FR-EXP-03",
+        "US-032",
+        "US-033",
+        "US-034",
+        "ADR-0019",
+        "BUSINESS_LOGIC",
+        "API_RESPONSE_FORMAT"
+      ],
+      "deliverable": "modules/exports/*",
+      "acceptance": "SARIF validates; PDF renders",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-WEB-017",
+      "title": "AI UI: streaming explain panel, consent dialog, AI labels, 👍/👎, fallback labels",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S9",
+      "size": "M",
+      "deps": [
+        "T-AI-004",
+        "T-AI-005"
+      ],
+      "refs": [
+        "FR-AI-07",
+        "FR-AI-08",
+        "FR-AI-09",
+        "GUARDRAILS",
+        "FRONTEND_API_INTEGRATION"
+      ],
+      "deliverable": "components/assist/*",
+      "acceptance": "Labels on every AI and fallback output",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-AI-007",
+      "title": "EV-EXPLAIN, EV-INJ, EV-POLICY, EV-SECRETS suites + judge calibration",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S9",
+      "size": "L",
+      "deps": [
+        "T-AI-004",
+        "T-AI-005"
+      ],
+      "refs": [
+        "EVALUATION",
+        "NFR-AI-04",
+        "NFR-AI-06",
+        "A-24"
+      ],
+      "deliverable": "evals suites + report",
+      "acceptance": "Gates evaluated; baselines recorded",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-008",
+      "title": "AI observability: spans, metrics, ai_interactions, admin AI view",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S9",
+      "size": "M",
+      "deps": [
+        "T-AI-004",
+        "T-OBS-001"
+      ],
+      "refs": [
+        "FR-AI-12",
+        "AI_OBSERVABILITY",
+        "NFR-AI-08"
+      ],
+      "deliverable": "assist telemetry + admin page",
+      "acceptance": "No content in logs (capture test)",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-WEB-018",
+      "title": "Command palette and keyboard shortcuts",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S9",
+      "size": "S",
+      "deps": [
+        "T-WEB-009"
+      ],
+      "refs": [
+        "FR-UX-01",
+        "FR-UX-02",
+        "US-018",
+        "US-037",
+        "UI_UX_SPECIFICATION"
+      ],
+      "deliverable": "components/command/*",
+      "acceptance": "Shortcuts documented under ?",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-GW-016",
+      "title": "Admin: queues/DLQ retry, users disable/quota, model metrics + pages",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S9",
+      "size": "M",
+      "deps": [
+        "T-WRK-001",
+        "T-GW-009"
+      ],
+      "refs": [
+        "FR-ADM-02",
+        "FR-ADM-03",
+        "FR-ADM-04",
+        "US-039",
+        "US-040",
+        "AUTHORIZATION_RULES"
+      ],
+      "deliverable": "routes/v1/admin/*",
+      "acceptance": "Actions audited",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-GW-017",
+      "title": "Account deletion purge job + danger-zone UI",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S9",
+      "size": "M",
+      "deps": [
+        "T-WRK-001",
+        "T-AUTH-001"
+      ],
+      "refs": [
+        "FR-AUTH-06",
+        "NFR-PRIV-02",
+        "US-003",
+        "BUSINESS_LOGIC"
+      ],
+      "deliverable": "workers/purge.ts + settings UI",
+      "acceptance": "All data removed in test",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-REL-002",
+      "title": "R2 release: deploy, smoke tests, release notes",
+      "ws": "REL",
+      "agent": "DA-INFRA",
+      "sprint": "S9",
+      "size": "M",
+      "deps": [
+        "T-INT-002",
+        "T-GW-015",
+        "T-WEB-017",
+        "T-AI-007",
+        "T-GW-016",
+        "T-GW-017",
+        "T-AI-006",
+        "T-WEB-013",
+        "T-WEB-014",
+        "T-WEB-015",
+        "T-WEB-016"
+      ],
+      "refs": [
+        "SM-02",
+        "SCOPE",
+        "DEPLOYMENT",
+        "ROLLBACK_PLAN"
+      ],
+      "deliverable": "Tag v0.2.0",
+      "acceptance": "Smoke tests pass in prod",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-OBS-002",
+      "title": "Production dashboards and alerts (platform + AI)",
+      "ws": "OBS",
+      "agent": "DA-INFRA",
+      "sprint": "S10",
+      "size": "M",
+      "deps": [
+        "T-OBS-001",
+        "T-AI-008"
+      ],
+      "refs": [
+        "NFR-OBS-03",
+        "NFR-OBS-04",
+        "LOGGING_MONITORING",
+        "AI_OBSERVABILITY",
+        "MODEL_DRIFT_MONITORING",
+        "FAILURE_HANDLING"
+      ],
+      "deliverable": "Dashboards + alert rules",
+      "acceptance": "Test alert fires",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-QA-005",
+      "title": "Full regression: E2E, cross-browser, final load tests vs. NFR targets",
+      "ws": "QA",
+      "agent": "DA-QA",
+      "sprint": "S10",
+      "size": "L",
+      "deps": [
+        "T-REL-002",
+        "T-QA-004"
+      ],
+      "refs": [
+        "NFR-CMP-01",
+        "NFR-PERF-01",
+        "NFR-PERF-02",
+        "SM-12",
+        "ACCEPTANCE_CRITERIA",
+        "E2E_TEST_PLAN",
+        "PERFORMANCE_TEST_PLAN"
+      ],
+      "deliverable": "Test report",
+      "acceptance": "All release gates evaluated",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-SEC-003",
+      "title": "Final security review: ZAP, Trivy, pip-audit, threat-model and AI guardrail review",
+      "ws": "SEC",
+      "agent": "DA-SEC",
+      "sprint": "S10",
+      "size": "M",
+      "deps": [
+        "T-REL-002"
+      ],
+      "refs": [
+        "SM-16",
+        "NFR-SEC-13",
+        "GUARDRAILS",
+        "THREAT_MODEL",
+        "SECURITY_TEST_PLAN",
+        "PRIVACY_POLICY_REQUIREMENTS"
+      ],
+      "deliverable": "Security report",
+      "acceptance": "0 high/critical open",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-DOC-001",
+      "title": "README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page",
+      "ws": "DOC",
+      "agent": "DA-DOC",
+      "sprint": "S10",
+      "size": "M",
+      "deps": [
+        "T-REL-002"
+      ],
+      "refs": [
+        "NFR-MNT-05",
+        "NFR-PRIV-05",
+        "OQ-17",
+        "SM-26",
+        "PRIVACY_POLICY_REQUIREMENTS",
+        "DATASET_LICENSES"
+      ],
+      "deliverable": "README.md, docs site pages",
+      "acceptance": "Reviewer can run demo in ≤ 5 min (SM-28)",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-HUM-014",
+      "title": "Privacy notice / terms review; move Google consent screen to production",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S10",
+      "size": "H2",
+      "deps": [
+        "T-DOC-001"
+      ],
+      "refs": [
+        "OQ-17",
+        "C-BUS-02",
+        "C-BUS-06"
+      ],
+      "deliverable": "Published privacy page",
+      "acceptance": "Consent screen approved for production use",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-MLD-008",
+      "title": "Model cards and final benchmark report",
+      "ws": "MLD",
+      "agent": "DA-ML",
+      "sprint": "S10",
+      "size": "S",
+      "deps": [
+        "T-HUM-008"
+      ],
+      "refs": [
+        "NFR-ML-07",
+        "SM-06",
+        "MODEL_EVALUATION",
+        "MODEL_COMPARISON",
+        "MODEL_REGISTRY",
+        "MODEL_CARD",
+        "MODEL_REGRESSION_TESTING"
+      ],
+      "deliverable": "models/*/card.md",
+      "acceptance": "Cards list data, metrics, limits",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-REL-003",
+      "title": "Beta launch: invite 10–20 users, feedback survey, monitoring plan",
+      "ws": "REL",
+      "agent": "DA-LEAD",
+      "sprint": "S10",
+      "size": "S",
+      "deps": [
+        "T-QA-005",
+        "T-SEC-003",
+        "T-HUM-014"
+      ],
+      "refs": [
+        "A-05",
+        "OQ-20",
+        "SM-18"
+      ],
+      "deliverable": "Beta plan + survey",
+      "acceptance": "Beta live; survey link active",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-HUM-015",
+      "title": "Recruit beta users; record demo video",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S10",
+      "size": "H4",
+      "deps": [
+        "T-REL-002"
+      ],
+      "refs": [
+        "A-05",
+        "OQ-20",
+        "SM-26"
+      ],
+      "deliverable": "User list + video",
+      "acceptance": "≥ 10 confirmed users; video published",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-AI-009",
+      "title": "ML /v1/verify-patch (parse, same unit, target resolved, no new serious, banned constructs, diff size)",
+      "ws": "AI",
+      "agent": "DA-ML",
+      "sprint": "S11",
+      "size": "L",
+      "deps": [
+        "T-MLS-005"
+      ],
+      "refs": [
+        "ADR-0031",
+        "NFR-AI-05",
+        "TOOL_DEFINITIONS"
+      ],
+      "deliverable": "api/v1/verify_patch.py",
+      "acceptance": "Banned-construct fixtures rejected",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-010",
+      "title": "Agent runner + tool layer (scoped, strict schemas, caps, acceptance checks)",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S11",
+      "size": "L",
+      "deps": [
+        "T-AI-002",
+        "T-AI-005"
+      ],
+      "refs": [
+        "ADR-0032",
+        "AGENT_DESIGN",
+        "TOOL_DEFINITIONS"
+      ],
+      "deliverable": "modules/assist/agents/*, tools/*",
+      "acceptance": "Out-of-scope IDs blocked; caps enforced",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-011",
+      "title": "AF-2 Fix Agent with Sonnet escalation + EV-FIX suite",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S11",
+      "size": "L",
+      "deps": [
+        "T-AI-009",
+        "T-AI-010"
+      ],
+      "refs": [
+        "FR-AI-02",
+        "A-25",
+        "AGENT_WORKFLOWS"
+      ],
+      "deliverable": "agents/fix.ts + eval report",
+      "acceptance": "Verified rate measured; forged verification rejected",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-WEB-019",
+      "title": "Fix UI: diff view, verification badge, copy patch",
+      "ws": "WEB",
+      "agent": "DA-FE",
+      "sprint": "S11",
+      "size": "M",
+      "deps": [
+        "T-AI-011",
+        "T-WEB-017"
+      ],
+      "refs": [
+        "FR-AI-02",
+        "FR-AI-08"
+      ],
+      "deliverable": "components/assist/fix/*",
+      "acceptance": "Never auto-applies",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-AI-012",
+      "title": "AF-3 Summary with number checks; PR comment integration",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S11",
+      "size": "M",
+      "deps": [
+        "T-AI-002",
+        "T-INT-002"
+      ],
+      "refs": [
+        "FR-AI-03",
+        "HALLUCINATION_CONTROL"
+      ],
+      "deliverable": "workflows/summary.ts",
+      "acceptance": "0 unsupported numbers on EV-SUMMARY",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-AI-013",
+      "title": "AF-4 Triage Agent (assist queue) with deterministic fallback",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S12",
+      "size": "L",
+      "deps": [
+        "T-AI-010",
+        "T-WRK-001"
+      ],
+      "refs": [
+        "FR-AI-04",
+        "AGENT_WORKFLOWS"
+      ],
+      "deliverable": "agents/triage.ts",
+      "acceptance": "Acceptance checks on cluster IDs/counts",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-014",
+      "title": "AF-5 Ask CodeSentinel: router, chat agent, thread memory + chat UI",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S12",
+      "size": "L",
+      "deps": [
+        "T-AI-010"
+      ],
+      "refs": [
+        "FR-AI-05",
+        "MEMORY_DESIGN",
+        "EVALUATION"
+      ],
+      "deliverable": "agents/chat.ts + UI",
+      "acceptance": "EV-CHAT and EV-INJ gates",
+      "status": "todo",
+      "hours": 8.0
+    },
+    {
+      "id": "T-AI-015",
+      "title": "AF-6 Lessons batch generation + admin review UI",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S12",
+      "size": "M",
+      "deps": [
+        "T-AI-002",
+        "T-KB-001"
+      ],
+      "refs": [
+        "FR-AI-06",
+        "GUARDRAILS"
+      ],
+      "deliverable": "jobs/lessons.ts + admin review",
+      "acceptance": "Unreviewed lessons never shown",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-HUM-016",
+      "title": "Review and publish lessons",
+      "ws": "HUM",
+      "agent": "HU-OWNER",
+      "sprint": "S12",
+      "size": "H2",
+      "deps": [
+        "T-AI-015"
+      ],
+      "refs": [
+        "FR-AI-06"
+      ],
+      "deliverable": "Published lessons",
+      "acceptance": "Each lesson approved",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-AI-016",
+      "title": "Similar-code search (FR-SRCH) on code_units with voyage-code-4",
+      "ws": "AI",
+      "agent": "DA-AI",
+      "sprint": "S12",
+      "size": "M",
+      "deps": [
+        "T-KB-002",
+        "T-AI-003"
+      ],
+      "refs": [
+        "FR-SRCH-01",
+        "FR-SRCH-02",
+        "FR-ML-12",
+        "ADR-0029"
+      ],
+      "deliverable": "routes/v1/search/similar + UI",
+      "acceptance": "Never returns other users' units (test)",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-REL-004",
+      "title": "R3 release",
+      "ws": "REL",
+      "agent": "DA-INFRA",
+      "sprint": "S12",
+      "size": "S",
+      "deps": [
+        "T-WEB-019",
+        "T-AI-012",
+        "T-AI-013",
+        "T-AI-014",
+        "T-HUM-016",
+        "T-AI-016"
+      ],
+      "refs": [
+        "SCOPE",
+        "DEPLOYMENT"
+      ],
+      "deliverable": "Tag v0.3.0",
+      "acceptance": "Smoke + AI gates pass",
+      "status": "todo",
+      "hours": 2.0
+    }
+  ]
+}

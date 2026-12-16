@@ -1,0 +1,56 @@
+# Source of truth for file ownership (docs/delivery/CODE_OWNERSHIP.md §2). Most specific (longest) pattern wins.
+default: { owner: DA-LEAD, reviewers: [HU-OWNER] }
+rules:
+  - { pattern: "apps/web/**", owner: DA-FE }
+  - { pattern: "apps/web/lib/auth*", owner: DA-BE, reviewers: [DA-SEC, DA-FE] }
+  - { pattern: "apps/web/app/api/auth/**", owner: DA-BE, reviewers: [DA-SEC, DA-FE] }
+  - { pattern: "apps/web/app/api/internal/**", owner: DA-BE, reviewers: [DA-SEC, DA-FE] }
+  - { pattern: "apps/web/migrations/**", owner: DA-BE, reviewers: [DA-FE] }
+  - { pattern: "apps/web/app/api/bff/**", owner: DA-FE, reviewers: [DA-BE, DA-SEC] }
+  - { pattern: "apps/gateway/**", owner: DA-BE }
+  - { pattern: "apps/gateway/src/modules/assist/**", owner: DA-AI, reviewers: [DA-BE] }
+  - { pattern: "apps/gateway/src/clients/llm/**", owner: DA-AI, reviewers: [DA-BE] }
+  - { pattern: "apps/gateway/src/clients/embed/**", owner: DA-AI, reviewers: [DA-BE] }
+  - { pattern: "apps/gateway/src/http/middleware/auth*", owner: DA-BE, reviewers: [DA-SEC] }
+  - { pattern: "apps/gateway/src/modules/uploads/**", owner: DA-BE, reviewers: [DA-SEC] }
+  - { pattern: "apps/gateway/src/modules/github/**", owner: DA-BE, reviewers: [DA-SEC] }
+  - { pattern: "apps/ml/**", owner: DA-ML }
+  - { pattern: "apps/ml/app/verify/**", owner: DA-ML, reviewers: [DA-AI] }
+  - { pattern: "ml-research/**", owner: DA-ML }
+  - { pattern: "ml-research/kb/**", owner: DA-AI }
+  - { pattern: "ml-research/evals/**", owner: DA-AI }
+  - { pattern: "evals/**", owner: DA-AI }
+  - { pattern: "rules/packs/**", owner: DA-ML, reviewers: [DA-SEC] }
+  - { pattern: "rules/docs/**", owner: DA-DOC, reviewers: [DA-ML] }
+  - { pattern: "packages/contracts/**", owner: DA-BE, reviewers: [DA-FE, DA-QA] }
+  - { pattern: "packages/contracts/ml.yaml", owner: DA-ML, reviewers: [DA-BE] }
+  - { pattern: "packages/contracts/ml/**", owner: DA-ML, reviewers: [DA-BE] }
+  - { pattern: "packages/ui-tokens/**", owner: DA-FE }
+  - { pattern: "packages/prompts/**", owner: DA-AI, reviewers: [DA-SEC] }
+  - { pattern: "packages/ai-config/**", owner: DA-AI, reviewers: [DA-SEC] }
+  - { pattern: "packages/config/**", owner: DA-INFRA, reviewers: [DA-LEAD] }
+  - { pattern: "package.json", owner: DA-INFRA, reviewers: [DA-LEAD] }
+  - { pattern: "pnpm-workspace.yaml", owner: DA-INFRA, reviewers: [DA-LEAD] }
+  - { pattern: "turbo.json", owner: DA-INFRA, reviewers: [DA-LEAD] }
+  - { pattern: "infra/**", owner: DA-INFRA }
+  - { pattern: ".github/**", owner: DA-INFRA, reviewers: [DA-SEC] }
+  - { pattern: "**/Dockerfile", owner: DA-INFRA }
+  - { pattern: "infra/k6/**", owner: DA-QA }
+  - { pattern: "e2e/**", owner: DA-QA }
+  - { pattern: "SECURITY.md", owner: DA-SEC }
+  - { pattern: "THIRD_PARTY_NOTICES*", owner: DA-SEC }
+  - { pattern: "README.md", owner: DA-DOC }
+  - { pattern: "docs/**", owner: DA-DOC }
+  - { pattern: "docs/frontend/**", owner: DA-FE, reviewers: [DA-DOC] }
+  - { pattern: "docs/backend/**", owner: DA-BE, reviewers: [DA-DOC] }
+  - { pattern: "docs/data/**", owner: DA-BE, reviewers: [DA-DOC] }
+  - { pattern: "docs/ml/**", owner: DA-ML, reviewers: [DA-DOC] }
+  - { pattern: "docs/analysis/**", owner: DA-ML, reviewers: [DA-DOC] }
+  - { pattern: "docs/ai/**", owner: DA-AI, reviewers: [DA-DOC] }
+  - { pattern: "docs/architecture/**", owner: DA-LEAD, reviewers: [HU-OWNER] }
+  - { pattern: "docs/requirements/**", owner: DA-LEAD, reviewers: [HU-OWNER] }
+  - { pattern: "docs/delivery/**", owner: DA-LEAD, reviewers: [HU-OWNER] }
+  - { pattern: "tools/delivery/**", owner: DA-LEAD, reviewers: [HU-OWNER] }
+  - { pattern: "AGENTS.md", owner: DA-LEAD, reviewers: [HU-OWNER] }
+# Any role may add Proposed ADRs; the owner accepts them.
+open_to_all: ["docs/architecture/ADR/*.md"]

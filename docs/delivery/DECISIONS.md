@@ -1,0 +1,123 @@
+# Decisions Log: CodeSentinel AI
+
+| Field | Value |
+|---|---|
+| Document ID | DEL-12 |
+| Owner | Manav Sharma (decides) · DA-LEAD (records) |
+| Last updated | 2026-12-16 |
+| Related | [ADR index](../architecture/ADR/README.md) · [OPEN_QUESTIONS](../requirements/OPEN_QUESTIONS.md) · [BLOCKERS](BLOCKERS.md) · [CHANGELOG](CHANGELOG.md) |
+
+---
+
+## 1. What Goes Where
+
+| Kind of decision | Record in | Examples |
+|---|---|---|
+| **Architecture**: hard to reverse, affects structure or several services | **ADR** (`docs/architecture/ADR/`) | Auth library, queue technology, embedding model |
+| **Requirement answers**: resolves an open question about scope or behaviour | `OPEN_QUESTIONS` decision log **and** a D-entry here | OQ-24 AI scope, OQ-01 budget |
+| **Project / process**: how we work, planning, releases, go/no-go | **D-entry here** | Sprint length, WIP limits, release approvals |
+| **Small implementation choices** inside one task | Handoff note of that task | Naming, helper structure |
+
+Anything an agent decides that changes a documented behaviour must become a *Proposed* ADR or a D-entry for the owner to accept. Agents never self-approve.
+
+---
+
+## 2. Decision Entry Template
+
+```markdown
+### D-0xx: <decision title>
+- **Date:** YYYY-MM-DD · **Decider:** HU-OWNER · **Status:** Proposed | Accepted | Superseded by D-0yy
+- **Context:** <1–3 sentences>
+- **Decision:** <what we will do>
+- **Alternatives:** <options considered>
+- **Consequences:** <impact on tasks, schedule, cost, docs>
+- **Links:** <ADR / OQ / task IDs / PR>
+```
+
+---
+
+## 3. Project Decisions
+
+### D-001: Documentation-first delivery in four phases
+- **Date:** 2026-12-16 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Context:** A solo owner directing multiple AI coding agents needs a shared, written specification.
+- **Decision:** Complete requirements (Phase 1), architecture (Phase 2), AI design (Phase 3) and delivery plan (Phase 4) before implementation; docs are the spec (IP-9).
+- **Consequences:** Implementation starts S1 (2026-12-21); behaviour changes must update docs in the same PR.
+- **Links:** T-PLN-001–004
+
+### D-002: One-week sprints, S1–S12, with milestones M0–M7
+- **Date:** 2026-12-16 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Context:** Agents work fast; short feedback loops catch drift early.
+- **Decision:** Monday–Sunday sprints from 2026-12-21; releases R1 (S6), R2 (S9), beta (S10), R3 (S12).
+- **Alternatives:** Two-week sprints (slower feedback).
+- **Consequences:** Weekly planning/review overhead (~1 h) for the owner.
+- **Links:** [SPRINT_PLAN](SPRINT_PLAN.md)
+
+### D-003: Agent roster of nine development roles plus the human owner
+- **Date:** 2026-12-16 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Decision:** Roles DA-LEAD, DA-INFRA, DA-FE, DA-BE, DA-ML, DA-AI, DA-QA, DA-SEC, DA-DOC with path ownership and permissions in [AGENT_ASSIGNMENTS](AGENT_ASSIGNMENTS.md); ≤ 2 instances per role, WIP ≤ 2 per instance.
+- **Consequences:** Owner review time is the bottleneck (≤ 20 h/week, A-21); generator warns on overload.
+
+### D-004: Single source of truth for tasks with generated docs
+- **Date:** 2026-12-16 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Decision:** Tasks live in `tools/delivery/tasks_data.py`; `build_delivery.py` validates and regenerates TASKS, TASK_DEPENDENCIES, SPRINT_PLAN, AGENT_ASSIGNMENTS, PROGRESS, TASK_BREAKDOWN (epics) and `tasks.json`; CI runs `--check`.
+- **Alternatives:** GitHub Projects only (no validation of dependencies/capacity); hand-maintained tables (drift).
+- **Consequences:** Task changes are code-reviewed like code.
+
+### D-005: Human-only actions are explicit owner tasks
+- **Date:** 2026-12-16 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Decision:** Accounts, secrets, payments/credits, licence approvals, GPU training runs, ADR acceptance, scope changes and release go/no-go are `T-HUM-*` tasks; agents never perform them.
+- **Consequences:** 16 owner tasks (≈ 29 h) scheduled; several on the critical path, so they are done early in their sprint.
+
+### D-006: Contract-first parallel development with mocks
+- **Date:** 2026-12-16 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Decision:** API contracts (OpenAPI) merge before implementations; consumers build against MSW mocks / fake ML client.
+- **Consequences:** T-CON-001 sits early on the critical path; contract changes need multi-role review.
+
+### D-007: Plan assumes OQ-24 accepted (AI explanations in R2)
+- **Date:** 2026-12-16 · **Decider:** HU-OWNER · **Status:** Proposed (confirm at T-HUM-011, start of S7)
+- **Context:** Phase 3 recommends promoting FR-AI-01 and FR-AI-07–11 to R2, moving semantic search to R3.
+- **Decision:** S8–S9 schedule AI explain, guardrails, budgets and evals; semantic search (T-AI-016) in S12.
+- **Consequences if rejected:** AI tasks move to S11–S12; S8–S9 used for hardening ([IMPLEMENTATION_PLAN §9](IMPLEMENTATION_PLAN.md)).
+- **Links:** OQ-24, ADR-0027
+
+### D-008: Branching, commits and merge policy
+- **Date:** 2026-12-16 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Decision:** `task/<ID>-<slug>` branches; Conventional Commits with task IDs; squash-merge after CI + DA-LEAD review + owner approval (owner may delegate S-size reviews to DA-LEAD); `main` protected.
+- **Links:** [IMPLEMENTATION_PLAN §6](IMPLEMENTATION_PLAN.md)
+
+---
+
+## 4. Architecture Decisions (summary)
+
+Full records: [ADR index](../architecture/ADR/README.md). Status as of 2026-12-16:
+
+| Status | ADRs |
+|---|---|
+| **Accepted** (19) | 0001, 0002, 0003, 0004, 0005, 0007, 0009, 0013, 0019, 0020, 0022, 0023, 0024, 0025, 0026, 0031, 0032, 0033, 0034 |
+| **Proposed** (16): awaiting owner confirmation / spike | 0006 Better Auth (T-HUM-006) · 0008 SSE (T-INF-006) · 0010 ensemble (T-HUM-008) · 0011 datasets (T-HUM-008) · 0012 rules engine (T-HUM-004) · 0014 code retention · 0015 fingerprints · 0016 risk score · 0017 IG explanations · 0018 vector search (amended) · 0021 hosting (T-HUM-003) · 0027 LLM layer (T-HUM-011) · 0028 primary LLM · 0029 embeddings (T-AI-003 bake-off) · 0030 knowledge store · 0035 consent policy |
+
+*(The generated ADR index is authoritative; this table is a convenience snapshot.)*
+
+---
+
+## 5. Pending Owner Decisions
+
+| Decision | Task | Sprint | Blocks |
+|---|---|---|---|
+| Budget ceiling and AI cap (OQ-01) | T-HUM-002 | S1 | Hosting/AI spend choices |
+| Container host (OQ-09, ADR-0021) | T-HUM-003 | S1 | Deploy pipeline (T-INF-007), SSE spike |
+| Dataset and rule licences (A-12, C-BUS-04) | T-HUM-004 | S1 | T-MLD-002, T-MLS-003, T-MLS-007 |
+| Better Auth acceptance (ADR-0006) | T-HUM-006 | S2 | — (fallback plan exists) |
+| Ensemble + datasets acceptance (ADR-0010/0011) | T-HUM-008 | S4 | Model cards, R1 claims |
+| Python/JS model-finding policy (OQ-29) | T-HUM-008 | S4 | AC-F05-4, model findings for non-C languages |
+| AI stream transport (OQ-30) | T-HUM-011 | S7 | T-AI-004, T-WEB-017 |
+| R1 go/no-go | T-HUM-010 | S6 | R1 |
+| AI scope + KB licences (OQ-24, OQ-26) | T-HUM-011 | S7 | AI track S7–S9 |
+| Privacy notice, consent screen production (OQ-17) | T-HUM-014 | S10 | Beta |
+
+---
+
+## 6. Decision Review
+
+At each sprint retro, DA-LEAD lists decisions that are *Proposed* for more than two sprints and asks the owner to accept, amend or drop them.

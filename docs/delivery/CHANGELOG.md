@@ -1,0 +1,84 @@
+# Changelog: CodeSentinel AI
+
+All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use [Semantic Versioning](https://semver.org/) (`0.x` until the beta is complete).
+
+| Field | Value |
+|---|---|
+| Document ID | DEL-11 |
+| Owner | DA-LEAD (entries) · Manav Sharma (release approval) |
+| Related | [PROGRESS](PROGRESS.md) · [DECISIONS](DECISIONS.md) · [IMPLEMENTATION_PLAN §6](IMPLEMENTATION_PLAN.md) |
+
+**Rules**
+- Every PR with a user-visible, API, data-model or configuration change adds a line under **Unreleased** in the right group, ending with the task ID.
+- Groups: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Security**, plus **Docs** and **Models/AI** for this project.
+- At each release, DA-LEAD moves *Unreleased* into a versioned section with the date and release tag.
+- No secrets, user data or internal URLs in entries.
+
+Planned versions: `0.1.0` R1 (S6) · `0.2.0` R2 (S9) · `0.2.x` beta fixes (S10) · `0.3.0` R3 (S12).
+
+---
+
+## [Unreleased]
+
+### Docs
+- PRD with feature catalogue F-01 – F-20 and acceptance criteria per feature and release (`docs/requirements/PRD.md`, `ACCEPTANCE_CRITERIA.md`).
+- Service boundaries, inter-service API contracts and Redis design (`docs/architecture/`).
+- ML specifications: models and FEATURE_SPEC v1, datasets, training and evaluation methodology (`docs/ml/`).
+- Testing strategy (`docs/delivery/TESTING_STRATEGY.md`) and global agent rules (`AGENTS.md`).
+- New open question OQ-29 (Python/JS model findings).
+- Frontend specifications (`docs/frontend/`): architecture, UI/UX, components, state, API integration, routing, responsive design; open question OQ-30 (AI stream transport).
+- Database and memory documentation (`docs/data/`), code-analysis module (`docs/analysis/`), and multi-agent files AGENT_ROLES, CODE_OWNERSHIP, MERGE_STRATEGY; `tools/delivery/ownership.yaml` + `check_ownership.py`.
+- ML service specifications (`docs/ml/`): architecture, model registry, CodeBERT/XGBoost/Gradient Boosting specifications, feature engineering, data preprocessing, training pipeline, serving, versioning, inference pipeline, model comparison framework. `ML_MODEL_SPECIFICATION` slimmed to an overview with pointers.
+- Backend specifications (`docs/backend/`): architecture, endpoint implementation map, business rules, authentication flow, authorization rules, service communication, request validation, response format.
+- Testing plans (`docs/testing/`): unit, integration, E2E, API, auth, security, performance, ML and model-regression testing.
+- Security documents (`docs/security/`): threat model T1–T32, untrusted-code handling, code-execution sandbox (execution not supported), rate limiting (now authoritative), secret detection catalogue, dependency security, audit logging, privacy policy requirements.
+- Operations documents (`docs/operations/`): deployment, Docker architecture, CI/CD pipeline (now authoritative for required checks), environment configuration, failure-handling runbooks, backup and recovery, rollback plan.
+- ML: model card for the deployed ensemble, drift monitoring, dataset/model licence register.
+- Claude Code kit: `CLAUDE.md`, `.claude/` (settings with permissions and format hook, path-scoped rules, skills `/next-task` `/start-task` `/verify` `/review` `/finish-task` `/pause-task` `/owner-task`, code and security reviewer subagents), `tools/delivery/next_task.py`, `tools/delivery/task_status.py`, `tools/dev/verify.sh`, `.gitignore`.
+
+### Changed
+- Data: new `scan_units` collection (per-unit model outputs and metrics); `scans.ensembleConfig`; `issues.minPolicy`, `kind`, `engine`; new endpoint `DELETE /account/stored-code` (#45).
+- Analysis: quality findings (`kind: quality`) are excluded from risk scores and rule-signal features.
+- ML: new error code `ML_OVERLOADED` (503); ML emits candidate model findings down to the Recall threshold with `min_policy`; `/v1/embed` deprecated in favour of `/v1/embed/text` + voyage-code-4; model-finding fingerprints use a fixed category.
+- Non-admins opening `/admin/**` now get a 403 page (was 404) to match FR-AUTH-05.
+- Rate limits split into tiers (reads 120/min, writes 30/min); proposed under OQ-08.
+- Audit log actions extended (stored-code deletion, GitHub install/uninstall, AI consent, role change, model-set deploy/rollback, flag change); `targetType` adds `installation`.
+- New operational endpoint `GET /version`; new ops flags `maintenance`, `statusBanner`; new metrics `ml_agreement_total`, `ml_model_skipped_total`, `drift_psi`, `feedback_fp_share`, `ip_blocks_active`; new alert row `JwksFetchFailing`.
+- Beacon limit unified at 20/min per IP (SECURITY said 10/min); backup retention stated as 28 days everywhere (SECURITY said 30).
+
+### Added
+- *(no code yet; implementation starts in S1 on 2026-12-21)*
+
+---
+
+## [0.0.0] Planning baseline (2026-12-16)
+
+### Docs
+- **Phase 1 requirements** (`docs/requirements/`): project brief, scope (R1/R2/R3, out-of-scope list), 5 personas + 2 anti-personas, 45 user stories with acceptance criteria, 16 use cases, 89 functional and 89 non-functional requirements, constraints, glossary, success metrics, assumptions, open questions. [T-PLN-001]
+- **Phase 2 architecture** (`docs/architecture/`): architecture, tech stack with versions checked against npm/PyPI, system design, database schema, API specification, data flow, authentication, security (STRIDE), error handling, logging/monitoring, scalability, integrations, dependencies, design system (contrast- and CVD-validated colours), ADR-0001–0026. [T-PLN-002]
+- **Phase 3 AI design** (`docs/ai/`): 20 documents covering the LLM assistance layer: model choice, prompts, RAG, embeddings, vector search, chunking, retrieval, agents, tools, workflows, memory, guardrails, evaluation, hallucination control, cost, fallback, AI observability. ADR-0027–0035. [T-PLN-003]
+- **Phase 4 delivery** (`docs/delivery/`, `tools/delivery/`): implementation plan, 127-task inventory, epics and subtask breakdowns, dependency graphs with computed critical path, 12-sprint plan, agent roster and permissions, task template and dispatch prompt, progress, blockers, handoff protocol, decisions log, `tasks.json`. [T-PLN-004]
+
+### Changed
+- Auth library: **Better Auth** replaces the Auth.js plan (ADR-0006); `POST /auth/sync` removed. [T-PLN-002]
+- TypeScript pinned to 6.0.x until lint tooling supports 7.x (ADR-0026). [T-PLN-002]
+- Similar-code search uses Voyage `voyage-code-4` embeddings instead of CodeBERT vectors; corpus and user embeddings merged into `code_units` to fit the free-tier 3-index limit (ADR-0029, ADR-0030). [T-PLN-003]
+- FR-OPT-01 superseded by FR-AI-02 (verified fixes). [T-PLN-003]
+- Proposed: AI explanations + AI safety requirements move to R2; semantic search moves to R3 (OQ-24, pending owner decision T-HUM-011). [T-PLN-003]
+
+---
+
+## Release Section Template
+
+```markdown
+## [0.1.0] R1 MVP (2027-01-31)
+
+### Added
+- Snippet analysis with rules + CodeBERT/XGBoost/Gradient Boosting ensemble (FR-ANL-05) [T-GW-005, T-MLS-005]
+### Models/AI
+- Model set 2027.01.0: … (benchmark report link)
+### Security
+- …
+### Known issues
+- …
+```
