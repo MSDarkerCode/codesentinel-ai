@@ -103,6 +103,15 @@ Anything an agent decides that changes a documented behaviour must become a *Pro
 - **Plan change (same date, owner):** The AI track is **deferred, not dropped**: T-KB-*, T-AI-*, T-WEB-017, T-WEB-019, T-HUM-013 and T-HUM-016 are `blocked` under [B-008](BLOCKERS.md). Embeddings and similar-code search are deferred with them; if re-enabled, embeddings use the local voyage-4-nano model (no account, no card). Non-AI tasks no longer wait on the AI track: T-REL-002 dropped T-WEB-017, T-AI-006, T-AI-007; T-OBS-002 dropped T-AI-008 (AI panels deferred); T-REL-004 (R3) now depends on T-REL-003 only, so R3 ships the post-beta state without AI features. T-HUM-011 is answered by this decision (OQ-24: AI off) and marked done; its OQ-26 (KB licences) moves to T-HUM-013. Milestones M4 and M7 still describe AI features and are not reachable until D-010 changes.
 - **Links:** T-HUM-002 · OQ-01 · C-BUD-01 · NFR-AI-03 · FR-AI-10 · [AI_COST_OPTIMIZATION §1](../ai/AI_COST_OPTIMIZATION.md) · T-HUM-013
 
+
+### D-011: Google OAuth: one Cloud project, three clients, consent screen in Testing
+- **Date:** 2026-12-17 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Context:** AUTHENTICATION §2 requires one OAuth client per environment; staging and prod have no web addresses yet, and D-010 rules out paid domains and card-gated providers.
+- **Decision:** Google Cloud project `codesentinelai` (no billing account, no card). Consent screen: status Testing, user type External, 1 test user (owner), scopes `openid`, `userinfo.email`, `userinfo.profile` only. Web application clients `codesentinel-dev` (origin `http://localhost:3000`, redirect `http://localhost:3000/api/auth/callback/google`), `codesentinel-staging` and `codesentinel-prod` (no URIs yet). Credentials in the owner's vault; dev values in the git-ignored `apps/web/.env.local`.
+- **Alternatives:** Separate Cloud projects for prod and non-prod (independent consent-screen status; more setup for no benefit with basic scopes).
+- **Consequences:** Staging/prod redirect URIs and JavaScript origins are added once their addresses exist (T-INF-007, R1); with D-010 these are likely free platform subdomains, which also host the homepage and privacy page required for Production status (OQ-17, T-HUM-014). While in Testing, only listed test users can sign in, so beta users must be added (T-HUM-015). "Dev sign-in possible" is demonstrated in T-AUTH-001, the first task with sign-in code.
+- **Links:** T-HUM-005 · AUTHENTICATION §2 · C-BUS-02 · A-16 · B-002 · T-AUTH-001
+
 ---
 
 ## 4. Architecture Decisions (summary)

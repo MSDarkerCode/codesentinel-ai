@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**127 tasks** · agent effort ≈ **586 h** · owner tasks ≈ **29 h** · ✅ done: 9 · ⬜ todo: 96 · 🟥 blocked: 22
+**127 tasks** · agent effort ≈ **586 h** · owner tasks ≈ **29 h** · ✅ done: 10 · ⬜ todo: 95 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -244,7 +244,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | S1 | H1 | — | OQ-01, C-BUD-01, NFR-AI-03 | ✅ |
 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | S1 | H1 | T-INF-005 | ADR-0021, OQ-09 | ⬜ |
 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | S1 | H1 | T-RUL-001, T-MLD-001 | A-12, C-BUS-04, ADR-0012, DATASET_LICENSES | ⬜ |
-| T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | S2 | H1 | T-HUM-001 | C-BUS-02, A-16, AUTHENTICATION | ⬜ |
+| T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | S2 | H1 | T-HUM-001 | C-BUS-02, A-16, AUTHENTICATION | ✅ |
 | T-HUM-006 | Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006 | HU-OWNER | S2 | H1 | T-AUTH-002 | ADR-0006, OQ-04 | ⬜ |
 | T-HUM-007 | Run CodeBERT training sessions on free GPU notebooks; upload checkpoints | HU-OWNER | S3 | H6 | T-MLD-005 | A-06, C-TEC-07 | ⬜ |
 | T-HUM-008 | Review benchmark report; accept ensemble method (ADR-0010) and datasets (ADR-0011) | HU-OWNER | S4 | H2 | T-MLD-006, T-MLD-007 | ADR-0010, ADR-0011, SM-07, MODEL_EVALUATION | ⬜ |
