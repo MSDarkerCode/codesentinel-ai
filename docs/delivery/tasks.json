@@ -471,7 +471,7 @@
       ],
       "deliverable": "pyproject + uv.lock",
       "acceptance": "`uv run pytest` and `ruff check` pass",
-      "status": "todo",
+      "status": "done",
       "hours": 2.0
     },
     {

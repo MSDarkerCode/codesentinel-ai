@@ -95,7 +95,7 @@ t("T-HUM-002", "Decide monthly budget ceiling (OQ-01) and AI spend cap", "HUM", 
 t("T-INF-001", "Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout", "INF", "DA-INFRA", "S1", "M", ["T-HUM-001"],
   ["ADR-0004", "ADR-0026", "SYSTEM_DESIGN"], "Root config, apps/*, packages/*", "`pnpm i && pnpm turbo lint` passes on empty apps", "done")
 t("T-INF-002", "Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest", "INF", "DA-INFRA", "S1", "S", ["T-INF-001"],
-  ["ADR-0026", "TECH_STACK"], "pyproject + uv.lock", "`uv run pytest` and `ruff check` pass")
+  ["ADR-0026", "TECH_STACK"], "pyproject + uv.lock", "`uv run pytest` and `ruff check` pass", "done")
 t("T-CON-001", "OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness", "CON", "DA-BE", "S1", "M", ["T-INF-001"],
   ["FR-SYS-02", "FR-SYS-06", "FR-SYS-07", "ADR-0024", "API_SPECIFICATION", "API_CONTRACTS"], "packages/contracts", "Types generate; harness validates a sample response")
 t("T-GW-001", "Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation", "GW", "DA-BE", "S1", "M", ["T-INF-001", "T-CON-001"],
