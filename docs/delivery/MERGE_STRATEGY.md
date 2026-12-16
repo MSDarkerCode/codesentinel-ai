@@ -100,12 +100,13 @@ Incomplete user-facing work merges with its flag **off** (`FLAGS` env; [FRONTEND
 | Setting | Value |
 |---|---|
 | Require PR before merge | On |
-| Required approvals | 1 (owner) |
-| Required status checks | As §2 |
+| Required approvals | 0: the owner is the only GitHub identity and cannot approve their own PRs; owner review = owner merge ([D-009](DECISIONS.md)) |
+| Required status checks | As §2 (added to the rule after T-INF-004 creates CI) |
 | Require branches up to date | On |
 | Require linear history | On (squash) |
+| Do not allow bypassing (applies to admins) | On (agents act through the owner's admin identity) |
 | Allow force pushes / deletions | Off |
-| Restrict who can merge | Owner |
+| Restrict who can merge | Owner, by agent rules (single identity, D-009) |
 
 ---
 

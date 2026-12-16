@@ -89,7 +89,7 @@ t("T-PLN-004", "Phase 4 delivery plan, task inventory and agent workflow", "PLN"
 
 # ───────────────────────── S1 Foundations ─────────────────────────
 t("T-HUM-001", "Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity", "HUM", "HU-OWNER", "S1", "H2", [],
-  ["C-BUD-02", "ADR-0021"], "Accounts + repo with branch protection on main", "Repo exists; main protected; accounts recorded in a private vault")
+  ["C-BUD-02", "ADR-0021"], "Accounts + repo with branch protection on main", "Repo exists; main protected; accounts recorded in a private vault", "done")
 t("T-HUM-002", "Decide monthly budget ceiling (OQ-01) and AI spend cap", "HUM", "HU-OWNER", "S1", "H1", [],
   ["OQ-01", "C-BUD-01", "NFR-AI-03"], "Decision recorded in DECISIONS.md", "Budget figure and AI cap recorded")
 t("T-INF-001", "Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout", "INF", "DA-INFRA", "S1", "M", ["T-HUM-001"],

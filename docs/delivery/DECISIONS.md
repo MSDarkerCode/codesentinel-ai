@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | DEL-12 |
 | Owner | Manav Sharma (decides) · DA-LEAD (records) |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-17 |
 | Related | [ADR index](../architecture/ADR/README.md) · [OPEN_QUESTIONS](../requirements/OPEN_QUESTIONS.md) · [BLOCKERS](BLOCKERS.md) · [CHANGELOG](CHANGELOG.md) |
 
 ---
@@ -85,6 +85,14 @@ Anything an agent decides that changes a documented behaviour must become a *Pro
 - **Date:** 2026-12-16 · **Decider:** HU-OWNER · **Status:** Accepted
 - **Decision:** `task/<ID>-<slug>` branches; Conventional Commits with task IDs; squash-merge after CI + DA-LEAD review + owner approval (owner may delegate S-size reviews to DA-LEAD); `main` protected.
 - **Links:** [IMPLEMENTATION_PLAN §6](IMPLEMENTATION_PLAN.md)
+
+### D-009: Single GitHub identity, branch protection and initial accounts
+- **Date:** 2026-12-17 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Context:** T-HUM-001 planned a separate bot identity for agents. GitHub does not let a PR's author approve it, so the required approval in MERGE_STRATEGY §8 only works with two identities.
+- **Decision:** No bot account; the owner (`MSDarkerCode`) is the only committer and agents act through the owner's `gh` login. Branch protection on `main` (classic rule, verified with `gh` 2026-12-17): PR required with **0** approvals, status checks required and up to date (list empty until T-INF-004), linear history, admin bypass disallowed, no force pushes or deletions. Repo is public; squash merge only; head branches auto-deleted. Accounts created and recorded in the owner's vault: MongoDB Atlas (org `Manav`, project `codesentinel`, no cluster), Vercel Hobby (repo not imported). Redis provider deferred to T-HUM-003.
+- **Alternatives:** Machine-user bot with Write role and 1 required owner approval (rejected: extra account and token to manage for a sole developer).
+- **Consequences:** "Agents never merge" and "never push to `main`" are enforced by agent rules plus the no-bypass protection, not by a separate identity; owner review = owner merge. Atlas cluster and Redis database are created once the host region is chosen (T-HUM-003, T-INF-007). Required checks must be added to the rule after T-INF-004 lands.
+- **Links:** T-HUM-001 · [MERGE_STRATEGY §8](MERGE_STRATEGY.md) · ADR-0021 · T-HUM-003 · T-INF-004
 
 ---
 

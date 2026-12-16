@@ -414,7 +414,7 @@
       ],
       "deliverable": "Accounts + repo with branch protection on main",
       "acceptance": "Repo exists; main protected; accounts recorded in a private vault",
-      "status": "todo",
+      "status": "done",
       "hours": 2.0
     },
     {
