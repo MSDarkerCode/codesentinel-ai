@@ -46,7 +46,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | EP-09 | AI assistance | 20 | 126 | 0 | S7–S12 |
 | EP-10 | Admin & account | 3 | 10 | 0 | S6–S9 |
 | EP-11 | Quality, security & release | 13 | 50 | 0 | S1–S12 |
-| EP-12 | Owner decisions & accounts | 16 | 29 | 1 | S1–S12 |
+| EP-12 | Owner decisions & accounts | 16 | 29 | 2 | S1–S12 |
 
 ### EP-00: Planning
 

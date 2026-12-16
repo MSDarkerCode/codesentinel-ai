@@ -94,6 +94,14 @@ Anything an agent decides that changes a documented behaviour must become a *Pro
 - **Consequences:** "Agents never merge" and "never push to `main`" are enforced by agent rules plus the no-bypass protection, not by a separate identity; owner review = owner merge. Atlas cluster and Redis database are created once the host region is chosen (T-HUM-003, T-INF-007). Required checks must be added to the rule after T-INF-004 lands.
 - **Links:** T-HUM-001 · [MERGE_STRATEGY §8](MERGE_STRATEGY.md) · ADR-0021 · T-HUM-003 · T-INF-004
 
+### D-010: ₹0 budget, no card on any provider, AI spend cap USD 0
+- **Date:** 2026-12-17 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Context:** OQ-01 left the monthly ceiling open (₹0 target, ₹1,000 planning ceiling); NFR-AI-03 planned ≤ USD 8/month for LLM features.
+- **Decision:** Budget is **₹0 per month**: free tiers only, no paid upgrades, no card saved on any provider. A provider that asks for a card, even for its free tier, is **not allowed**. AI spend cap is **USD 0**: LLM features (AI explanations, fix agent, chat, summaries) stay switched off and the app uses the deterministic fallbacks already specified. T-HUM-013 (Anthropic API key) is skipped unless this decision is revisited.
+- **Alternatives:** ₹1,000/month ceiling with a USD 8 AI cap (OQ-01 option b, the earlier recommendation); a higher ceiling for a launch window (option c).
+- **Consequences:** "Requires no card" becomes a hard criterion for the hosting spike (T-INF-005) and host choice (T-HUM-003), and for the Redis provider; the ML service's RAM needs must fit a no-card free tier. Free-tier exhaustion is handled by reducing usage (TTLs, retention, quotas), never by paying (SCALABILITY §7 step 1 and A-13's fallback no longer apply). The AI track (T-HUM-013 and its 28 downstream tasks) is paused; how the task graph is re-planned is open. Requirement docs (OQ-01, C-BUD-01, NFR-AI-03, PRD, A-13) and SCALABILITY / ADR-0021 still quote ₹1,000 or USD 8 and need owner edits (drafts in the T-HUM-002 handoff note).
+- **Links:** T-HUM-002 · OQ-01 · C-BUD-01 · NFR-AI-03 · FR-AI-10 · [AI_COST_OPTIMIZATION §1](../ai/AI_COST_OPTIMIZATION.md) · T-HUM-013
+
 ---
 
 ## 4. Architecture Decisions (summary)
@@ -113,7 +121,6 @@ Full records: [ADR index](../architecture/ADR/README.md). Status as of 2026-12-1
 
 | Decision | Task | Sprint | Blocks |
 |---|---|---|---|
-| Budget ceiling and AI cap (OQ-01) | T-HUM-002 | S1 | Hosting/AI spend choices |
 | Container host (OQ-09, ADR-0021) | T-HUM-003 | S1 | Deploy pipeline (T-INF-007), SSE spike |
 | Dataset and rule licences (A-12, C-BUS-04) | T-HUM-004 | S1 | T-MLD-002, T-MLS-003, T-MLS-007 |
 | Better Auth acceptance (ADR-0006) | T-HUM-006 | S2 | — (fallback plan exists) |

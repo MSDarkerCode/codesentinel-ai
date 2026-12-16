@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 5/127 tasks done · 50/615 effort-hours (8%)
+**Overall:** 6/127 tasks done · 51/615 effort-hours (8%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 1 | 0 | 0 | 4% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 2 | 0 | 0 | 6% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 15 | 0 | 0 | 0 | 0% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 11 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -68,13 +68,12 @@
 | SEC Security | 3 | 0 | 0% |
 | DOC Documentation & release content | 1 | 0 | 0% |
 | REL Releases | 4 | 0 | 0% |
-| HUM Human-owned tasks | 16 | 1 | 7% |
+| HUM Human-owned tasks | 16 | 2 | 10% |
 
-**Ready to start now (4):** all dependencies done
+**Ready to start now (3):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
-| T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | S1 |
 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | DA-INFRA | S1 |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |
 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | S2 |
@@ -107,7 +106,7 @@
 | Benchmark table filled (SM-06) | Complete | — | reports/benchmark |
 | Coverage gateway/ML/web (SM-15) | 80/80/70% | — | CI |
 | Open high/critical security findings (SM-16) | 0 | — | Security CI |
-| Monthly AI spend (NFR-AI-03) | ≤ USD 8 | USD 0 | AI cost dashboard |
+| Monthly AI spend (NFR-AI-03) | USD 0 (D-010) | USD 0 | AI cost dashboard |
 
 ---
 

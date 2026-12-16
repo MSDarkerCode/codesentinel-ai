@@ -15,10 +15,10 @@
 
 | Item | Value |
 |---|---|
-| Project ceiling (all services) | ₹1,000 / month planning figure (C-BUD-01; OQ-01) |
-| **AI spend cap** | **USD 8 / month** (NFR-AI-03), enforced in code |
-| Per-user daily cap | USD 0.10 † (FR-AI-10) |
-| Anthropic Console spend limit | Set to USD 10 / month as a hard backstop |
+| Project ceiling (all services) | **₹0 / month**: free tiers only, no card saved on any provider (OQ-01, [D-010](../delivery/DECISIONS.md)) |
+| **AI spend cap** | **USD 0 / month** ([D-010](../delivery/DECISIONS.md)): LLM features stay off (`assist=off`); the deterministic fallbacks are the product |
+| Per-user daily cap | USD 0 while the global cap is 0 (FR-AI-10) |
+| Anthropic Console spend limit | Not applicable: no Anthropic account or key (T-HUM-013 skipped, D-010) |
 | Embeddings / reranking | Expected **USD 0** within the one-time free allowances (200M tokens per model; they do not refresh) (A-27) |
 
 ---
@@ -60,7 +60,7 @@ Token figures are planning estimates (newer tokenizer); costs use list prices fo
 | Chat | 50 messages | 1,000 | $0.50 |
 | Evals (CI + weekly full run, Batch API) | — | — | ≈ $1.50 |
 | Lessons (one-off, Batch, Sonnet) | ~15 categories | — | ≈ $0.20 |
-| **Total** | | | **≈ $5.35 / month** (inside the $8 cap) |
+| **Total** | | | **≈ $5.35 / month** (planning estimate for a future re-enable; the current cap is USD 0, D-010) |
 
 The fix escalation rate is the biggest lever: each additional 10 points of escalation adds about $0.93 per 200 fixes.
 
