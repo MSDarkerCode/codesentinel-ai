@@ -148,6 +148,9 @@ The voyage-4-nano examples load with `trust_remote_code=True`; pin the exact mod
 | eslint / typescript-eslint / eslint-config-next | 10.x / 8.x / 16.x | Lint | MIT |
 | prettier | 3.x | Format | MIT |
 | vitest | 5.x | Tests | MIT |
+| @redocly/cli | 2.93.x | OpenAPI lint (`packages/contracts`) | MIT |
+| ajv / ajv-formats | 8.x / 3.x | JSON Schema validation in the contract harness (`packages/contracts`) | MIT / MIT |
+| yaml | 2.x | Load OpenAPI YAML in the contract harness (`packages/contracts`) | ISC |
 | supertest | 7.x | HTTP tests | MIT |
 | @playwright/test | 1.66.x | E2E | Apache-2.0 |
 | testcontainers | 12.x | Ephemeral DBs | MIT |

@@ -167,7 +167,7 @@ Rules:
 
 Validated at startup by a Zod schema in `lib/config.ts`; the app refuses to start on invalid config.
 
-Feature flags come from `GET /api/v1/config` (public: `uploads`, `repoScan`, `prBot`, `mlExplain`, `semanticSearch`, `guestMode`, `assist`, plus limits and supported languages). The root layout fetches them server-side (revalidate 60 s) and provides them through `FlagsProvider`. **Flags hide UI; the Gateway enforces them** (a hidden feature is also rejected server-side).
+Feature flags come from `GET /api/v1/config` (public: the [SYSTEM_DESIGN §10](../architecture/SYSTEM_DESIGN.md) flags `uploads`, `repoScan`, `prBot`, `mlExplain`, `semanticSearch`, `llmFix`, `guestMode`, `maintenance`, `statusBanner`, plus limits and supported languages; no `assist` flag while [D-010](../delivery/DECISIONS.md) keeps the AI layer off). The root layout fetches them server-side (revalidate 60 s) and provides them through `FlagsProvider`. **Flags hide UI; the Gateway enforces them** (a hidden feature is also rejected server-side).
 
 ---
 
