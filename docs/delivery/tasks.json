@@ -452,7 +452,7 @@
       ],
       "deliverable": "Root config, apps/*, packages/*",
       "acceptance": "`pnpm i && pnpm turbo lint` passes on empty apps",
-      "status": "todo",
+      "status": "done",
       "hours": 4.0
     },
     {

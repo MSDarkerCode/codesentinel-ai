@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | · | 8 | · | · | · | · | · | · | 4 | · | · | **52** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *10.2* | *8.8* | *14.0* | *7.0* | *7.0* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *96* |
+| *Owner incl. reviews* | *0.0* | *9.8* | *8.8* | *14.0* | *7.0* | *7.0* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *96* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -128,7 +128,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
-| S1 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | M | ⬜ |
+| S1 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | M | ✅ |
 | S1 | T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | S | ⬜ |
 | S1 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | M | ⬜ |
 | S1 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | M | ⬜ |

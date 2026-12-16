@@ -20,6 +20,9 @@ Planned versions: `0.1.0` R1 (S6) · `0.2.0` R2 (S9) · `0.2.x` beta fixes (S10)
 
 ## [Unreleased]
 
+### Added
+- Monorepo scaffold: pnpm workspaces with a version catalog, Turborepo, shared ESLint/TypeScript/Prettier config (`packages/config`), and root scripts `lint`, `typecheck`, `test`, `test:int`, `test:contract`, `e2e`, `e2e:smoke`, `format` (T-INF-001)
+
 ### Docs
 - PRD with feature catalogue F-01 – F-20 and acceptance criteria per feature and release (`docs/requirements/PRD.md`, `ACCEPTANCE_CRITERIA.md`).
 - Service boundaries, inter-service API contracts and Redis design (`docs/architecture/`).

@@ -1,0 +1,18 @@
+# Specs and agent files are hand-formatted Markdown; Python is formatted by Ruff.
+docs/
+.claude/
+*.md
+apps/ml/
+ml-research/
+tools/
+
+# Generated or installed
+pnpm-lock.yaml
+node_modules/
+.turbo/
+.next/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
