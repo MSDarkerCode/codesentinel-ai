@@ -29,13 +29,13 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 9/127 tasks done · 58/615 effort-hours (9%)
+**Overall:** 10/127 tasks done · 59/615 effort-hours (10%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 4 | 0 | 0 | 19% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 15 | 0 | 0 | 0 | 0% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 15 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 11 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 8 | 0 | 0 | 0 | 0% | M2 |
@@ -68,9 +68,9 @@
 | SEC Security | 3 | 0 | 0% |
 | DOC Documentation & release content | 1 | 0 | 0% |
 | REL Releases | 4 | 0 | 0% |
-| HUM Human-owned tasks | 16 | 3 | 14% |
+| HUM Human-owned tasks | 16 | 4 | 17% |
 
-**Ready to start now (6):** all dependencies done
+**Ready to start now (5):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
@@ -79,7 +79,6 @@
 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | S1 |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |
 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | S1 |
-| T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | S2 |
 <!-- /GENERATED:progress -->
 
 ---

@@ -123,7 +123,7 @@ t("T-HUM-004", "Approve dataset and rule-source licences (A-12, C-BUS-04)", "HUM
 
 # ───────────────────────── S2 ─────────────────────────
 t("T-HUM-005", "Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode)", "HUM", "HU-OWNER", "S2", "H1", ["T-HUM-001"],
-  ["C-BUS-02", "A-16", "AUTHENTICATION"], "Client IDs/secrets in secret stores", "Dev sign-in possible")
+  ["C-BUS-02", "A-16", "AUTHENTICATION"], "Client IDs/secrets in secret stores", "Dev sign-in possible", "done")
 t("T-DB-001", "MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits)", "DB", "DA-BE", "S2", "M", ["T-GW-001"],
   ["DATABASE_SCHEMA", "ADR-0005"], "data/mongo.ts, migrations/", "`pnpm migrate` idempotent; indexes created")
 t("T-DB-002", "Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper", "DB", "DA-BE", "S2", "S", ["T-GW-001"],

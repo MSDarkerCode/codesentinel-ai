@@ -30,7 +30,6 @@ Rules:
 | ID | Severity | Blocked tasks | Description | Owner | Next action | Due | Opened |
 |---|---|---|---|---|---|---|---|
 | B-001 | ⚪ Watch | T-INF-001 and everything after it | Accounts and repository not created yet (GitHub repo with branch protection, Atlas, Redis provider, Vercel) | HU-OWNER | Complete T-HUM-001 on day 1 of S1 | 2026-12-21 | 2026-12-16 |
-| B-002 | ⚪ Watch | T-AUTH-001 | Google OAuth clients and consent screen (testing mode) not created | HU-OWNER | T-HUM-005 early in S2 | 2026-12-28 | 2026-12-16 |
 | B-003 | ⚪ Watch | T-MLD-002, T-MLS-003, T-MLS-007 | Dataset and rule-set licences not yet approved (A-12, C-BUS-04) | HU-OWNER (DA-SEC prepares memo) | T-RUL-001 memo → T-HUM-004 approval | 2026-12-27 | 2026-12-16 |
 | B-004 | ⚪ Watch | T-INF-006, T-INF-007 and deploys | Container host not chosen (OQ-09) | HU-OWNER | Hosting spike T-INF-005 → decision T-HUM-003 | 2026-12-27 | 2026-12-16 |
 | B-005 | ⚪ Watch | T-MLD-006, T-MLD-007 → M1 | Free GPU notebook access/quota for CodeBERT training unconfirmed (A-06) | HU-OWNER | Confirm notebook account + quota before S3; plan sessions | 2027-01-03 | 2026-12-16 |
@@ -59,6 +58,7 @@ BLOCKED T-XXX-nnn since <time>: <reason>. Tried: <what>. Need: <decision/access/
 | ID | Resolved | Resolution | Link |
 |---|---|---|---|
 | B-006 | 2026-12-17 | OQ-24 answered by D-010 (AI off); T-HUM-011 folded into D-010; OQ-26 moved to T-HUM-013 (deferred, B-008) | [D-010](DECISIONS.md) |
+| B-002 | 2026-12-17 | Google OAuth clients (dev/staging/prod) and Testing consent screen created; dev values in local `.env.local` | [D-011](DECISIONS.md) |
 | B-007 | 2026-12-17 | Superseded: no Anthropic or Atlas model API key while the AI track is deferred (B-008) | [D-010](DECISIONS.md) |
 
 ---

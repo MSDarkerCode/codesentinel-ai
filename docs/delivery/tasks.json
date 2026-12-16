@@ -755,7 +755,7 @@
       ],
       "deliverable": "Client IDs/secrets in secret stores",
       "acceptance": "Dev sign-in possible",
-      "status": "todo",
+      "status": "done",
       "hours": 1.0
     },
     {
