@@ -34,7 +34,7 @@
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 11 | 0 | 0 | 72% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 11 | 1 | 0 | 72% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 17 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 12 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -70,7 +70,7 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 5 | 21% |
 
-**Ready to start now (11):** all dependencies done
+**Ready to start now (10):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
@@ -78,7 +78,6 @@
 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S1 |
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 |
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 |
-| T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |
 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | S2 |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |

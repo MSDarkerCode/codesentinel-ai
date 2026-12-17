@@ -261,7 +261,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
-| S1 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | S | ⬜ |
+| S1 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | S | 🟦 |
 | S1 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | S | ⬜ |
 | S6 | T-SEC-002 | R1 security review: ownership tests for every resource, headers/CSP, ZAP baseline on staging | M | ⬜ |
 | S10 | T-SEC-003 | Final security review: ZAP, Trivy, pip-audit, threat-model and AI guardrail review | M | ⬜ |
