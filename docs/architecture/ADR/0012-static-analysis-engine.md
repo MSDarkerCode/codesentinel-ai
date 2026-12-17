@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Proposed** |
+| Status | **Accepted** (2026-12-17, D-013) |
 | Date | 2026-12-16 |
 | Deciders | Manav Sharma |
 | Drivers | OQ-12, FR-ML-02, NFR-PERF-01, A-12, C-BUS-05 |
@@ -13,7 +13,7 @@ Rule findings must be fast on the snippet path (p95 ≤ 3 s end to end). Spawnin
 
 ## Decision
 
-Two tiers: **(1) Fast rules**: CodeSentinel's own rules written as tree-sitter queries plus small AST checks, run in-process in the ML service for every request (initial set: the top ~20 patterns per language, each with CWE, severity, message, remediation). **(2) Deep rules**: Semgrep engine and Bandit run only on the **async path** (`engine: "full"` in batch requests) with timeouts and no network. Third-party **rule sets** are used only after the licence check (A-12); otherwise only own rules are used. Rule packs are versioned by date and included in the model set.
+Two tiers: **(1) Fast rules**: CodeSentinel's own rules written as tree-sitter queries plus small AST checks, run in-process in the ML service for every request (initial set: the top ~20 patterns per language, each with CWE, severity, message, remediation). **(2) Deep rules**: Semgrep engine and Bandit run only on the **async path** (`engine: "full"` in batch requests) with timeouts and no network. Third-party **rule sets** are used only after the licence check (A-12); otherwise only own rules are used. **Licence outcome (D-013, 2026-12-17):** third-party rule sets (Semgrep registry and Pro rules, other vendors' packs) are **not allowed**; the deep tier uses our own rules, Bandit (Apache-2.0) and the Semgrep engine (LGPL-2.1, separate executable, own rules directory, `--metrics=off`, never a registry config). Rule packs are versioned by date and included in the model set.
 
 ## Alternatives Considered
 

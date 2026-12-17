@@ -127,7 +127,7 @@ t("T-RUL-001", "Licence review of Semgrep rule sets and Bandit; recommend rule s
 t("T-MLD-001", "Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums", "MLD", "DA-ML", "S1", "M", ["T-INF-002"],
   ["ADR-0011", "C-BUS-04", "A-07", "DATASET_SPECIFICATION", "DATA_PREPROCESSING", "DATASET_LICENSES"], "ml-research/data/download_*.py", "Scripts reproduce files with matching checksums", "done")
 t("T-HUM-004", "Approve dataset and rule-source licences (A-12, C-BUS-04)", "HUM", "HU-OWNER", "S1", "H1", ["T-RUL-001", "T-MLD-001"],
-  ["A-12", "C-BUS-04", "ADR-0012", "DATASET_LICENSES"], "Approval in DECISIONS.md", "Approved list recorded")
+  ["A-12", "C-BUS-04", "ADR-0012", "DATASET_LICENSES"], "Approval in DECISIONS.md", "Approved list recorded", "done")
 
 # ───────────────────────── S2 ─────────────────────────
 t("T-HUM-005", "Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode)", "HUM", "HU-OWNER", "S2", "H1", ["T-HUM-001"],

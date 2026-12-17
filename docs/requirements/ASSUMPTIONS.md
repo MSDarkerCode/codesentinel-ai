@@ -49,7 +49,7 @@ An **assumption** is something the plan treats as true without proof yet. Each o
 | A-08 ⚠ | **Tree models on engineered features** add signal that CodeBERT lacks, so the ensemble is at least as good as the best single model. | M | H | Compare ensemble vs single models on validation; check error correlation | P2 | Use stacking; if still worse, present tree models as fast, explainable pre-filters and say so honestly | Unvalidated |
 | A-19 | **Function-level context** is enough for useful predictions on real code. | M | M | Manual review of 50 predictions on real-world files | P3 | Add file-level features (imports, globals) to the tree models | Unvalidated |
 | A-11 | **tree-sitter** reliably splits C, C++, Python and JavaScript into functions, including code with C macros. | M | M | Run the segmenter over 3 real repos per language; measure parse failures | P3 | Fall back to file-level analysis for files that fail to parse; log and show a notice | Unvalidated |
-| A-12 | Licences of the chosen **static-rule sets** permit use in this non-commercial hosted tool. | M | M | Read each rule set's licence; record in `THIRD_PARTY_NOTICES` | P0 | Write own rules as tree-sitter queries for the top 20 patterns | Unvalidated |
+| A-12 | Licences of the chosen **static-rule sets** permit use in this non-commercial hosted tool. | M | M | Read each rule set's licence; record in `THIRD_PARTY_NOTICES` | P0 | Write own rules as tree-sitter queries for the top 20 patterns | Validated 2026-12-17 (D-013): registry rules not allowed; fallback adopted (own rules + Bandit + Semgrep engine) |
 
 ---
 
