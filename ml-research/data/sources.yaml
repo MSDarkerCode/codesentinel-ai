@@ -1,0 +1,21 @@
+{
+  "_note": "JSON is valid YAML; the file stays stdlib-parsable. LIC-3: a source is downloadable only when approved is true. approved stays false until the owner approves the licence memo (T-HUM-004). Each file entry is {name, url}; https only.",
+  "sources": {
+    "devign": {
+      "title": "Devign via CodeXGLUE defect detection (Hugging Face mirror google/code_x_glue_cc_defect_detection)",
+      "licence_id": "L-01",
+      "approved": false,
+      "pinning": "revision",
+      "revision": null,
+      "files": []
+    },
+    "bigvul": {
+      "title": "Big-Vul (MSR 2020), authors' release",
+      "licence_id": "L-02",
+      "approved": false,
+      "pinning": "sha256",
+      "revision": null,
+      "files": []
+    }
+  }
+}

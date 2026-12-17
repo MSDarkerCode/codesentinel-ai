@@ -29,7 +29,9 @@ extend = "../apps/ml/pyproject.toml"
 [tool.mypy]
 python_version = "3.13"
 strict = true
+mypy_path = "data"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["data"]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
