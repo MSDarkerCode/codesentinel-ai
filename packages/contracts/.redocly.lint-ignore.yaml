@@ -1,0 +1,10 @@
+# Probes and /version have no client-error responses by design (BACKEND_ARCHITECTURE §6, MODEL_SERVING §6).
+gateway.yaml:
+  operation-4xx-response:
+    - "#/paths/~1healthz/get/responses"
+    - "#/paths/~1readyz/get/responses"
+    - "#/paths/~1version/get/responses"
+ml.yaml:
+  operation-4xx-response:
+    - "#/paths/~1healthz/get/responses"
+    - "#/paths/~1readyz/get/responses"

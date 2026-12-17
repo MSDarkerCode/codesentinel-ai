@@ -494,7 +494,7 @@
       ],
       "deliverable": "packages/contracts",
       "acceptance": "Types generate; harness validates a sample response",
-      "status": "todo",
+      "status": "done",
       "hours": 4.0
     },
     {

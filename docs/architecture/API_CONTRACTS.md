@@ -255,10 +255,16 @@ flowchart LR
 
 ## 10. Contract Inventory Checklist (T-CON-001)
 
-- [ ] `packages/contracts/gateway.yaml`: all endpoints in [API_SPECIFICATION §5](API_SPECIFICATION.md), shared schemas, error envelope, examples for each response
-- [ ] `packages/contracts/ml.yaml`: `/v1/*` endpoints incl. `/v1/verify-patch`, `/v1/embed/text`
-- [ ] `packages/contracts/jobs/*.v1.json`: 8 job schemas + envelope
-- [ ] `packages/contracts/events/*.v1.json`: envelope + 6 event types
-- [ ] `packages/contracts/ml/manifest.schema.json`
-- [ ] Generators: TS types, MSW handlers; Python model check script
-- [ ] CI: lint, breaking-change diff, generated-files-up-to-date check
+T-CON-001 delivers the foundation (owner-approved scope). Every later item is added contract-first (§8) as the first commit of the task that implements it.
+
+- [x] `packages/contracts/gateway.yaml`: shared parameters, headers, error envelope with the HTTP error codes of [ERROR_HANDLING §3.1–3.2](ERROR_HANDLING.md), shared schemas, `GET /me`, `GET /config`, `/healthz`, `/readyz`, `/version`, examples for each response
+- [x] `packages/contracts/ml.yaml`: `/healthz`, `/readyz`, `GET /v1/models`, `POST /v1/analyze`
+- [x] Generators: TS types (`pnpm --filter contracts build`, `check:generated`); contract harness (`contracts/harness`) and contract tests
+- [ ] `gateway.yaml`: remaining endpoints of [API_SPECIFICATION §5](API_SPECIFICATION.md), added by the Gateway tasks that implement them
+- [ ] `ml.yaml`: `/v1/analyze/batch`, `/v1/segment`, `/v1/explain`; `/v1/verify-patch` and `/v1/embed/text` stay deferred with the AI track ([D-010](../delivery/DECISIONS.md))
+- [ ] `packages/contracts/jobs/*.v1.json`: 8 job schemas + envelope (Worker tasks)
+- [ ] `packages/contracts/events/*.v1.json`: envelope + 6 event types, plus the job error codes of ERROR_HANDLING §3.3 (SSE task)
+- [ ] `packages/contracts/ml/analysis-result.schema.json` ([MODEL_OUTPUT_SCHEMA](../analysis/MODEL_OUTPUT_SCHEMA.md)): the CA-08 unit and finding schemas live in `ml.yaml` components for now; move them into this file when a second consumer (batch endpoint or Gateway storage mapping) needs them
+- [ ] `packages/contracts/ml/manifest.schema.json` (model-set release task)
+- [ ] Generators: MSW handlers (Web); Python model check script (ML)
+- [ ] CI: lint, breaking-change diff, generated-files-up-to-date check (T-INF-004)

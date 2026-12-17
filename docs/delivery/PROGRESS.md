@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 10/127 tasks done · 59/615 effort-hours (10%)
+**Overall:** 11/127 tasks done · 63/615 effort-hours (10%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 4 | 0 | 0 | 19% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 5 | 0 | 0 | 28% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 15 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 11 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -51,7 +51,7 @@
 |---|---|---|---|
 | PLN Planning & documentation | 4 | 4 | 100% |
 | INF Infrastructure, CI/CD, hosting | 7 | 2 | 21% |
-| CON API contracts & shared packages | 1 | 0 | 0% |
+| CON API contracts & shared packages | 1 | 1 | 100% |
 | DB Data layer (MongoDB, Redis) | 3 | 0 | 0% |
 | AUTH Authentication & authorization | 4 | 0 | 0% |
 | GW Gateway API | 17 | 0 | 0% |
@@ -70,11 +70,12 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 4 | 17% |
 
-**Ready to start now (5):** all dependencies done
+**Ready to start now (6):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
-| T-CON-001 | OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness | DA-BE | S1 |
+| T-GW-001 | Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation | DA-BE | S1 |
+| T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | DA-ML | S1 |
 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | S1 |
 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | S1 |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |

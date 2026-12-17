@@ -1,0 +1,7 @@
+# OpenAPI lint for gateway.yaml and ml.yaml (FR-SYS-07). Strict: every warning fails `pnpm lint`.
+extends:
+  - recommended-strict
+rules:
+  # Shared parts (pagination, Idempotency-Key, stream token, error responses) are defined ahead of the
+  # endpoints that use them; those endpoints are added contract-first by later tasks (API_CONTRACTS §10).
+  no-unused-components: off
