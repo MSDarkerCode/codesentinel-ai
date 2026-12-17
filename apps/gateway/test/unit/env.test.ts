@@ -3,10 +3,12 @@ import { describe, expect, it } from "vitest";
 import { ConfigError, LOCAL_SHA, loadConfig } from "../../src/config/env.ts";
 
 const STARTED_AT = new Date("2027-01-20T09:00:00.000Z");
-const VALID = { PUBLIC_WEB_URL: "http://localhost:3000" };
+const MONGO = { MONGODB_URI: "mongodb://localhost:27017/?replicaSet=rs0" };
+const VALID = { PUBLIC_WEB_URL: "http://localhost:3000", ...MONGO };
 const DEPLOYED = {
   APP_ENV: "prod",
   PUBLIC_WEB_URL: "https://codesentinel.example",
+  ...MONGO,
   TRUST_PROXY_HOPS: "1",
   GIT_SHA: "4acebdd9f1c2",
   BUILT_AT: "2027-01-20T09:00:00Z",
@@ -30,13 +32,18 @@ describe("RV-8 config/env.ts", () => {
       logLevel: "info",
       trustProxyHops: 1,
       publicWebOrigin: "http://localhost:3000",
+      mongo: {
+        uri: MONGO.MONGODB_URI,
+        dbName: "codesentinel_local",
+        serverSelectionTimeoutMs: undefined,
+      },
       build: { sha: LOCAL_SHA, builtAt: STARTED_AT.toISOString() },
     });
   });
 
   it("keeps only the origin of PUBLIC_WEB_URL and treats empty variables as unset", () => {
     const config = loadConfig(
-      { PUBLIC_WEB_URL: "http://localhost:3000/some/path", LOG_LEVEL: "", PORT: "" },
+      { ...MONGO, PUBLIC_WEB_URL: "http://localhost:3000/some/path", LOG_LEVEL: "", PORT: "" },
       STARTED_AT,
     );
     expect(config.publicWebOrigin).toBe("http://localhost:3000");
@@ -58,6 +65,14 @@ describe("RV-8 config/env.ts", () => {
     ["PUBLIC_WEB_URL missing", {}, "PUBLIC_WEB_URL"],
     ["PUBLIC_WEB_URL not a URL", { PUBLIC_WEB_URL: "fake-not-a-url" }, "PUBLIC_WEB_URL"],
     ["PUBLIC_WEB_URL not http(s)", { PUBLIC_WEB_URL: "ftp://files.example" }, "PUBLIC_WEB_URL"],
+    ["MONGODB_URI missing", { PUBLIC_WEB_URL: "http://localhost:3000" }, "MONGODB_URI"],
+    ["MONGODB_URI not mongodb", { ...VALID, MONGODB_URI: "http://db.example" }, "MONGODB_URI"],
+    ["MONGODB_DB invalid", { ...VALID, MONGODB_DB: "bad name!" }, "MONGODB_DB"],
+    [
+      "MONGODB timeout too small",
+      { ...VALID, MONGODB_SERVER_SELECTION_TIMEOUT_MS: "5" },
+      "MONGODB_SERVER_SELECTION_TIMEOUT_MS",
+    ],
     ["PORT not a number", { ...VALID, PORT: "eighty" }, "PORT"],
     ["PORT out of range", { ...VALID, PORT: "70000" }, "PORT"],
     ["APP_ENV unknown", { ...VALID, APP_ENV: "production" }, "APP_ENV"],
@@ -72,7 +87,9 @@ describe("RV-8 config/env.ts", () => {
   it.each(["staging", "prod"])(
     "%s requires HTTPS, an explicit proxy hop count and build metadata",
     (appEnv) => {
-      expect(issuesOf({ APP_ENV: appEnv, PUBLIC_WEB_URL: "http://codesentinel.example" })).toEqual([
+      expect(
+        issuesOf({ APP_ENV: appEnv, PUBLIC_WEB_URL: "http://codesentinel.example", ...MONGO }),
+      ).toEqual([
         { variable: "PUBLIC_WEB_URL", issue: "https_required" },
         { variable: "GIT_SHA", issue: "required_when_deployed" },
         { variable: "BUILT_AT", issue: "required_when_deployed" },
@@ -80,6 +97,27 @@ describe("RV-8 config/env.ts", () => {
       ]);
     },
   );
+
+  it("T-DB-001 MONGODB_DB is the only database name: default per APP_ENV, and no name in the URI", () => {
+    expect(loadConfig({ ...DEPLOYED, APP_ENV: "staging" }, STARTED_AT).mongo.dbName).toBe(
+      "codesentinel_staging",
+    );
+    expect(loadConfig({ ...VALID, MONGODB_DB: "cs_custom" }, STARTED_AT).mongo.dbName).toBe(
+      "cs_custom",
+    );
+    for (const uri of [
+      "mongodb://h:27017/appdb",
+      "mongodb+srv://h.example/appdb?retryWrites=true",
+    ]) {
+      expect(issuesOf({ ...VALID, MONGODB_URI: uri })).toEqual([
+        { variable: "MONGODB_URI", issue: "mongo_uri_without_database_name" },
+      ]);
+    }
+    expect(
+      loadConfig({ ...VALID, MONGODB_URI: "mongodb+srv://h.example/?retryWrites=true" }, STARTED_AT)
+        .mongo.uri,
+    ).toContain("srv");
+  });
 
   it("names variables and problems but never their values", () => {
     const value = "fake-secret-value-123";
