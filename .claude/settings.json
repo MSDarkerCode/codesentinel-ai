@@ -28,6 +28,8 @@
       "Bash(gh pr checks *)",
       "Bash(gh pr ready *)",
       "Bash(gh pr edit * --body-file *)",
+      "Bash(gh pr merge * --squash --auto*)",
+      "Bash(gh pr update-branch *)",
       "Bash(gh run *)"
     ],
     "ask": [
@@ -47,7 +49,9 @@
       "Bash(git reset --hard*)",
       "Edit(/docs/requirements/**)",
       "Edit(/docs/architecture/ADR/**)",
-      "Bash(gh pr merge*)",
+      "Bash(gh pr merge * --admin*)",
+      "Bash(gh pr merge * --merge*)",
+      "Bash(gh pr merge * --rebase*)",      
       "Bash(gh label*)",
       "Bash(gh pr edit *label*)",
       "Bash(gh api -X *)",
