@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 16/131 tasks done · 80/627 effort-hours (13%)
+**Overall:** 17/131 tasks done · 84/627 effort-hours (13%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 10 | 0 | 0 | 64% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 11 | 0 | 0 | 72% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 17 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 12 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -58,7 +58,7 @@
 | WRK Worker & async jobs | 3 | 0 | 0% |
 | INT GitHub integration | 2 | 0 | 0% |
 | WEB Web frontend | 19 | 0 | 0% |
-| MLD ML data, training & benchmarks | 8 | 0 | 0% |
+| MLD ML data, training & benchmarks | 8 | 1 | 8% |
 | MLS ML service | 8 | 1 | 7% |
 | RUL Static rules & rule docs | 2 | 0 | 0% |
 | KB Knowledge base (RAG data) | 2 | 0 | 0% |
@@ -70,7 +70,7 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 5 | 21% |
 
-**Ready to start now (12):** all dependencies done
+**Ready to start now (11):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
@@ -79,7 +79,6 @@
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 |
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |
-| T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | S1 |
 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | S2 |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |

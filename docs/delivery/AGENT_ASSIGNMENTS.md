@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 4 | 8 | · | · | · | · | · | · | 4 | · | · | **56** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *7.0* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
+| *Owner incl. reviews* | *0.0* | *6.5* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -207,7 +207,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
-| S1 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | M | ⬜ |
+| S1 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | M | ✅ |
 | S1 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | M | ✅ |
 | S2 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | L | ⬜ |
 | S2 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | L | ⬜ |

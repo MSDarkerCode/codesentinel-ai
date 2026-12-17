@@ -68,7 +68,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 4 | 8 | · | · | · | · | · | · | 4 | · | · | **56** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *7.0* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
+| *Owner incl. reviews* | *0.0* | *6.5* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
 <!-- /GENERATED:workload -->
 
 ## 5. Sprint Details
@@ -103,7 +103,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | DA-INFRA | M | T-GW-001, T-MLS-001, T-WEB-001 | ⬜ |
 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | M | T-INF-001, T-INF-002 | ✅ |
 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | M | T-MLS-001, T-HUM-001 | ✅ |
-| T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | M | T-INF-002 | ⬜ |
+| T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | M | T-INF-002 | ✅ |
 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | DA-ML | M | T-INF-002, T-CON-001 | ✅ |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S | — | ⬜ |
 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S | T-INF-004 | ⬜ |
@@ -112,7 +112,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | H1 | T-INF-005 | ✅ |
 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | H1 | T-RUL-001, T-MLD-001 | ⬜ |
 
-*Load:* DA-BE 8 h · DA-FE 4 h · DA-INFRA 18 h · DA-ML 8 h · DA-SEC 4 h · HU-OWNER 5 h · **owner time (own tasks + reviews) ≈ 7.0 h / 20 h**
+*Load:* DA-BE 8 h · DA-FE 4 h · DA-INFRA 18 h · DA-ML 8 h · DA-SEC 4 h · HU-OWNER 5 h · **owner time (own tasks + reviews) ≈ 6.5 h / 20 h**
 
 ### S2 · 2026-12-28 → 2027-01-03
 

@@ -1,0 +1,5 @@
+# Third-party data never enters git (LIC-2, C-BUS-04). Only scripts, sources.yaml, checksums.json and manifests are committed.
+raw/
+interim/
+processed/
+*.part

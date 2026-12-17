@@ -814,7 +814,7 @@
       ],
       "deliverable": "ml-research/data/download_*.py",
       "acceptance": "Scripts reproduce files with matching checksums",
-      "status": "todo",
+      "status": "done",
       "hours": 4.0
     },
     {
