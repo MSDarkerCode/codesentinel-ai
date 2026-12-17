@@ -29,7 +29,7 @@
 
 ### Next steps
 1. DA-ML with DA-INFRA: run the memory gate (task proposed below).
-2. DA-LEAD: open the proposed tasks below in `tasks.json` after the owner agrees.
+2. Next: T-INF-009 and T-DOC-002 (S2) are ready once this merges.
 3. Owner: review and squash-merge T-INF-005 first, then this PR (retarget it to `main`).
 
 ### Watch out for
@@ -38,7 +38,8 @@
 - Gateway and ML can both be asleep: a request may wait for two wake-ups (≈ 23 s each measured for one service).
 - Free web services restart at any time and have no persistent disk.
 
-### Proposed new tasks (out of scope here; not added to tasks.json)
+### New tasks (added to tasks.json at the owner's request)
+T-INF-008 memory gate (S5; blocks T-INF-007) · T-INF-009 Worker hosting ADR (S2; blocks T-INF-007 and T-WRK-001) · T-INF-010 free-hours and sleep policy (S3) · T-DOC-002 spec alignment (S2). Details below.
 1. **ML memory gate re-run (lite profile, real libraries).** Re-run T-INF-005 in the `render-like-512m-0.15cpu-1w` and `free-512m-0.1cpu-1w` profiles with the real ML dependencies and no CodeBERT; pass = container peak ≤ 450 MiB at start and after the warm run, `oom_kill` = 0. Also check in the Render dashboard that a Dockerfile deploy works on a free web service. Decides whether ADR-0021 becomes *Accepted* or falls back to B. · DA-ML with DA-INFRA · before T-INF-007.
 2. **Worker hosting on Render free** (Render free has no background workers). Options for the owner, none decided: (a) run the worker loop inside the Gateway process (breaks the "separate process" rule in AGENTS §4 and risks losing jobs on sleep or restart); (b) run it as a second free web service with a health endpoint (uses shared hours, cannot be woken by the queue); (c) run only short jobs in the Gateway and defer > 15 s jobs to the local full stack. Needs an ADR proposal. · DA-INFRA / DA-GW · before T-INF-007.
 3. **Free-hours and sleep policy.** Check how Gateway + ML sleep and wake together under the 750 shared hours, the chained wake-up UX (SCALABILITY §7, A-14), and which uptime probes are allowed (no scheduled pings, so adjust DEPLOYMENT and T-OBS tasks). Verify whether Render health checks count as inbound traffic. · DA-INFRA / DA-WEB.

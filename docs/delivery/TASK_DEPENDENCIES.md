@@ -152,6 +152,8 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    T_INF_009["T-INF-009<br/>DA-INFRA"]
+    T_DOC_002["T-DOC-002<br/>DA-DOC"]
     T_HUM_005["T-HUM-005<br/>HU-OWNER"]
     T_DB_001["T-DB-001<br/>DA-BE"]
     T_DB_002["T-DB-002<br/>DA-BE"]
@@ -186,6 +188,8 @@ flowchart LR
         T_MLS_001["T-MLS-001"]
         T_WEB_001["T-WEB-001"]
     end
+    T_HUM_003 -.-> T_INF_009
+    T_HUM_003 -.-> T_DOC_002
     T_HUM_001 -.-> T_HUM_005
     T_GW_001 -.-> T_DB_001
     T_GW_001 -.-> T_DB_002
@@ -204,6 +208,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    T_INF_010["T-INF-010<br/>DA-INFRA"]
     T_MLD_003["T-MLD-003<br/>DA-ML"]
     T_MLD_004["T-MLD-004<br/>DA-ML"]
     T_MLD_003 --> T_MLD_004
@@ -224,7 +229,9 @@ flowchart LR
         T_DB_001["T-DB-001"]
         T_DB_002["T-DB-002"]
         T_GW_001["T-GW-001"]
+        T_HUM_003["T-HUM-003"]
         T_HUM_004["T-HUM-004"]
+        T_INF_009["T-INF-009"]
         T_MLD_002["T-MLD-002"]
         T_MLS_001["T-MLS-001"]
         T_MLS_002["T-MLS-002"]
@@ -232,6 +239,8 @@ flowchart LR
         T_WEB_003["T-WEB-003"]
         T_WEB_004["T-WEB-004"]
     end
+    T_HUM_003 -.-> T_INF_010
+    T_INF_009 -.-> T_INF_010
     T_MLS_002 -.-> T_MLD_003
     T_MLD_002 -.-> T_MLD_004
     T_MLD_002 -.-> T_MLD_005
@@ -290,6 +299,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    T_INF_008["T-INF-008<br/>DA-INFRA"]
     T_MLS_006["T-MLS-006<br/>DA-ML"]
     T_GW_006["T-GW-006<br/>DA-BE"]
     T_WEB_006["T-WEB-006<br/>DA-FE"]
@@ -302,14 +312,21 @@ flowchart LR
     T_HUM_009["T-HUM-009<br/>HU-OWNER"]
     T_INF_007["T-INF-007<br/>DA-INFRA"]
     T_HUM_009 --> T_INF_007
+    T_INF_008 --> T_INF_007
     subgraph prev["From earlier sprints"]
         T_GW_005["T-GW-005"]
         T_HUM_003["T-HUM-003"]
         T_INF_003["T-INF-003"]
+        T_INF_009["T-INF-009"]
+        T_MLS_003["T-MLS-003"]
+        T_MLS_004["T-MLS-004"]
         T_MLS_005["T-MLS-005"]
         T_QA_001["T-QA-001"]
         T_WEB_005["T-WEB-005"]
     end
+    T_HUM_003 -.-> T_INF_008
+    T_MLS_003 -.-> T_INF_008
+    T_MLS_004 -.-> T_INF_008
     T_MLS_005 -.-> T_MLS_006
     T_GW_005 -.-> T_GW_006
     T_WEB_005 -.-> T_WEB_006
@@ -320,6 +337,7 @@ flowchart LR
     T_GW_005 -.-> T_QA_002
     T_HUM_003 -.-> T_HUM_009
     T_INF_003 -.-> T_INF_007
+    T_INF_009 -.-> T_INF_007
 ```
 
 #### S6
@@ -411,10 +429,12 @@ flowchart LR
         T_HUM_009["T-HUM-009"]
         T_INF_006["T-INF-006"]
         T_INF_007["T-INF-007"]
+        T_INF_009["T-INF-009"]
         T_MLS_005["T-MLS-005"]
     end
     T_DB_002 -.-> T_WRK_001
     T_DB_003 -.-> T_WRK_001
+    T_INF_009 -.-> T_WRK_001
     T_GW_003 -.-> T_GW_010
     T_MLS_005 -.-> T_MLS_007
     T_HUM_004 -.-> T_MLS_007
@@ -642,7 +662,11 @@ flowchart LR
 | T-INF-004 | S1 | T-INF-001, T-INF-002 | T-SEC-001 |
 | T-SEC-001 | S1 | T-INF-004 | — |
 | T-INF-005 | S1 | T-MLS-001, T-HUM-001 | T-HUM-003 |
-| T-HUM-003 | S1 | T-INF-005 | T-INF-006, T-HUM-009 |
+| T-HUM-003 | S1 | T-INF-005 | T-INF-009, T-DOC-002, T-INF-010, T-INF-008, T-INF-006, T-HUM-009 |
+| T-INF-009 | S2 | T-HUM-003 | T-INF-010, T-INF-007, T-WRK-001 |
+| T-DOC-002 | S2 | T-HUM-003 | — |
+| T-INF-010 | S3 | T-HUM-003, T-INF-009 | — |
+| T-INF-008 | S5 | T-HUM-003, T-MLS-003, T-MLS-004 | T-INF-007 |
 | T-RUL-001 | S1 | — | T-HUM-004 |
 | T-MLD-001 | S1 | T-INF-002 | T-HUM-004, T-MLD-002 |
 | T-HUM-004 | S1 | T-RUL-001, T-MLD-001 | T-MLD-002, T-MLS-003, T-MLS-007 |
@@ -665,7 +689,7 @@ flowchart LR
 | T-MLD-004 | S3 | T-MLD-002, T-MLD-003 | T-MLD-006 |
 | T-MLD-005 | S3 | T-MLD-002 | T-HUM-007 |
 | T-HUM-007 | S3 | T-MLD-005 | T-MLD-006, T-MLD-007 |
-| T-MLS-003 | S3 | T-MLS-002, T-HUM-004 | T-RUL-002, T-MLS-005 |
+| T-MLS-003 | S3 | T-MLS-002, T-HUM-004 | T-INF-008, T-RUL-002, T-MLS-005 |
 | T-RUL-002 | S3 | T-MLS-003 | T-KB-001 |
 | T-GW-003 | S3 | T-DB-002, T-AUTH-002 | T-GW-005, T-GW-010 |
 | T-DB-003 | S3 | T-DB-001 | T-GW-005, T-WRK-001, T-INT-001 |
@@ -675,7 +699,7 @@ flowchart LR
 | T-MLD-006 | S4 | T-MLD-004, T-HUM-007 | T-HUM-008, T-MLS-004 |
 | T-MLD-007 | S4 | T-HUM-007 | T-HUM-008, T-MLS-004 |
 | T-HUM-008 | S4 | T-MLD-006, T-MLD-007 | T-MLD-008 |
-| T-MLS-004 | S4 | T-MLD-006, T-MLD-007 | T-MLS-005 |
+| T-MLS-004 | S4 | T-MLD-006, T-MLD-007 | T-INF-008, T-MLS-005 |
 | T-MLS-005 | S4 | T-MLS-003, T-MLS-004 | T-MLS-006, T-MLS-007, T-MLS-008, T-AI-009 |
 | T-GW-004 | S4 | T-CON-001, T-MLS-001 | T-GW-005 |
 | T-GW-005 | S4 | T-GW-004, T-GW-003, T-DB-003 | T-GW-006, T-WEB-006, T-WEB-008, T-QA-002 |
@@ -686,7 +710,7 @@ flowchart LR
 | T-WEB-008 | S5 | T-WEB-005, T-GW-005 | T-WEB-012 |
 | T-QA-002 | S5 | T-QA-001, T-GW-005, T-WEB-006 | T-REL-001 |
 | T-HUM-009 | S5 | T-HUM-003 | T-INF-007, T-HUM-012 |
-| T-INF-007 | S5 | T-INF-003, T-HUM-009 | T-SEC-002, T-QA-004 |
+| T-INF-007 | S5 | T-INF-003, T-HUM-009, T-INF-008, T-INF-009 | T-SEC-002, T-QA-004 |
 | T-GW-007 | S6 | T-GW-002 | T-WEB-011 |
 | T-GW-008 | S6 | T-GW-006 | T-WEB-009, T-WEB-010 |
 | T-WEB-009 | S6 | T-WEB-007, T-GW-008 | T-QA-003, T-REL-001, T-WEB-018 |
@@ -699,7 +723,7 @@ flowchart LR
 | T-REL-001 | S6 | T-WEB-009, T-WEB-010, T-WEB-011, T-QA-002, T-QA-003, T-SEC-002 | T-HUM-010 |
 | T-HUM-010 | S6 | T-REL-001 | — |
 | T-HUM-011 | S7 | — | T-HUM-013, T-KB-001 |
-| T-WRK-001 | S7 | T-DB-002, T-DB-003 | T-GW-010, T-WRK-002, T-GW-011, T-GW-013, T-GW-016, T-GW-017, T-AI-013 |
+| T-WRK-001 | S7 | T-DB-002, T-DB-003, T-INF-009 | T-GW-010, T-WRK-002, T-GW-011, T-GW-013, T-GW-016, T-GW-017, T-AI-013 |
 | T-GW-010 | S7 | T-WRK-001, T-GW-003 | T-WEB-013 |
 | T-MLS-007 | S7 | T-MLS-005, T-HUM-004 | T-WRK-002 |
 | T-WRK-002 | S7 | T-WRK-001, T-MLS-007 | T-WRK-003, T-QA-004, T-INT-002 |
