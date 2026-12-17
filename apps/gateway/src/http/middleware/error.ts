@@ -3,6 +3,7 @@
 import type { ErrorRequestHandler, RequestHandler, Response } from "express";
 import { AppError, CATALOG, type ErrorCode } from "../../lib/errors.ts";
 import { isMongoUnreachable } from "../../data/mongo.ts";
+import { isRedisUnreachable } from "../../data/redis.ts";
 import { errorFields } from "../../lib/logger.ts";
 
 export const notFound = (): RequestHandler => (_req, _res, next) => {
@@ -32,7 +33,7 @@ export function normalize(err: unknown): AppError {
   // Request validation throws AppError("VALIDATION_ERROR") itself. Any other error, including a
   // bare ZodError from parsing ML, database or job data, is a server failure (ERROR_HANDLING §4.1).
   if (err instanceof AppError) return err;
-  if (isMongoUnreachable(err))
+  if (isMongoUnreachable(err) || isRedisUnreachable(err))
     return new AppError("DEPENDENCY_UNAVAILABLE", undefined, { cause: err });
   const parserType = parserErrorType(err);
   if (parserType === "entity.too.large") {

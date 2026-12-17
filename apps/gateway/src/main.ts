@@ -1,11 +1,12 @@
-// API process entry (BACKEND_ARCHITECTURE §5.2): validate config → connect Mongo → listen → graceful
-// shutdown. Redis and ML connections join the start sequence in T-DB-002 and T-GW-004.
+// API process entry (BACKEND_ARCHITECTURE §5.2): validate config → connect Mongo → connect → graceful
+// Redis → listen → graceful shutdown. The ML connection joins the start sequence in T-GW-004.
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { Connection } from "mongoose";
 import { createApp } from "./app.ts";
 import { ConfigError, loadConfig, type Config } from "./config/env.ts";
-import { connectMongo, mongoReadinessCheck } from "./data/mongo.ts";
+import { closeMongo, connectMongo, mongoReadinessCheck } from "./data/mongo.ts";
+import { connectRedis, redisReadinessCheck, type RedisClients } from "./data/redis.ts";
 import { createBootLogger, createLogger, errorFields, type Logger } from "./lib/logger.ts";
 import { systemClock } from "./lib/time.ts";
 import { readinessProbe } from "./modules/health/readiness.ts";
@@ -18,7 +19,9 @@ function crash(logger: Logger, msg: string, err: unknown): never {
   process.exit(1);
 }
 
-function shutdown(server: Server, connection: Connection, logger: Logger, signal: string): void {
+type Stores = { mongo: Connection; redis: RedisClients };
+
+function shutdown(server: Server, stores: Stores, logger: Logger, signal: string): void {
   logger.info({ signal }, "shutdown_started");
   const force = setTimeout(() => {
     logger.warn("shutdown_forced");
@@ -26,10 +29,14 @@ function shutdown(server: Server, connection: Connection, logger: Logger, signal
   }, SHUTDOWN_GRACE_MS).unref();
   server.close(() => {
     clearTimeout(force);
-    connection
-      .close()
-      .catch((err: unknown) => logger.warn({ err: errorFields(err, false) }, "mongo_close_failed"))
-      .finally(() => logger.info("shutdown_completed"));
+    Promise.all([
+      closeMongo(stores.mongo).catch((err: unknown) => {
+        logger.warn({ err: errorFields(err, false) }, "mongo_close_failed");
+      }),
+      stores.redis.close().catch((err: unknown) => {
+        logger.warn({ err: errorFields(err, false) }, "redis_close_failed");
+      }),
+    ]).finally(() => logger.info("shutdown_completed"));
   });
   server.closeIdleConnections();
 }
@@ -56,7 +63,7 @@ async function main(): Promise<void> {
   process.on("uncaughtException", (err) => crash(logger, "uncaught_exception", err));
 
   // Fail fast at boot only: once running, a lost connection turns /readyz to `down` and the driver
-  // reconnects; the process does not exit.
+  // reconnects; the process does not exit. The same holds for Redis below.
   let connection: Connection;
   try {
     connection = await connectMongo(config.mongo, logger);
@@ -66,14 +73,27 @@ async function main(): Promise<void> {
     return;
   }
 
-  const readiness = readinessProbe({ mongo: mongoReadinessCheck(connection) });
+  let redis: RedisClients;
+  try {
+    redis = await connectRedis(config.redis, logger);
+  } catch (err) {
+    logger.fatal({ err: errorFields(err, false) }, "redis_unavailable");
+    await closeMongo(connection).catch(() => undefined);
+    process.exitCode = 1;
+    return;
+  }
+
+  const readiness = readinessProbe({
+    mongo: mongoReadinessCheck(connection),
+    redis: redisReadinessCheck(redis.cmd),
+  });
   const app = createApp({ config, logger, readiness, modelSet: () => null });
   const server = app.listen(config.port, (err?: Error) => {
     if (err) crash(logger, "listen_failed", err);
     logger.info({ port: (server.address() as AddressInfo).port }, "server_started");
   });
   for (const signal of ["SIGTERM", "SIGINT"] as const) {
-    process.once(signal, () => shutdown(server, connection, logger, signal));
+    process.once(signal, () => shutdown(server, { mongo: connection, redis }, logger, signal));
   }
 }
 

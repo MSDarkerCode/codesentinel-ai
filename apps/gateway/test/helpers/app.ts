@@ -20,6 +20,7 @@ export function makeConfig(overrides: Partial<Config> = {}): Config {
     logLevel: "debug",
     trustProxyHops: 1,
     publicWebOrigin: WEB_ORIGIN,
+    redis: { url: "redis://localhost:6379", keyEnv: undefined, connectTimeoutMs: undefined },
     mongo: {
       uri: "mongodb://localhost:27017",
       dbName: "codesentinel_test",

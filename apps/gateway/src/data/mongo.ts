@@ -34,6 +34,15 @@ export function isMongoUnreachable(err: unknown): boolean {
   return err instanceof Error && UNREACHABLE.has(err.name);
 }
 
+/** Connections being closed on purpose: their `disconnected` event is not an outage. */
+const closing = new WeakSet<Connection>();
+
+/** Closes a connection opened by `connectMongo` without logging it as a lost connection. */
+export async function closeMongo(connection: Connection): Promise<void> {
+  closing.add(connection);
+  await connection.close();
+}
+
 /**
  * Opens a connection. Rejects when no server answers within `serverSelectionTimeoutMs`.
  * `autoIndex` and `autoCreate` are off: indexes and collections come from migrations only (IX-6).
@@ -47,13 +56,15 @@ export async function connectMongo(settings: MongoSettings, logger?: Logger): Pr
       settings.serverSelectionTimeoutMs ?? DEFAULT_SERVER_SELECTION_TIMEOUT_MS,
   });
   if (logger) {
-    connection.on("disconnected", () => logger.warn("mongo_disconnected"));
+    connection.on("disconnected", () => {
+      if (!closing.has(connection)) logger.warn("mongo_disconnected");
+    });
     connection.on("reconnected", () => logger.info("mongo_reconnected"));
   }
   try {
     await connection.asPromise();
   } catch (err) {
-    await connection.close().catch(() => undefined);
+    await closeMongo(connection).catch(() => undefined);
     throw err;
   }
   return connection;
