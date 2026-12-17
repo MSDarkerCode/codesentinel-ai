@@ -275,6 +275,7 @@ export interface components {
     BadRequest: {
       headers: {
         "X-Request-Id": components["headers"]["XRequestId"];
+        "Cache-Control": components["headers"]["CacheControl"];
         [name: string]: unknown;
       };
       content: {
@@ -308,6 +309,7 @@ export interface components {
     Unauthorized: {
       headers: {
         "X-Request-Id": components["headers"]["XRequestId"];
+        "Cache-Control": components["headers"]["CacheControl"];
         [name: string]: unknown;
       };
       content: {
@@ -328,6 +330,7 @@ export interface components {
     Forbidden: {
       headers: {
         "X-Request-Id": components["headers"]["XRequestId"];
+        "Cache-Control": components["headers"]["CacheControl"];
         [name: string]: unknown;
       };
       content: {
@@ -348,6 +351,7 @@ export interface components {
     NotFound: {
       headers: {
         "X-Request-Id": components["headers"]["XRequestId"];
+        "Cache-Control": components["headers"]["CacheControl"];
         [name: string]: unknown;
       };
       content: {
@@ -368,6 +372,7 @@ export interface components {
     TooManyRequests: {
       headers: {
         "X-Request-Id": components["headers"]["XRequestId"];
+        "Cache-Control": components["headers"]["CacheControl"];
         "Retry-After": components["headers"]["RetryAfter"];
         "RateLimit-Limit": components["headers"]["RateLimitLimit"];
         "RateLimit-Remaining": components["headers"]["RateLimitRemaining"];
@@ -395,6 +400,7 @@ export interface components {
     InternalError: {
       headers: {
         "X-Request-Id": components["headers"]["XRequestId"];
+        "Cache-Control": components["headers"]["CacheControl"];
         [name: string]: unknown;
       };
       content: {
@@ -415,6 +421,7 @@ export interface components {
     ServiceUnavailable: {
       headers: {
         "X-Request-Id": components["headers"]["XRequestId"];
+        "Cache-Control": components["headers"]["CacheControl"];
         "Retry-After": components["headers"]["RetryAfter"];
         [name: string]: unknown;
       };
@@ -446,6 +453,8 @@ export interface components {
   headers: {
     /** @description Request ID (also in error bodies). */
     XRequestId: components["schemas"]["RequestId"];
+    /** @description Responses are never cached by browsers or proxies (API_RESPONSE_FORMAT §4). */
+    CacheControl: "no-store";
     RateLimitLimit: number;
     RateLimitRemaining: number;
     /** @description Seconds until the window resets. */
@@ -473,6 +482,7 @@ export interface operations {
       200: {
         headers: {
           "X-Request-Id": components["headers"]["XRequestId"];
+          "Cache-Control": components["headers"]["CacheControl"];
           [name: string]: unknown;
         };
         content: {
@@ -555,6 +565,7 @@ export interface operations {
       200: {
         headers: {
           "X-Request-Id": components["headers"]["XRequestId"];
+          "Cache-Control": components["headers"]["CacheControl"];
           [name: string]: unknown;
         };
         content: {
@@ -611,7 +622,10 @@ export interface operations {
   getHealthz: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /** @description Caller-supplied request ID; generated when absent and always echoed. */
+        "X-Request-Id"?: components["parameters"]["XRequestId"];
+      };
       path?: never;
       cookie?: never;
     };
@@ -620,6 +634,8 @@ export interface operations {
       /** @description Process is up */
       200: {
         headers: {
+          "X-Request-Id": components["headers"]["XRequestId"];
+          "Cache-Control": components["headers"]["CacheControl"];
           [name: string]: unknown;
         };
         content: {
@@ -636,7 +652,10 @@ export interface operations {
   getReadyz: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /** @description Caller-supplied request ID; generated when absent and always echoed. */
+        "X-Request-Id"?: components["parameters"]["XRequestId"];
+      };
       path?: never;
       cookie?: never;
     };
@@ -645,6 +664,8 @@ export interface operations {
       /** @description Ready (possibly degraded) */
       200: {
         headers: {
+          "X-Request-Id": components["headers"]["XRequestId"];
+          "Cache-Control": components["headers"]["CacheControl"];
           [name: string]: unknown;
         };
         content: {
@@ -661,6 +682,8 @@ export interface operations {
       /** @description MongoDB or Redis unreachable */
       503: {
         headers: {
+          "X-Request-Id": components["headers"]["XRequestId"];
+          "Cache-Control": components["headers"]["CacheControl"];
           [name: string]: unknown;
         };
         content: {
@@ -679,7 +702,10 @@ export interface operations {
   getVersion: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        /** @description Caller-supplied request ID; generated when absent and always echoed. */
+        "X-Request-Id"?: components["parameters"]["XRequestId"];
+      };
       path?: never;
       cookie?: never;
     };
@@ -688,6 +714,8 @@ export interface operations {
       /** @description Version information */
       200: {
         headers: {
+          "X-Request-Id": components["headers"]["XRequestId"];
+          "Cache-Control": components["headers"]["CacheControl"];
           [name: string]: unknown;
         };
         content: {

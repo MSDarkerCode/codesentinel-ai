@@ -36,6 +36,7 @@ paths:
           description: Current user
           headers:
             X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/MeResponse" }
@@ -91,6 +92,7 @@ paths:
           description: Public configuration
           headers:
             X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ConfigResponse" }
@@ -131,9 +133,14 @@ paths:
       tags: [operational]
       summary: "Liveness: 200 while the process runs"
       security: []
+      parameters:
+        - $ref: "#/components/parameters/XRequestId"
       responses:
         "200":
           description: Process is up
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/HealthResponse" }
@@ -153,15 +160,23 @@ paths:
         200 when MongoDB and Redis respond. ML down keeps the Gateway ready in degraded mode, so
         `ml: down` can appear with 200 (BACKEND_ARCHITECTURE §6).
       security: []
+      parameters:
+        - $ref: "#/components/parameters/XRequestId"
       responses:
         "200":
           description: Ready (possibly degraded)
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ReadyResponse" }
               example: { mongo: ok, redis: ok, ml: ok }
         "503":
           description: MongoDB or Redis unreachable
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/ReadyResponse" }
@@ -178,9 +193,14 @@ paths:
       tags: [operational]
       summary: Deployed git SHA and model set (DEPLOYMENT §5)
       security: []
+      parameters:
+        - $ref: "#/components/parameters/XRequestId"
       responses:
         "200":
           description: Version information
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/VersionResponse" }
@@ -228,6 +248,9 @@ components:
     XRequestId:
       description: Request ID (also in error bodies).
       schema: { $ref: "#/components/schemas/RequestId" }
+    CacheControl:
+      description: Responses are never cached by browsers or proxies (API_RESPONSE_FORMAT §4).
+      schema: { type: string, const: no-store }
     RateLimitLimit:
       schema: { type: integer, minimum: 0 }
     RateLimitRemaining:
@@ -244,6 +267,7 @@ components:
       description: VALIDATION_ERROR or MALFORMED_JSON
       headers:
         X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+        Cache-Control: { $ref: "#/components/headers/CacheControl" }
       content:
         application/json:
           schema: { $ref: "#/components/schemas/ErrorEnvelope" }
@@ -266,6 +290,7 @@ components:
       description: UNAUTHENTICATED, TOKEN_EXPIRED or TOKEN_REUSED
       headers:
         X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+        Cache-Control: { $ref: "#/components/headers/CacheControl" }
       content:
         application/json:
           schema: { $ref: "#/components/schemas/ErrorEnvelope" }
@@ -281,6 +306,7 @@ components:
       description: FORBIDDEN or ACCOUNT_DISABLED
       headers:
         X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+        Cache-Control: { $ref: "#/components/headers/CacheControl" }
       content:
         application/json:
           schema: { $ref: "#/components/schemas/ErrorEnvelope" }
@@ -294,6 +320,7 @@ components:
       description: Missing or not owned
       headers:
         X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+        Cache-Control: { $ref: "#/components/headers/CacheControl" }
       content:
         application/json:
           schema: { $ref: "#/components/schemas/ErrorEnvelope" }
@@ -309,6 +336,7 @@ components:
       description: RATE_LIMITED, QUOTA_EXCEEDED or GUEST_LIMIT_REACHED
       headers:
         X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+        Cache-Control: { $ref: "#/components/headers/CacheControl" }
         Retry-After: { $ref: "#/components/headers/RetryAfter" }
         RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
         RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
@@ -327,6 +355,7 @@ components:
       description: INTERNAL
       headers:
         X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+        Cache-Control: { $ref: "#/components/headers/CacheControl" }
       content:
         application/json:
           schema: { $ref: "#/components/schemas/ErrorEnvelope" }
@@ -340,6 +369,7 @@ components:
       description: DEPENDENCY_UNAVAILABLE, ML_UNAVAILABLE or similar
       headers:
         X-Request-Id: { $ref: "#/components/headers/XRequestId" }
+        Cache-Control: { $ref: "#/components/headers/CacheControl" }
         Retry-After: { $ref: "#/components/headers/RetryAfter" }
       content:
         application/json:
