@@ -68,7 +68,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 4 | 8 | · | · | · | · | · | · | 4 | · | · | **56** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *6.2* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
+| *Owner incl. reviews* | *0.0* | *5.8* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *93* |
 <!-- /GENERATED:workload -->
 
 ## 5. Sprint Details
@@ -97,7 +97,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 |---|---|---|---|---|---|
 | T-CON-001 | OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness | DA-BE | M | T-INF-001 | ✅ |
 | T-GW-001 | Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation | DA-BE | M | T-INF-001, T-CON-001 | ✅ |
-| T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | M | T-INF-001 | 🟦 |
+| T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | M | T-INF-001 | ✅ |
 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | DA-INFRA | M | T-HUM-001 | ✅ |
 | T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | DA-INFRA | S | T-INF-001 | ✅ |
 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | DA-INFRA | M | T-GW-001, T-MLS-001, T-WEB-001 | ⬜ |
@@ -112,7 +112,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | H1 | T-INF-005 | ✅ |
 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | H1 | T-RUL-001, T-MLD-001 | ✅ |
 
-*Load:* DA-BE 8 h · DA-FE 4 h · DA-INFRA 18 h · DA-ML 8 h · DA-SEC 4 h · HU-OWNER 5 h · **owner time (own tasks + reviews) ≈ 6.2 h / 20 h**
+*Load:* DA-BE 8 h · DA-FE 4 h · DA-INFRA 18 h · DA-ML 8 h · DA-SEC 4 h · HU-OWNER 5 h · **owner time (own tasks + reviews) ≈ 5.8 h / 20 h**
 
 ### S2 · 2026-12-28 → 2027-01-03
 
