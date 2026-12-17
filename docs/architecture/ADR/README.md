@@ -26,7 +26,7 @@ Decisions for CodeSentinel AI, recorded per [ADR-0001](0001-record-architecture-
 | [0018](0018-vector-search.md) | Atlas Vector Search for similar-code search, FAISS fallback | Proposed | OQ-16, FR-SRCH-01/02, A-15 |
 | [0019](0019-pdf-generation.md) | PDF reports generated with PDFKit in the Gateway | Accepted | OQ-22, FR-EXP-03, NFR-PORT-05 |
 | [0020](0020-product-analytics-events.md) | Product analytics in a MongoDB events collection | Accepted | OQ-21, SUCCESS_METRICS §8, NFR-PRIV-03 |
-| [0021](0021-hosting-topology.md) | Hosting: Vercel for Web; one container host for Gateway, Worker and ML | Proposed | OQ-09, C-BUD-01/02, C-OPS-02/03, A-13, A-14 |
+| [0021](0021-hosting-topology.md) | Hosting: Vercel for Web; Render free (Singapore) for Gateway and a lite ML profile | Accepted, pending the memory gate | OQ-09, C-BUD-01/02, C-OPS-02/03, A-13, A-14 |
 | [0022](0022-frontend-state-management.md) | Frontend state: Server Components + TanStack Query + Zustand + URL | Accepted | FR-DASH-02, FR-DASH-04, NFR-PERF-04/05 |
 | [0023](0023-observability-stack.md) | OpenTelemetry + Prometheus-style metrics + JSON logs | Accepted | NFR-OBS-01–05, OBJ-1 |
 | [0024](0024-api-conventions.md) | API conventions: versioned REST, cursor pagination, one error envelope | Accepted | FR-SYS-02, FR-SYS-05–07, NFR-CMP-03 |
@@ -52,7 +52,7 @@ Decisions for CodeSentinel AI, recorded per [ADR-0001](0001-record-architecture-
 | OQ-05 Ensemble method | [ADR-0010](0010-ensemble-calibrated-weighted-average.md) |
 | OQ-06 GitHub access | [ADR-0013](0013-github-app-integration.md) |
 | OQ-07 Live progress transport | [ADR-0008](0008-live-progress-sse.md) |
-| OQ-09 Backend hosting | [ADR-0021](0021-hosting-topology.md) (pending spike) |
+| OQ-09 Backend hosting | [ADR-0021](0021-hosting-topology.md) (decided; memory gate pending) |
 | OQ-10 Past scans without code | [ADR-0014](0014-source-code-retention.md) |
 | OQ-11 Risk score formula | [ADR-0016](0016-risk-score-formula.md) |
 | OQ-12 Static rule engine | [ADR-0012](0012-static-analysis-engine.md) (pending licence check) |

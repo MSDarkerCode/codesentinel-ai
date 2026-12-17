@@ -29,6 +29,7 @@ Planned versions: `0.1.0` R1 (S6) · `0.2.0` R2 (S9) · `0.2.x` beta fixes (S10)
 - CI workflow (`.github/workflows/ci.yml`) with the checks `static`, `contracts`, `unit`, `integration`, `golden-ml` and `ownership` on every pull request and push to `main`: `turbo --affected` and path filters on PRs, OpenAPI breaking-change gate (oasdiff), task-lane ownership check, actions pinned by SHA with read-only permissions (T-INF-004)
 
 ### Docs
+- Hosting decided: Render free (Singapore) with a lite hosted ML profile and the full ensemble local; ADR-0021 *Accepted, pending the memory gate*, D-012, OQ-09 decided; ML memory figures unified across ADR-0021, INTEGRATIONS §6, DOCKER_ARCHITECTURE and ML_ARCHITECTURE; SECURITY §6 records the public, JWT-protected hosted ML endpoint (T-HUM-003)
 - PRD with feature catalogue F-01 – F-20 and acceptance criteria per feature and release (`docs/requirements/PRD.md`, `ACCEPTANCE_CRITERIA.md`).
 - Service boundaries, inter-service API contracts and Redis design (`docs/architecture/`).
 - ML specifications: models and FEATURE_SPEC v1, datasets, training and evaluation methodology (`docs/ml/`).

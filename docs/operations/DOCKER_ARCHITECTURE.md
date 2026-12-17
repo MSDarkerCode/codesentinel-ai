@@ -73,20 +73,21 @@ CMD ["node", "dist/server.js"]
 | `web` | build `apps/web` (optional; usually `pnpm dev` on host) | gateway | — |
 | `otel-collector` | `otel/opentelemetry-collector-contrib` | — | Profile `obs` only |
 
-Networks: `public` (web, gateway) and `internal` (gateway, worker, ml, mongo, redis); ML is only on `internal`, mirroring prod private networking.
+Networks: `public` (web, gateway) and `internal` (gateway, worker, ml, mongo, redis); ML is only on `internal` locally (the full profile). In production the hosted lite ML is public behind the service JWT because Render free cannot receive private-network traffic (ADR-0021).
 
 ## 5. Production Topology
 
 | Process | Where | Exposure |
 |---|---|---|
 | Web | Vercel | Public |
-| Gateway API | Container host, service `gateway` | Public (HTTPS) |
-| Worker | Container host, service `worker` | None (private) |
-| ML (+ `ml-explain`) | Container host, service `ml` | Private network only |
+| Gateway API | Render free web service `gateway` (Singapore) | Public (HTTPS) |
+| Worker | Open: Render free has no background workers (proposed task, ADR-0021) | None (private) |
+| ML, **lite profile** (no CodeBERT, no `ml-explain`) | Render free web service `ml` (Singapore), `WEB_CONCURRENCY=1` | **Public HTTPS, service JWT required** (short-lived, `aud`/`iss` checked); only `/healthz` and `/readyz` are unauthenticated (ADR-0021) |
+| ML, **full profile** (+ `ml-explain`) | Local Docker Compose only | `internal` network only |
 | MongoDB | Atlas | IP access list + TLS |
 | Redis | Managed Redis | TLS + ACL |
 
-Resource starting points (tuned by L1–L3): gateway 0.5 vCPU / 512 MB; worker 0.5 vCPU / 512 MB; ml 2 vCPU / 3 GB.
+Resource starting points (tuned by L1–L3): gateway 0.5 vCPU / 512 MB; worker 0.5 vCPU / 512 MB; ml **lite** (hosted, Render free) 0.1–0.15 vCPU / 512 MiB with container peak ≤ 450 MiB; ml **full** (local) 2 vCPU / ≤ 2 GB.
 
 ## 6. Commands
 

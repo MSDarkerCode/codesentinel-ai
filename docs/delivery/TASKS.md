@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**127 tasks** · agent effort ≈ **586 h** · owner tasks ≈ **29 h** · ✅ done: 15 · ⬜ todo: 90 · 🟥 blocked: 22
+**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 16 · ⬜ todo: 93 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -39,7 +39,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-PLN-003 | Phase 3 AI/LLM documents + ADRs 0027–0035 | DA-DOC | S0 | XL | T-PLN-002 | ADR-0027 | ✅ |
 | T-PLN-004 | Phase 4 delivery plan, task inventory and agent workflow | DA-LEAD | S0 | L | T-PLN-003 | — | ✅ |
 
-### INF: Infrastructure, CI/CD, hosting (7)
+### INF: Infrastructure, CI/CD, hosting (10)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
@@ -48,8 +48,11 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | DA-INFRA | S1 | M | T-GW-001, T-MLS-001, T-WEB-001 | NFR-PORT-01, NFR-PORT-02, US-044, DOCKER_ARCHITECTURE, ENVIRONMENT_CONFIGURATION | ⬜ |
 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | S1 | M | T-INF-001, T-INF-002 | NFR-PORT-03, NFR-MNT-01, NFR-MNT-03, CI_CD_PIPELINE | ✅ |
 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | S1 | M | T-MLS-001, T-HUM-001 | OQ-09, ADR-0021, A-13, A-14, DEPLOYMENT | ✅ |
+| T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 | S | T-HUM-003 | ADR-0021, ADR-0007, OQ-09, D-012, DEPLOYMENT, DOCKER_ARCHITECTURE | ⬜ |
+| T-INF-010 | Free-hours and sleep policy on Render free: chained wake-up, allowed uptime probes, health-check behaviour | DA-INFRA | S3 | S | T-HUM-003, T-INF-009 | ADR-0021, D-012, A-13, A-14, SCALABILITY, DEPLOYMENT, NFR-AVL-01 | ⬜ |
+| T-INF-008 | ML memory gate: re-run the hosting spike with the real ML libraries, no CodeBERT, in the Render-like profiles | DA-INFRA | S5 | M | T-HUM-003, T-MLS-003, T-MLS-004 | ADR-0021, D-012, A-10, OQ-09, T-INF-005 | ⬜ |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 | S | T-HUM-003 | A-18, ADR-0008, OQ-07 | ⬜ |
-| T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | DA-INFRA | S5 | L | T-INF-003, T-HUM-009 | NFR-PORT-03, NFR-PORT-04, ADR-0021, DEPLOYMENT, CI_CD_PIPELINE, ENVIRONMENT_CONFIGURATION, ROLLBACK_PLAN | ⬜ |
+| T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | DA-INFRA | S5 | L | T-INF-003, T-HUM-009, T-INF-008, T-INF-009 | NFR-PORT-03, NFR-PORT-04, ADR-0021, DEPLOYMENT, CI_CD_PIPELINE, ENVIRONMENT_CONFIGURATION, ROLLBACK_PLAN | ⬜ |
 
 ### CON: API contracts & shared packages (1)
 
@@ -100,7 +103,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
-| T-WRK-001 | BullMQ queues, worker process, job state model, DLQ handling | DA-BE | S7 | M | T-DB-002, T-DB-003 | FR-ANL-08, ADR-0007, NFR-AVL-04, API_CONTRACTS, SERVICE_COMMUNICATION | ⬜ |
+| T-WRK-001 | BullMQ queues, worker process, job state model, DLQ handling | DA-BE | S7 | M | T-DB-002, T-DB-003, T-INF-009 | FR-ANL-08, ADR-0007, NFR-AVL-04, API_CONTRACTS, SERVICE_COMMUNICATION | ⬜ |
 | T-WRK-002 | Upload/repo scan processor: batching, checkpoints, cancel, aggregation | DA-BE | S7 | L | T-WRK-001, T-MLS-007 | FR-ANL-08, FR-ANL-13, US-008, US-010, BUSINESS_LOGIC | ⬜ |
 | T-WRK-003 | Repo scan source adapter: tree/tarball fetch, ignore globs, file cap, rate-limit handling | DA-BE | S7 | M | T-INT-001, T-WRK-002 | FR-ANL-10, US-009, C-BUS-03 | ⬜ |
 
@@ -221,10 +224,11 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-SEC-002 | R1 security review: ownership tests for every resource, headers/CSP, ZAP baseline on staging | DA-SEC | S6 | M | T-GW-006, T-INF-007 | NFR-SEC-04, NFR-SEC-09, NFR-SEC-13, SECURITY, THREAT_MODEL, SECURITY_TEST_PLAN, AUTH_TESTING | ⬜ |
 | T-SEC-003 | Final security review: ZAP, Trivy, pip-audit, threat-model and AI guardrail review | DA-SEC | S10 | M | T-REL-002 | SM-16, NFR-SEC-13, GUARDRAILS, THREAT_MODEL, SECURITY_TEST_PLAN, PRIVACY_POLICY_REQUIREMENTS | ⬜ |
 
-### DOC: Documentation & release content (1)
+### DOC: Documentation & release content (2)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
+| T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 | M | T-HUM-003 | ADR-0021, D-012, SECURITY, ARCHITECTURE, API_CONTRACTS, SERVICE_COMMUNICATION, MODEL_SERVING, THREAT_MODEL | ⬜ |
 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | DA-DOC | S10 | M | T-REL-002 | NFR-MNT-05, NFR-PRIV-05, OQ-17, SM-26, PRIVACY_POLICY_REQUIREMENTS, DATASET_LICENSES | ⬜ |
 
 ### REL: Releases (4)
@@ -242,7 +246,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 |---|---|---|---|---|---|---|---|
 | T-HUM-001 | Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity | HU-OWNER | S1 | H2 | — | C-BUD-02, ADR-0021 | ✅ |
 | T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | S1 | H1 | — | OQ-01, C-BUD-01, NFR-AI-03 | ✅ |
-| T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | S1 | H1 | T-INF-005 | ADR-0021, OQ-09 | ⬜ |
+| T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | S1 | H1 | T-INF-005 | ADR-0021, OQ-09 | ✅ |
 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | S1 | H1 | T-RUL-001, T-MLD-001 | A-12, C-BUS-04, ADR-0012, DATASET_LICENSES | ⬜ |
 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | S2 | H1 | T-HUM-001 | C-BUS-02, A-16, AUTHENTICATION | ✅ |
 | T-HUM-006 | Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006 | HU-OWNER | S2 | H1 | T-AUTH-002 | ADR-0006, OQ-04 | ⬜ |

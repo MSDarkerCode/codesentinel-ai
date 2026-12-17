@@ -35,7 +35,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | Epic | Name | Tasks | Effort (h) | Done | Sprints |
 |---|---|---|---|---|---|
 | EP-00 | Planning | 4 | 48 | 4 | S0–S0 |
-| EP-01 | Platform foundations | 16 | 62 | 7 | S1–S5 |
+| EP-01 | Platform foundations | 19 | 70 | 7 | S1–S5 |
 | EP-02 | Identity & access | 5 | 14 | 0 | S2–S2 |
 | EP-03 | Detection models | 8 | 50 | 0 | S1–S10 |
 | EP-04 | Analysis engine | 8 | 54 | 0 | S1–S7 |
@@ -45,8 +45,8 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | EP-08 | Explainability & exports | 4 | 22 | 0 | S8–S9 |
 | EP-09 | AI assistance | 20 | 126 | 0 | S7–S12 |
 | EP-10 | Admin & account | 3 | 10 | 0 | S6–S9 |
-| EP-11 | Quality, security & release | 13 | 50 | 0 | S1–S12 |
-| EP-12 | Owner decisions & accounts | 16 | 29 | 4 | S1–S12 |
+| EP-11 | Quality, security & release | 14 | 54 | 0 | S1–S12 |
+| EP-12 | Owner decisions & accounts | 16 | 29 | 5 | S1–S12 |
 
 ### EP-00: Planning
 
@@ -77,10 +77,13 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | S2 | M |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S2 | S |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 | S |
+| T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 | S |
 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | DA-BE | S3 | M |
+| T-INF-010 | Free-hours and sleep policy on Render free: chained wake-up, allowed uptime probes, health-check behaviour | DA-INFRA | S3 | S |
 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | DA-INFRA | S3 | M |
 | T-QA-001 | Test infrastructure: Vitest, Supertest, Testcontainers, pytest fixtures, Playwright with seeded session | DA-QA | S3 | M |
 | T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | DA-INFRA | S5 | L |
+| T-INF-008 | ML memory gate: re-run the hosting spike with the real ML libraries, no CodeBERT, in the Render-like profiles | DA-INFRA | S5 | M |
 
 ### EP-02: Identity & access
 
@@ -230,6 +233,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | Task | Title | Agent | Sprint | Size |
 |---|---|---|---|---|
 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S1 | S |
+| T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 | M |
 | T-QA-002 | Contract tests gateway↔ML; E2E snippet flow (US-004–006, 011–014) | DA-QA | S5 | M |
 | T-QA-003 | Accessibility (axe) and Lighthouse CI on landing, dashboard, analyze | DA-QA | S6 | M |
 | T-REL-001 | R1 release: prod deploy, smoke tests, demo script, release notes | DA-INFRA | S6 | M |

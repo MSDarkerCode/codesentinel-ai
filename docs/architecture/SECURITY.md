@@ -126,7 +126,7 @@ Tiers, quotas, IP blocks and responses: [RATE_LIMITING](../security/RATE_LIMITIN
 
 | Area | Control |
 |---|---|
-| Network | ML and Worker on private networking; only Gateway API and Web are public |
+| Network | Worker has no public listener. **Hosted ML (lite profile on Render free) is a public endpoint**, because free web services cannot receive private-network traffic (ADR-0021). Compensating controls: service JWT on every `/v1` route (short-lived; `aud` and `iss` checked); only `/healthz` and `/readyz` unauthenticated; request-size and rate limits at the ML edge; the ML URL is never exposed to browsers or the Web. Locally (Docker Compose) ML stays on the `internal` network |
 | Database | Atlas IP access list = host egress IPs (where stable) plus TLS and SCRAM; separate DB users per service |
 | Redis | TLS; ACL user with command restrictions (`-flushall -flushdb -config -debug`) where the provider supports it |
 | Containers | Minimal base images (`node:26-slim`, `python:3.13-slim`); non-root; no build tools in runtime layer; Trivy scan in CI |
