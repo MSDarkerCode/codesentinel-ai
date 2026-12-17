@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 20 · 🟦 in_progress: 1 · ⬜ todo: 88 · 🟥 blocked: 22
+**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 21 · ⬜ todo: 88 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -45,7 +45,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 |---|---|---|---|---|---|---|---|
 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | DA-INFRA | S1 | M | T-HUM-001 | ADR-0004, ADR-0026, SYSTEM_DESIGN | ✅ |
 | T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | DA-INFRA | S1 | S | T-INF-001 | ADR-0026, TECH_STACK | ✅ |
-| T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | DA-INFRA | S1 | M | T-GW-001, T-MLS-001, T-WEB-001 | NFR-PORT-01, NFR-PORT-02, US-044, DOCKER_ARCHITECTURE, ENVIRONMENT_CONFIGURATION | 🟦 |
+| T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | DA-INFRA | S1 | M | T-GW-001, T-MLS-001, T-WEB-001 | NFR-PORT-01, NFR-PORT-02, US-044, DOCKER_ARCHITECTURE, ENVIRONMENT_CONFIGURATION | ✅ |
 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | S1 | M | T-INF-001, T-INF-002 | NFR-PORT-03, NFR-MNT-01, NFR-MNT-03, CI_CD_PIPELINE | ✅ |
 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | S1 | M | T-MLS-001, T-HUM-001 | OQ-09, ADR-0021, A-13, A-14, DEPLOYMENT | ✅ |
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 | S | T-HUM-003 | ADR-0021, ADR-0007, OQ-09, D-012, DEPLOYMENT, DOCKER_ARCHITECTURE | ⬜ |

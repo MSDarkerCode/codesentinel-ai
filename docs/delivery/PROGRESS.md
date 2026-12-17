@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 20/131 tasks done · 91/627 effort-hours (15%)
+**Overall:** 21/131 tasks done · 95/627 effort-hours (15%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 14 | 1 | 0 | 87% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 15 | 0 | 0 | 96% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 17 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 12 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -50,7 +50,7 @@
 | Workstream | Tasks | Done | % effort |
 |---|---|---|---|
 | PLN Planning & documentation | 4 | 4 | 100% |
-| INF Infrastructure, CI/CD, hosting | 10 | 4 | 39% |
+| INF Infrastructure, CI/CD, hosting | 10 | 5 | 50% |
 | CON API contracts & shared packages | 1 | 1 | 100% |
 | DB Data layer (MongoDB, Redis) | 3 | 0 | 0% |
 | AUTH Authentication & authorization | 4 | 0 | 0% |
