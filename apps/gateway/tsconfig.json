@@ -1,4 +1,10 @@
 {
   "extends": "@codesentinel/config/tsconfig/node.json",
-  "include": ["src"]
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": ["src", "test", "vitest.config.ts"]
 }
