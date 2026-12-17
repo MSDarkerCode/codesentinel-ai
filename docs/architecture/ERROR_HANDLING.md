@@ -140,7 +140,7 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
 ```
 
 - Express 5 forwards rejected promises from async handlers to `errorHandler`, so no wrapper is needed.
-- `normalize` maps: `ZodError` → `VALIDATION_ERROR`; `SyntaxError` from the JSON parser → `MALFORMED_JSON`; `jose` errors → `UNAUTHENTICATED` / `TOKEN_EXPIRED`; Mongo `MongoServerSelectionError` / ioredis connection errors → `DEPENDENCY_UNAVAILABLE`; ML client errors → codes from §4.3.
+- `normalize` maps: `AppError("VALIDATION_ERROR")`, created only by the request `validate` middleware from its ZodError, → 400; any other `ZodError` (an internal parse of ML, database or job data) → `INTERNAL`, logged at `error` with stack; `SyntaxError` from the JSON parser → `MALFORMED_JSON`; `jose` errors → `UNAUTHENTICATED` / `TOKEN_EXPIRED`; Mongo `MongoServerSelectionError` / ioredis connection errors → `DEPENDENCY_UNAVAILABLE`; ML client errors → codes from §4.3.
 - `process.on("unhandledRejection")` and `uncaughtException` log `fatal` and exit (the host restarts the process), instead of continuing in an unknown state.
 
 ### 4.2 Worker

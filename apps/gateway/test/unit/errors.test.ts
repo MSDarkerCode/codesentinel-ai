@@ -113,7 +113,7 @@ describe("UT-GW-07 toFieldErrors (ERROR_HANDLING §2 shape)", () => {
 describe("UT-GW-07 normalize (ERROR_HANDLING §4.1)", () => {
   it.each([
     ["an AppError", new AppError("CONFLICT"), "CONFLICT"],
-    ["a ZodError", zodError(z.string(), 1), "VALIDATION_ERROR"],
+    ["a bare ZodError (internal data)", zodError(z.string(), 1), "INTERNAL"],
     [
       "unparseable JSON",
       Object.assign(new SyntaxError("x"), { status: 400, type: "entity.parse.failed" }),

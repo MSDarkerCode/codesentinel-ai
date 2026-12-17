@@ -1,8 +1,7 @@
 // notFound and the error handler (ERROR_HANDLING §4.1, API_RESPONSE_FORMAT §3, FR-SYS-02).
 // Responses never contain stack traces, internal messages or submitted values (EH-4).
 import type { ErrorRequestHandler, RequestHandler, Response } from "express";
-import { ZodError } from "zod";
-import { AppError, CATALOG, toFieldErrors, type ErrorCode } from "../../lib/errors.ts";
+import { AppError, CATALOG, type ErrorCode } from "../../lib/errors.ts";
 import { errorFields } from "../../lib/logger.ts";
 
 export const notFound = (): RequestHandler => (_req, _res, next) => {
@@ -29,10 +28,9 @@ function parserErrorType(err: unknown): string | undefined {
 }
 
 export function normalize(err: unknown): AppError {
+  // Request validation throws AppError("VALIDATION_ERROR") itself. Any other error, including a
+  // bare ZodError from parsing ML, database or job data, is a server failure (ERROR_HANDLING §4.1).
   if (err instanceof AppError) return err;
-  if (err instanceof ZodError) {
-    return new AppError("VALIDATION_ERROR", { fields: toFieldErrors(err) }, { cause: err });
-  }
   const parserType = parserErrorType(err);
   if (parserType === "entity.too.large") {
     return new AppError("PAYLOAD_TOO_LARGE", undefined, { cause: err });

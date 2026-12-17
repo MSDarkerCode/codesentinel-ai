@@ -2,7 +2,8 @@
 import { Router } from "express";
 import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
-import { AppError } from "../../src/lib/errors.ts";
+import { z } from "zod";
+import { AppError, toFieldErrors } from "../../src/lib/errors.ts";
 import { makeApp } from "../helpers/app.ts";
 
 const INTERNAL_DETAIL = "fake-internal-detail /srv/app/secret.ts";
@@ -25,6 +26,21 @@ function probeRouter(): Router {
   });
   router.get("/probe/conflict", () => {
     throw new AppError("CONFLICT");
+  });
+  router.post("/probe/validated", (req, res) => {
+    // What the T-GW-002 validate middleware does: wrap the request's ZodError explicitly.
+    const parsed = z
+      .object({ policy: z.enum(["balanced", "precision"]) })
+      .strict()
+      .safeParse(req.body);
+    if (!parsed.success) {
+      throw new AppError("VALIDATION_ERROR", { fields: toFieldErrors(parsed.error, "body") });
+    }
+    res.status(204).end();
+  });
+  router.get("/probe/internal-zod", () => {
+    // An internal parse (for example an ML response) failing: not the caller's fault.
+    z.object({ internalMlField: z.object({ probaVector: z.array(z.number()) }) }).parse({});
   });
   router.get("/probe/unavailable", () => {
     throw new AppError("DEPENDENCY_UNAVAILABLE", { retryAfter: 30 });
@@ -89,6 +105,39 @@ describe("FR-SYS-02 error envelope", () => {
       details: { retryAfter: 12 },
       retryable: true,
     });
+  });
+
+  it("API-G-05 answers request validation with 400 VALIDATION_ERROR and field entries", async () => {
+    const { app, logs } = setup();
+    const response = await request(app)
+      .post("/api/v1/probe/validated")
+      .send({ policy: "fake-policy-value", fake_unknown_key: 1 });
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe("VALIDATION_ERROR");
+    expect(response.body.error.details.fields).toEqual(
+      expect.arrayContaining([
+        { path: "body", issue: "unrecognized_keys" },
+        { path: "body.policy", issue: "invalid_value", expected: ["balanced", "precision"] },
+      ]),
+    );
+    expect(response.text).not.toContain("fake-policy-value");
+    expect(response.text).not.toContain("fake_unknown_key");
+    expect(logs.named("request_failed")[0]).toMatchObject({
+      level: "info",
+      code: "VALIDATION_ERROR",
+    });
+  });
+
+  it("answers a bare ZodError from internal data with 500 INTERNAL, logged at error with stack", async () => {
+    const { app, logs } = setup();
+    const response = await request(app).get("/api/v1/probe/internal-zod");
+    expect(response.status).toBe(500);
+    expect(response.body.error.code).toBe("INTERNAL");
+    expect(response.body.error.details).toBeUndefined();
+    expect(response.text).not.toContain("internalMlField");
+    const [line] = logs.named("request_failed");
+    expect(line).toMatchObject({ level: "error", code: "INTERNAL", err: { type: "ZodError" } });
+    expect((line?.err as { stack: string }).stack).toMatch(/^\s*at /);
   });
 
   it("keeps documented details and sets Retry-After on 503", async () => {
