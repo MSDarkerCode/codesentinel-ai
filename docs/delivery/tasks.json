@@ -518,7 +518,7 @@
       ],
       "deliverable": "apps/gateway",
       "acceptance": "Health endpoints respond; invalid env refuses to boot",
-      "status": "in_progress",
+      "status": "done",
       "hours": 4.0
     },
     {

@@ -25,6 +25,7 @@ Planned versions: `0.1.0` R1 (S6) · `0.2.0` R2 (S9) · `0.2.x` beta fixes (S10)
 - Python 3.13 toolchain for `apps/ml` and `ml-research` with uv lockfiles, Ruff, strict mypy and pytest; `ml-research` uses `apps/ml` as an editable path dependency (T-INF-002)
 - API contracts package `contracts`: OpenAPI 3.1 `gateway.yaml` (error envelope, `/me`, `/config`, health, version) and `ml.yaml` (health, `/v1/models`, `/v1/analyze`), generated TypeScript types and a response-validation harness for contract tests (T-CON-001)
 - ML service skeleton (`apps/ml`): FastAPI app with `/healthz`, `/readyz` (503 `no_model_set` until a model set loads), service-JWT verification on every `/v1` route (401 `UNAUTHENTICATED` on any failure, key rotation supported), the shared error envelope, request IDs and structured JSON logs with redaction; `ml.yaml` gains `NOT_FOUND` and the JWT-protected `GET /v1/openapi.json` (T-MLS-001)
+- Gateway skeleton (`apps/gateway`, Express 5): validated configuration that refuses to boot on invalid env, `GET /healthz`, `/readyz` (Mongo/Redis/ML status) and `/version`, request IDs, the shared error envelope and catalogue, security headers and Web-only CORS, structured JSON logs with redaction, graceful shutdown; `gateway.yaml` documents `X-Request-Id` and `Cache-Control: no-store` response headers (T-GW-001)
 
 ### Docs
 - PRD with feature catalogue F-01 – F-20 and acceptance criteria per feature and release (`docs/requirements/PRD.md`, `ACCEPTANCE_CRITERIA.md`).

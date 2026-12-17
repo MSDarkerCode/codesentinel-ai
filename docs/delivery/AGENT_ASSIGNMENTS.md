@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | · | 8 | · | · | · | · | · | · | 4 | · | · | **52** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *8.5* | *8.8* | *14.0* | *7.0* | *7.0* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
+| *Owner incl. reviews* | *0.0* | *8.0* | *8.8* | *14.0* | *7.0* | *7.0* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -171,7 +171,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
 | S1 | T-CON-001 | OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness | M | ✅ |
-| S1 | T-GW-001 | Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation | M | 🟦 |
+| S1 | T-GW-001 | Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation | M | ✅ |
 | S2 | T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | M | ⬜ |
 | S2 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | M | ⬜ |
 | S2 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | S | ⬜ |

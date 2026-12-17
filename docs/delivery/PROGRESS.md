@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 12/127 tasks done · 67/615 effort-hours (11%)
+**Overall:** 13/127 tasks done · 71/615 effort-hours (12%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 6 | 1 | 0 | 36% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 7 | 0 | 0 | 45% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 15 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 11 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -54,7 +54,7 @@
 | CON API contracts & shared packages | 1 | 1 | 100% |
 | DB Data layer (MongoDB, Redis) | 3 | 0 | 0% |
 | AUTH Authentication & authorization | 4 | 0 | 0% |
-| GW Gateway API | 17 | 0 | 0% |
+| GW Gateway API | 17 | 1 | 6% |
 | WRK Worker & async jobs | 3 | 0 | 0% |
 | INT GitHub integration | 2 | 0 | 0% |
 | WEB Web frontend | 19 | 0 | 0% |
@@ -70,7 +70,7 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 4 | 17% |
 
-**Ready to start now (7):** all dependencies done
+**Ready to start now (9):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
@@ -79,6 +79,8 @@
 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | S1 |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |
 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | S1 |
+| T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | S2 |
+| T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S2 |
 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 |
 | T-GW-004 | ML client: undici pool, service JWT, retries, circuit breaker, in-process fallback rules | DA-BE | S4 |
 <!-- /GENERATED:progress -->
