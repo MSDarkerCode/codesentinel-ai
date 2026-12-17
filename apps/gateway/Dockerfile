@@ -35,6 +35,8 @@ WORKDIR /srv
 COPY --from=build --chown=10001:10001 /out/package.json ./package.json
 COPY --from=build --chown=10001:10001 /out/node_modules ./node_modules
 COPY --from=build --chown=10001:10001 /out/dist ./dist
+# Migrations run from source (checksummed as written): `node dist/data/migrate-cli.js up` in the deploy job.
+COPY --from=build --chown=10001:10001 /out/migrations ./migrations
 USER 10001
 EXPOSE 8080
 # Liveness only (DK-8): /readyz depends on Mongo, Redis and ML.
