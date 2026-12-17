@@ -160,6 +160,8 @@ The voyage-4-nano examples load with `trust_remote_code=True`; pin the exact mod
 | uv | current | Python packaging | MIT / Apache-2.0 |
 | k6 | current | Load testing | AGPL-3.0 (**tool only, not shipped or linked**) |
 
+**Dev-only licence exception (owner decision, T-CON-001):** BlueOak-1.0.0 is allowed for dev-only dependencies, including transitive ones (for example `minimatch` and `@isaacs/nonrecursive-glob-match` under the tooling above), as long as they are not shipped in runtime code. Runtime dependencies still follow the §1 allow-list. The CI licence scan must apply this exception to the dev dependency tree only.
+
 ---
 
 ## 7. Non-Code Assets (Third-Party Notices)
