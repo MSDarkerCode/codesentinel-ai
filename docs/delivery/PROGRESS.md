@@ -34,7 +34,7 @@
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 13 | 0 | 0 | 79% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 13 | 1 | 0 | 79% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 17 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 12 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -70,11 +70,10 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 6 | 24% |
 
-**Ready to start now (11):** all dependencies done
+**Ready to start now (10):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
-| T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | S1 |
 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S1 |
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 |
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 |

@@ -148,7 +148,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
-| S1 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | M | ⬜ |
+| S1 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | M | 🟦 |
 | S2 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | S | ⬜ |
 | S2 | T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | M | ⬜ |
 | S2 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | L | ⬜ |

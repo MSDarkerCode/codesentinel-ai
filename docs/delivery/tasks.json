@@ -565,7 +565,7 @@
       ],
       "deliverable": "apps/web, packages/ui-tokens",
       "acceptance": "Builds; light/dark tokens render",
-      "status": "todo",
+      "status": "in_progress",
       "hours": 4.0
     },
     {

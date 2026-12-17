@@ -103,7 +103,7 @@ t("T-GW-001", "Gateway skeleton: Express 5, middleware chain, error handler, /he
 t("T-MLS-001", "ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog", "MLS", "DA-ML", "S1", "M", ["T-INF-002", "T-CON-001"],
   ["FR-SYS-01", "NFR-SEC-03", "ERROR_HANDLING", "ML_ARCHITECTURE", "MODEL_SERVING"], "apps/ml", "Requests without a valid service JWT get 401; health OK", "done")
 t("T-WEB-001", "Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider", "WEB", "DA-FE", "S1", "M", ["T-INF-001"],
-  ["DESIGN_SYSTEM", "ADR-0022", "FRONTEND_ARCHITECTURE"], "apps/web, packages/ui-tokens", "Builds; light/dark tokens render")
+  ["DESIGN_SYSTEM", "ADR-0022", "FRONTEND_ARCHITECTURE"], "apps/web, packages/ui-tokens", "Builds; light/dark tokens render", "in_progress")
 t("T-INF-003", "Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector)", "INF", "DA-INFRA", "S1", "M", ["T-GW-001", "T-MLS-001", "T-WEB-001"],
   ["NFR-PORT-01", "NFR-PORT-02", "US-044", "DOCKER_ARCHITECTURE", "ENVIRONMENT_CONFIGURATION"], "infra/docker-compose.yml, Dockerfiles", "Fresh clone → all healthy in ≤ 3 min")
 t("T-INF-004", "CI pipeline: lint, typecheck, test per app with Turborepo affected graph", "INF", "DA-INFRA", "S1", "M", ["T-INF-001", "T-INF-002"],

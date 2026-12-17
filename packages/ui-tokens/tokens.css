@@ -1,0 +1,195 @@
+/*
+ * CodeSentinel design tokens (DESIGN_SYSTEM §2, §3, §4, §9).
+ * Light values live on :root. Dark values live on :root[data-theme="dark"] and, for system mode
+ * before a theme is chosen, inside the prefers-color-scheme media query. That media block only
+ * applies when no data-theme attribute is set, so an explicit Light choice on a dark OS stays light.
+ * The two dark blocks must stay identical; test/tokens.test.ts enforces it.
+ * Any change to a chart colour needs a re-run of the palette validator (DESIGN_SYSTEM §2.5).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and text (§2.1) */
+  --bg-page: #f9f9f9;
+  --bg-surface: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-subtle: #f2f2f2;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --text-disabled: #8a8a8a;
+  --border-hairline: #e7e7e7;
+  --border-strong: #c2c2c2;
+  --border-input: #8a8a8a;
+
+  /* Brand and interaction (§2.2) */
+  --brand: #5b3fd6;
+  --brand-hover: #4c32bf;
+  --on-brand: #ffffff;
+  --brand-tint: #efebfd;
+  --focus-ring: #5b3fd6;
+  --danger-fill: #c42f30;
+
+  /* Severity (§2.3): fills are fixed; text and tints follow the theme */
+  --sev-critical: #dc3c3d;
+  --sev-critical-text: #b42324;
+  --sev-critical-tint: #fde8e8;
+  --sev-high: #f18a59;
+  --sev-high-text: #a8461a;
+  --sev-high-tint: #fdeee6;
+  --sev-medium: #fbb315;
+  --sev-medium-text: #8a5a00;
+  --sev-medium-tint: #fef4dc;
+  --sev-low: #8a8a8a;
+  --sev-low-text: #666666;
+  --sev-low-tint: #f2f2f2;
+  --sev-success: #0aac23;
+  --sev-success-text: #006c10;
+  --sev-success-tint: #e7f6e9;
+
+  /* Model identities (§2.4) */
+  --model-codebert: #257de0;
+  --model-xgboost: #f47230;
+  --model-gboost: #00b894;
+
+  /* Metric, risk ramp and delta colours (§2.6) */
+  --metric: #6a4ce2;
+  --risk-1: #cce3fd;
+  --risk-2: #9dc8f7;
+  --risk-3: #6aabf1;
+  --risk-4: #338ced;
+  --risk-5: #2370cd;
+  --risk-6: #1757ac;
+  --risk-7: #0e3d7e;
+  --delta-good: #0aac23;
+  --delta-bad: #dc3c3d;
+  --delta-mid: #efefef;
+
+  /* Shadow (§4): dark mode uses borders instead */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
+
+  /* Shape (§4) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Spacing, 4px base (§4) */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Z-index (§4) */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-dropdown: 20;
+  --z-overlay: 30;
+  --z-dialog: 40;
+  --z-toast: 50;
+  --z-palette: 60;
+
+  /* Motion (§4) */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Type (§3); --font-inter and --font-jetbrains are set by next/font in the app */
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #0b0b0b;
+  --bg-surface: #191919;
+  --bg-raised: #222222;
+  --bg-subtle: #242424;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --text-disabled: #6b6b6b;
+  --border-hairline: #303030;
+  --border-strong: #474747;
+  --border-input: #7a7a7a;
+  --brand: #9887ef;
+  --brand-hover: #ada0f3;
+  --on-brand: #0b0b0b;
+  --brand-tint: rgb(152 135 239 / 0.16);
+  --focus-ring: #9887ef;
+  --danger-fill: #dc3c3d;
+  --sev-critical-text: #ff7b7b;
+  --sev-critical-tint: rgb(220 60 61 / 0.16);
+  --sev-high-text: #f18a59;
+  --sev-high-tint: rgb(241 138 89 / 0.16);
+  --sev-medium-text: #fbb315;
+  --sev-medium-tint: rgb(251 179 21 / 0.16);
+  --sev-low-text: #9c9c9c;
+  --sev-low-tint: #242424;
+  --sev-success-text: #53c556;
+  --sev-success-tint: rgb(10 172 35 / 0.16);
+  --model-codebert: #338ced;
+  --model-xgboost: #e76624;
+  --model-gboost: #00a888;
+  --metric: #9887ef;
+  --delta-mid: #383838;
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg-page: #0b0b0b;
+    --bg-surface: #191919;
+    --bg-raised: #222222;
+    --bg-subtle: #242424;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --text-disabled: #6b6b6b;
+    --border-hairline: #303030;
+    --border-strong: #474747;
+    --border-input: #7a7a7a;
+    --brand: #9887ef;
+    --brand-hover: #ada0f3;
+    --on-brand: #0b0b0b;
+    --brand-tint: rgb(152 135 239 / 0.16);
+    --focus-ring: #9887ef;
+    --danger-fill: #dc3c3d;
+    --sev-critical-text: #ff7b7b;
+    --sev-critical-tint: rgb(220 60 61 / 0.16);
+    --sev-high-text: #f18a59;
+    --sev-high-tint: rgb(241 138 89 / 0.16);
+    --sev-medium-text: #fbb315;
+    --sev-medium-tint: rgb(251 179 21 / 0.16);
+    --sev-low-text: #9c9c9c;
+    --sev-low-tint: #242424;
+    --sev-success-text: #53c556;
+    --sev-success-tint: rgb(10 172 35 / 0.16);
+    --model-codebert: #338ced;
+    --model-xgboost: #e76624;
+    --model-gboost: #00a888;
+    --metric: #9887ef;
+    --delta-mid: #383838;
+    --shadow-sm: none;
+    --shadow-md: none;
+  }
+}
+
+/* All non-essential motion off (§4, §7) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+}

@@ -365,12 +365,18 @@ importers:
       '@codesentinel/config':
         specifier: workspace:*
         version: link:../config
+      '@types/node':
+        specifier: ~26.6.12
+        version: 26.6.12
       eslint:
         specifier: 'catalog:'
         version: 10.17.0(supports-color@10.2.2)
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(yaml@2.9.1))
 
 packages:
 
