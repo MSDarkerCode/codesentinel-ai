@@ -103,7 +103,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | DA-INFRA | M | T-GW-001, T-MLS-001, T-WEB-001 | ⬜ |
 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | M | T-INF-001, T-INF-002 | ✅ |
 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | M | T-MLS-001, T-HUM-001 | ✅ |
-| T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | M | T-INF-002 | ⬜ |
+| T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | M | T-INF-002 | 🟦 |
 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | DA-ML | M | T-INF-002, T-CON-001 | ✅ |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S | — | ⬜ |
 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S | T-INF-004 | ⬜ |
