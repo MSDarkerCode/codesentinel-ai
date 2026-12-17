@@ -18,14 +18,19 @@ export function mockSystemTheme(dark: boolean): void {
   );
 }
 
+// Server-side tests opt into the node environment (`@vitest-environment node`) and have no DOM.
+const hasDom = typeof document !== "undefined";
+
 beforeEach(() => {
-  mockSystemTheme(false);
+  if (hasDom) mockSystemTheme(false);
 });
 
 afterEach(() => {
-  cleanup();
-  localStorage.clear();
-  document.documentElement.removeAttribute("data-theme");
-  document.documentElement.removeAttribute("style");
+  if (hasDom) {
+    cleanup();
+    localStorage.clear();
+    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.removeAttribute("style");
+  }
   vi.unstubAllGlobals();
 });
