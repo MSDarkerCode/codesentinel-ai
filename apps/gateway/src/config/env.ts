@@ -1,0 +1,93 @@
+// Validated configuration (SYSTEM_DESIGN §9, ENVIRONMENT_CONFIGURATION §4, REQUEST_VALIDATION RV-8).
+// The process refuses to start on invalid configuration. Each task adds the variables it uses.
+import { z } from "zod";
+
+export const APP_ENVS = ["local", "test", "preview", "staging", "prod"] as const;
+export const LOG_LEVELS = ["debug", "info", "warn", "error"] as const;
+export type AppEnv = (typeof APP_ENVS)[number];
+export type LogLevel = (typeof LOG_LEVELS)[number];
+
+/** Environments that run a built image: build metadata and HTTPS are mandatory there. */
+const DEPLOYED_ENVS: ReadonlySet<AppEnv> = new Set(["staging", "prod"]);
+/** Local and test runs sit behind at most one proxy (BACKEND_ARCHITECTURE §8 default). */
+const DEFAULT_TRUST_PROXY_HOPS = 1;
+/** Placeholder SHA for local and test runs, which have no image build. */
+export const LOCAL_SHA = "0000000";
+
+const EnvSchema = z
+  .object({
+    APP_ENV: z.enum(APP_ENVS).default("local"),
+    PORT: z.coerce.number().int().min(0).max(65535).default(8080),
+    LOG_LEVEL: z.enum(LOG_LEVELS).default("info"),
+    TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(10).optional(),
+    PUBLIC_WEB_URL: z.url({ protocol: /^https?$/ }),
+    GIT_SHA: z
+      .string()
+      .regex(/^[0-9a-f]{7,40}$/)
+      .optional(),
+    BUILT_AT: z.iso.datetime().optional(),
+  })
+  .superRefine((env, ctx) => {
+    if (!DEPLOYED_ENVS.has(env.APP_ENV)) return;
+    if (new URL(env.PUBLIC_WEB_URL).protocol !== "https:") {
+      ctx.addIssue({ code: "custom", path: ["PUBLIC_WEB_URL"], message: "https_required" });
+    }
+    // A wrong hop count lets clients spoof their IP or lumps every client together (rate limits).
+    for (const name of ["GIT_SHA", "BUILT_AT", "TRUST_PROXY_HOPS"] as const) {
+      if (env[name] === undefined) {
+        ctx.addIssue({ code: "custom", path: [name], message: "required_when_deployed" });
+      }
+    }
+  });
+
+export type Config = {
+  appEnv: AppEnv;
+  port: number;
+  logLevel: LogLevel;
+  trustProxyHops: number;
+  /** Origin of PUBLIC_WEB_URL: the only CORS origin. */
+  publicWebOrigin: string;
+  build: { sha: string; builtAt: string };
+};
+
+export type ConfigIssue = { variable: string; issue: string };
+
+/** Lists the variables at fault and the kind of problem, never their values (they may be secrets). */
+export class ConfigError extends Error {
+  readonly issues: ConfigIssue[];
+
+  constructor(issues: ConfigIssue[]) {
+    super(`Invalid configuration: ${issues.map((i) => `${i.variable} (${i.issue})`).join(", ")}`);
+    this.name = "ConfigError";
+    this.issues = issues;
+  }
+}
+
+/** Empty variables count as unset, so `FOO=` in a compose file means "use the default". */
+function withoutEmpty(env: NodeJS.ProcessEnv): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(env).filter((entry): entry is [string, string] => Boolean(entry[1])),
+  );
+}
+
+export function loadConfig(env: NodeJS.ProcessEnv, startedAt: Date): Config {
+  const parsed = EnvSchema.safeParse(withoutEmpty(env));
+  if (!parsed.success) {
+    throw new ConfigError(
+      parsed.error.issues.map((i) => ({
+        variable: i.path.map(String).join(".") || "(root)",
+        // Custom checks carry their reason in the message; Zod's own issues use their code.
+        issue: i.code === "custom" ? i.message : i.code,
+      })),
+    );
+  }
+  const e = parsed.data;
+  return {
+    appEnv: e.APP_ENV,
+    port: e.PORT,
+    logLevel: e.LOG_LEVEL,
+    trustProxyHops: e.TRUST_PROXY_HOPS ?? DEFAULT_TRUST_PROXY_HOPS,
+    publicWebOrigin: new URL(e.PUBLIC_WEB_URL).origin,
+    build: { sha: e.GIT_SHA ?? LOCAL_SHA, builtAt: e.BUILT_AT ?? startedAt.toISOString() },
+  };
+}

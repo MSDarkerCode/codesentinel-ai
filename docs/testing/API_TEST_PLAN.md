@@ -20,7 +20,7 @@ For each route in the registry ([backend/API_SPECIFICATION §2](../backend/API_S
 | API-G-02 | Unauthenticated | 401 `UNAUTHENTICATED` (guest-capable routes: guest behaviour) |
 | API-G-03 | Foreign resource (owned routes) | 404 `NOT_FOUND` |
 | API-G-04 | Non-admin on admin routes | 403 `FORBIDDEN` |
-| API-G-05 | Unknown field in body/query | 400 `VALIDATION_ERROR` with `field` path |
+| API-G-05 | Unknown field in body/query | 400 `VALIDATION_ERROR` with a `details.fields` entry `{path, issue}` (`issue: unrecognized_keys`; [ERROR_HANDLING §2](../architecture/ERROR_HANDLING.md)) |
 | API-G-06 | Malformed path ID | 404 |
 | API-G-07 | Boundary values | At limit passes; limit + 1 fails with documented code |
 | API-G-08 | Rate limit | 429 with `Retry-After`, `RateLimit-*` |

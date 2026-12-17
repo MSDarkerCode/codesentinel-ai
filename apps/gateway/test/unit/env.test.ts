@@ -1,0 +1,96 @@
+// RV-8 config/env.ts (ENVIRONMENT_CONFIGURATION §4). Process-level boot checks: test/process.
+import { describe, expect, it } from "vitest";
+import { ConfigError, LOCAL_SHA, loadConfig } from "../../src/config/env.ts";
+
+const STARTED_AT = new Date("2027-01-20T09:00:00.000Z");
+const VALID = { PUBLIC_WEB_URL: "http://localhost:3000" };
+const DEPLOYED = {
+  APP_ENV: "prod",
+  PUBLIC_WEB_URL: "https://codesentinel.example",
+  TRUST_PROXY_HOPS: "1",
+  GIT_SHA: "4acebdd9f1c2",
+  BUILT_AT: "2027-01-20T09:00:00Z",
+};
+
+function issuesOf(env: Record<string, string>): { variable: string; issue: string }[] {
+  try {
+    loadConfig(env, STARTED_AT);
+  } catch (err) {
+    if (err instanceof ConfigError) return err.issues;
+    throw err;
+  }
+  throw new Error("configuration was accepted");
+}
+
+describe("RV-8 config/env.ts", () => {
+  it("applies the documented defaults", () => {
+    expect(loadConfig(VALID, STARTED_AT)).toEqual({
+      appEnv: "local",
+      port: 8080,
+      logLevel: "info",
+      trustProxyHops: 1,
+      publicWebOrigin: "http://localhost:3000",
+      build: { sha: LOCAL_SHA, builtAt: STARTED_AT.toISOString() },
+    });
+  });
+
+  it("keeps only the origin of PUBLIC_WEB_URL and treats empty variables as unset", () => {
+    const config = loadConfig(
+      { PUBLIC_WEB_URL: "http://localhost:3000/some/path", LOG_LEVEL: "", PORT: "" },
+      STARTED_AT,
+    );
+    expect(config.publicWebOrigin).toBe("http://localhost:3000");
+    expect(config.logLevel).toBe("info");
+    expect(config.port).toBe(8080);
+  });
+
+  it("accepts a complete prod configuration, whatever the URL scheme's case", () => {
+    const config = loadConfig(
+      { ...DEPLOYED, PUBLIC_WEB_URL: "HTTPS://codesentinel.example" },
+      STARTED_AT,
+    );
+    expect(config.appEnv).toBe("prod");
+    expect(config.publicWebOrigin).toBe("https://codesentinel.example");
+    expect(config.build).toEqual({ sha: "4acebdd9f1c2", builtAt: "2027-01-20T09:00:00Z" });
+  });
+
+  it.each([
+    ["PUBLIC_WEB_URL missing", {}, "PUBLIC_WEB_URL"],
+    ["PUBLIC_WEB_URL not a URL", { PUBLIC_WEB_URL: "fake-not-a-url" }, "PUBLIC_WEB_URL"],
+    ["PUBLIC_WEB_URL not http(s)", { PUBLIC_WEB_URL: "ftp://files.example" }, "PUBLIC_WEB_URL"],
+    ["PORT not a number", { ...VALID, PORT: "eighty" }, "PORT"],
+    ["PORT out of range", { ...VALID, PORT: "70000" }, "PORT"],
+    ["APP_ENV unknown", { ...VALID, APP_ENV: "production" }, "APP_ENV"],
+    ["LOG_LEVEL unknown", { ...VALID, LOG_LEVEL: "verbose" }, "LOG_LEVEL"],
+    ["TRUST_PROXY_HOPS negative", { ...VALID, TRUST_PROXY_HOPS: "-1" }, "TRUST_PROXY_HOPS"],
+    ["GIT_SHA not hex", { ...VALID, GIT_SHA: "main" }, "GIT_SHA"],
+    ["BUILT_AT not a timestamp", { ...VALID, BUILT_AT: "yesterday" }, "BUILT_AT"],
+  ])("rejects %s", (_name, env, variable) => {
+    expect(issuesOf(env).map((i) => i.variable)).toContain(variable);
+  });
+
+  it.each(["staging", "prod"])(
+    "%s requires HTTPS, an explicit proxy hop count and build metadata",
+    (appEnv) => {
+      expect(issuesOf({ APP_ENV: appEnv, PUBLIC_WEB_URL: "http://codesentinel.example" })).toEqual([
+        { variable: "PUBLIC_WEB_URL", issue: "https_required" },
+        { variable: "GIT_SHA", issue: "required_when_deployed" },
+        { variable: "BUILT_AT", issue: "required_when_deployed" },
+        { variable: "TRUST_PROXY_HOPS", issue: "required_when_deployed" },
+      ]);
+    },
+  );
+
+  it("names variables and problems but never their values", () => {
+    const value = "fake-secret-value-123";
+    try {
+      loadConfig({ PUBLIC_WEB_URL: value, PORT: value, LOG_LEVEL: value }, STARTED_AT);
+      expect.unreachable("configuration was accepted");
+    } catch (err) {
+      expect(err).toBeInstanceOf(ConfigError);
+      const error = err as ConfigError;
+      expect(error.message).toContain("PUBLIC_WEB_URL");
+      expect(`${error.message} ${JSON.stringify(error.issues)}`).not.toContain(value);
+    }
+  });
+});

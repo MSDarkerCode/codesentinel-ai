@@ -58,16 +58,17 @@ export const validate = (s: Schemas) => (req, _res, next) => {
   next();
 };
 
-function toFieldErrors(err: ZodError, part: string) {
+// lib/errors.ts: field entries follow ERROR_HANDLING §2 (same shape as the ML service)
+function toFieldErrors(err: ZodError, part?: string) {
   return err.issues.slice(0, 20).map(i => ({
-    field: [part, ...i.path].join("."),       // "body.options.policy"
-    code: i.code,                             // "invalid_value", "too_big", "unrecognized_keys", …
-    message: i.message,                       // plain English, no echo of the submitted value
+    path: [part, ...i.path.map(safeSegment)].filter(Boolean).join("."),  // "body.options.policy"
+    issue: i.code,                            // "invalid_value", "too_big", "unrecognized_keys", …
+    ...(i.code === "invalid_value" && { expected: i.values }),           // enum options from the schema
   }));
 }
 ```
 
-The error envelope is defined in [API_RESPONSE_FORMAT §3](API_RESPONSE_FORMAT.md). Messages never echo submitted values (they could contain code or secrets).
+The error envelope is defined in [API_RESPONSE_FORMAT §3](API_RESPONSE_FORMAT.md). Field entries never echo submitted values or unknown key names (they could contain code or secrets); path segments outside `[A-Za-z0-9_]` (caller-chosen keys) are masked as `*`.
 
 ---
 
@@ -180,7 +181,7 @@ Command: `pnpm --filter gateway test:contract -- schema-parity`.
 | Test | Command |
 |---|---|
 | Each schema: valid example passes; boundary values (max lines, max length) pass; just-over fails with the right code | `pnpm --filter gateway test:unit -- schemas` |
-| Unknown field ⇒ 400 with `field` path | `pnpm --filter gateway test:int -- validation` |
+| Unknown field ⇒ 400 with the field `path` | `pnpm --filter gateway test:int -- validation` |
 | Malformed path ID ⇒ 404 | same |
 | Schema parity with OpenAPI | `pnpm --filter gateway test:contract -- schema-parity` |
 | Error details never echo the submitted value | unit test on `toFieldErrors` |

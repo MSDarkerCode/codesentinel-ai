@@ -3,14 +3,38 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Placeholder from T-INF-001 (owner exception); replaced by its skeleton task",
+  "description": "CodeSentinel AI Gateway: Express API (and later the worker process)",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "env:check": "node --env-file-if-exists=.env src/config/check.ts",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "test:contract": "vitest run test/contract"
+  },
+  "dependencies": {
+    "cors": "2.8.6",
+    "express": "5.3.0",
+    "helmet": "9.0.0",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@codesentinel/config": "workspace:*",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/node": "~26.6.12",
+    "@types/supertest": "7.2.1",
+    "contracts": "workspace:*",
     "eslint": "catalog:",
-    "typescript": "catalog:"
+    "supertest": "7.3.2",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }
