@@ -160,6 +160,7 @@ The voyage-4-nano examples load with `trust_remote_code=True`; pin the exact mod
 | ruff, mypy, pytest, httpx | 0.17.x / 2.x / 9.x / 0.29.x | Python quality | MIT / MIT / MIT / BSD-3 |
 | jsonschema, pyyaml (+ types-jsonschema, types-pyyaml) | 4.x / 6.x | ML contract tests against `packages/contracts/ml.yaml` (`apps/ml/tests/contract`) | MIT / MIT (stubs Apache-2.0) |
 | uv | current | Python packaging | MIT / Apache-2.0 |
+| GitHub Actions: actions/checkout, actions/setup-node, pnpm/action-setup, astral-sh/setup-uv, dorny/paths-filter, oasdiff/oasdiff-action; actionlint | pinned by commit SHA in `.github/workflows/ci.yml` / 1.7.x | CI (`ci.yml`): checkout, toolchains, path filters, OpenAPI breaking-change check, workflow lint | MIT (oasdiff-action Apache-2.0) |
 | k6 | current | Load testing | AGPL-3.0 (**tool only, not shipped or linked**) |
 
 **Dev-only licence exception (owner decision, T-CON-001):** BlueOak-1.0.0 is allowed for dev-only dependencies, including transitive ones (for example `minimatch` and `@isaacs/nonrecursive-glob-match` under the tooling above), as long as they are not shipped in runtime code. Runtime dependencies still follow the §1 allow-list. The CI licence scan must apply this exception to the dev dependency tree only.

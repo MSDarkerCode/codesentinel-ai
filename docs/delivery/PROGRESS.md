@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 13/127 tasks done · 71/615 effort-hours (12%)
+**Overall:** 14/127 tasks done · 75/615 effort-hours (12%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 7 | 0 | 0 | 45% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 8 | 0 | 0 | 53% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 15 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 11 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -50,7 +50,7 @@
 | Workstream | Tasks | Done | % effort |
 |---|---|---|---|
 | PLN Planning & documentation | 4 | 4 | 100% |
-| INF Infrastructure, CI/CD, hosting | 7 | 2 | 21% |
+| INF Infrastructure, CI/CD, hosting | 7 | 3 | 36% |
 | CON API contracts & shared packages | 1 | 1 | 100% |
 | DB Data layer (MongoDB, Redis) | 3 | 0 | 0% |
 | AUTH Authentication & authorization | 4 | 0 | 0% |
@@ -75,7 +75,7 @@
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | S1 |
-| T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | S1 |
+| T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S1 |
 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | S1 |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |
 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | S1 |

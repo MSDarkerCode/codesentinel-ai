@@ -45,6 +45,15 @@ else
   skip "ml" "no apps/ml/pyproject.toml yet"
 fi
 
+# --- Python research workspace (uses apps/ml as an editable dependency)
+if [ -f ml-research/pyproject.toml ]; then
+  run "research:ruff" bash -c "cd ml-research && uv run ruff check . && uv run ruff format --check ."
+  run "research:mypy" bash -c "cd ml-research && uv run mypy tests"
+  run "research:test" bash -c "cd ml-research && uv run pytest -q"
+else
+  skip "research" "no ml-research/pyproject.toml yet"
+fi
+
 if [ "$LEVEL" = "full" ] || [ "$LEVEL" = "e2e" ]; then
   if ! docker info >/dev/null 2>&1; then
     skip "integration" "Docker not running"; summary; echo "Start Docker Desktop and re-run."; exit 2

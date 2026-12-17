@@ -607,7 +607,7 @@
       ],
       "deliverable": ".github/workflows/ci.yml",
       "acceptance": "PRs show required checks",
-      "status": "todo",
+      "status": "done",
       "hours": 4.0
     },
     {
