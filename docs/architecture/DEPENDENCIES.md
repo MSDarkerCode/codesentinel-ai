@@ -154,7 +154,7 @@ The voyage-4-nano examples load with `trust_remote_code=True`; pin the exact mod
 | supertest | 7.x | HTTP tests | MIT |
 | @types/node, @types/express, @types/cors, @types/supertest | 26.x / 5.x / 2.8.x / 7.x | Type definitions for the Gateway (`apps/gateway`, compile time only) | MIT |
 | @playwright/test | 1.66.x | E2E | Apache-2.0 |
-| testcontainers | 12.x | Ephemeral DBs | MIT |
+| testcontainers, @testcontainers/mongodb | 12.x | Ephemeral DBs (Gateway integration tests). pnpm install scripts of its optional native modules (`ssh2`, `cpu-features`) and `protobufjs` stay denied in `pnpm-workspace.yaml` (`allowBuilds`) | MIT |
 | turbo | 2.11.x | Task runner | MIT |
 | pnpm | 12.x | Package manager | MIT |
 | ruff, mypy, pytest, httpx | 0.17.x / 2.x / 9.x / 0.29.x | Python quality | MIT / MIT / MIT / BSD-3 |

@@ -126,8 +126,8 @@ Index size target at beta: < 25% of data size. `$collStats` / Atlas metrics revi
 
 | Check | How | When |
 |---|---|---|
-| Catalogue ↔ migrations | `pnpm --filter gateway test:int -- index-catalogue` creates the schema via migrations in Testcontainers and compares `listIndexes()` with §2 | CI |
-| No collection scans | `test/integration/explain.spec.ts` seeds 10,000 issues / 1,000 scans, runs Q1–Q17 with `explain("executionStats")`, asserts `IXSCAN`, and `totalDocsExamined ≤ 2 × nReturned` (except aggregations) | CI |
+| Catalogue ↔ migrations | `pnpm --filter gateway test:int` (`test/integration/migrate.test.ts`) creates the schema via migrations in Testcontainers and compares `listIndexes()` with §2. Each migration that adds a collection adds its row to the expected catalogue in that test | CI |
+| No collection scans | `test/integration/explain.spec.ts` (Q1 is already in `migrate.test.ts`; the rest arrive with their collections) seeds 10,000 issues / 1,000 scans, runs Q1–Q17 with `explain("executionStats")`, asserts `IXSCAN`, and `totalDocsExamined ≤ 2 × nReturned` (except aggregations) | CI |
 | Slow queries in production | Atlas Performance Advisor / profiler (if available on tier) + Gateway metric `mongo_query_duration_seconds{op}` with alert > 200 ms p95 | Continuous |
 | Unused indexes | `db.collection.aggregate([{ $indexStats: {} }])` | Milestone review |
 

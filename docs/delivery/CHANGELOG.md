@@ -31,6 +31,9 @@ Planned versions: `0.1.0` R1 (S6) · `0.2.0` R2 (S9) · `0.2.x` beta fixes (S10)
 - Web skeleton (`apps/web`): Next.js 16 App Router, Tailwind 4, shadcn-style Button, theme provider and toggle (`data-theme`, System/Light/Dark), placeholder token showcase; `packages/ui-tokens` with light and dark CSS tokens and contrast tests (T-WEB-001)
 - Local Docker Compose stack (`infra/docker-compose.yml`): web, gateway, ml, mongo (replica set), redis, optional otel-collector; Dockerfiles for gateway, ml and web (non-root, health checks, pinned versions); `infra/scripts/init-env.sh` and `infra/scripts/smoke.sh` (fresh-clone check) (T-INF-003)
 
+### Changed
+- Gateway: MongoDB connection (Mongoose 9, fail fast at boot, reconnects while running), `mongo` readiness check, Mongo errors map to `DEPENDENCY_UNAVAILABLE`; migration runner with checksums and a lock (`pnpm migrate`, `migrate:status`, `migrate:new`, `migrate:down`); migration 0001 creates `preferences` and `user_limits` with validators and unique `userId` indexes; new variables `MONGODB_URI` (required, no database name), `MONGODB_DB`, `MONGODB_SERVER_SELECTION_TIMEOUT_MS`, `MONGODB_MIGRATE_URI`; Compose `MONGODB_URI` no longer names a database; new `docs/data/DATABASE_USERS.md` and the `cs_migrate` user (T-DB-001)
+
 ### Security
 - CI job `security-fast`: Gitleaks 8.30.1 over the full git history, `pnpm audit` and `pip-audit` (apps/ml, ml-research) gated on high or critical advisories through `tools/security/audit_gate.py`, time-limited ignores in `security/exceptions.yaml`; root `SECURITY.md` with private vulnerability reporting (T-SEC-001)
 
