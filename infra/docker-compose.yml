@@ -1,0 +1,142 @@
+# Local stack (DOCKER_ARCHITECTURE §4): web, gateway, ml, mongo and redis; otel-collector with
+# `--profile obs`. Start:  infra/scripts/init-env.sh && docker compose -f infra/docker-compose.yml up -d --wait
+#
+# - Secrets come from the git-ignored `.env` at the repository root (never in this file).
+# - "Healthy" means liveness (`/healthz`): `/readyz` stays 503 until the Mongo, Redis and model
+#   checks land (T-DB-001, T-DB-002, T-GW-004, T-MLS-004).
+# - The `worker` service (the Gateway image with `node dist/worker.js`) arrives in T-WRK-001.
+# - Host ports bind to 127.0.0.1 only. Override with WEB_PORT, GATEWAY_PORT, ML_PORT, MONGO_PORT,
+#   REDIS_PORT, OTEL_GRPC_PORT, OTEL_HTTP_PORT (the smoke test uses its own).
+# - Image tags are not set for built services, so each compose project (-p) gets its own images.
+name: codesentinel
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  mongo:
+    image: mongo:8.0.40
+    # Replica set rs0: transactions need it. The healthcheck initiates the set on first start and
+    # passes once this node is PRIMARY, so `--wait` returns only when Mongo is usable.
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - >-
+          try { quit(rs.status().myState === 1 ? 0 : 1) }
+          catch (e) { rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "mongo:27017" }] }); quit(1) }
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+      start_interval: 1s
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
+    networks: [internal]
+
+  redis:
+    image: redis:8.6.10
+    # Production parity: bounded memory, never evict (BullMQ and rate limits need their keys).
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+      start_interval: 1s
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    networks: [internal]
+
+  ml:
+    build:
+      context: ..
+      dockerfile: apps/ml/Dockerfile
+      args:
+        GIT_SHA: ${GIT_SHA:-0000000}
+    env_file:
+      - path: ../.env
+        required: true
+    environment:
+      APP_ENV: local
+    # No model files yet: the model set is baked in by T-MLS-004, so /readyz is 503 by design.
+    read_only: true
+    tmpfs: [/tmp]
+    <<: *hardening
+    ports:
+      - "127.0.0.1:${ML_PORT:-8000}:8000"
+    networks: [internal]
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: apps/gateway/Dockerfile
+      args:
+        GIT_SHA: ${GIT_SHA:-0000000}
+        BUILT_AT: ${BUILT_AT:-1970-01-01T00:00:00Z}
+    env_file:
+      - path: ../.env
+        required: true
+    environment:
+      APP_ENV: local
+      PORT: "8080"
+      PUBLIC_WEB_URL: http://localhost:${WEB_PORT:-3000}
+      # Wiring for later tasks (T-DB-001, T-DB-002, T-GW-004); not read by the skeleton yet.
+      MONGODB_URI: mongodb://mongo:27017/codesentinel?replicaSet=rs0
+      REDIS_URL: redis://redis:6379
+      ML_URL: http://ml:8000
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      ml: { condition: service_healthy }
+    read_only: true
+    tmpfs: [/tmp]
+    <<: *hardening
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8080}:8080"
+    networks: [public, internal]
+
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    # No secrets here: the skeleton needs no Google or auth values, and .env* is never copied
+    # into the image.
+    environment:
+      GATEWAY_URL: http://gateway:8080
+    depends_on:
+      gateway: { condition: service_healthy }
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /srv/.next/cache:uid=10001,gid=10001
+    <<: *hardening
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    networks: [public]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    profiles: [obs]
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "127.0.0.1:${OTEL_GRPC_PORT:-4317}:4317"
+      - "127.0.0.1:${OTEL_HTTP_PORT:-4318}:4318"
+    networks: [internal]
+
+networks:
+  # The Gateway is the only service on both. ML, Mongo and Redis never see the Web service.
+  public: {}
+  internal: {}
+
+volumes:
+  mongo-data: {}

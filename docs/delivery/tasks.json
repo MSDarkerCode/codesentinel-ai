@@ -589,7 +589,7 @@
       ],
       "deliverable": "infra/docker-compose.yml, Dockerfiles",
       "acceptance": "Fresh clone → all healthy in ≤ 3 min",
-      "status": "todo",
+      "status": "done",
       "hours": 4.0
     },
     {

@@ -1,0 +1,33 @@
+# Build context for apps/*/Dockerfile is the repository root (DOCKER_ARCHITECTURE DK-7).
+# Secrets and local env files never enter a build context: .env, .env.local, .env.* are excluded
+# everywhere, and only the committed .env.example files are kept.
+**/.env*
+!**/.env.example
+
+.git
+.github
+.claude
+.playwright-mcp
+
+**/node_modules
+**/.next
+**/dist
+**/build
+**/coverage
+**/.turbo
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.mypy_cache
+**/.ruff_cache
+**/.pytest_cache
+
+# Not needed to build any image
+ml-research
+docs
+infra
+tools
+**/test
+**/tests
+*.pem
+*.key

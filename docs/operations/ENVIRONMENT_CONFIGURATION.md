@@ -81,7 +81,7 @@ To rotate without downtime, services that **verify** accept old + new before ser
 
 | Task | Command |
 |---|---|
-| Create local env | `cp .env.example .env && pnpm env:check` |
+| Create local env for Docker Compose | `infra/scripts/init-env.sh` (copies `.env.example`, generates `ML_SERVICE_JWT_KEY`, never overwrites) |
 | Validate env without starting | `pnpm --filter gateway env:check` · `cd apps/ml && uv run python -m app.config --check` |
 | Generate a random key | `openssl rand -base64 32` |
 | Diff variable names vs `.env.example` | `pnpm env:diff` (CI job `env-names`) |
