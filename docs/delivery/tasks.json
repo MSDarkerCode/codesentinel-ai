@@ -875,7 +875,7 @@
       ],
       "deliverable": "data/mongo.ts, migrations/",
       "acceptance": "`pnpm migrate` idempotent; indexes created",
-      "status": "todo",
+      "status": "done",
       "hours": 4.0
     },
     {
