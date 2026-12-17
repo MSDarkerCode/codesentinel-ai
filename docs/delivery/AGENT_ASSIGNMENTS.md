@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 4 | 8 | · | · | · | · | · | · | 4 | · | · | **56** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *8.8* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *92* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *8.2* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *91* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -175,7 +175,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 |---|---|---|---|---|
 | S1 | T-CON-001 | OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness | M | ✅ |
 | S1 | T-GW-001 | Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation | M | ✅ |
-| S2 | T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | M | 🟦 |
+| S2 | T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | M | ✅ |
 | S2 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | M | ⬜ |
 | S2 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | S | ⬜ |
 | S2 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | M | ✅ |

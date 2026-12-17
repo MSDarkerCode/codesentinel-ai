@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 24 · ⬜ todo: 84 · 🟦 in_progress: 1 · 🟥 blocked: 22
+**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 25 · ⬜ todo: 84 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -72,7 +72,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
-| T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | DA-BE | S2 | M | T-WEB-001, T-HUM-005, T-DB-002 | FR-AUTH-01, FR-AUTH-02, FR-AUTH-03, ADR-0006, US-001, US-002, AUTHENTICATION_FLOW | 🟦 |
+| T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | DA-BE | S2 | M | T-WEB-001, T-HUM-005, T-DB-002 | FR-AUTH-01, FR-AUTH-02, FR-AUTH-03, ADR-0006, US-001, US-002, AUTHENTICATION_FLOW | ✅ |
 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | DA-BE | S2 | M | T-AUTH-001, T-GW-001 | ADR-0006, NFR-SEC-02, AUTHENTICATION, AUTHENTICATION_FLOW | ⬜ |
 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | DA-BE | S2 | S | T-AUTH-002 | FR-AUTH-05, FR-AUTH-07, US-040, AUTHORIZATION_RULES | ⬜ |
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S2 | S | T-AUTH-001 | FR-AUTH-04, US-001 | ⬜ |
