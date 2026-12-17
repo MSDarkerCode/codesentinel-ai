@@ -1,0 +1,314 @@
+# CI pipeline (docs/operations/CI_CD_PIPELINE.md §2, T-INF-004).
+# Jobs: static, contracts, unit, integration, golden-ml, ownership. Later tasks add security-fast (T-SEC-001),
+# build and e2e-smoke (T-INF-003/T-INF-007) under the names in CI_CD_PIPELINE §2.
+# Every job always runs and reports a status, so each can be a required check; work inside a job is
+# skipped by path filters (.github/filters.yml) and by `turbo --affected` on pull requests.
+# On pushes to main everything runs.
+name: ci
+
+on:
+  pull_request:
+    # labeled/unlabeled re-run the checks that honour the owner-only override labels.
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FULL_RUN: ${{ github.event_name == 'push' }}
+  TURBO_TELEMETRY_DISABLED: "1"
+  # turbo --affected compares against the PR base; on main pushes the flag is dropped and everything runs.
+  AFFECTED: ${{ github.event_name == 'pull_request' && '--affected' || '' }}
+
+jobs:
+  static:
+    name: static
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: .github/filters.yml
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "**/uv.lock"
+      - name: Delivery data is consistent
+        run: python3 tools/delivery/build_delivery.py --check
+      - name: actionlint
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          tarball="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/$tarball"
+          echo "${ACTIONLINT_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+      - run: pnpm install --frozen-lockfile
+      - name: Format
+        run: pnpm format:check
+      - name: Lint and typecheck (Node workspaces)
+        run: pnpm exec turbo run lint typecheck $AFFECTED
+      - name: Ruff and mypy (apps/ml)
+        if: env.FULL_RUN == 'true' || steps.changes.outputs.ml == 'true'
+        working-directory: apps/ml
+        run: |
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked mypy app
+      - name: Ruff and mypy (ml-research)
+        if: env.FULL_RUN == 'true' || steps.changes.outputs.ml_research == 'true'
+        working-directory: ml-research
+        run: |
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked mypy tests
+
+  contracts:
+    name: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: .github/filters.yml
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint OpenAPI specs
+        run: pnpm --filter contracts lint
+      - name: Generated types are up to date
+        run: pnpm --filter contracts check:generated
+      # Breaking-change gate (API_CONTRACTS §7): compare each spec with the PR base. The owner-only
+      # `breaking-change-approved` label (set with an approved ADR) is the only override.
+      - name: Fetch base specs
+        id: base
+        if: github.event_name == 'pull_request' && steps.changes.outputs.contracts == 'true'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          mkdir -p .ci-base
+          for spec in gateway ml; do
+            if git show "origin/${BASE_REF}:packages/contracts/${spec}.yaml" > ".ci-base/${spec}.yaml" 2>/dev/null; then
+              echo "${spec}=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "No ${spec}.yaml on ${BASE_REF}; nothing to compare."
+            fi
+          done
+      - name: Breaking changes (gateway.yaml)
+        id: breaking_gateway
+        if: steps.base.outputs.gateway == 'true'
+        continue-on-error: true
+        uses: oasdiff/oasdiff-action/breaking@df67b70d103a126bd04891f9cbe153c9b960fdc6 # v0.2.7
+        with:
+          base: .ci-base/gateway.yaml
+          revision: packages/contracts/gateway.yaml
+          fail-on: ERR
+          review: "false"
+          github-token: ""
+      - name: Breaking changes (ml.yaml)
+        id: breaking_ml
+        if: steps.base.outputs.ml == 'true'
+        continue-on-error: true
+        uses: oasdiff/oasdiff-action/breaking@df67b70d103a126bd04891f9cbe153c9b960fdc6 # v0.2.7
+        with:
+          base: .ci-base/ml.yaml
+          revision: packages/contracts/ml.yaml
+          fail-on: ERR
+          review: "false"
+          github-token: ""
+      - name: Breaking-change gate
+        if: steps.breaking_gateway.outcome == 'failure' || steps.breaking_ml.outcome == 'failure'
+        env:
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'breaking-change-approved') }}
+        run: |
+          if [ "$APPROVED" = "true" ]; then
+            echo "::notice::Breaking contract change accepted by the breaking-change-approved label."
+          else
+            echo "::error::Breaking contract change. It needs an approved ADR and the owner's label (API_CONTRACTS §7)."
+            exit 1
+          fi
+
+  unit:
+    name: unit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: .github/filters.yml
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "**/uv.lock"
+      - run: pnpm install --frozen-lockfile
+      - name: Unit tests (Node workspaces)
+        run: pnpm exec turbo run test $AFFECTED
+      - name: Unit tests (apps/ml)
+        if: env.FULL_RUN == 'true' || steps.changes.outputs.ml == 'true'
+        working-directory: apps/ml
+        run: uv run --locked pytest tests/unit -q
+      - name: Tests (ml-research)
+        if: env.FULL_RUN == 'true' || steps.changes.outputs.ml_research == 'true'
+        working-directory: ml-research
+        run: uv run --locked pytest -q
+
+  integration:
+    name: integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: .github/filters.yml
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "**/uv.lock"
+      - run: pnpm install --frozen-lockfile
+      # Testcontainers suites use the runner's Docker daemon.
+      - name: Integration and contract tests (Node workspaces)
+        run: pnpm exec turbo run test:int test:contract $AFFECTED
+      - name: API and contract tests (apps/ml)
+        if: env.FULL_RUN == 'true' || steps.changes.outputs.ml == 'true'
+        working-directory: apps/ml
+        run: |
+          for d in api contract; do
+            if [ -d "tests/$d" ]; then
+              uv run --locked pytest "tests/$d" -q
+            else
+              echo "No tests/$d yet; skipped."
+            fi
+          done
+
+  golden-ml:
+    name: golden-ml
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: .github/filters.yml
+      - name: Golden set present
+        id: golden
+        if: env.FULL_RUN == 'true' || steps.changes.outputs.ml == 'true'
+        run: |
+          if [ -d apps/ml/tests/golden ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No apps/ml/tests/golden yet; skipped."
+          fi
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: steps.golden.outputs.present == 'true'
+        with:
+          enable-cache: true
+          cache-dependency-glob: "**/uv.lock"
+      - name: Golden tests (apps/ml)
+        if: steps.golden.outputs.present == 'true'
+        working-directory: apps/ml
+        run: uv run --locked pytest tests/golden -q
+
+  ownership:
+    name: ownership
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # CODE_OWNERSHIP §2 via tools/delivery/check_ownership.py. The task ID comes from the branch name
+      # (task/<ID>-slug or owner/<ID>). The owner-only `ownership-approved` label is the only override.
+      - name: Paths stay in the task's lane
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+          APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'ownership-approved') }}
+        run: |
+          task_id="$(printf '%s' "$HEAD_REF" | sed -nE 's#^(task|owner)/(T-[A-Z]+-[0-9]+).*#\2#p')"
+          if [ -z "$task_id" ]; then
+            echo "Branch '$HEAD_REF' has no task ID (expected task/<ID>-slug or owner/<ID>)."
+            status=1
+          else
+            echo "Task: $task_id"
+            status=0
+            python3 tools/delivery/check_ownership.py --task "$task_id" --base "origin/${BASE_REF}" || status=$?
+          fi
+          if [ "$status" -ne 0 ]; then
+            if [ "$APPROVED" = "true" ]; then
+              echo "::notice::Ownership exception accepted by the ownership-approved label."
+            else
+              echo "::error::Ownership check failed (CODE_OWNERSHIP §2)."
+              exit 1
+            fi
+          fi
+      - name: Not a pull request
+        if: github.event_name != 'pull_request'
+        run: echo "Ownership is checked on pull requests only."

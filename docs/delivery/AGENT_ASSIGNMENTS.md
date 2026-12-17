@@ -131,7 +131,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S1 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | M | ✅ |
 | S1 | T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | S | ✅ |
 | S1 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | M | ⬜ |
-| S1 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | M | ⬜ |
+| S1 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | M | 🟦 |
 | S1 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | M | ⬜ |
 | S2 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | S | ⬜ |
 | S3 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | M | ⬜ |

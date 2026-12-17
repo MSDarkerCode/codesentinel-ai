@@ -1,0 +1,16 @@
+# Path groups for dorny/paths-filter in ci.yml (CI_CD_PIPELINE §2: jobs run only for affected paths).
+# A change to CI itself counts for every group, so a workflow edit is always tested end to end.
+ci: &ci
+  - ".github/**"
+ml:
+  - *ci
+  - "apps/ml/**"
+  - "packages/contracts/ml.yaml"
+ml_research:
+  - *ci
+  - "ml-research/**"
+  - "apps/ml/**"
+contracts:
+  - *ci
+  - "packages/contracts/gateway.yaml"
+  - "packages/contracts/ml.yaml"
