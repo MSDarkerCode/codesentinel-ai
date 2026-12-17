@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "ui-tokens/tokens.css";
+
+/* next-themes sets data-theme on <html>; dark: utilities follow that attribute, not the OS. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Utilities map to tokens (DESIGN_SYSTEM §9). `inline` keeps the var() reference, so a theme
+   switch updates every utility without regenerating CSS. */
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-raised: var(--bg-raised);
+  --color-subtle: var(--bg-subtle);
+  --color-fg: var(--text-primary);
+  --color-fg-muted: var(--text-secondary);
+  --color-fg-disabled: var(--text-disabled);
+  --color-line: var(--border-hairline);
+  --color-line-strong: var(--border-strong);
+  --color-line-input: var(--border-input);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--on-brand);
+  --color-brand-tint: var(--brand-tint);
+  --color-focus: var(--focus-ring);
+  --color-danger: var(--danger-fill);
+  --color-sev-critical: var(--sev-critical);
+  --color-sev-critical-text: var(--sev-critical-text);
+  --color-sev-critical-tint: var(--sev-critical-tint);
+  --color-sev-high: var(--sev-high);
+  --color-sev-high-text: var(--sev-high-text);
+  --color-sev-high-tint: var(--sev-high-tint);
+  --color-sev-medium: var(--sev-medium);
+  --color-sev-medium-text: var(--sev-medium-text);
+  --color-sev-medium-tint: var(--sev-medium-tint);
+  --color-sev-low: var(--sev-low);
+  --color-sev-low-text: var(--sev-low-text);
+  --color-sev-low-tint: var(--sev-low-tint);
+  --color-sev-success: var(--sev-success);
+  --color-sev-success-text: var(--sev-success-text);
+  --color-sev-success-tint: var(--sev-success-tint);
+  --color-model-codebert: var(--model-codebert);
+  --color-model-xgboost: var(--model-xgboost);
+  --color-model-gboost: var(--model-gboost);
+  --color-metric: var(--metric);
+
+  /* shadcn/ui semantic names, so components added with the CLI use our tokens */
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-surface);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-raised);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--on-brand);
+  --color-secondary: var(--bg-subtle);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--bg-subtle);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--brand-tint);
+  --color-accent-foreground: var(--text-primary);
+  --color-destructive: var(--danger-fill);
+  --color-border: var(--border-hairline);
+  --color-input: var(--border-input);
+  --color-ring: var(--focus-ring);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Visible 2px ring with 2px offset on every focusable element (DESIGN_SYSTEM §7) */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

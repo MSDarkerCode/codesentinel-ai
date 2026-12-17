@@ -3,14 +3,21 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Placeholder from T-INF-001 (owner exception); replaced by its skeleton task",
+  "description": "CodeSentinel design tokens: CSS variables for light and dark (DESIGN_SYSTEM §9) and typed token names",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./tokens.css"
+  },
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@codesentinel/config": "workspace:*",
+    "@types/node": "~26.6.12",
     "eslint": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }
