@@ -6,7 +6,7 @@
 | Date | 2026-12-17 (terms read on this date) |
 | For decision by | Manav Sharma, T-HUM-004 (A-12, C-BUS-05) |
 | Scope | Rule sources for the deep tier ([ADR-0012](../docs/architecture/ADR/0012-static-analysis-engine.md)): Semgrep rule sets, Bandit, the Semgrep engine (§2–§5). Training datasets L-01 Devign and L-02 Big-Vul (§6; owner-approved scope extension) |
-| Status | **Proposed.** Nothing below is approved until the owner signs off in T-HUM-004 |
+| Status | **Approved by the owner on 2026-12-17 (T-HUM-004, D-013)**, except L-02 Big-Vul, which is **deferred** (see §8) |
 
 This memo is a technical reading of the published terms, not legal advice. Quotes are short; the linked pages are authoritative. Where a source could not be read, the row says so and defaults to **not allowed**.
 
@@ -104,3 +104,14 @@ Both sources stay `approved: false` in `ml-research/data/sources.yaml` until the
 | R-5 Own rules | Allowed |
 | L-01 Devign (CodeXGLUE copy, C-UDA) | Allowed for computational use: training, evaluation, aggregate metrics; no redistribution |
 | L-02 Big-Vul | Allowed for training only, **if** you accept the residual risk in §6.2; otherwise Devign-only (LIC-6) |
+
+### Owner decision (2026-12-17, D-013)
+
+| Item | Decision |
+|---|---|
+| R-1, R-2, R-6 | Not allowed; own rules only. The owner has not asked Semgrep and will not for now |
+| R-3 Bandit | Allowed (Apache-2.0), with notices |
+| R-4 Semgrep engine | Allowed as a separate executable; own rules directory and `--metrics=off` only |
+| R-5 Own rules | Allowed |
+| L-01 Devign | Allowed for computational use only (training, validation, calibration, aggregate metrics); no redistribution |
+| L-02 Big-Vul | **Deferred.** The owner has not decided on the residual risk in §6.2. Treated as not approved: `bigvul` stays `approved: false` in `ml-research/data/sources.yaml` and training is Devign-only (LIC-6) until the owner decides. A later approval needs a new decision entry |

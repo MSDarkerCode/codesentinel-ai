@@ -37,7 +37,7 @@ Each open question needs a **decision**. A recommendation is given where one is 
 | OQ-09 | Which host for the gateway, worker and ML service? | Infra | H | P0 | Decided → ADR-0021 (Render free; memory gate pending) |
 | OQ-10 | How should past scans be shown when source code is not stored? | Product / Privacy | M | P4 | Proposed → ADR-0014 |
 | OQ-11 | What exact formula produces the 0–100 risk score? | ML / Product | M | P3 | Proposed → ADR-0016 |
-| OQ-12 | Semgrep rule packs, custom tree-sitter rules, or both? | Analysis | M | P0 | Proposed → ADR-0012 (licence check) |
+| OQ-12 | Semgrep rule packs, custom tree-sitter rules, or both? | Analysis | M | P0 | Decided → ADR-0012, D-013 (own rules + Bandit + Semgrep engine) |
 | OQ-13 | Which attribution method for CodeBERT on CPU? | ML | M | P6 | Proposed → ADR-0017 |
 | OQ-14 | How should issue fingerprints be computed to survive small edits? | Memory | M | P4 | Proposed → ADR-0015 |
 | OQ-15 | Is a per-IP limit enough to stop guest-mode abuse? | Security | L | P4 | Open |

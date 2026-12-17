@@ -17,7 +17,7 @@ Decisions for CodeSentinel AI, recorded per [ADR-0001](0001-record-architecture-
 | [0009](0009-cpu-inference-onnx-int8.md) | CPU inference with ONNX Runtime and INT8 quantization | Accepted | C-TEC-04, C-TEC-05, NFR-PERF-01/03, NFR-ML-04 |
 | [0010](0010-ensemble-calibrated-weighted-average.md) | Ensemble = calibrated weighted average with policy thresholds | Proposed | FR-ML-07, FR-ML-08, FR-MOD-03, OQ-05, OBJ-3 |
 | [0011](0011-datasets-and-splits.md) | Training on Devign + Big-Vul (deduplicated); benchmarking on the Devign test split | Proposed | OQ-02, A-07, NFR-ML-01, C-BUS-04 |
-| [0012](0012-static-analysis-engine.md) | Fast in-process rules for snippets; Semgrep/Bandit for async scans | Proposed | OQ-12, FR-ML-02, NFR-PERF-01, A-12, C-BUS-05 |
+| [0012](0012-static-analysis-engine.md) | Fast in-process rules for snippets; Semgrep/Bandit for async scans | Accepted | OQ-12, FR-ML-02, NFR-PERF-01, A-12, C-BUS-05 |
 | [0013](0013-github-app-integration.md) | GitHub App for repository access and PR reviews | Accepted | OQ-06, FR-INT-01–04, SP-02 |
 | [0014](0014-source-code-retention.md) | Do not store code by default; opt-in persistence plus 24-hour transient copy | Proposed | OQ-10, NFR-PRIV-01, FR-HIST-01, SP-04 |
 | [0015](0015-issue-fingerprints.md) | Issue fingerprint algorithm (v1) | Proposed | OQ-14, FR-HIST-05, FR-MEM-02, FR-MEM-03 |
@@ -55,7 +55,7 @@ Decisions for CodeSentinel AI, recorded per [ADR-0001](0001-record-architecture-
 | OQ-09 Backend hosting | [ADR-0021](0021-hosting-topology.md) (decided; memory gate pending) |
 | OQ-10 Past scans without code | [ADR-0014](0014-source-code-retention.md) |
 | OQ-11 Risk score formula | [ADR-0016](0016-risk-score-formula.md) |
-| OQ-12 Static rule engine | [ADR-0012](0012-static-analysis-engine.md) (pending licence check) |
+| OQ-12 Static rule engine | [ADR-0012](0012-static-analysis-engine.md) |
 | OQ-13 CodeBERT attribution | [ADR-0017](0017-codebert-attribution.md) |
 | OQ-14 Fingerprints | [ADR-0015](0015-issue-fingerprints.md) |
 | OQ-16 Vector search | [ADR-0018](0018-vector-search.md) |

@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 18/131 tasks done · 86/627 effort-hours (14%)
+**Overall:** 19/131 tasks done · 87/627 effort-hours (14%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 12 | 0 | 0 | 77% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 13 | 0 | 0 | 79% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 17 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 12 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -68,7 +68,7 @@
 | SEC Security | 3 | 0 | 0% |
 | DOC Documentation & release content | 2 | 0 | 0% |
 | REL Releases | 4 | 0 | 0% |
-| HUM Human-owned tasks | 16 | 5 | 21% |
+| HUM Human-owned tasks | 16 | 6 | 24% |
 
 **Ready to start now (11):** all dependencies done
 
@@ -78,11 +78,11 @@
 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S1 |
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 |
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 |
-| T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | S1 |
 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | S2 |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |
 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 |
+| T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 |
 | T-GW-004 | ML client: undici pool, service JWT, retries, circuit breaker, in-process fallback rules | DA-BE | S4 |
 | T-HUM-009 | Provision staging/prod secrets: Atlas per-service users, Redis, host, Vercel env | HU-OWNER | S5 |
 <!-- /GENERATED:progress -->

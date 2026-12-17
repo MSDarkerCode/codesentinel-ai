@@ -120,6 +120,14 @@ Anything an agent decides that changes a documented behaviour must become a *Pro
 - **Consequences:** ADR-0021, INTEGRATIONS §6, OQ-09, DOCKER_ARCHITECTURE, SECURITY §6 and ML_ARCHITECTURE amended. The hosted version has two models; PRD and ML docs need a "lite on host" note (proposed task). Render facts checked against provider docs on 2026-12-17: (a) free instances are web services, static sites, Postgres and Key Value only, so background workers are not free and the Worker's hosting is open; (b) 750 free hours a month per workspace are shared by all free services, spun-down services use none, services spin down after 15 minutes without inbound traffic, so services must sleep when idle and no constant uptime pings are allowed. Neither is decided here; follow-up tasks are proposed in the T-HUM-003 handoff. A Dockerfile deploy on a free web service is not stated in the docs and must be checked in the dashboard.
 - **Links:** T-HUM-003 · T-INF-005 · ADR-0021 · OQ-09 · D-010 · A-13 · A-14
 
+### D-013: Licences: own rules + Bandit + Semgrep engine; Devign allowed; Big-Vul deferred
+- **Date:** 2026-12-17 · **Decider:** HU-OWNER · **Status:** Accepted (L-02 deferred)
+- **Context:** A-12 and C-BUS-04 needed a licence decision before rule sources are chosen and datasets are downloaded. The memo `ml-research/LICENCE_MEMO.md` (T-RUL-001) proposed a verdict per source. It is a technical reading, not legal advice.
+- **Decision:** R-1 (Semgrep registry / `semgrep-rules`), R-2 (Semgrep Pro) and R-6 (other vendors' packs): **not allowed**; own rules only. The owner has not asked Semgrep for a grant and will not for now. R-3 Bandit: allowed (Apache-2.0), with notices. R-4 Semgrep engine: allowed as a separate executable, run with our own rules directory and `--metrics=off` only, never a registry config. R-5 own rules: allowed. L-01 Devign (CodeXGLUE copy, C-UDA): allowed for computational use only (training, validation, calibration, aggregate metrics); no redistribution of raw or processed data. **L-02 Big-Vul: deferred.** No decision on the residual risk (memo §6.2) now; it is treated as not approved (`bigvul` stays `approved: false`) and training is Devign-only (LIC-6) until the owner decides. ADR-0012 is accepted with this scope.
+- **Alternatives:** Ask Semgrep for written permission to use registry rules (not pursued now); accept Big-Vul for training only after dedup against all Devign splits, never in validation or test (not chosen now).
+- **Consequences:** A-12 is validated with the own-rules fallback. OQ-12 is decided (option c with own rules only). T-MLD-002, T-MLS-003 and T-MLS-007 are unblocked, with Devign as the only dataset. DA-ML follow-up (not in this task): fill `ml-research/data/sources.yaml` (Devign file list and 40-character revision), set `devign` to `approved: true`, run `download_devign.py --record`, commit `checksums.json`. DA-SEC follow-up: `THIRD_PARTY_NOTICES.md`. T-MLS-007 should enforce the rule-source allow-list (proposed in the memo). If Big-Vul is accepted later, record a new decision.
+- **Links:** T-HUM-004 · T-RUL-001 · T-MLD-001 · A-12 · C-BUS-04 · C-BUS-05 · OQ-12 · ADR-0012 · LIC-6
+
 ---
 
 ## 4. Architecture Decisions (summary)
@@ -128,8 +136,8 @@ Full records: [ADR index](../architecture/ADR/README.md). Status as of 2026-12-1
 
 | Status | ADRs |
 |---|---|
-| **Accepted** (19) | 0001, 0002, 0003, 0004, 0005, 0007, 0009, 0013, 0019, 0020, 0022, 0023, 0024, 0025, 0026, 0031, 0032, 0033, 0034 |
-| **Proposed** (16): awaiting owner confirmation / spike | 0006 Better Auth (T-HUM-006) · 0008 SSE (T-INF-006) · 0010 ensemble (T-HUM-008) · 0011 datasets (T-HUM-008) · 0012 rules engine (T-HUM-004) · 0014 code retention · 0015 fingerprints · 0016 risk score · 0017 IG explanations · 0018 vector search (amended) · 0021 hosting (Accepted, pending the memory gate; D-012) · 0027 LLM layer (T-HUM-011) · 0028 primary LLM · 0029 embeddings (T-AI-003 bake-off) · 0030 knowledge store · 0035 consent policy |
+| **Accepted** (20) | 0001, 0002, 0003, 0004, 0005, 0007, 0009, 0013, 0019, 0020, 0022, 0023, 0024, 0025, 0026, 0031, 0032, 0033, 0034, 0012 |
+| **Proposed** (15): awaiting owner confirmation / spike | 0006 Better Auth (T-HUM-006) · 0008 SSE (T-INF-006) · 0010 ensemble (T-HUM-008) · 0011 datasets (T-HUM-008) · 0014 code retention · 0015 fingerprints · 0016 risk score · 0017 IG explanations · 0018 vector search (amended) · 0021 hosting (Accepted, pending the memory gate; D-012) · 0027 LLM layer (T-HUM-011) · 0028 primary LLM · 0029 embeddings (T-AI-003 bake-off) · 0030 knowledge store · 0035 consent policy |
 
 *(The generated ADR index is authoritative; this table is a convenience snapshot.)*
 
@@ -140,7 +148,6 @@ Full records: [ADR index](../architecture/ADR/README.md). Status as of 2026-12-1
 | Decision | Task | Sprint | Blocks |
 |---|---|---|---|
 | Container host (OQ-09, ADR-0021) | T-HUM-003 | S1 | Deploy pipeline (T-INF-007), SSE spike |
-| Dataset and rule licences (A-12, C-BUS-04) | T-HUM-004 | S1 | T-MLD-002, T-MLS-003, T-MLS-007 |
 | Better Auth acceptance (ADR-0006) | T-HUM-006 | S2 | — (fallback plan exists) |
 | Ensemble + datasets acceptance (ADR-0010/0011) | T-HUM-008 | S4 | Model cards, R1 claims |
 | Python/JS model-finding policy (OQ-29) | T-HUM-008 | S4 | AC-F05-4, model findings for non-C languages |

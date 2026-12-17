@@ -284,7 +284,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S1 | T-HUM-001 | Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity | H2 | ✅ |
 | S1 | T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | H1 | ✅ |
 | S1 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | H1 | ✅ |
-| S1 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | H1 | ⬜ |
+| S1 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | H1 | ✅ |
 | S2 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | H1 | ✅ |
 | S2 | T-HUM-006 | Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006 | H1 | ⬜ |
 | S3 | T-HUM-007 | Run CodeBERT training sessions on free GPU notebooks; upload checkpoints | H6 | ⬜ |
