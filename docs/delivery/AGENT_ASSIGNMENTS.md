@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 4 | 8 | · | · | · | · | · | · | 4 | · | · | **56** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *9.0* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *92* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *8.8* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *92* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -179,7 +179,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S2 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | M | ⬜ |
 | S2 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | S | ⬜ |
 | S2 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | M | ✅ |
-| S2 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | S | ⬜ |
+| S2 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | S | ✅ |
 | S2 | T-GW-002 | /me and /config endpoints; lazy preferences creation | S | ⬜ |
 | S3 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | M | ⬜ |
 | S3 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | M | ⬜ |

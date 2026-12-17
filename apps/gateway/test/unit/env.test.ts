@@ -4,11 +4,13 @@ import { ConfigError, LOCAL_SHA, loadConfig } from "../../src/config/env.ts";
 
 const STARTED_AT = new Date("2027-01-20T09:00:00.000Z");
 const MONGO = { MONGODB_URI: "mongodb://localhost:27017/?replicaSet=rs0" };
-const VALID = { PUBLIC_WEB_URL: "http://localhost:3000", ...MONGO };
+const REDIS = { REDIS_URL: "redis://localhost:6379" };
+const VALID = { PUBLIC_WEB_URL: "http://localhost:3000", ...MONGO, ...REDIS };
 const DEPLOYED = {
   APP_ENV: "prod",
   PUBLIC_WEB_URL: "https://codesentinel.example",
   ...MONGO,
+  REDIS_URL: "rediss://redis.example:6380",
   TRUST_PROXY_HOPS: "1",
   GIT_SHA: "4acebdd9f1c2",
   BUILT_AT: "2027-01-20T09:00:00Z",
@@ -32,6 +34,7 @@ describe("RV-8 config/env.ts", () => {
       logLevel: "info",
       trustProxyHops: 1,
       publicWebOrigin: "http://localhost:3000",
+      redis: { url: REDIS.REDIS_URL, keyEnv: undefined, connectTimeoutMs: undefined },
       mongo: {
         uri: MONGO.MONGODB_URI,
         dbName: "codesentinel_local",
@@ -43,7 +46,13 @@ describe("RV-8 config/env.ts", () => {
 
   it("keeps only the origin of PUBLIC_WEB_URL and treats empty variables as unset", () => {
     const config = loadConfig(
-      { ...MONGO, PUBLIC_WEB_URL: "http://localhost:3000/some/path", LOG_LEVEL: "", PORT: "" },
+      {
+        ...MONGO,
+        ...REDIS,
+        PUBLIC_WEB_URL: "http://localhost:3000/some/path",
+        LOG_LEVEL: "",
+        PORT: "",
+      },
       STARTED_AT,
     );
     expect(config.publicWebOrigin).toBe("http://localhost:3000");
@@ -65,6 +74,14 @@ describe("RV-8 config/env.ts", () => {
     ["PUBLIC_WEB_URL missing", {}, "PUBLIC_WEB_URL"],
     ["PUBLIC_WEB_URL not a URL", { PUBLIC_WEB_URL: "fake-not-a-url" }, "PUBLIC_WEB_URL"],
     ["PUBLIC_WEB_URL not http(s)", { PUBLIC_WEB_URL: "ftp://files.example" }, "PUBLIC_WEB_URL"],
+    ["REDIS_URL missing", { PUBLIC_WEB_URL: "http://localhost:3000", ...MONGO }, "REDIS_URL"],
+    ["REDIS_URL not redis", { ...VALID, REDIS_URL: "http://cache.example" }, "REDIS_URL"],
+    ["REDIS_KEY_ENV invalid", { ...VALID, REDIS_KEY_ENV: "Stage:1" }, "REDIS_KEY_ENV"],
+    [
+      "REDIS timeout too small",
+      { ...VALID, REDIS_CONNECT_TIMEOUT_MS: "5" },
+      "REDIS_CONNECT_TIMEOUT_MS",
+    ],
     ["MONGODB_URI missing", { PUBLIC_WEB_URL: "http://localhost:3000" }, "MONGODB_URI"],
     ["MONGODB_URI not mongodb", { ...VALID, MONGODB_URI: "http://db.example" }, "MONGODB_URI"],
     ["MONGODB_DB invalid", { ...VALID, MONGODB_DB: "bad name!" }, "MONGODB_DB"],
@@ -88,9 +105,15 @@ describe("RV-8 config/env.ts", () => {
     "%s requires HTTPS, an explicit proxy hop count and build metadata",
     (appEnv) => {
       expect(
-        issuesOf({ APP_ENV: appEnv, PUBLIC_WEB_URL: "http://codesentinel.example", ...MONGO }),
+        issuesOf({
+          APP_ENV: appEnv,
+          PUBLIC_WEB_URL: "http://codesentinel.example",
+          ...MONGO,
+          ...REDIS,
+        }),
       ).toEqual([
         { variable: "PUBLIC_WEB_URL", issue: "https_required" },
+        { variable: "REDIS_URL", issue: "tls_required" },
         { variable: "GIT_SHA", issue: "required_when_deployed" },
         { variable: "BUILT_AT", issue: "required_when_deployed" },
         { variable: "TRUST_PROXY_HOPS", issue: "required_when_deployed" },
@@ -117,6 +140,27 @@ describe("RV-8 config/env.ts", () => {
       loadConfig({ ...VALID, MONGODB_URI: "mongodb+srv://h.example/?retryWrites=true" }, STARTED_AT)
         .mongo.uri,
     ).toContain("srv");
+  });
+
+  it("T-DB-002 REDIS_URL needs TLS in staging and prod only, and REDIS_KEY_ENV reaches the config", () => {
+    expect(
+      loadConfig({ ...VALID, REDIS_URL: "redis://:fake-pw@cache.example:6379/1" }, STARTED_AT),
+    ).toBeDefined();
+    expect(
+      loadConfig(
+        { ...VALID, REDIS_KEY_ENV: "staging", REDIS_CONNECT_TIMEOUT_MS: "800" },
+        STARTED_AT,
+      ).redis,
+    ).toEqual({
+      url: REDIS.REDIS_URL,
+      keyEnv: "staging",
+      connectTimeoutMs: 800,
+    });
+    for (const appEnv of ["staging", "prod"]) {
+      expect(
+        issuesOf({ ...DEPLOYED, APP_ENV: appEnv, REDIS_URL: "redis://cache.example:6379" }),
+      ).toEqual([{ variable: "REDIS_URL", issue: "tls_required" }]);
+    }
   });
 
   it("names variables and problems but never their values", () => {

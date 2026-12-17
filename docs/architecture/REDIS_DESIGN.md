@@ -55,19 +55,16 @@ cs:{env?}:{domain}:{entity}:{id}[:{qualifier}]
 | `{env}` | Added only when environments share one instance (`REDIS_KEY_ENV=staging`). Catalogue below omits it |
 | `{domain}` | `cache`, `mem`, `code`, `rl`, `quota`, `idem`, `auth`, `st`, `job`, `upload`, `ml`, `dash`, `ai`, `emb`, `ret` |
 | IDs | Opaque IDs or hex sha256; never emails, names or raw code |
-| Builders | **All keys come from typed builders** in `apps/gateway/src/data/keys.ts`; a lint rule forbids string literals starting with `cs:` elsewhere |
+| Builders | **All keys come from typed builders** in `apps/gateway/src/data/keys.ts` (`createKeys(REDIS_KEY_ENV)`); each returns `{ name, kind, ttlSeconds }`, validates every ID segment (`[A-Za-z0-9_.-]{1,128}`, so an ID can never add a `:` segment or reach another key) and throws without echoing the value. An ESLint rule (`no-restricted-syntax`) forbids string and template literals starting with `cs:` outside `keys.ts` |
+| Writes | TTLs and the `SET … EX` / `MULTI … EXPIRE` helpers live in `apps/gateway/src/data/ttl.ts` (`setWithTtl`, `writeWithTtl`); they refuse a key without a TTL (the denylist and pub/sub channels) |
 
 ```ts
 // apps/gateway/src/data/keys.ts (sketch)
-const P = env.REDIS_KEY_ENV ? `cs:${env.REDIS_KEY_ENV}:` : "cs:";
-export const keys = {
-  analysis: (hash: string, lang: string, modelSet: string) => `${P}cache:an:${hash}:${lang}:${modelSet}`,
-  transientCode: (scanId: string) => `${P}code:${scanId}`,
-  rateLimit: (subject: string, route: string) => `${P}rl:${subject}:${route}`,
-  quota: (uid: string, day: string) => `${P}quota:${uid}:${day}`,
-  jobEvents: (jobId: string) => `${P}job:${jobId}:ev`,
-  // …one builder per row in §4
-} as const;
+const keys = createKeys(config.redis.keyEnv);                 // keyEnv = REDIS_KEY_ENV
+keys.analysis(hash, lang, modelSet);   // { name: "cs:cache:an:…", kind: "string", ttlSeconds: 604800 }
+await setWithTtl(redis, keys.transientCode(scanId), gz);       // SET key value EX 86400
+await writeWithTtl(redis, keys.memSuppressed(uid), (tx) => tx.sadd(key.name, fp));   // MULTI … EXPIRE
+// …one builder per row in §4
 ```
 
 ---
@@ -179,6 +176,8 @@ miss → ML → SET key gzip(result) EX 7d (unless write shedding is on, §7.3) 
 ---
 
 ## 6. TTL Policy
+
+Implemented in `data/ttl.ts` and `data/keys.ts` (T-DB-002); the unit test `keys.test.ts` lists every builder with its documented name and TTL, so a new key cannot be added without a row here and a row there.
 
 | Rule | Detail |
 |---|---|

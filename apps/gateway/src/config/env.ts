@@ -38,6 +38,15 @@ const EnvSchema = z
     MONGODB_DB: MongoDbNameSchema.optional(),
     // Time to find a Mongo server at boot and per operation (default 10 s).
     MONGODB_SERVER_SELECTION_TIMEOUT_MS: z.coerce.number().int().min(100).max(60_000).optional(),
+    // TLS (rediss://) is required in staging and prod (NFR-SEC-01, REDIS_DESIGN §2).
+    REDIS_URL: z.url({ protocol: /^rediss?$/ }),
+    // Added to every key when environments share one Redis instance (ENVIRONMENT_CONFIGURATION ENV-3).
+    REDIS_KEY_ENV: z
+      .string()
+      .regex(/^[a-z0-9-]{1,16}$/)
+      .optional(),
+    // Time to connect to Redis at boot, ms (default 5000).
+    REDIS_CONNECT_TIMEOUT_MS: z.coerce.number().int().min(100).max(60_000).optional(),
     GIT_SHA: z
       .string()
       .regex(/^[0-9a-f]{7,40}$/)
@@ -48,6 +57,9 @@ const EnvSchema = z
     if (!DEPLOYED_ENVS.has(env.APP_ENV)) return;
     if (new URL(env.PUBLIC_WEB_URL).protocol !== "https:") {
       ctx.addIssue({ code: "custom", path: ["PUBLIC_WEB_URL"], message: "https_required" });
+    }
+    if (new URL(env.REDIS_URL).protocol !== "rediss:") {
+      ctx.addIssue({ code: "custom", path: ["REDIS_URL"], message: "tls_required" });
     }
     // A wrong hop count lets clients spoof their IP or lumps every client together (rate limits).
     for (const name of ["GIT_SHA", "BUILT_AT", "TRUST_PROXY_HOPS"] as const) {
@@ -64,6 +76,7 @@ export type Config = {
   trustProxyHops: number;
   /** Origin of PUBLIC_WEB_URL: the only CORS origin. */
   publicWebOrigin: string;
+  redis: { url: string; keyEnv: string | undefined; connectTimeoutMs: number | undefined };
   mongo: { uri: string; dbName: string; serverSelectionTimeoutMs: number | undefined };
   build: { sha: string; builtAt: string };
 };
@@ -106,6 +119,11 @@ export function loadConfig(env: NodeJS.ProcessEnv, startedAt: Date): Config {
     logLevel: e.LOG_LEVEL,
     trustProxyHops: e.TRUST_PROXY_HOPS ?? DEFAULT_TRUST_PROXY_HOPS,
     publicWebOrigin: new URL(e.PUBLIC_WEB_URL).origin,
+    redis: {
+      url: e.REDIS_URL,
+      keyEnv: e.REDIS_KEY_ENV,
+      connectTimeoutMs: e.REDIS_CONNECT_TIMEOUT_MS,
+    },
     mongo: {
       uri: e.MONGODB_URI,
       dbName: e.MONGODB_DB ?? defaultDbName(e.APP_ENV),

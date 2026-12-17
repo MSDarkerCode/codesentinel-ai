@@ -58,7 +58,7 @@ Common to all three: non-root UID 10001, a `HEALTHCHECK` on liveness (a one-line
 | `web` | build `apps/web` (optional; usually `pnpm dev` on host) | gateway | No secrets; no `.env*` in the image |
 | `otel-collector` | `otel/opentelemetry-collector-contrib:0.167.0` | — | Profile `obs` only; logs received OTLP to stdout until a backend is chosen |
 
-"Healthy" locally means **liveness** (`/healthz`, Mongo PRIMARY, Redis PING). `/readyz` stays 503 until the dependency and model checks exist (T-DB-001, T-DB-002, T-GW-004, T-MLS-004). App containers run read-only with all capabilities dropped; host ports bind to `127.0.0.1` and can be moved with `WEB_PORT`, `GATEWAY_PORT`, `ML_PORT`, `MONGO_PORT`, `REDIS_PORT`.
+"Healthy" locally means **liveness** (`/healthz`, Mongo PRIMARY, Redis PING). The Gateway's `/readyz` is 200 once its Mongo and Redis checks pass (T-DB-001, T-DB-002; ML down keeps it ready in degraded mode, and the ML check arrives with T-GW-004); the ML service's own `/readyz` stays 503 until its model set is baked in (T-MLS-004). App containers run read-only with all capabilities dropped; host ports bind to `127.0.0.1` and can be moved with `WEB_PORT`, `GATEWAY_PORT`, `ML_PORT`, `MONGO_PORT`, `REDIS_PORT`.
 
 Networks: `public` (web, gateway) and `internal` (gateway, ml, mongo, redis, and the worker later); ML, Mongo and Redis are not reachable from the Web container (`infra/scripts/smoke.sh` checks this). In production the hosted lite ML is public behind the service JWT because Render free cannot receive private-network traffic (ADR-0021).
 

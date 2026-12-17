@@ -57,6 +57,7 @@ describe("T-DB-001 fail fast at boot", () => {
         APP_ENV: "test",
         // Nothing listens on port 1; the 300 ms timeout keeps the test fast.
         MONGODB_URI: "mongodb://127.0.0.1:1",
+        REDIS_URL: "redis://127.0.0.1:1",
         MONGODB_SERVER_SELECTION_TIMEOUT_MS: "300",
       }),
       encoding: "utf8",

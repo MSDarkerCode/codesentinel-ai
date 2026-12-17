@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MongoDBContainer, type StartedMongoDBContainer } from "@testcontainers/mongodb";
+import net from "node:net";
+import { GenericContainer, Wait, type StartedTestContainer } from "testcontainers";
 import type { Connection } from "mongoose";
 import { connectMongo, dbOf, type Db } from "../../src/data/mongo.ts";
 import { createBootLogger } from "../../src/lib/logger.ts";
@@ -65,3 +67,62 @@ export const testLogger = () => {
   const logs = new LogCapture();
   return { logs, logger: createLogger(makeConfig(), logs) };
 };
+
+/** A TCP proxy to a container that can be switched off and on, on a fixed port. */
+export class Proxy {
+  private server: net.Server | undefined;
+  private sockets = new Set<net.Socket>();
+  readonly port: number;
+  private readonly target: { host: string; port: number };
+  constructor(port: number, target: { host: string; port: number }) {
+    this.port = port;
+    this.target = target;
+  }
+  start(): Promise<void> {
+    const server = net.createServer((client) => {
+      const upstream = net.connect(this.target);
+      for (const s of [client, upstream]) {
+        this.sockets.add(s);
+        s.on("error", () => s.destroy());
+        s.on("close", () => this.sockets.delete(s));
+      }
+      client.pipe(upstream).pipe(client);
+    });
+    this.server = server;
+    return new Promise((resolve) => server.listen(this.port, "127.0.0.1", resolve));
+  }
+  stop(): Promise<void> {
+    for (const s of this.sockets) s.destroy();
+    return new Promise((resolve) => (this.server ? this.server.close(() => resolve()) : resolve()));
+  }
+}
+
+export async function freePort(): Promise<number> {
+  const s = net.createServer();
+  await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
+  const { port } = s.address() as net.AddressInfo;
+  await new Promise((r) => s.close(r));
+  return port;
+}
+
+export async function until(check: () => Promise<boolean>, ms = 20_000): Promise<void> {
+  const deadline = Date.now() + ms;
+  while (!(await check())) {
+    if (Date.now() > deadline) throw new Error("condition not reached in time");
+    await new Promise((r) => setTimeout(r, 100));
+  }
+}
+
+/** Same image and policy as infra/docker-compose.yml (`noeviction`, like production). */
+export const REDIS_IMAGE = "redis:8.6.10";
+
+export async function startRedis(): Promise<StartedTestContainer> {
+  return new GenericContainer(REDIS_IMAGE)
+    .withExposedPorts(6379)
+    .withCommand(["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"])
+    .withWaitStrategy(Wait.forLogMessage(/Ready to accept connections/))
+    .start();
+}
+
+export const redisUrl = (container: StartedTestContainer): string =>
+  `redis://${container.getHost()}:${container.getMappedPort(6379)}`;

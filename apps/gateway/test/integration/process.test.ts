@@ -1,10 +1,11 @@
-// T-DB-001 acceptance on real processes: `migrate` is idempotent, the API boots against Mongo,
-// /readyz tracks the connection, and a lost connection never exits the process (owner decision).
+// T-DB-001 and T-DB-002 on real processes: `migrate` is idempotent, the API boots against Mongo and
+// Redis, /readyz tracks both, boot fails fast without either, and a lost Mongo connection never
+// exits the process (owner decision).
 import { spawn, spawnSync } from "node:child_process";
-import net from "node:net";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import type { StartedMongoDBContainer } from "@testcontainers/mongodb";
+import type { StartedTestContainer } from "testcontainers";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   connectMongo,
@@ -14,16 +15,26 @@ import {
 } from "../../src/data/mongo.ts";
 import { normalize } from "../../src/http/middleware/error.ts";
 import { checkReadiness } from "../../src/modules/health/readiness.ts";
-import { freshDbName, mongoUri, startMongo } from "./helpers.ts";
+import {
+  freePort,
+  freshDbName,
+  mongoUri,
+  Proxy,
+  redisUrl,
+  startMongo,
+  startRedis,
+  until,
+} from "./helpers.ts";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 let container: StartedMongoDBContainer;
+let redisContainer: StartedTestContainer;
 
 beforeAll(async () => {
-  container = await startMongo();
+  [container, redisContainer] = await Promise.all([startMongo(), startRedis()]);
 });
 afterAll(async () => {
-  await container.stop();
+  await Promise.all([container.stop(), redisContainer.stop()]);
 });
 
 const env = (vars: Record<string, string>): NodeJS.ProcessEnv => ({
@@ -98,7 +109,7 @@ describe("T-DB-001 acceptance: `pnpm migrate` is idempotent and creates the inde
   });
 });
 
-async function startApi(uri: string) {
+async function startApi(uri: string, redis: string) {
   const child = spawn(process.execPath, ["src/main.ts"], {
     cwd: ROOT,
     env: env({
@@ -107,6 +118,8 @@ async function startApi(uri: string) {
       PORT: "0",
       MONGODB_URI: uri,
       MONGODB_DB: freshDbName(),
+      REDIS_URL: redis,
+      REDIS_CONNECT_TIMEOUT_MS: "500",
     }),
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -125,68 +138,51 @@ async function startApi(uri: string) {
   return { child, port, exited, lines, stderr: () => stderr };
 }
 
-describe("FR-SYS-01 the running API process with Mongo", () => {
-  it("boots, answers /healthz, reports mongo ok on /readyz, and exits 0 on SIGTERM", async () => {
-    const api = await startApi(mongoUri(container));
+describe("FR-SYS-01 the running API process with Mongo and Redis", () => {
+  it("boots, reports mongo and redis ok on /readyz, and exits 0 on SIGTERM", async () => {
+    const api = await startApi(mongoUri(container), redisUrl(redisContainer));
     expect((await fetch(`http://127.0.0.1:${api.port}/healthz`)).status).toBe(200);
     const ready = await fetch(`http://127.0.0.1:${api.port}/readyz`);
-    // Redis and ML have no checks yet (T-DB-002, T-GW-004), so the Gateway is not ready as a whole.
-    expect(ready.status).toBe(503);
-    expect(await ready.json()).toMatchObject({ mongo: "ok", redis: "down", ml: "down" });
+    // ML has no check yet (T-GW-004); ML down keeps the Gateway ready in degraded mode.
+    expect(ready.status).toBe(200);
+    expect(await ready.json()).toMatchObject({ mongo: "ok", redis: "ok", ml: "down" });
     api.child.kill("SIGTERM");
     expect(await api.exited).toBe(0);
     expect(api.lines.map((l) => l.msg)).toEqual(
       expect.arrayContaining(["server_started", "shutdown_started", "shutdown_completed"]),
     );
     expect(api.stderr()).toBe("");
-    expect(JSON.stringify(api.lines)).not.toContain(mongoUri(container));
+    // A deliberate shutdown is not logged as a lost connection.
+    expect(api.lines.map((l) => l.msg)).not.toContain("mongo_disconnected");
+    expect(api.lines.map((l) => l.msg)).not.toContain("redis_disconnected");
+    const logged = JSON.stringify(api.lines);
+    expect(logged).not.toContain(mongoUri(container));
+    expect(logged).not.toContain(redisUrl(redisContainer));
   }, 40_000);
-});
 
-/** A TCP proxy to Mongo that can be switched off and on, on a fixed port. */
-class Proxy {
-  private server: net.Server | undefined;
-  private sockets = new Set<net.Socket>();
-  readonly port: number;
-  private readonly target: { host: string; port: number };
-  constructor(port: number, target: { host: string; port: number }) {
-    this.port = port;
-    this.target = target;
-  }
-  start(): Promise<void> {
-    const server = net.createServer((client) => {
-      const upstream = net.connect(this.target);
-      for (const s of [client, upstream]) {
-        this.sockets.add(s);
-        s.on("error", () => s.destroy());
-        s.on("close", () => this.sockets.delete(s));
-      }
-      client.pipe(upstream).pipe(client);
+  it("T-DB-002 fails fast with redis_unavailable, closing Mongo, when no Redis answers", () => {
+    const result = spawnSync(process.execPath, ["src/main.ts"], {
+      cwd: ROOT,
+      env: env({
+        APP_ENV: "test",
+        PUBLIC_WEB_URL: "http://localhost:3000",
+        PORT: "0",
+        MONGODB_URI: mongoUri(container),
+        MONGODB_DB: freshDbName(),
+        REDIS_URL: "redis://:fake-pw-123@127.0.0.1:1",
+        REDIS_CONNECT_TIMEOUT_MS: "300",
+      }),
+      encoding: "utf8",
+      timeout: 20_000,
     });
-    this.server = server;
-    return new Promise((resolve) => server.listen(this.port, "127.0.0.1", resolve));
-  }
-  stop(): Promise<void> {
-    for (const s of this.sockets) s.destroy();
-    return new Promise((resolve) => (this.server ? this.server.close(() => resolve()) : resolve()));
-  }
-}
-
-async function freePort(): Promise<number> {
-  const s = net.createServer();
-  await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
-  const { port } = s.address() as net.AddressInfo;
-  await new Promise((r) => s.close(r));
-  return port;
-}
-
-async function until(check: () => Promise<boolean>, ms = 20_000): Promise<void> {
-  const deadline = Date.now() + ms;
-  while (!(await check())) {
-    if (Date.now() > deadline) throw new Error("condition not reached in time");
-    await new Promise((r) => setTimeout(r, 100));
-  }
-}
+    // status 1 (not a kill by the timeout) shows no open handle kept the process alive.
+    expect(result.status).toBe(1);
+    const last = result.stdout.trim().split("\n").at(-1) ?? "";
+    expect(JSON.parse(last)).toMatchObject({ level: "fatal", msg: "redis_unavailable" });
+    expect(result.stdout).not.toContain("server_started");
+    expect(result.stdout + result.stderr).not.toContain("fake-pw-123");
+  });
+});
 
 describe("T-DB-001 a lost connection does not exit the process", () => {
   it("/readyz mongo goes down, operations map to DEPENDENCY_UNAVAILABLE, and the driver reconnects", async () => {
