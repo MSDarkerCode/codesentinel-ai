@@ -97,7 +97,7 @@ t("T-INF-001", "Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/e
 t("T-INF-002", "Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest", "INF", "DA-INFRA", "S1", "S", ["T-INF-001"],
   ["ADR-0026", "TECH_STACK"], "pyproject + uv.lock", "`uv run pytest` and `ruff check` pass", "done")
 t("T-CON-001", "OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness", "CON", "DA-BE", "S1", "M", ["T-INF-001"],
-  ["FR-SYS-02", "FR-SYS-06", "FR-SYS-07", "ADR-0024", "API_SPECIFICATION", "API_CONTRACTS"], "packages/contracts", "Types generate; harness validates a sample response", "in_progress")
+  ["FR-SYS-02", "FR-SYS-06", "FR-SYS-07", "ADR-0024", "API_SPECIFICATION", "API_CONTRACTS"], "packages/contracts", "Types generate; harness validates a sample response", "done")
 t("T-GW-001", "Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation", "GW", "DA-BE", "S1", "M", ["T-INF-001", "T-CON-001"],
   ["FR-SYS-01", "FR-SYS-02", "FR-SYS-03", "SYSTEM_DESIGN", "BACKEND_ARCHITECTURE", "API_RESPONSE_FORMAT"], "apps/gateway", "Health endpoints respond; invalid env refuses to boot")
 t("T-MLS-001", "ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog", "MLS", "DA-ML", "S1", "M", ["T-INF-002", "T-CON-001"],

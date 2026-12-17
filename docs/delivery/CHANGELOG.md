@@ -23,6 +23,7 @@ Planned versions: `0.1.0` R1 (S6) · `0.2.0` R2 (S9) · `0.2.x` beta fixes (S10)
 ### Added
 - Monorepo scaffold: pnpm workspaces with a version catalog, Turborepo, shared ESLint/TypeScript/Prettier config (`packages/config`), and root scripts `lint`, `typecheck`, `test`, `test:int`, `test:contract`, `e2e`, `e2e:smoke`, `format` (T-INF-001)
 - Python 3.13 toolchain for `apps/ml` and `ml-research` with uv lockfiles, Ruff, strict mypy and pytest; `ml-research` uses `apps/ml` as an editable path dependency (T-INF-002)
+- API contracts package `contracts`: OpenAPI 3.1 `gateway.yaml` (error envelope, `/me`, `/config`, health, version) and `ml.yaml` (health, `/v1/models`, `/v1/analyze`), generated TypeScript types and a response-validation harness for contract tests (T-CON-001)
 
 ### Docs
 - PRD with feature catalogue F-01 – F-20 and acceptance criteria per feature and release (`docs/requirements/PRD.md`, `ACCEPTANCE_CRITERIA.md`).

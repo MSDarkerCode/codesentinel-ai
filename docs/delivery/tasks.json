@@ -494,7 +494,7 @@
       ],
       "deliverable": "packages/contracts",
       "acceptance": "Types generate; harness validates a sample response",
-      "status": "in_progress",
+      "status": "done",
       "hours": 4.0
     },
     {

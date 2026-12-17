@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**127 tasks** · agent effort ≈ **586 h** · owner tasks ≈ **29 h** · ✅ done: 10 · 🟦 in_progress: 1 · ⬜ todo: 94 · 🟥 blocked: 22
+**127 tasks** · agent effort ≈ **586 h** · owner tasks ≈ **29 h** · ✅ done: 11 · ⬜ todo: 94 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -55,7 +55,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
-| T-CON-001 | OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness | DA-BE | S1 | M | T-INF-001 | FR-SYS-02, FR-SYS-06, FR-SYS-07, ADR-0024, API_SPECIFICATION, API_CONTRACTS | 🟦 |
+| T-CON-001 | OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness | DA-BE | S1 | M | T-INF-001 | FR-SYS-02, FR-SYS-06, FR-SYS-07, ADR-0024, API_SPECIFICATION, API_CONTRACTS | ✅ |
 
 ### DB: Data layer (MongoDB, Redis) (3)
 
