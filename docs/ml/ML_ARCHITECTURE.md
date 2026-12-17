@@ -90,7 +90,7 @@ flowchart LR
 | `ml` (Gunicorn + Uvicorn workers) | 2 workers per container (2 vCPU) | Tokenizer, parsers, ORT INT8 session, tree models, calibrators | All `/v1/*` except IG |
 | `ml-explain` | 1 (same container or separate, `ML_EXPLAIN_MODE=process\|off`) | PyTorch FP32 CodeBERT + Captum | Integrated Gradients only |
 
-Memory budget per container: ≈ 2 × 300 MB (workers) + ≈ 600 MB (`ml-explain`) < 2 GB of the 4 GB target (A-10).
+Memory budget per container, two profiles (ADR-0021): **lite** (hosted on Render free: trees + rules, CodeBERT and `ml-explain` off, 1 worker, `WEB_CONCURRENCY=1`) keeps the container peak ≤ 450 MiB in 512 MiB; **full** (local Docker Compose: ≈ 2 × 300 MB workers + ≈ 600 MB `ml-explain`) stays ≤ 2 GB (A-10). CodeBERT is also off on the host because 0.15 CPU cannot meet the latency budget.
 
 ---
 

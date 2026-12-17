@@ -150,6 +150,9 @@
         "T-INF-005",
         "T-INF-006",
         "T-INF-007",
+        "T-INF-008",
+        "T-INF-009",
+        "T-INF-010",
         "T-DB-001",
         "T-DB-002",
         "T-DB-003",
@@ -304,6 +307,7 @@
         "T-QA-005",
         "T-SEC-003",
         "T-DOC-001",
+        "T-DOC-002",
         "T-REL-003",
         "T-REL-004"
       ]
@@ -652,7 +656,7 @@
       ],
       "deliverable": "Spike report in docs/delivery/spikes/",
       "acceptance": "Report compares hosts on the ADR-0021 criteria",
-      "status": "todo",
+      "status": "done",
       "hours": 4.0
     },
     {
@@ -671,8 +675,105 @@
       ],
       "deliverable": "ADR-0021 status updated",
       "acceptance": "Host chosen; DECISIONS.md entry",
-      "status": "todo",
+      "status": "done",
       "hours": 1.0
+    },
+    {
+      "id": "T-INF-009",
+      "title": "Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances)",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S2",
+      "size": "S",
+      "deps": [
+        "T-HUM-003"
+      ],
+      "refs": [
+        "ADR-0021",
+        "ADR-0007",
+        "OQ-09",
+        "D-012",
+        "DEPLOYMENT",
+        "DOCKER_ARCHITECTURE"
+      ],
+      "deliverable": "Proposed ADR + options note (in-Gateway loop, second free web service, short jobs only)",
+      "acceptance": "Each option is checked against the Render docs, AGENTS §4 (Worker is a separate process) and the NFR-AVL-04 job-resume test; owner decides; ADR left Proposed",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-DOC-002",
+      "title": "Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures",
+      "ws": "DOC",
+      "agent": "DA-DOC",
+      "sprint": "S2",
+      "size": "M",
+      "deps": [
+        "T-HUM-003"
+      ],
+      "refs": [
+        "ADR-0021",
+        "D-012",
+        "SECURITY",
+        "ARCHITECTURE",
+        "API_CONTRACTS",
+        "SERVICE_COMMUNICATION",
+        "MODEL_SERVING",
+        "THREAT_MODEL"
+      ],
+      "deliverable": "Edits to the docs that still say ML is private-only; a PRD / ML docs note that the hosted version has two models",
+      "acceptance": "No spec outside ADR-0021 says hosted ML is private or quotes a different memory figure; ADR-0003 and requirement-doc changes are proposed to the owner, not edited",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
+      "id": "T-INF-010",
+      "title": "Free-hours and sleep policy on Render free: chained wake-up, allowed uptime probes, health-check behaviour",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S3",
+      "size": "S",
+      "deps": [
+        "T-HUM-003",
+        "T-INF-009"
+      ],
+      "refs": [
+        "ADR-0021",
+        "D-012",
+        "A-13",
+        "A-14",
+        "SCALABILITY",
+        "DEPLOYMENT",
+        "NFR-AVL-01"
+      ],
+      "deliverable": "Policy section in DEPLOYMENT / SCALABILITY §7 and a measured note in docs/delivery/spikes/",
+      "acceptance": "Written policy: 750 shared hours budget, no scheduled pings, which probes are allowed, chained Gateway + ML wake-up time measured or marked unmeasured, UX warm-up requirement handed to Web",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-INF-008",
+      "title": "ML memory gate: re-run the hosting spike with the real ML libraries, no CodeBERT, in the Render-like profiles",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S5",
+      "size": "M",
+      "deps": [
+        "T-HUM-003",
+        "T-MLS-003",
+        "T-MLS-004"
+      ],
+      "refs": [
+        "ADR-0021",
+        "D-012",
+        "A-10",
+        "OQ-09",
+        "T-INF-005"
+      ],
+      "deliverable": "Gate report in docs/delivery/spikes/ and result files in infra/spikes/ml-host/results/",
+      "acceptance": "Pass: container peak ≤ 450 MiB at start and after the warm run, oom_kill = 0 in render-like-512m-0.15cpu-1w and free-512m-0.1cpu-1w, 1 worker; also records whether a Dockerfile deploy works on a Render free web service (owner checks the dashboard). Pass → ADR-0021 accepted; fail → fall back to option B for R1",
+      "status": "todo",
+      "hours": 4.0
     },
     {
       "id": "T-RUL-001",
@@ -1650,7 +1751,9 @@
       "size": "L",
       "deps": [
         "T-INF-003",
-        "T-HUM-009"
+        "T-HUM-009",
+        "T-INF-008",
+        "T-INF-009"
       ],
       "refs": [
         "NFR-PORT-03",
@@ -1940,7 +2043,8 @@
       "size": "M",
       "deps": [
         "T-DB-002",
-        "T-DB-003"
+        "T-DB-003",
+        "T-INF-009"
       ],
       "refs": [
         "FR-ANL-08",

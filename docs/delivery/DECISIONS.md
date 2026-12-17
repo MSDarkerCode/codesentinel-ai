@@ -112,6 +112,14 @@ Anything an agent decides that changes a documented behaviour must become a *Pro
 - **Consequences:** Staging/prod redirect URIs and JavaScript origins are added once their addresses exist (T-INF-007, R1); with D-010 these are likely free platform subdomains, which also host the homepage and privacy page required for Production status (OQ-17, T-HUM-014). While in Testing, only listed test users can sign in, so beta users must be added (T-HUM-015). "Dev sign-in possible" is demonstrated in T-AUTH-001, the first task with sign-in code.
 - **Links:** T-HUM-005 · AUTHENTICATION §2 · C-BUS-02 · A-16 · B-002 · T-AUTH-001
 
+### D-012: Host: Render free (Singapore); hosted ML runs a lite profile, full ensemble runs locally
+- **Date:** 2026-12-17 · **Decider:** HU-OWNER · **Status:** Accepted (ADR-0021 is *Accepted, pending the memory gate*)
+- **Context:** Spike T-INF-005 found no ₹0, no-card host with ≥ 2–4 GB RAM or inbound private networking. Render free offers 0.1 CPU / 512 MiB and cannot receive private-network traffic.
+- **Decision:** Option A. Gateway and ML run as Render free web services in Singapore; Web stays on Vercel. Hosted ML is a **lite** profile (XGBoost + Gradient Boosting + rules, CodeBERT off, 1 worker, `WEB_CONCURRENCY=1`, container peak ≤ 450 MiB in 512 MiB). The **full** three-model ensemble runs locally via Docker Compose for demos and benchmarks (≤ 2 GB). CodeBERT is also off on the host because 0.15 CPU cannot meet the latency budget. Exposure gate accepted: hosted ML is public, protected by the short-lived service JWT (`aud`/`iss` checked); only `/healthz` and `/readyz` are unauthenticated. The two memory figures replace the earlier ≥ 4 GB / ≥ 2 GB / 3 GB / < 2 GB figures. D-010 is unchanged.
+- **Alternatives:** B: ML local only (this is the fallback if the memory gate fails, for R1). C: allow a card for one provider (rejected, breaks D-010).
+- **Consequences:** ADR-0021, INTEGRATIONS §6, OQ-09, DOCKER_ARCHITECTURE, SECURITY §6 and ML_ARCHITECTURE amended. The hosted version has two models; PRD and ML docs need a "lite on host" note (proposed task). Render facts checked against provider docs on 2026-12-17: (a) free instances are web services, static sites, Postgres and Key Value only, so background workers are not free and the Worker's hosting is open; (b) 750 free hours a month per workspace are shared by all free services, spun-down services use none, services spin down after 15 minutes without inbound traffic, so services must sleep when idle and no constant uptime pings are allowed. Neither is decided here; follow-up tasks are proposed in the T-HUM-003 handoff. A Dockerfile deploy on a free web service is not stated in the docs and must be checked in the dashboard.
+- **Links:** T-HUM-003 · T-INF-005 · ADR-0021 · OQ-09 · D-010 · A-13 · A-14
+
 ---
 
 ## 4. Architecture Decisions (summary)
@@ -121,7 +129,7 @@ Full records: [ADR index](../architecture/ADR/README.md). Status as of 2026-12-1
 | Status | ADRs |
 |---|---|
 | **Accepted** (19) | 0001, 0002, 0003, 0004, 0005, 0007, 0009, 0013, 0019, 0020, 0022, 0023, 0024, 0025, 0026, 0031, 0032, 0033, 0034 |
-| **Proposed** (16): awaiting owner confirmation / spike | 0006 Better Auth (T-HUM-006) · 0008 SSE (T-INF-006) · 0010 ensemble (T-HUM-008) · 0011 datasets (T-HUM-008) · 0012 rules engine (T-HUM-004) · 0014 code retention · 0015 fingerprints · 0016 risk score · 0017 IG explanations · 0018 vector search (amended) · 0021 hosting (T-HUM-003) · 0027 LLM layer (T-HUM-011) · 0028 primary LLM · 0029 embeddings (T-AI-003 bake-off) · 0030 knowledge store · 0035 consent policy |
+| **Proposed** (16): awaiting owner confirmation / spike | 0006 Better Auth (T-HUM-006) · 0008 SSE (T-INF-006) · 0010 ensemble (T-HUM-008) · 0011 datasets (T-HUM-008) · 0012 rules engine (T-HUM-004) · 0014 code retention · 0015 fingerprints · 0016 risk score · 0017 IG explanations · 0018 vector search (amended) · 0021 hosting (Accepted, pending the memory gate; D-012) · 0027 LLM layer (T-HUM-011) · 0028 primary LLM · 0029 embeddings (T-AI-003 bake-off) · 0030 knowledge store · 0035 consent policy |
 
 *(The generated ADR index is authoritative; this table is a convenience snapshot.)*
 

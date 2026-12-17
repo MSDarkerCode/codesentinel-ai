@@ -59,16 +59,16 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | Agent | S0 | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10 | S11 | S12 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DA-LEAD | 8 | · | · | · | · | · | · | · | · | · | 2 | · | · | **10** |
-| DA-INFRA | · | 18 | 2 | 4 | · | 8 | 4 | · | · | 4 | 4 | · | 2 | **46** |
+| DA-INFRA | · | 18 | 4 | 6 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **54** |
 | DA-FE | · | 4 | 18 | 8 | · | 20 | 18 | 8 | 8 | 6 | · | 4 | · | **94** |
 | DA-BE | · | 8 | 18 | 8 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **124** |
 | DA-ML | · | 8 | 16 | 32 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **114** |
 | DA-AI | · | · | · | · | · | · | · | 10 | 40 | 16 | · | 20 | 24 | **110** |
 | DA-QA | · | · | · | 4 | · | 4 | 4 | 4 | · | · | 8 | · | · | **24** |
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
-| DA-DOC | 40 | · | · | 8 | · | · | · | · | · | · | 4 | · | · | **52** |
+| DA-DOC | 40 | · | 4 | 8 | · | · | · | · | · | · | 4 | · | · | **56** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *7.5* | *8.8* | *14.0* | *7.0* | *7.0* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
+| *Owner incl. reviews* | *0.0* | *7.0* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
 <!-- /GENERATED:workload -->
 
 ## 5. Sprint Details
@@ -102,17 +102,17 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | DA-INFRA | S | T-INF-001 | ✅ |
 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | DA-INFRA | M | T-GW-001, T-MLS-001, T-WEB-001 | ⬜ |
 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | M | T-INF-001, T-INF-002 | ✅ |
-| T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | M | T-MLS-001, T-HUM-001 | ⬜ |
+| T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | M | T-MLS-001, T-HUM-001 | ✅ |
 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | M | T-INF-002 | ⬜ |
 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | DA-ML | M | T-INF-002, T-CON-001 | ✅ |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S | — | ⬜ |
 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S | T-INF-004 | ⬜ |
 | T-HUM-001 | Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity | HU-OWNER | H2 | — | ✅ |
 | T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | H1 | — | ✅ |
-| T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | H1 | T-INF-005 | ⬜ |
+| T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | H1 | T-INF-005 | ✅ |
 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | H1 | T-RUL-001, T-MLD-001 | ⬜ |
 
-*Load:* DA-BE 8 h · DA-FE 4 h · DA-INFRA 18 h · DA-ML 8 h · DA-SEC 4 h · HU-OWNER 5 h · **owner time (own tasks + reviews) ≈ 7.5 h / 20 h**
+*Load:* DA-BE 8 h · DA-FE 4 h · DA-INFRA 18 h · DA-ML 8 h · DA-SEC 4 h · HU-OWNER 5 h · **owner time (own tasks + reviews) ≈ 7.0 h / 20 h**
 
 ### S2 · 2026-12-28 → 2027-01-03
 
@@ -126,17 +126,19 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | M | T-GW-001 | ⬜ |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S | T-GW-001 | ⬜ |
 | T-GW-002 | /me and /config endpoints; lazy preferences creation | DA-BE | S | T-AUTH-002, T-DB-001 | ⬜ |
+| T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | M | T-HUM-003 | ⬜ |
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S | T-AUTH-001 | ⬜ |
 | T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | M | T-WEB-001 | ⬜ |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | L | T-WEB-001 | ⬜ |
 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | M | T-CON-001, T-AUTH-002 | ⬜ |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S | T-HUM-003 | ⬜ |
+| T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S | T-HUM-003 | ⬜ |
 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | L | T-MLD-001, T-HUM-004 | ⬜ |
 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | L | T-MLS-001 | ⬜ |
 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | H1 | T-HUM-001 | ✅ |
 | T-HUM-006 | Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006 | HU-OWNER | H1 | T-AUTH-002 | ⬜ |
 
-*Load:* DA-BE 18 h · DA-FE 18 h · DA-INFRA 2 h · DA-ML 16 h · HU-OWNER 2 h · **owner time (own tasks + reviews) ≈ 8.8 h / 20 h**
+*Load:* DA-BE 18 h · DA-DOC 4 h · DA-FE 18 h · DA-INFRA 4 h · DA-ML 16 h · HU-OWNER 2 h · **owner time (own tasks + reviews) ≈ 9.5 h / 20 h**
 
 ### S3 · 2027-01-04 → 2027-01-10
 
@@ -148,6 +150,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | M | T-DB-002, T-AUTH-002 | ⬜ |
 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | DA-DOC | L | T-MLS-003 | ⬜ |
 | T-WEB-005 | Analyze page: Monaco (dynamic), language selector, example snippets, keyboard analyze | DA-FE | L | T-WEB-003, T-WEB-004 | ⬜ |
+| T-INF-010 | Free-hours and sleep policy on Render free: chained wake-up, allowed uptime probes, health-check behaviour | DA-INFRA | S | T-HUM-003, T-INF-009 | ⬜ |
 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | DA-INFRA | M | T-GW-001, T-MLS-001, T-WEB-001 | ⬜ |
 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | L | T-MLS-002 | ⬜ |
 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | L | T-MLD-002, T-MLD-003 | ⬜ |
@@ -156,7 +159,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-QA-001 | Test infrastructure: Vitest, Supertest, Testcontainers, pytest fixtures, Playwright with seeded session | DA-QA | M | T-GW-001, T-MLS-001, T-AUTH-001 | ⬜ |
 | T-HUM-007 | Run CodeBERT training sessions on free GPU notebooks; upload checkpoints | HU-OWNER | H6 | T-MLD-005 | ⬜ |
 
-*Load:* DA-BE 8 h · DA-DOC 8 h · DA-FE 8 h · DA-INFRA 4 h · DA-ML 32 h · DA-QA 4 h · HU-OWNER 6 h · **owner time (own tasks + reviews) ≈ 14.0 h / 20 h**
+*Load:* DA-BE 8 h · DA-DOC 8 h · DA-FE 8 h · DA-INFRA 6 h · DA-ML 32 h · DA-QA 4 h · HU-OWNER 6 h · **owner time (own tasks + reviews) ≈ 14.2 h / 20 h**
 
 ### S4 · 2027-01-11 → 2027-01-17
 
@@ -186,12 +189,13 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-WEB-006 | Results panel: virtualized issue list, grouping/filters, Monaco markers + hover, issue detail drawer | DA-FE | L | T-WEB-005, T-GW-005 | ⬜ |
 | T-WEB-007 | Models tab: model cards, agreement matrix, ensemble breakdown, policy switch | DA-FE | L | T-WEB-006, T-GW-006 | ⬜ |
 | T-WEB-008 | Guest mode: demo page, guest limits UX, sign-in prompts | DA-FE | M | T-WEB-005, T-GW-005 | ⬜ |
-| T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | DA-INFRA | L | T-INF-003, T-HUM-009 | ⬜ |
+| T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | DA-INFRA | L | T-INF-003, T-HUM-009, T-INF-008, T-INF-009 | ⬜ |
+| T-INF-008 | ML memory gate: re-run the hosting spike with the real ML libraries, no CodeBERT, in the Render-like profiles | DA-INFRA | M | T-HUM-003, T-MLS-003, T-MLS-004 | ⬜ |
 | T-MLS-006 | ML performance: window batching, warm-up, readiness, memory budget validation | DA-ML | M | T-MLS-005 | ⬜ |
 | T-QA-002 | Contract tests gateway↔ML; E2E snippet flow (US-004–006, 011–014) | DA-QA | M | T-QA-001, T-GW-005, T-WEB-006 | ⬜ |
 | T-HUM-009 | Provision staging/prod secrets: Atlas per-service users, Redis, host, Vercel env | HU-OWNER | H2 | T-HUM-003 | ⬜ |
 
-*Load:* DA-BE 4 h · DA-FE 20 h · DA-INFRA 8 h · DA-ML 4 h · DA-QA 4 h · HU-OWNER 2 h · **owner time (own tasks + reviews) ≈ 7.0 h / 20 h**
+*Load:* DA-BE 4 h · DA-FE 20 h · DA-INFRA 12 h · DA-ML 4 h · DA-QA 4 h · HU-OWNER 2 h · **owner time (own tasks + reviews) ≈ 7.5 h / 20 h**
 
 ### S6 · 2027-01-25 → 2027-01-31
 
@@ -225,7 +229,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-GW-010 | Uploads: upload token, multipart, ZIP safety checks, allow-listed extensions | DA-BE | L | T-WRK-001, T-GW-003 | ⬜ |
 | T-GW-011 | SSE broker, stream tokens, job status polling endpoint | DA-BE | M | T-WRK-001, T-INF-006 | ⬜ |
 | T-INT-001 | GitHub connect flow, installation linking, repos/branches endpoints | DA-BE | M | T-HUM-012, T-DB-003 | ⬜ |
-| T-WRK-001 | BullMQ queues, worker process, job state model, DLQ handling | DA-BE | M | T-DB-002, T-DB-003 | ⬜ |
+| T-WRK-001 | BullMQ queues, worker process, job state model, DLQ handling | DA-BE | M | T-DB-002, T-DB-003, T-INF-009 | ⬜ |
 | T-WRK-002 | Upload/repo scan processor: batching, checkpoints, cancel, aggregation | DA-BE | L | T-WRK-001, T-MLS-007 | ⬜ |
 | T-WRK-003 | Repo scan source adapter: tree/tarball fetch, ignore globs, file cap, rate-limit handling | DA-BE | M | T-INT-001, T-WRK-002 | ⬜ |
 | T-WEB-013 | Upload UI + JobProgress with SSE and polling fallback | DA-FE | M | T-GW-010, T-GW-011 | ⬜ |

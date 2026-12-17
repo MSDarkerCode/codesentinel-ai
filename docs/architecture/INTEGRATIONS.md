@@ -133,10 +133,10 @@
 | Item | Vercel (Web) | Container host (Gateway, Worker, ML) |
 |---|---|---|
 | Purpose | Next.js hosting, CDN | Long-running containers with private networking |
-| Plan | Hobby (non-commercial) **(verify terms)** | Free or low-cost tier chosen by spike (OQ-09, [ADR-0021](ADR/0021-hosting-topology.md)) |
-| Region | Mumbai (`bom1`) where available | Nearest to Mumbai available |
-| Requirements | Node 26 runtime support (fallback: Node 24 LTS) | ≥ 4 GB RAM for ML; private network; no forced sleep **or** acceptable cold start; Docker images; secrets store; health checks |
-| Limits | Function duration and body size limits **(verify)** → uploads and SSE bypass the Web (C-TEC-11) | Sleep on idle, monthly hours, egress **(verify)** |
+| Plan | Hobby (non-commercial) **(verify terms)** | Render free (OQ-09, [ADR-0021](ADR/0021-hosting-topology.md)); ₹0, no card (D-010) |
+| Region | Mumbai (`bom1`) where available | Singapore (nearest Render region to Mumbai) |
+| Requirements | Node 26 runtime support (fallback: Node 24 LTS) | Hosted ML lite profile (trees + rules, CodeBERT off): container peak ≤ 450 MiB in 512 MiB, 1 worker. Full profile (CodeBERT) runs locally: ≤ 2 GB. ML is public behind the service JWT (Render free has no inbound private network); acceptable cold start (≈ 23 s measured); Docker images; secrets store; health checks |
+| Limits | Function duration and body size limits **(verify)** → uploads and SSE bypass the Web (C-TEC-11) | Sleeps after 15 min without inbound traffic; 750 free hours a month per workspace, shared by all free services; restarts at any time; no persistent disk |
 | Deploy | Git integration on `main` | GitHub Actions builds images → registry → deploy |
 
 ---

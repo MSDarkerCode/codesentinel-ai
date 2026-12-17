@@ -34,7 +34,7 @@ Each open question needs a **decision**. A recommendation is given where one is 
 | OQ-06 | GitHub App or OAuth App + token for repository access? | Integration | M | P5 | Decided → ADR-0013 |
 | OQ-07 | How should live progress reach the browser given hosting limits? | Architecture | H | P1 | Proposed → ADR-0008 |
 | OQ-08 | What are the final numeric limits (snippet size, rate limit, quota, file cap)? | Platform | M | P8 | Open |
-| OQ-09 | Which host for the gateway, worker and ML service? | Infra | H | P0 | Proposed → ADR-0021 (spike in P0) |
+| OQ-09 | Which host for the gateway, worker and ML service? | Infra | H | P0 | Decided → ADR-0021 (Render free; memory gate pending) |
 | OQ-10 | How should past scans be shown when source code is not stored? | Product / Privacy | M | P4 | Proposed → ADR-0014 |
 | OQ-11 | What exact formula produces the 0–100 risk score? | ML / Product | M | P3 | Proposed → ADR-0016 |
 | OQ-12 | Semgrep rule packs, custom tree-sitter rules, or both? | Analysis | M | P0 | Proposed → ADR-0012 (licence check) |
@@ -110,8 +110,9 @@ Each open question needs a **decision**. A recommendation is given where one is 
 
 ### OQ-09: Backend hosting
 - **Options:** Render, Railway, Fly.io, Hugging Face Spaces (Docker), or a small VPS.
-- **Criteria:** RAM ≥ 2 GB for ML, whether idle services sleep, private networking between gateway and ML, region near India, cost within C-BUD-01, Docker support.
+- **Criteria:** RAM for ML (hosted lite profile ≤ 450 MiB in 512 MiB; full profile ≤ 2 GB, local), whether idle services sleep, private networking between gateway and ML, region near India, cost within C-BUD-01, Docker support.
 - **Recommendation:** shortlist 2 providers in P0, deploy a "hello world" ML container with the quantized model, and pick by measured cold start and memory headroom.
+- **Decision (2026-12-17, T-HUM-003, D-012):** Render free (Singapore); hosted ML is a lite profile (trees + rules, CodeBERT off); the full ensemble runs locally. Accepted pending the memory gate; fallback is ML local only for R1.
 - **Affects:** C-OPS-03, A-13, A-14, NFR-AVL-01.
 
 ### OQ-10: Viewing past scans without stored code
@@ -228,4 +229,5 @@ Each open question needs a **decision**. A recommendation is given where one is 
 | 2026-12-16 | OQ-18 | pnpm workspaces + Turborepo | Shared contracts and types | ADR-0004 | Manav Sharma |
 | 2026-12-16 | OQ-21 | Mongo `events` collection | No extra provider | ADR-0020 | Manav Sharma |
 | 2026-12-16 | OQ-22 | PDFKit in the Gateway | Small image | ADR-0019 | Manav Sharma |
-| 2026-12-16 | OQ-02, 05, 09–14, 16 | Proposed in ADRs; accept after the listed spike/check | See ADRs | ADR-0011, 0010, 0021, 0014, 0016, 0012, 0017, 0015, 0018 | Pending |
+| 2026-12-17 | OQ-09 | Render free (Singapore); hosted ML lite profile, full ensemble local; accepted pending the memory gate | Only ₹0, no-card option that fits (D-010); spike T-INF-005 | ADR-0021 | Manav Sharma |
+| 2026-12-16 | OQ-02, 05, 10–14, 16 | Proposed in ADRs; accept after the listed spike/check | See ADRs | ADR-0011, 0010, 0014, 0016, 0012, 0017, 0015, 0018 | Pending |

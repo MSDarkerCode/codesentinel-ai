@@ -111,9 +111,17 @@ t("T-INF-004", "CI pipeline: lint, typecheck, test per app with Turborepo affect
 t("T-SEC-001", "Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md", "SEC", "DA-SEC", "S1", "S", ["T-INF-004"],
   ["NFR-SEC-08", "NFR-SEC-10", "SECURITY", "SECRET_DETECTION", "DEPENDENCY_SECURITY"], "CI jobs + SECURITY.md", "A planted fake secret fails CI")
 t("T-INF-005", "Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep", "INF", "DA-INFRA", "S1", "M", ["T-MLS-001", "T-HUM-001"],
-  ["OQ-09", "ADR-0021", "A-13", "A-14", "DEPLOYMENT"], "Spike report in docs/delivery/spikes/", "Report compares hosts on the ADR-0021 criteria")
+  ["OQ-09", "ADR-0021", "A-13", "A-14", "DEPLOYMENT"], "Spike report in docs/delivery/spikes/", "Report compares hosts on the ADR-0021 criteria", "done")
 t("T-HUM-003", "Choose container host from spike; accept or amend ADR-0021", "HUM", "HU-OWNER", "S1", "H1", ["T-INF-005"],
-  ["ADR-0021", "OQ-09"], "ADR-0021 status updated", "Host chosen; DECISIONS.md entry")
+  ["ADR-0021", "OQ-09"], "ADR-0021 status updated", "Host chosen; DECISIONS.md entry", "done")
+t("T-INF-009", "Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances)", "INF", "DA-INFRA", "S2", "S", ["T-HUM-003"],
+  ["ADR-0021", "ADR-0007", "OQ-09", "D-012", "DEPLOYMENT", "DOCKER_ARCHITECTURE"], "Proposed ADR + options note (in-Gateway loop, second free web service, short jobs only)", "Each option is checked against the Render docs, AGENTS §4 (Worker is a separate process) and the NFR-AVL-04 job-resume test; owner decides; ADR left Proposed")
+t("T-DOC-002", "Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures", "DOC", "DA-DOC", "S2", "M", ["T-HUM-003"],
+  ["ADR-0021", "D-012", "SECURITY", "ARCHITECTURE", "API_CONTRACTS", "SERVICE_COMMUNICATION", "MODEL_SERVING", "THREAT_MODEL"], "Edits to the docs that still say ML is private-only; a PRD / ML docs note that the hosted version has two models", "No spec outside ADR-0021 says hosted ML is private or quotes a different memory figure; ADR-0003 and requirement-doc changes are proposed to the owner, not edited")
+t("T-INF-010", "Free-hours and sleep policy on Render free: chained wake-up, allowed uptime probes, health-check behaviour", "INF", "DA-INFRA", "S3", "S", ["T-HUM-003", "T-INF-009"],
+  ["ADR-0021", "D-012", "A-13", "A-14", "SCALABILITY", "DEPLOYMENT", "NFR-AVL-01"], "Policy section in DEPLOYMENT / SCALABILITY §7 and a measured note in docs/delivery/spikes/", "Written policy: 750 shared hours budget, no scheduled pings, which probes are allowed, chained Gateway + ML wake-up time measured or marked unmeasured, UX warm-up requirement handed to Web")
+t("T-INF-008", "ML memory gate: re-run the hosting spike with the real ML libraries, no CodeBERT, in the Render-like profiles", "INF", "DA-INFRA", "S5", "M", ["T-HUM-003", "T-MLS-003", "T-MLS-004"],
+  ["ADR-0021", "D-012", "A-10", "OQ-09", "T-INF-005"], "Gate report in docs/delivery/spikes/ and result files in infra/spikes/ml-host/results/", "Pass: container peak ≤ 450 MiB at start and after the warm run, oom_kill = 0 in render-like-512m-0.15cpu-1w and free-512m-0.1cpu-1w, 1 worker; also records whether a Dockerfile deploy works on a Render free web service (owner checks the dashboard). Pass → ADR-0021 accepted; fail → fall back to option B for R1")
 t("T-RUL-001", "Licence review of Semgrep rule sets and Bandit; recommend rule sources", "RUL", "DA-SEC", "S1", "S", [],
   ["A-12", "ADR-0012", "C-BUS-05", "DATASET_LICENSES"], "Licence memo", "Each candidate rule source has licence + allowed/not allowed")
 t("T-MLD-001", "Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums", "MLD", "DA-ML", "S1", "M", ["T-INF-002"],
@@ -208,7 +216,7 @@ t("T-QA-002", "Contract tests gateway↔ML; E2E snippet flow (US-004–006, 011�
   ["NFR-MNT-04", "US-004", "US-006", "TESTING_STRATEGY", "API_TEST_PLAN", "E2E_TEST_PLAN"], "e2e/analyze.spec.ts, contract tests", "Green in CI")
 t("T-HUM-009", "Provision staging/prod secrets: Atlas per-service users, Redis, host, Vercel env", "HUM", "HU-OWNER", "S5", "H2", ["T-HUM-003"],
   ["SECURITY", "NFR-SEC-08"], "Secrets in stores", "Staging deploy can start")
-t("T-INF-007", "Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests", "INF", "DA-INFRA", "S5", "L", ["T-INF-003", "T-HUM-009"],
+t("T-INF-007", "Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests", "INF", "DA-INFRA", "S5", "L", ["T-INF-003", "T-HUM-009", "T-INF-008", "T-INF-009"],
   ["NFR-PORT-03", "NFR-PORT-04", "ADR-0021", "DEPLOYMENT", "CI_CD_PIPELINE", "ENVIRONMENT_CONFIGURATION", "ROLLBACK_PLAN"], ".github/workflows/deploy.yml", "Main → staging automatically; smoke tests pass")
 
 # ───────────────────────── S6 (R1) ─────────────────────────
@@ -238,7 +246,7 @@ t("T-HUM-010", "Approve R1 release (go/no-go)", "HUM", "HU-OWNER", "S6", "H1", [
 # ───────────────────────── S7 ─────────────────────────
 t("T-HUM-011", "Decide OQ-24 (promote AI explanations to R2): answered by D-010 (AI off); OQ-26 moved to T-HUM-013", "HUM", "HU-OWNER", "S7", "H1", [],
   ["OQ-24", "OQ-26", "ADR-0027"], "DECISIONS.md entries", "Scope confirmed for S8–S9", "done")
-t("T-WRK-001", "BullMQ queues, worker process, job state model, DLQ handling", "WRK", "DA-BE", "S7", "M", ["T-DB-002", "T-DB-003"],
+t("T-WRK-001", "BullMQ queues, worker process, job state model, DLQ handling", "WRK", "DA-BE", "S7", "M", ["T-DB-002", "T-DB-003", "T-INF-009"],
   ["FR-ANL-08", "ADR-0007", "NFR-AVL-04", "API_CONTRACTS", "SERVICE_COMMUNICATION"], "queues/*, worker.ts", "Killed worker resumes job (test)")
 t("T-GW-010", "Uploads: upload token, multipart, ZIP safety checks, allow-listed extensions", "GW", "DA-BE", "S7", "L", ["T-WRK-001", "T-GW-003"],
   ["FR-ANL-06", "FR-ANL-07", "US-007", "SECURITY", "REQUEST_VALIDATION", "BUSINESS_LOGIC"], "routes/v1/uploads", "Zip-bomb/traversal/symlink fixtures rejected")
@@ -361,7 +369,7 @@ EPICS = {
               ["T-PLN-001", "T-PLN-002", "T-PLN-003", "T-PLN-004"]),
     "EP-01": ("Platform foundations", "Monorepo, skeletons, contracts, data access, CI/CD, observability, hosting",
               ["T-INF-001", "T-INF-002", "T-CON-001", "T-GW-001", "T-MLS-001", "T-WEB-001", "T-INF-003", "T-INF-004",
-               "T-INF-005", "T-INF-006", "T-INF-007", "T-DB-001", "T-DB-002", "T-DB-003", "T-OBS-001", "T-QA-001"]),
+               "T-INF-005", "T-INF-006", "T-INF-007", "T-INF-008", "T-INF-009", "T-INF-010", "T-DB-001", "T-DB-002", "T-DB-003", "T-OBS-001", "T-QA-001"]),
     "EP-02": ("Identity & access", "Google sign-in, sessions, Gateway JWTs, roles, bans",
               ["T-AUTH-001", "T-AUTH-002", "T-AUTH-003", "T-AUTH-004", "T-GW-002"]),
     "EP-03": ("Detection models", "Datasets, features, training, calibration, ONNX, benchmarks, model cards",
@@ -385,7 +393,7 @@ EPICS = {
               ["T-GW-009", "T-GW-016", "T-GW-017"]),
     "EP-11": ("Quality, security & release", "Tests, security reviews, observability, docs, releases, beta",
               ["T-SEC-001", "T-QA-002", "T-QA-003", "T-SEC-002", "T-REL-001", "T-QA-004", "T-REL-002", "T-OBS-002",
-               "T-QA-005", "T-SEC-003", "T-DOC-001", "T-REL-003", "T-REL-004"]),
+               "T-QA-005", "T-SEC-003", "T-DOC-001", "T-DOC-002", "T-REL-003", "T-REL-004"]),
     "EP-12": ("Owner decisions & accounts", "Human-only steps: accounts, secrets, approvals, GPU runs, beta, reviews",
               ["T-HUM-001", "T-HUM-002", "T-HUM-003", "T-HUM-004", "T-HUM-005", "T-HUM-006", "T-HUM-007", "T-HUM-008",
                "T-HUM-009", "T-HUM-010", "T-HUM-011", "T-HUM-012", "T-HUM-013", "T-HUM-014", "T-HUM-015", "T-HUM-016"]),

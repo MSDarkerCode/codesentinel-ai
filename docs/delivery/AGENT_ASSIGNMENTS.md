@@ -101,16 +101,16 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | Agent | S0 | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10 | S11 | S12 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DA-LEAD | 8 | · | · | · | · | · | · | · | · | · | 2 | · | · | **10** |
-| DA-INFRA | · | 18 | 2 | 4 | · | 8 | 4 | · | · | 4 | 4 | · | 2 | **46** |
+| DA-INFRA | · | 18 | 4 | 6 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **54** |
 | DA-FE | · | 4 | 18 | 8 | · | 20 | 18 | 8 | 8 | 6 | · | 4 | · | **94** |
 | DA-BE | · | 8 | 18 | 8 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **124** |
 | DA-ML | · | 8 | 16 | 32 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **114** |
 | DA-AI | · | · | · | · | · | · | · | 10 | 40 | 16 | · | 20 | 24 | **110** |
 | DA-QA | · | · | · | 4 | · | 4 | 4 | 4 | · | · | 8 | · | · | **24** |
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
-| DA-DOC | 40 | · | · | 8 | · | · | · | · | · | · | 4 | · | · | **52** |
+| DA-DOC | 40 | · | 4 | 8 | · | · | · | · | · | · | 4 | · | · | **56** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *7.5* | *8.8* | *14.0* | *7.0* | *7.0* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
+| *Owner incl. reviews* | *0.0* | *7.0* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -124,7 +124,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S0 | T-PLN-004 | Phase 4 delivery plan, task inventory and agent workflow | L | ✅ |
 | S10 | T-REL-003 | Beta launch: invite 10–20 users, feedback survey, monitoring plan | S | ⬜ |
 
-### DA-INFRA: DevOps & platform agent (12 tasks, 46 h)
+### DA-INFRA: DevOps & platform agent (15 tasks, 54 h)
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
@@ -132,10 +132,13 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S1 | T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | S | ✅ |
 | S1 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | M | ⬜ |
 | S1 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | M | ✅ |
-| S1 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | M | ⬜ |
+| S1 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | M | ✅ |
 | S2 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | S | ⬜ |
+| S2 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | S | ⬜ |
+| S3 | T-INF-010 | Free-hours and sleep policy on Render free: chained wake-up, allowed uptime probes, health-check behaviour | S | ⬜ |
 | S3 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | M | ⬜ |
 | S5 | T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | L | ⬜ |
+| S5 | T-INF-008 | ML memory gate: re-run the hosting spike with the real ML libraries, no CodeBERT, in the Render-like profiles | M | ⬜ |
 | S6 | T-REL-001 | R1 release: prod deploy, smoke tests, demo script, release notes | M | ⬜ |
 | S9 | T-REL-002 | R2 release: deploy, smoke tests, release notes | M | ⬜ |
 | S10 | T-OBS-002 | Production dashboards and alerts (platform; AI panels deferred, D-010) | M | ⬜ |
@@ -263,13 +266,14 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S6 | T-SEC-002 | R1 security review: ownership tests for every resource, headers/CSP, ZAP baseline on staging | M | ⬜ |
 | S10 | T-SEC-003 | Final security review: ZAP, Trivy, pip-audit, threat-model and AI guardrail review | M | ⬜ |
 
-### DA-DOC: Documentation agent (5 tasks, 52 h)
+### DA-DOC: Documentation agent (6 tasks, 56 h)
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
 | S0 | T-PLN-001 | Phase 1 requirements documents | L | ✅ |
 | S0 | T-PLN-002 | Phase 2 architecture documents + ADRs 0001–0026 | XL | ✅ |
 | S0 | T-PLN-003 | Phase 3 AI/LLM documents + ADRs 0027–0035 | XL | ✅ |
+| S2 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | M | ⬜ |
 | S3 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | L | ⬜ |
 | S10 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | M | ⬜ |
 
@@ -279,7 +283,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 |---|---|---|---|---|
 | S1 | T-HUM-001 | Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity | H2 | ✅ |
 | S1 | T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | H1 | ✅ |
-| S1 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | H1 | ⬜ |
+| S1 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | H1 | ✅ |
 | S1 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | H1 | ⬜ |
 | S2 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | H1 | ✅ |
 | S2 | T-HUM-006 | Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006 | H1 | ⬜ |
