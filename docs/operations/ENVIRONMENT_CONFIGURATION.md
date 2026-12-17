@@ -72,6 +72,8 @@ MongoDB variables (Gateway): `MONGODB_URI` is required and must not contain a da
 
 Redis variables (Gateway): `REDIS_URL` is required (`rediss://` in staging and prod); `REDIS_KEY_ENV` adds an environment segment to every key (lowercase letters, digits and `-`, up to 16); `REDIS_CONNECT_TIMEOUT_MS` (default 5 000) bounds the connection at boot. If Redis does not answer, the Gateway closes its Mongo connection and exits 1 with `redis_unavailable`; once running it never exits on a lost connection, `/readyz` reports `redis: down`, and ioredis reconnects (commands time out after 2 s).
 
+Auth variables (Web, `apps/web/lib/auth-env.ts`, read on the first auth request): `BETTER_AUTH_SECRET` (32+ characters), `PUBLIC_WEB_URL` (the only trusted origin; `https` outside local and test), `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (one client per environment), `MONGODB_URI` (user `cs_web`; no database name, the name is `MONGODB_DB`), `REDIS_URL` (`rediss://` when deployed) and `REDIS_KEY_ENV` (auth keys are `ba:` or `ba:{env}:`). `AUTH_TEST_MODE=1` plus `AUTH_TEST_IDP_URL` register a stub OpenID provider for tests; the Web refuses it unless `APP_ENV` is `local` or `test`, and without it the provider does not exist. Invalid values make the first auth request fail with the variable names only.
+
 Cross-checks enforced at boot: `APP_ENV=prod` ⇒ `AUTH_TEST_MODE` unset, `ML_CLIENT=http`, HTTPS URLs; `SNIPPET_MAX_*` equal in Gateway and ML (ML reports its values on `/v1/models`, Gateway warns on mismatch).
 
 ## 5. Secret Rotation Order

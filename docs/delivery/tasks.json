@@ -921,7 +921,7 @@
       ],
       "deliverable": "apps/web/lib/auth.ts",
       "acceptance": "Sign-in/out works locally; cookie flags correct",
-      "status": "todo",
+      "status": "in_progress",
       "hours": 4.0
     },
     {

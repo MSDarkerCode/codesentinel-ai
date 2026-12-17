@@ -137,7 +137,7 @@ t("T-DB-001", "MongoDB connection, migration runner, per-service DB users doc, b
 t("T-DB-002", "Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper", "DB", "DA-BE", "S2", "S", ["T-GW-001"],
   ["REDIS_DESIGN", "DATABASE_SCHEMA", "ADR-0005"], "data/redis.ts", "Unit tests: every non-queue key gets a TTL", "done")
 t("T-AUTH-001", "Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config", "AUTH", "DA-BE", "S2", "M", ["T-WEB-001", "T-HUM-005", "T-DB-002"],
-  ["FR-AUTH-01", "FR-AUTH-02", "FR-AUTH-03", "ADR-0006", "US-001", "US-002", "AUTHENTICATION_FLOW"], "apps/web/lib/auth.ts", "Sign-in/out works locally; cookie flags correct")
+  ["FR-AUTH-01", "FR-AUTH-02", "FR-AUTH-03", "ADR-0006", "US-001", "US-002", "AUTHENTICATION_FLOW"], "apps/web/lib/auth.ts", "Sign-in/out works locally; cookie flags correct", "in_progress")
 t("T-AUTH-002", "JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist", "AUTH", "DA-BE", "S2", "M", ["T-AUTH-001", "T-GW-001"],
   ["ADR-0006", "NFR-SEC-02", "AUTHENTICATION", "AUTHENTICATION_FLOW"], "auth middleware + tests", "Tampered/expired/wrong-aud tokens rejected (tests)")
 t("T-AUTH-003", "Roles and bans: admin plugin, requireAdmin, disabled-user handling", "AUTH", "DA-BE", "S2", "S", ["T-AUTH-002"],
