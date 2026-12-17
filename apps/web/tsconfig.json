@@ -1,4 +1,11 @@
 {
   "extends": "@codesentinel/config/tsconfig/next.json",
-  "include": ["src"]
+  "compilerOptions": {
+    "types": ["node"],
+    "paths": { "@/*": ["./*"] },
+    "plugins": [{ "name": "next" }],
+    "incremental": true
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", ".next"]
 }
