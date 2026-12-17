@@ -1,5 +1,5 @@
 # CI pipeline (docs/operations/CI_CD_PIPELINE.md §2, T-INF-004).
-# Jobs: static, contracts, unit, integration, golden-ml, ownership. Later tasks add security-fast (T-SEC-001),
+# Jobs: static, contracts, unit, integration, golden-ml, ownership, security-fast (T-SEC-001). Later tasks add
 # build and e2e-smoke (T-INF-003/T-INF-007) under the names in CI_CD_PIPELINE §2.
 # Every job always runs and reports a status, so each can be a required check; work inside a job is
 # skipped by path filters (.github/filters.yml) and by `turbo --affected` on pull requests.
@@ -321,3 +321,52 @@ jobs:
       - name: Not a pull request
         if: github.event_name != 'pull_request'
         run: echo "Ownership is checked on pull requests only."
+
+  # Secrets and dependency audit (CI_CD_PIPELINE §2, docs/security/). No paid service, account or token (D-010).
+  # Fails on a leaked secret anywhere in the git history and on high or critical dependency advisories.
+  # Moderate and low advisories are reported in the job summary only. Exceptions: security/exceptions.yaml.
+  security-fast:
+    name: security-fast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # gitleaks scans the full history
+          persist-credentials: false
+      - name: Gitleaks (full history)
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$tarball"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          "$RUNNER_TEMP/gitleaks/gitleaks" detect --source . --config .gitleaks.toml --redact --no-banner --verbose
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Audit dependencies (pnpm, pip-audit)
+        env:
+          PIP_AUDIT_VERSION: 2.10.1
+        run: |
+          out="$RUNNER_TEMP/audit"
+          mkdir -p "$out"
+          # Audit tools exit non-zero when they find something. The gate decides from the JSON, and
+          # fails closed when the JSON is missing or invalid.
+          pnpm audit --json > "$out/pnpm.json" || true
+          for project in apps/ml ml-research; do
+            name="${project//\//-}"
+            (cd "$project" && uv export --locked --no-emit-project --no-hashes --format requirements-txt -o "$out/req-$name.txt" >/dev/null)
+            uvx "pip-audit==${PIP_AUDIT_VERSION}" -r "$out/req-$name.txt" --no-deps --disable-pip \
+              -f json -o "$out/pip-$name.json" || true
+          done
+          python3 tools/security/audit_gate.py --pnpm "$out/pnpm.json" \
+            --pip "$out/pip-apps-ml.json" --pip "$out/pip-ml-research.json"
+      - name: Audit gate unit tests
+        run: python3 -m unittest discover -s tools/security

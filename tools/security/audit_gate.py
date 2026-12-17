@@ -170,8 +170,13 @@ def parse_pip(data: Any, fetch: FetchFn) -> list[Finding]:
     if not isinstance(data, dict) or not isinstance(data.get("dependencies"), list):
         raise GateError("pip-audit output has no 'dependencies' list")
     out: list[Finding] = []
+    seen: set[tuple[str, str, str]] = set()
     for dep in data["dependencies"]:
         for vuln in dep.get("vulns") or []:  # entries that were skipped have no 'vulns'
+            key = (str(dep.get("name")), str(dep.get("version")), str(vuln.get("id")))
+            if key in seen:  # pip-audit can list one advisory twice
+                continue
+            seen.add(key)
             ids = [str(vuln["id"])] + [str(a) for a in vuln.get("aliases") or []]
             out.append(
                 Finding(

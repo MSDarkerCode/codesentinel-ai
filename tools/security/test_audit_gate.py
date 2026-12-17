@@ -80,6 +80,10 @@ class Parsing(unittest.TestCase):
     def test_pip_skips_entries_without_vulns(self):
         self.assertEqual(g.parse_pip(pip(skipped=True), lambda _: None), [])
 
+    def test_pip_duplicate_advisory_counted_once(self):
+        vuln = {"id": "PYSEC-1", "aliases": [], "fix_versions": [], "description": "x"}
+        self.assertEqual(len(g.parse_pip(pip(vuln, vuln), lambda _: None)), 1)
+
     def test_pip_malformed_fails_closed(self):
         with self.assertRaises(g.GateError):
             g.parse_pip([], lambda _: None)
