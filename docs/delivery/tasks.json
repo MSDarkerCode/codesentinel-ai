@@ -895,7 +895,7 @@
       ],
       "deliverable": "data/redis.ts",
       "acceptance": "Unit tests: every non-queue key gets a TTL",
-      "status": "todo",
+      "status": "done",
       "hours": 2.0
     },
     {

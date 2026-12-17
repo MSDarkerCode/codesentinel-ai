@@ -29,13 +29,13 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 23/131 tasks done · 101/627 effort-hours (16%)
+**Overall:** 24/131 tasks done · 103/627 effort-hours (16%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 17 | 2 | 0 | 0 | 8% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 17 | 3 | 0 | 0 | 11% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 12 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
@@ -52,7 +52,7 @@
 | PLN Planning & documentation | 4 | 4 | 100% |
 | INF Infrastructure, CI/CD, hosting | 10 | 5 | 50% |
 | CON API contracts & shared packages | 1 | 1 | 100% |
-| DB Data layer (MongoDB, Redis) | 3 | 1 | 40% |
+| DB Data layer (MongoDB, Redis) | 3 | 2 | 60% |
 | AUTH Authentication & authorization | 4 | 0 | 0% |
 | GW Gateway API | 17 | 1 | 6% |
 | WRK Worker & async jobs | 3 | 0 | 0% |
@@ -76,7 +76,7 @@
 |---|---|---|---|
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 |
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 |
-| T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S2 |
+| T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | DA-BE | S2 |
 | T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | S2 |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |
