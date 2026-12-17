@@ -123,7 +123,7 @@ t("T-INF-010", "Free-hours and sleep policy on Render free: chained wake-up, all
 t("T-INF-008", "ML memory gate: re-run the hosting spike with the real ML libraries, no CodeBERT, in the Render-like profiles", "INF", "DA-INFRA", "S5", "M", ["T-HUM-003", "T-MLS-003", "T-MLS-004"],
   ["ADR-0021", "D-012", "A-10", "OQ-09", "T-INF-005"], "Gate report in docs/delivery/spikes/ and result files in infra/spikes/ml-host/results/", "Pass: container peak ≤ 450 MiB at start and after the warm run, oom_kill = 0 in render-like-512m-0.15cpu-1w and free-512m-0.1cpu-1w, 1 worker; also records whether a Dockerfile deploy works on a Render free web service (owner checks the dashboard). Pass → ADR-0021 accepted; fail → fall back to option B for R1")
 t("T-RUL-001", "Licence review of Semgrep rule sets and Bandit; recommend rule sources", "RUL", "DA-SEC", "S1", "S", [],
-  ["A-12", "ADR-0012", "C-BUS-05", "DATASET_LICENSES"], "Licence memo", "Each candidate rule source has licence + allowed/not allowed")
+  ["A-12", "ADR-0012", "C-BUS-05", "DATASET_LICENSES"], "Licence memo", "Each candidate rule source has licence + allowed/not allowed", "done")
 t("T-MLD-001", "Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums", "MLD", "DA-ML", "S1", "M", ["T-INF-002"],
   ["ADR-0011", "C-BUS-04", "A-07", "DATASET_SPECIFICATION", "DATA_PREPROCESSING", "DATASET_LICENSES"], "ml-research/data/download_*.py", "Scripts reproduce files with matching checksums", "done")
 t("T-HUM-004", "Approve dataset and rule-source licences (A-12, C-BUS-04)", "HUM", "HU-OWNER", "S1", "H1", ["T-RUL-001", "T-MLD-001"],
