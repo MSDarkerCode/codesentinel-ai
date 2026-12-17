@@ -101,7 +101,7 @@ t("T-CON-001", "OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope
 t("T-GW-001", "Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation", "GW", "DA-BE", "S1", "M", ["T-INF-001", "T-CON-001"],
   ["FR-SYS-01", "FR-SYS-02", "FR-SYS-03", "SYSTEM_DESIGN", "BACKEND_ARCHITECTURE", "API_RESPONSE_FORMAT"], "apps/gateway", "Health endpoints respond; invalid env refuses to boot")
 t("T-MLS-001", "ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog", "MLS", "DA-ML", "S1", "M", ["T-INF-002", "T-CON-001"],
-  ["FR-SYS-01", "NFR-SEC-03", "ERROR_HANDLING", "ML_ARCHITECTURE", "MODEL_SERVING"], "apps/ml", "Requests without a valid service JWT get 401; health OK")
+  ["FR-SYS-01", "NFR-SEC-03", "ERROR_HANDLING", "ML_ARCHITECTURE", "MODEL_SERVING"], "apps/ml", "Requests without a valid service JWT get 401; health OK", "done")
 t("T-WEB-001", "Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider", "WEB", "DA-FE", "S1", "M", ["T-INF-001"],
   ["DESIGN_SYSTEM", "ADR-0022", "FRONTEND_ARCHITECTURE"], "apps/web, packages/ui-tokens", "Builds; light/dark tokens render")
 t("T-INF-003", "Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector)", "INF", "DA-INFRA", "S1", "M", ["T-GW-001", "T-MLS-001", "T-WEB-001"],

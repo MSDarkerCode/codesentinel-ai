@@ -157,6 +157,7 @@ The voyage-4-nano examples load with `trust_remote_code=True`; pin the exact mod
 | turbo | 2.11.x | Task runner | MIT |
 | pnpm | 12.x | Package manager | MIT |
 | ruff, mypy, pytest, httpx | 0.17.x / 2.x / 9.x / 0.29.x | Python quality | MIT / MIT / MIT / BSD-3 |
+| jsonschema, pyyaml (+ types-jsonschema, types-pyyaml) | 4.x / 6.x | ML contract tests against `packages/contracts/ml.yaml` (`apps/ml/tests/contract`) | MIT / MIT (stubs Apache-2.0) |
 | uv | current | Python packaging | MIT / Apache-2.0 |
 | k6 | current | Load testing | AGPL-3.0 (**tool only, not shipped or linked**) |
 

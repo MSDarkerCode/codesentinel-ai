@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 11/127 tasks done · 63/615 effort-hours (10%)
+**Overall:** 12/127 tasks done · 67/615 effort-hours (11%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 5 | 0 | 0 | 28% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 6 | 0 | 0 | 36% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 15 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 11 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -59,7 +59,7 @@
 | INT GitHub integration | 2 | 0 | 0% |
 | WEB Web frontend | 19 | 0 | 0% |
 | MLD ML data, training & benchmarks | 8 | 0 | 0% |
-| MLS ML service | 8 | 0 | 0% |
+| MLS ML service | 8 | 1 | 7% |
 | RUL Static rules & rule docs | 2 | 0 | 0% |
 | KB Knowledge base (RAG data) | 2 | 0 | 0% |
 | AI AI assistance layer | 16 | 0 | 0% |
@@ -70,16 +70,18 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 4 | 17% |
 
-**Ready to start now (6):** all dependencies done
+**Ready to start now (8):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
 | T-GW-001 | Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation | DA-BE | S1 |
-| T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | DA-ML | S1 |
 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | S1 |
 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | S1 |
+| T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | S1 |
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 |
 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | S1 |
+| T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 |
+| T-GW-004 | ML client: undici pool, service JWT, retries, circuit breaker, in-process fallback rules | DA-BE | S4 |
 <!-- /GENERATED:progress -->
 
 ---
