@@ -2,8 +2,8 @@
 # `--profile obs`. Start:  infra/scripts/init-env.sh && docker compose -f infra/docker-compose.yml up -d --wait
 #
 # - Secrets come from the git-ignored `.env` at the repository root (never in this file).
-# - "Healthy" means liveness (`/healthz`): `/readyz` stays 503 until the Mongo, Redis and model
-#   checks land (T-DB-001, T-DB-002, T-GW-004, T-MLS-004).
+# - "Healthy" means liveness (`/healthz`). The Gateway's `/readyz` is 200 once Mongo and Redis answer
+#   (ML down keeps it ready, degraded); the ML service's `/readyz` stays 503 until T-MLS-004.
 # - The `worker` service (the Gateway image with `node dist/worker.js`) arrives in T-WRK-001.
 # - Host ports bind to 127.0.0.1 only. Override with WEB_PORT, GATEWAY_PORT, ML_PORT, MONGO_PORT,
 #   REDIS_PORT, OTEL_GRPC_PORT, OTEL_HTTP_PORT (the smoke test uses its own).
@@ -89,7 +89,7 @@ services:
       PORT: "8080"
       PUBLIC_WEB_URL: http://localhost:${WEB_PORT:-3000}
       # MONGODB_URI (T-DB-001) has no database name: the name is MONGODB_DB (default codesentinel_local).
-      # REDIS_URL and ML_URL are wiring for later tasks (T-DB-002, T-GW-004); not read yet.
+      # REDIS_URL (T-DB-002) is read at boot; ML_URL is wiring for T-GW-004 and not read yet.
       MONGODB_URI: mongodb://mongo:27017/?replicaSet=rs0
       REDIS_URL: redis://redis:6379
       ML_URL: http://ml:8000

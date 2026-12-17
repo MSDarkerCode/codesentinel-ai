@@ -37,6 +37,8 @@ Rules:
 | `LOG_LEVEL` | `debug` | `warn` | `info` | `info` |
 | `MONGODB_URI` | `mongodb://mongo:27017/?replicaSet=rs0` (Compose) | Testcontainers | Atlas, user `cs_gateway` | Atlas, user `cs_gateway` |
 | `MONGODB_DB` | `codesentinel_local` (default) | `codesentinel_test` (default) | `codesentinel_staging` (default) | `codesentinel_prod` (default) |
+| `REDIS_URL` | `redis://redis:6379` (Compose) | Testcontainers | `rediss://…` (TLS required) | `rediss://…` (TLS required) |
+| `REDIS_KEY_ENV` | unset | unset | `staging` when the instance is shared, else unset | unset |
 | `MONGODB_MIGRATE_URI` | unset (falls back to `MONGODB_URI`) | unset (falls back) | deploy job only, user `cs_migrate` | deploy job only, user `cs_migrate` |
 | `ML_CLIENT` | `http` (or `fake`) | `fake` (unit) / `http` (Compose) | `http` | `http` (enforced) |
 | `MODEL_DIR` | `./models` (fixture or real) | `tests/models` (fixtures) | real set | real set |
@@ -67,6 +69,8 @@ Rules:
 | ML | `app/config.py` (Pydantic Settings) | Process exits before loading models |
 
 MongoDB variables (Gateway): `MONGODB_URI` is required and must not contain a database name (the name is `MONGODB_DB`, default `codesentinel_{APP_ENV}`); `MONGODB_SERVER_SELECTION_TIMEOUT_MS` (default 10 000) bounds how long boot waits for a server. If no server answers, the Gateway exits 1 with `mongo_unavailable`; once running it never exits on a lost connection and `/readyz` reports `mongo: down` until the driver reconnects. The migration CLI reads `MONGODB_MIGRATE_URI`, and falls back to `MONGODB_URI` only when `APP_ENV` is `local` or `test` ([DATABASE_USERS](../data/DATABASE_USERS.md)).
+
+Redis variables (Gateway): `REDIS_URL` is required (`rediss://` in staging and prod); `REDIS_KEY_ENV` adds an environment segment to every key (lowercase letters, digits and `-`, up to 16); `REDIS_CONNECT_TIMEOUT_MS` (default 5 000) bounds the connection at boot. If Redis does not answer, the Gateway closes its Mongo connection and exits 1 with `redis_unavailable`; once running it never exits on a lost connection, `/readyz` reports `redis: down`, and ioredis reconnects (commands time out after 2 s).
 
 Cross-checks enforced at boot: `APP_ENV=prod` ⇒ `AUTH_TEST_MODE` unset, `ML_CLIENT=http`, HTTPS URLs; `SNIPPET_MAX_*` equal in Gateway and ML (ML reports its values on `/v1/models`, Gateway warns on mismatch).
 
