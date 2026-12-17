@@ -23,8 +23,6 @@ permissions:
 env:
   FULL_RUN: ${{ github.event_name == 'push' }}
   TURBO_TELEMETRY_DISABLED: "1"
-  # turbo --affected compares against the PR base; on main pushes the flag is dropped and everything runs.
-  AFFECTED: ${{ github.event_name == 'pull_request' && '--affected' || '' }}
   # The checkout has origin/<base> but no local branch of that name, so point turbo at the remote ref.
   TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
 
@@ -71,6 +69,9 @@ jobs:
       - name: Format
         run: pnpm format:check
       - name: Lint and typecheck (Node workspaces)
+        env:
+          # turbo --affected compares with the PR base. Pushes to main and CI changes run every package.
+          AFFECTED: ${{ github.event_name == 'pull_request' && steps.changes.outputs.ci != 'true' && '--affected' || '' }}
         run: pnpm exec turbo run lint typecheck ${AFFECTED:+"$AFFECTED"}
       - name: Ruff and mypy (apps/ml)
         if: env.FULL_RUN == 'true' || steps.changes.outputs.ml == 'true'
@@ -190,6 +191,9 @@ jobs:
           cache-dependency-glob: "**/uv.lock"
       - run: pnpm install --frozen-lockfile
       - name: Unit tests (Node workspaces)
+        env:
+          # turbo --affected compares with the PR base. Pushes to main and CI changes run every package.
+          AFFECTED: ${{ github.event_name == 'pull_request' && steps.changes.outputs.ci != 'true' && '--affected' || '' }}
         run: pnpm exec turbo run test ${AFFECTED:+"$AFFECTED"}
       - name: Unit tests (apps/ml)
         if: env.FULL_RUN == 'true' || steps.changes.outputs.ml == 'true'
@@ -228,6 +232,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Testcontainers suites use the runner's Docker daemon.
       - name: Integration and contract tests (Node workspaces)
+        env:
+          # turbo --affected compares with the PR base. Pushes to main and CI changes run every package.
+          AFFECTED: ${{ github.event_name == 'pull_request' && steps.changes.outputs.ci != 'true' && '--affected' || '' }}
         run: pnpm exec turbo run test:int test:contract ${AFFECTED:+"$AFFECTED"}
       - name: API and contract tests (apps/ml)
         if: env.FULL_RUN == 'true' || steps.changes.outputs.ml == 'true'
