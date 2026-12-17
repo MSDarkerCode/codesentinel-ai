@@ -1,0 +1,3 @@
+# Build-stage only: generates the dummy ONNX model.
+onnx
+numpy
