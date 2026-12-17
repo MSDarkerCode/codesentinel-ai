@@ -1,6 +1,6 @@
 ## Handoff: T-MLS-001 ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog
 - **From:** DA-ML (session 2026-12-17) → **To:** DA-ML (T-MLS-002+), DA-BE (gateway ML client), HU-OWNER
-- **Status:** in progress (implementation and review fixes done; `/finish-task` pending)
+- **Status:** done (pending owner PR review and squash-merge)
 - **Branch / PR:** task/T-MLS-001-ml-service-skeleton-fastapi-lifespan-hea · PR not opened yet
 
 ### What was done
@@ -14,7 +14,8 @@
 - Tests: `apps/ml/tests/{unit,api,contract}` (84 passing).
 
 ### Evidence
-- `tools/dev/verify.sh full`: all checks passed; `ml:golden` skipped (no golden tests yet).
+- `tools/dev/verify.sh full` and `e2e`: passed task-data, node:lint, node:typecheck, node:test, ml:ruff, ml:mypy, ml:unit, node:test:int, node:test:contract, ml:api, ml:contract, secrets; skipped ml:golden (no tests/golden) and e2e (no compose test file or e2e:smoke script yet).
+- Acceptance "Requests without a valid service JWT get 401": `tests/api/test_auth.py` (AUTH-24 parametrized bad tokens, AUTH-22 rotation), `tests/contract/test_ml_contract.py` 401 rows. "Health OK": `tests/api/test_health.py` (FR-SYS-01) and the manual run below.
 - Manual run with a throwaway `openssl rand -base64 32` key: healthz 200; readyz 503 no_model_set; `/v1/models` 401 without a token, 503 MODELS_NOT_READY with a dev token; `/v1/openapi.json` 401 without a token, 200 with one; unknown path 404 NOT_FOUND; all log lines JSON; token and key absent from the log.
 - `git check-ignore`: `apps/ml/app/models/test.{onnx,pkl,joblib,ubj,bin,safetensors,pt}` ignored; `apps/ml/app/models/registry.py` and `state.py` tracked.
 

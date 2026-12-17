@@ -541,7 +541,7 @@
       ],
       "deliverable": "apps/ml",
       "acceptance": "Requests without a valid service JWT get 401; health OK",
-      "status": "in_progress",
+      "status": "done",
       "hours": 4.0
     },
     {
