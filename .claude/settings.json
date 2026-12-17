@@ -21,13 +21,18 @@
       "Bash(git branch *)",
       "Bash(git stash *)",
       "Bash(gitleaks *)",
-      "Bash(k6 *)"
+      "Bash(k6 *)",
+      "Bash(git push *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr ready *)",
+      "Bash(gh pr edit * --body-file *)",
+      "Bash(gh run *)"
     ],
     "ask": [
-      "Bash(git push *)",
       "Bash(git merge *)",
       "Bash(git rebase *)",
-      "Bash(gh *)",
       "Bash(docker system prune *)",
       "Bash(rm *)"
     ],
@@ -42,6 +47,11 @@
       "Bash(git reset --hard*)",
       "Edit(/docs/requirements/**)",
       "Edit(/docs/architecture/ADR/**)",
+      "Bash(gh pr merge*)",
+      "Bash(gh label*)",
+      "Bash(gh pr edit *label*)",
+      "Bash(gh api -X *)",
+      "Bash(gh api --method *)",
       "Edit(/.claude/settings.json)"
     ]
   },
