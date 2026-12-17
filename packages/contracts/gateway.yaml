@@ -31,12 +31,6 @@ paths:
       summary: Current user, limits, preferences and recent scans
       parameters:
         - $ref: "#/components/parameters/XRequestId"
-        # T-INF-004 CI demo: deliberate breaking change (new required parameter), reverted in the next commit.
-        - name: ciDemo
-          in: query
-          required: true
-          description: Temporary parameter for the breaking-change gate demo.
-          schema: { type: string }
       responses:
         "200":
           description: Current user

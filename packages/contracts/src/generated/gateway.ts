@@ -468,10 +468,7 @@ export type $defs = Record<string, never>;
 export interface operations {
   getMe: {
     parameters: {
-      query: {
-        /** @description Temporary parameter for the breaking-change gate demo. */
-        ciDemo: string;
-      };
+      query?: never;
       header?: {
         /** @description Caller-supplied request ID; generated when absent and always echoed. */
         "X-Request-Id"?: components["parameters"]["XRequestId"];
