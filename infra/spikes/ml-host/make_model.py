@@ -1,7 +1,7 @@
 """Write a dummy ONNX model of about 150 MB for the T-INF-005 hosting spike.
 
 Stands in for the planned INT8 CodeBERT (ML_ARCHITECTURE): one MatMul with a seeded random
-float32 weight of 768 x 48_828 values (≈ 150 MB). It carries no real weights or data.
+float32 weight of 768 x 48_828 values (150.0 MB = 143 MiB). It carries no real weights or data.
 
 Usage: python make_model.py <output.onnx>
 """
@@ -35,6 +35,8 @@ def build() -> onnx.ModelProto:
 
 
 def main() -> None:
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
     out = Path(sys.argv[1])
     onnx.save_model(build(), out)
     print(f"wrote {out} ({out.stat().st_size / 1e6:.1f} MB)")

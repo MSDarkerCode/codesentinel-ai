@@ -9,3 +9,11 @@
 !infra/spikes/ml-host/make_model.py
 !infra/spikes/ml-host/spike_app.py
 **/__pycache__
+
+# Secret shapes stay out even inside re-included folders (the last matching line wins).
+**/.env*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/secrets
