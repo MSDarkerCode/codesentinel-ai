@@ -78,13 +78,14 @@ export interface components {
   schemas: {
     RequestId: string;
     /**
-     * @description Codes the ML service emits; a subset of the Gateway catalogue (ERROR_HANDLING §3).
+     * @description Codes the ML service emits; a subset of the Gateway catalogue (ERROR_HANDLING §3). NOT_FOUND answers unknown routes and methods.
      * @enum {string}
      */
     ErrorCode:
       | "VALIDATION_ERROR"
       | "MALFORMED_JSON"
       | "UNAUTHENTICATED"
+      | "NOT_FOUND"
       | "PAYLOAD_TOO_LARGE"
       | "UNSUPPORTED_LANGUAGE"
       | "LANGUAGE_AMBIGUOUS"

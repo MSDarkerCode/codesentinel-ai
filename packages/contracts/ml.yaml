@@ -297,12 +297,15 @@ components:
       pattern: "^[A-Za-z0-9_-]{1,64}$"
 
     ErrorCode:
-      description: Codes the ML service emits; a subset of the Gateway catalogue (ERROR_HANDLING §3).
+      description: >-
+        Codes the ML service emits; a subset of the Gateway catalogue (ERROR_HANDLING §3). NOT_FOUND
+        answers unknown routes and methods.
       type: string
       enum:
         - VALIDATION_ERROR
         - MALFORMED_JSON
         - UNAUTHENTICATED
+        - NOT_FOUND
         - PAYLOAD_TOO_LARGE
         - UNSUPPORTED_LANGUAGE
         - LANGUAGE_AMBIGUOUS
