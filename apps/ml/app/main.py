@@ -39,7 +39,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
         docs_url=None,
         redoc_url=None,
-        openapi_url="/v1/openapi.json",
+        # Served by app.api.v1.openapi behind the service JWT, not by FastAPI unauthenticated.
+        openapi_url=None,
     )
     app.state.settings = settings
     app.state.jwt_verifier = ServiceJwtVerifier.from_settings(settings)
@@ -48,6 +49,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_error_handlers(app)
     app.include_router(health.router)
     app.include_router(v1.router)
+    app.include_router(v1.auth_only_router)
     return app
 
 

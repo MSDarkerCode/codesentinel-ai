@@ -26,6 +26,20 @@ def _unsigned() -> str:
     return jwt.encode(claims, key=None, algorithm="none")
 
 
+def _string_times() -> str:
+    # Correctly signed, but iat/exp are numeric strings: PyJWT accepts them; the lifetime
+    # check must answer 401, not crash.
+    now = int(time.time())
+    claims = {
+        "iss": ISSUER,
+        "aud": AUDIENCE,
+        "sub": "gateway-api",
+        "iat": str(now),
+        "exp": str(now + 30),
+    }
+    return jwt.encode(claims, FAKE_KEY, algorithm=ALGORITHM)
+
+
 BAD_AUTHORIZATION: dict[str, Callable[[], str | None]] = {
     "missing header": lambda: None,
     "not a bearer scheme": lambda: f"Basic {mint_service_token(FAKE_KEY)}",
@@ -50,6 +64,8 @@ BAD_AUTHORIZATION: dict[str, Callable[[], str | None]] = {
     "missing sub": lambda: f"Bearer {_claims_without('sub')}",
     "missing iat": lambda: f"Bearer {_claims_without('iat')}",
     "missing exp": lambda: f"Bearer {_claims_without('exp')}",
+    "unknown subject": lambda: f"Bearer {mint_service_token(FAKE_KEY, subject='someone')}",
+    "string iat and exp": lambda: f"Bearer {_string_times()}",
 }
 
 
@@ -95,6 +111,37 @@ def test_expiry_within_the_10_s_leeway_is_accepted(client: TestClient) -> None:
     token = mint_service_token(FAKE_KEY, now=time.time() - 65)
     response = client.get("/v1/models", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 503
+
+
+@pytest.mark.parametrize(
+    ("case", "reason"),
+    [
+        ("unknown key", "bad_sig"),
+        ("wrong audience", "wrong_aud"),
+        ("wrong issuer", "wrong_iss"),
+        ("expired beyond leeway", "expired"),
+        ("missing sub", "missing_claim"),
+        ("lifetime over 60 s", "lifetime_too_long"),
+        ("unknown subject", "bad_subject"),
+        ("string iat and exp", "bad_claims"),
+        ("missing header", "missing_bearer"),
+    ],
+)
+def test_auth_failed_reasons_use_the_logging_vocabulary(
+    client: TestClient, logs: LogCapture, case: str, reason: str
+) -> None:
+    value = BAD_AUTHORIZATION[case]()
+    client.get("/v1/models", headers={} if value is None else {"Authorization": value})
+    assert [line["reason"] for line in logs.events("auth_failed")] == [reason]
+
+
+def test_auth_24_openapi_document_requires_the_service_jwt(
+    client: TestClient, auth_headers: dict[str, str]
+) -> None:
+    assert client.get("/v1/openapi.json").status_code == 401
+    response = client.get("/v1/openapi.json", headers=auth_headers)
+    assert response.status_code == 200
+    assert "/v1/openapi.json" in response.json()["paths"]
 
 
 def test_probes_need_no_token(client: TestClient) -> None:

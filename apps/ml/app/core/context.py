@@ -66,6 +66,8 @@ class RequestContextMiddleware:
         except Exception:
             log.error("unhandled_exception", exc_info=True)
             if response_started:
+                # Too late for an envelope; still log the request as failed, not completed.
+                scope.setdefault("state", {})["error_code"] = "INTERNAL"
                 raise
             await error_response(internal_error(), scope)(scope, receive, send_with_id)
         finally:
@@ -84,7 +86,8 @@ class RequestContextMiddleware:
         if code is None:
             # No error envelope was sent: a success, or a probe such as /readyz answering 503.
             log.info("request_completed", http=http)
-        elif status >= 500:
+        elif status >= 500 or code == "INTERNAL":
+            # INTERNAL also covers a crash after a 2xx status line was already sent.
             log.error("request_failed", http=http, code=code)
         elif status in (401, 403, 429):
             log.warning("request_failed", http=http, code=code)

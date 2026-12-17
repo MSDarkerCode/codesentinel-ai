@@ -5,7 +5,7 @@ The app refuses to start on invalid values.
 
 from typing import Literal
 
-from pydantic import Field, SecretStr, ValidationError, field_validator
+from pydantic import Field, SecretStr, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # HS256 keys shorter than the hash output weaken the signature (RFC 7518 §3.2).
@@ -26,6 +26,16 @@ class Settings(BaseSettings):
     @classmethod
     def _empty_is_unset(cls, value: object) -> object:
         return None if value == "" else value
+
+    @model_validator(mode="after")
+    def _previous_key_differs(self) -> "Settings":
+        previous = self.ml_service_jwt_key_prev
+        if previous is not None and previous.get_secret_value() == (
+            self.ml_service_jwt_key.get_secret_value()
+        ):
+            # A rotation mistake: the "previous" key would add nothing.
+            raise ValueError("ML_SERVICE_JWT_KEY_PREV must differ from ML_SERVICE_JWT_KEY")
+        return self
 
 
 class SettingsError(RuntimeError):

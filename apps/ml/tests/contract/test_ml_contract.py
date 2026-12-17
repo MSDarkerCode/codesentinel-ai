@@ -41,6 +41,8 @@ ANONYMOUS = "anonymous"
         ("get", "/readyz", ANONYMOUS, 503),
         ("get", "/v1/models", ANONYMOUS, 401),
         ("get", "/v1/models", VALID, 503),
+        ("get", "/v1/openapi.json", ANONYMOUS, 401),
+        ("get", "/v1/openapi.json", VALID, 200),
     ],
 )
 def test_responses_match_ml_yaml(

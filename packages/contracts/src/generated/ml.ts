@@ -38,6 +38,26 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/v1/openapi.json": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * The OpenAPI document the service generates (for contract checks)
+     * @description Requires the service JWT like every /v1 route (MODEL_SERVING §6) but not a loaded model set. The API test plan compares it with this file (API_TEST_PLAN §4).
+     */
+    get: operations["getOpenApiDocument"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/v1/models": {
     parameters: {
       query?: never;
@@ -566,6 +586,44 @@ export interface operations {
           "application/json": components["schemas"]["NotReadyResponse"];
         };
       };
+    };
+  };
+  getOpenApiDocument: {
+    parameters: {
+      query?: never;
+      header?: {
+        "X-Request-Id"?: components["parameters"]["XRequestId"];
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description OpenAPI 3.1 document */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          /**
+           * @example {
+           *       "openapi": "3.1.0",
+           *       "info": {
+           *         "title": "CodeSentinel AI ML service",
+           *         "version": "0.0.0"
+           *       },
+           *       "paths": {}
+           *     }
+           */
+          "application/json": {
+            openapi: string;
+            info: Record<string, never>;
+            paths: Record<string, never>;
+          };
+        };
+      };
+      401: components["responses"]["Unauthorized"];
+      500: components["responses"]["InternalError"];
     };
   };
   getModels: {

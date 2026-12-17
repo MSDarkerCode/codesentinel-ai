@@ -67,8 +67,8 @@ def test_dev_token_cli_prints_a_valid_token(
     assert jwt.decode(token, FAKE_KEY, algorithms=["HS256"], audience=AUDIENCE)["iss"] == ISSUER
 
 
-@pytest.mark.parametrize("env", ["staging", "prod"])
-def test_dev_token_cli_refuses_in_staging_and_prod(
+@pytest.mark.parametrize("env", ["preview", "staging", "prod"])
+def test_dev_token_cli_refuses_outside_local_and_test(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], env: str
 ) -> None:
     monkeypatch.setenv("ML_SERVICE_JWT_KEY", FAKE_KEY)

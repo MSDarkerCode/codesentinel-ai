@@ -5,10 +5,12 @@ ERROR_HANDLING §4.4, MODEL_SERVING SV-5.
 No stack traces, exception messages or request values reach the response body.
 """
 
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Iterator
 
 import pytest
+import structlog
 from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
 from fastapi.testclient import TestClient
 from pydantic import BaseModel, ConfigDict
 
@@ -34,9 +36,21 @@ def probe_client(app: FastAPI) -> Iterator[TestClient]:
     async def echo(body: Body) -> Body:
         return body
 
+    async def counts(body: dict[str, int]) -> dict[str, int]:
+        return body
+
+    async def chunks() -> AsyncIterator[bytes]:
+        yield b"first chunk"
+        raise RuntimeError(LEAKY_DETAIL)
+
+    async def stream() -> StreamingResponse:
+        return StreamingResponse(chunks())
+
     app.add_api_route("/test-only/crash", crash, methods=["GET"])
     app.add_api_route("/test-only/body", echo, methods=["POST"])
-    with TestClient(app) as test_client:
+    app.add_api_route("/test-only/counts", counts, methods=["POST"])
+    app.add_api_route("/test-only/stream", stream, methods=["GET"])
+    with TestClient(app, raise_server_exceptions=False) as test_client:
         yield test_client
 
 
@@ -103,3 +117,30 @@ def test_schema_failure_is_400_with_field_paths_and_no_echo(probe_client: TestCl
         ]
     }
     assert SUBMITTED_VALUE not in response.text
+
+
+def test_caller_chosen_keys_are_masked_in_field_paths(probe_client: TestClient) -> None:
+    response = probe_client.post("/test-only/counts", json={"ok_key": 1, "odd key<script>": "x"})
+    assert response.status_code == 400
+    assert response.json()["error"]["details"] == {
+        "fields": [{"path": "*", "issue": "int_parsing"}]
+    }
+    assert "script" not in response.text
+
+
+def test_crash_after_the_response_started_is_logged_as_failed(
+    probe_client: TestClient, logs: LogCapture
+) -> None:
+    response = probe_client.get("/test-only/stream")
+    assert response.content.startswith(b"first chunk")
+    assert logs.events("unhandled_exception")
+    [line] = logs.events("request_failed")
+    assert line["code"] == "INTERNAL"
+    assert line["level"] == "error"
+    assert not logs.events("request_completed")
+    assert LEAKY_DETAIL not in logs.text
+
+
+def test_log_context_is_cleared_after_each_request(client: TestClient) -> None:
+    client.get("/healthz", headers={"X-Request-Id": "ctx-check"})
+    assert structlog.contextvars.get_contextvars() == {}

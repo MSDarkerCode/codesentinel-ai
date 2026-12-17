@@ -58,6 +58,35 @@ paths:
               schema: { $ref: "#/components/schemas/NotReadyResponse" }
               example: { status: loading, reason: Loading model set 2027.01.0 }
 
+  /v1/openapi.json:
+    get:
+      operationId: getOpenApiDocument
+      tags: [operational]
+      summary: The OpenAPI document the service generates (for contract checks)
+      description: >-
+        Requires the service JWT like every /v1 route (MODEL_SERVING §6) but not a loaded model set.
+        The API test plan compares it with this file (API_TEST_PLAN §4).
+      parameters:
+        - $ref: "#/components/parameters/XRequestId"
+      responses:
+        "200":
+          description: OpenAPI 3.1 document
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [openapi, info, paths]
+                properties:
+                  openapi: { type: string, pattern: "^3\\.1\\." }
+                  info: { type: object }
+                  paths: { type: object }
+              example:
+                openapi: 3.1.0
+                info: { title: CodeSentinel AI ML service, version: 0.0.0 }
+                paths: {}
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "500": { $ref: "#/components/responses/InternalError" }
+
   /v1/models:
     get:
       operationId: getModels

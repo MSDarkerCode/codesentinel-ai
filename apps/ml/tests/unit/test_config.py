@@ -36,6 +36,16 @@ def test_empty_previous_key_means_unset(monkeypatch: pytest.MonkeyPatch) -> None
     assert FAKE_KEY not in repr(settings)
 
 
+def test_previous_key_equal_to_current_key_is_rejected_without_echoing_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ML_SERVICE_JWT_KEY", FAKE_KEY)
+    monkeypatch.setenv("ML_SERVICE_JWT_KEY_PREV", FAKE_KEY)
+    with pytest.raises(SettingsError) as error:
+        load_settings()
+    assert FAKE_KEY not in str(error.value)
+
+
 def test_unknown_app_env_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ML_SERVICE_JWT_KEY", FAKE_KEY)
     monkeypatch.setenv("APP_ENV", "production")

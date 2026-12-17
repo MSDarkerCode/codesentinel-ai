@@ -3,6 +3,7 @@
 Responses never carry stack traces, request values or internal messages.
 """
 
+import re
 from typing import Any
 
 from fastapi import FastAPI, Request
@@ -14,6 +15,8 @@ from starlette.types import Scope
 from app.schemas.common import ErrorBody, ErrorCode, ErrorEnvelope
 
 UNKNOWN_REQUEST_ID = "unknown"
+# Path segments come from the schema or the caller (unknown dict keys); caller text is masked.
+_SAFE_SEGMENT = re.compile(r"^[A-Za-z0-9_]{1,64}$")
 
 
 class MLError(Exception):
@@ -63,7 +66,11 @@ def _field_problems(exc: RequestValidationError) -> list[dict[str, str]]:
     """Path and issue type per problem; the rejected input is never echoed."""
     problems = []
     for err in exc.errors():
-        loc = [str(part) for part in err.get("loc", ()) if part != "body"]
+        loc = [
+            str(part) if _SAFE_SEGMENT.fullmatch(str(part)) else "*"
+            for part in err.get("loc", ())
+            if part != "body"
+        ]
         problems.append({"path": ".".join(loc), "issue": str(err.get("type", "invalid"))})
     return problems
 
