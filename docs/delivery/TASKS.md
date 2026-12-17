@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 21 · ⬜ todo: 88 · 🟥 blocked: 22
+**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 22 · ⬜ todo: 87 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -220,7 +220,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
-| T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S1 | S | T-INF-004 | NFR-SEC-08, NFR-SEC-10, SECURITY, SECRET_DETECTION, DEPENDENCY_SECURITY | ⬜ |
+| T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S1 | S | T-INF-004 | NFR-SEC-08, NFR-SEC-10, SECURITY, SECRET_DETECTION, DEPENDENCY_SECURITY | ✅ |
 | T-SEC-002 | R1 security review: ownership tests for every resource, headers/CSP, ZAP baseline on staging | DA-SEC | S6 | M | T-GW-006, T-INF-007 | NFR-SEC-04, NFR-SEC-09, NFR-SEC-13, SECURITY, THREAT_MODEL, SECURITY_TEST_PLAN, AUTH_TESTING | ⬜ |
 | T-SEC-003 | Final security review: ZAP, Trivy, pip-audit, threat-model and AI guardrail review | DA-SEC | S10 | M | T-REL-002 | SM-16, NFR-SEC-13, GUARDRAILS, THREAT_MODEL, SECURITY_TEST_PLAN, PRIVACY_POLICY_REQUIREMENTS | ⬜ |
 

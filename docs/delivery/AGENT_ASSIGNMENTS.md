@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 4 | 8 | · | · | · | · | · | · | 4 | · | · | **56** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.2* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *93* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *9.5* | *14.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *92* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -262,7 +262,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
 | S1 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | S | ✅ |
-| S1 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | S | ⬜ |
+| S1 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | S | ✅ |
 | S6 | T-SEC-002 | R1 security review: ownership tests for every resource, headers/CSP, ZAP baseline on staging | M | ⬜ |
 | S10 | T-SEC-003 | Final security review: ZAP, Trivy, pip-audit, threat-model and AI guardrail review | M | ⬜ |
 

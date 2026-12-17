@@ -1,0 +1,6 @@
+# Gitleaks configuration (docs/security/SECRET_DETECTION.md). Extends the built-in rules.
+# There is deliberately no allowlist: an ignore needs a reason, and nothing needs one yet.
+title = "CodeSentinel AI"
+
+[extend]
+useDefault = true

@@ -633,7 +633,7 @@
       ],
       "deliverable": "CI jobs + SECURITY.md",
       "acceptance": "A planted fake secret fails CI",
-      "status": "todo",
+      "status": "done",
       "hours": 2.0
     },
     {

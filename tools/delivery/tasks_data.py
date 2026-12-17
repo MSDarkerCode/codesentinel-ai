@@ -109,7 +109,7 @@ t("T-INF-003", "Docker Compose local stack (web, gateway, worker, ml, mongo, red
 t("T-INF-004", "CI pipeline: lint, typecheck, test per app with Turborepo affected graph", "INF", "DA-INFRA", "S1", "M", ["T-INF-001", "T-INF-002"],
   ["NFR-PORT-03", "NFR-MNT-01", "NFR-MNT-03", "CI_CD_PIPELINE"], ".github/workflows/ci.yml", "PRs show required checks", "done")
 t("T-SEC-001", "Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md", "SEC", "DA-SEC", "S1", "S", ["T-INF-004"],
-  ["NFR-SEC-08", "NFR-SEC-10", "SECURITY", "SECRET_DETECTION", "DEPENDENCY_SECURITY"], "CI jobs + SECURITY.md", "A planted fake secret fails CI")
+  ["NFR-SEC-08", "NFR-SEC-10", "SECURITY", "SECRET_DETECTION", "DEPENDENCY_SECURITY"], "CI jobs + SECURITY.md", "A planted fake secret fails CI", "done")
 t("T-INF-005", "Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep", "INF", "DA-INFRA", "S1", "M", ["T-MLS-001", "T-HUM-001"],
   ["OQ-09", "ADR-0021", "A-13", "A-14", "DEPLOYMENT"], "Spike report in docs/delivery/spikes/", "Report compares hosts on the ADR-0021 criteria", "done")
 t("T-HUM-003", "Choose container host from spike; accept or amend ADR-0021", "HUM", "HU-OWNER", "S1", "H1", ["T-INF-005"],
