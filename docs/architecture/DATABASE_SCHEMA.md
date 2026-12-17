@@ -30,8 +30,9 @@ Database name per environment: `codesentinel_{env}` (e.g. `codesentinel_prod`).
 | Identity: `user`, `session`, `account`, `verification`, `jwks` | **Web** (Better Auth) | Gateway reads `user` (admin lists only) | `cs_web` (readWrite on identity collections) |
 | Domain: everything else | **Gateway** (API + Worker) | Web never reads domain collections directly | `cs_gateway` (readWrite on domain; read on `user`) |
 | Reference corpus: `corpus_units` | ML research scripts (offline import) | Gateway (vector search) | `cs_ingest` (offline only) |
+| Schema: collections, indexes, validators, `migrations`, `migrations_lock` | **Migration runner** (deploy job only, never a running service) | — | `cs_migrate` (deploy job only; `MONGODB_MIGRATE_URI`) |
 
-Each service connects with its own database user whose role grants only these collections (MongoDB custom roles with collection-level privileges). This limits the impact of one service's credentials leaking (ARCHITECTURE AR-4).
+Each service connects with its own database user whose role grants only these collections (MongoDB custom roles with collection-level privileges). This limits the impact of one service's credentials leaking (ARCHITECTURE AR-4). Creating collections and indexes needs rights a running service should not hold, so migrations run as `cs_migrate`, a fourth user that only the deploy job uses. Role definitions: [DATABASE_USERS](../data/DATABASE_USERS.md). The database name comes only from `MONGODB_DB` (default `codesentinel_{env}`); connection strings carry no database name.
 
 ---
 

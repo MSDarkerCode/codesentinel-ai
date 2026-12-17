@@ -14,6 +14,19 @@ const DEFAULT_TRUST_PROXY_HOPS = 1;
 /** Placeholder SHA for local and test runs, which have no image build. */
 export const LOCAL_SHA = "0000000";
 
+/** DATABASE_SCHEMA §1: `codesentinel_{env}`. */
+export const defaultDbName = (appEnv: AppEnv): string => `codesentinel_${appEnv}`;
+
+/**
+ * The database name is MONGODB_DB only: a name in the URI path would be a second, conflicting
+ * source, so a URI with a path is rejected.
+ */
+const MONGO_URI_PATTERN = /^mongodb(\+srv)?:\/\/[^/?]+\/?(\?.*)?$/;
+export const MongoUriSchema = z
+  .string()
+  .refine((uri) => MONGO_URI_PATTERN.test(uri), { message: "mongo_uri_without_database_name" });
+export const MongoDbNameSchema = z.string().regex(/^[A-Za-z0-9_-]{1,38}$/);
+
 const EnvSchema = z
   .object({
     APP_ENV: z.enum(APP_ENVS).default("local"),
@@ -21,6 +34,10 @@ const EnvSchema = z
     LOG_LEVEL: z.enum(LOG_LEVELS).default("info"),
     TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(10).optional(),
     PUBLIC_WEB_URL: z.url({ protocol: /^https?$/ }),
+    MONGODB_URI: MongoUriSchema,
+    MONGODB_DB: MongoDbNameSchema.optional(),
+    // Time to find a Mongo server at boot and per operation (default 10 s).
+    MONGODB_SERVER_SELECTION_TIMEOUT_MS: z.coerce.number().int().min(100).max(60_000).optional(),
     GIT_SHA: z
       .string()
       .regex(/^[0-9a-f]{7,40}$/)
@@ -47,6 +64,7 @@ export type Config = {
   trustProxyHops: number;
   /** Origin of PUBLIC_WEB_URL: the only CORS origin. */
   publicWebOrigin: string;
+  mongo: { uri: string; dbName: string; serverSelectionTimeoutMs: number | undefined };
   build: { sha: string; builtAt: string };
 };
 
@@ -88,6 +106,11 @@ export function loadConfig(env: NodeJS.ProcessEnv, startedAt: Date): Config {
     logLevel: e.LOG_LEVEL,
     trustProxyHops: e.TRUST_PROXY_HOPS ?? DEFAULT_TRUST_PROXY_HOPS,
     publicWebOrigin: new URL(e.PUBLIC_WEB_URL).origin,
+    mongo: {
+      uri: e.MONGODB_URI,
+      dbName: e.MONGODB_DB ?? defaultDbName(e.APP_ENV),
+      serverSelectionTimeoutMs: e.MONGODB_SERVER_SELECTION_TIMEOUT_MS,
+    },
     build: { sha: e.GIT_SHA ?? LOCAL_SHA, builtAt: e.BUILT_AT ?? startedAt.toISOString() },
   };
 }

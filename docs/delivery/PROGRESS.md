@@ -29,13 +29,13 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 22/131 tasks done · 97/627 effort-hours (15%)
+**Overall:** 23/131 tasks done · 101/627 effort-hours (16%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 17 | 1 | 0 | 0 | 2% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 17 | 2 | 0 | 0 | 8% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 12 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
@@ -52,7 +52,7 @@
 | PLN Planning & documentation | 4 | 4 | 100% |
 | INF Infrastructure, CI/CD, hosting | 10 | 5 | 50% |
 | CON API contracts & shared packages | 1 | 1 | 100% |
-| DB Data layer (MongoDB, Redis) | 3 | 0 | 0% |
+| DB Data layer (MongoDB, Redis) | 3 | 1 | 40% |
 | AUTH Authentication & authorization | 4 | 0 | 0% |
 | GW Gateway API | 17 | 1 | 6% |
 | WRK Worker & async jobs | 3 | 0 | 0% |
@@ -76,13 +76,13 @@
 |---|---|---|---|
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 |
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 |
-| T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | S2 |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S2 |
 | T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | S2 |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |
 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 |
 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 |
+| T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | DA-BE | S3 |
 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | DA-INFRA | S3 |
 | T-GW-004 | ML client: undici pool, service JWT, retries, circuit breaker, in-process fallback rules | DA-BE | S4 |
 | T-HUM-009 | Provision staging/prod secrets: Atlas per-service users, Redis, host, Vercel env | HU-OWNER | S5 |

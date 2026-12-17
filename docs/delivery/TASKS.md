@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 22 · ⬜ todo: 87 · 🟥 blocked: 22
+**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 23 · ⬜ todo: 86 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -64,7 +64,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
-| T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | S2 | M | T-GW-001 | DATABASE_SCHEMA, ADR-0005 | ⬜ |
+| T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | S2 | M | T-GW-001 | DATABASE_SCHEMA, ADR-0005 | ✅ |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S2 | S | T-GW-001 | REDIS_DESIGN, DATABASE_SCHEMA, ADR-0005 | ⬜ |
 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | DA-BE | S3 | M | T-DB-001 | DATABASE_SCHEMA, FR-HIST-01, NFR-DATA-02 | ⬜ |
 

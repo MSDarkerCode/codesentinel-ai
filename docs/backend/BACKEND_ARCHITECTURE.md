@@ -123,7 +123,7 @@ apps/gateway/
 │   ├── workers/                # analysis.ts, pr-review.ts, maintenance.ts, assist.ts
 │   ├── clients/                # ml.ts, github.ts, llm/, embed/ (wrappers with breaker + retry)
 │   ├── data/
-│   │   ├── mongo.ts  redis.ts  keys.ts  ttl.ts
+│   │   ├── mongo.ts  migrate.ts  migrate-cli.ts  redis.ts  keys.ts  ttl.ts
 │   │   └── models/             # Mongoose schemas (DATABASE_SCHEMA §5–§6)
 │   └── lib/                    # ctx, errors (catalogue), ids, time, hashing, logger, metrics, otel
 ├── migrations/                 # NNNN_name.ts (indexes + data changes)

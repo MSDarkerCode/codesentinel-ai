@@ -88,8 +88,9 @@ services:
       APP_ENV: local
       PORT: "8080"
       PUBLIC_WEB_URL: http://localhost:${WEB_PORT:-3000}
-      # Wiring for later tasks (T-DB-001, T-DB-002, T-GW-004); not read by the skeleton yet.
-      MONGODB_URI: mongodb://mongo:27017/codesentinel?replicaSet=rs0
+      # MONGODB_URI (T-DB-001) has no database name: the name is MONGODB_DB (default codesentinel_local).
+      # REDIS_URL and ML_URL are wiring for later tasks (T-DB-002, T-GW-004); not read yet.
+      MONGODB_URI: mongodb://mongo:27017/?replicaSet=rs0
       REDIS_URL: redis://redis:6379
       ML_URL: http://ml:8000
     depends_on:

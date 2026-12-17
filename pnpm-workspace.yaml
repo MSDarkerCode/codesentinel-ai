@@ -2,6 +2,13 @@ packages:
   - apps/*
   - packages/*
 
+# Install scripts are denied unless listed here. testcontainers pulls in optional native modules (ssh2,
+# cpu-features) and protobufjs; none is needed, so their scripts stay off (T-DB-001).
+allowBuilds:
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
+
 # Single place for shared tool versions (TECH_STACK §2, ADR-0026). Workspaces use "catalog:".
 # TypeScript stays exact: typescript-eslint 8.x supports < 6.1 only.
 catalog:

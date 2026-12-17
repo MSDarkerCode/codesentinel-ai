@@ -20,6 +20,11 @@ export function makeConfig(overrides: Partial<Config> = {}): Config {
     logLevel: "debug",
     trustProxyHops: 1,
     publicWebOrigin: WEB_ORIGIN,
+    mongo: {
+      uri: "mongodb://localhost:27017",
+      dbName: "codesentinel_test",
+      serverSelectionTimeoutMs: undefined,
+    },
     build: { sha: LOCAL_SHA, builtAt: BUILT_AT },
     ...overrides,
   };

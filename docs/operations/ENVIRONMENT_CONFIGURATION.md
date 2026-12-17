@@ -35,6 +35,9 @@ Rules:
 | `PUBLIC_WEB_URL` | `http://localhost:3000` | `http://web:3000` | `https://staging.<domain>` | `https://<domain>` |
 | `GATEWAY_URL` | `http://localhost:8080` | `http://gateway:8080` | `https://api-staging.<domain>` | `https://api.<domain>` |
 | `LOG_LEVEL` | `debug` | `warn` | `info` | `info` |
+| `MONGODB_URI` | `mongodb://mongo:27017/?replicaSet=rs0` (Compose) | Testcontainers | Atlas, user `cs_gateway` | Atlas, user `cs_gateway` |
+| `MONGODB_DB` | `codesentinel_local` (default) | `codesentinel_test` (default) | `codesentinel_staging` (default) | `codesentinel_prod` (default) |
+| `MONGODB_MIGRATE_URI` | unset (falls back to `MONGODB_URI`) | unset (falls back) | deploy job only, user `cs_migrate` | deploy job only, user `cs_migrate` |
 | `ML_CLIENT` | `http` (or `fake`) | `fake` (unit) / `http` (Compose) | `http` | `http` (enforced) |
 | `MODEL_DIR` | `./models` (fixture or real) | `tests/models` (fixtures) | real set | real set |
 | `AUTH_TEST_MODE` | `1` allowed | `1` | **unset** (refuse start if set) | **unset** (refuse start if set) |
@@ -62,6 +65,8 @@ Rules:
 | Web | `apps/web/env.ts` (Zod, server/client split; client only `NEXT_PUBLIC_*`) | Build fails |
 | Gateway/Worker | `config/env.ts` (Zod) | Process exits non-zero before listening |
 | ML | `app/config.py` (Pydantic Settings) | Process exits before loading models |
+
+MongoDB variables (Gateway): `MONGODB_URI` is required and must not contain a database name (the name is `MONGODB_DB`, default `codesentinel_{APP_ENV}`); `MONGODB_SERVER_SELECTION_TIMEOUT_MS` (default 10 000) bounds how long boot waits for a server. If no server answers, the Gateway exits 1 with `mongo_unavailable`; once running it never exits on a lost connection and `/readyz` reports `mongo: down` until the driver reconnects. The migration CLI reads `MONGODB_MIGRATE_URI`, and falls back to `MONGODB_URI` only when `APP_ENV` is `local` or `test` ([DATABASE_USERS](../data/DATABASE_USERS.md)).
 
 Cross-checks enforced at boot: `APP_ENV=prod` ⇒ `AUTH_TEST_MODE` unset, `ML_CLIENT=http`, HTTPS URLs; `SNIPPET_MAX_*` equal in Gateway and ML (ML reports its values on `/v1/models`, Gateway warns on mismatch).
 

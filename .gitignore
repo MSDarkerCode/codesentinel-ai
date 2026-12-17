@@ -38,6 +38,8 @@ models/
 !apps/ml/tests/models/
 # Model-runtime source code (ML_ARCHITECTURE §4), not model files
 !apps/ml/app/models/
+# Gateway Mongoose models (DATABASE_SCHEMA), not model files
+!apps/gateway/src/data/models/
 # Model files stay ignored everywhere, including the folders above (owner-approved, T-MLS-001)
 *.onnx
 *.pkl

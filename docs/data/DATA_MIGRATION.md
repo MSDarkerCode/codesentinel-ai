@@ -21,6 +21,7 @@
 | MG-4 | **Idempotent and resumable**: re-running a migration does nothing harmful; long backfills checkpoint |
 | MG-5 | **No destructive change without a backup** taken the same day and owner approval |
 | MG-6 | Migrations never contain user data or secrets |
+| MG-7 | Migrations run as the separate `cs_migrate` user (`MONGODB_MIGRATE_URI`, deploy job only). Local and test runs may fall back to `MONGODB_URI`; a deployed environment never does ([DATABASE_USERS](DATABASE_USERS.md)) |
 
 ---
 
@@ -33,7 +34,9 @@
 | Lock | `migrations_lock` single document with `lockedUntil` (findOneAndUpdate); a second runner waits or exits |
 | Checksum | Changing an applied file fails the run (write a new migration instead) |
 | Order | Strictly by number; merge conflicts on numbers are resolved by renumbering the later PR ([MERGE_STRATEGY §6](../delivery/MERGE_STRATEGY.md)) |
-| Context | `ctx.db` (native driver), `ctx.log`, `ctx.batch(cursor, fn, { size: 1000, checkpointKey })` for backfills |
+| Context | `ctx.db` (native driver), `ctx.log`. `ctx.batch(cursor, fn, { size: 1000, checkpointKey })` for backfills is added with the first data migration (0007), not before |
+| Execution | Files are run from source (Node type stripping) so the checksum is the same in every environment: the image ships `migrations/*.ts`, and a migration file may only use `import type` from `src/` |
+| Lock wait | A second runner waits up to 30 s, then exits non-zero; a lock abandoned for 10 min is taken over |
 
 ```ts
 // migrations/0007_issues_min_policy.ts (example)
@@ -117,7 +120,7 @@ The Better Auth MongoDB adapter manages `user`, `session`, `account`, `verificat
 
 | Check | How |
 |---|---|
-| Fresh database reaches the current schema | CI: Testcontainers `mongo:8`, `pnpm --filter gateway migrate`, compare indexes with [DATABASE_INDEXING §2](DATABASE_INDEXING.md) |
+| Fresh database reaches the current schema | CI: Testcontainers `mongo:8`, run the migrations, compare indexes with [DATABASE_INDEXING §2](DATABASE_INDEXING.md) (`apps/gateway/test/integration/migrate.test.ts`, IT-GW-14) |
 | Migration on realistic data | Run against a seeded copy (10k issues) in CI; time recorded |
 | Idempotency | Run every migration twice in CI |
 | Old code on new schema | E2E smoke of the previous release against the migrated database (expand-only releases) |
@@ -129,9 +132,9 @@ The Better Auth MongoDB adapter manages `user`, `session`, `account`, `verificat
 
 | Task | Command |
 |---|---|
-| Apply pending migrations | `pnpm --filter gateway migrate` |
+| Apply pending migrations | `pnpm migrate` (alias of `pnpm --filter gateway migrate`); in the deploy image `node dist/data/migrate-cli.js up` |
 | Status | `pnpm --filter gateway migrate:status` |
 | Create a migration file | `pnpm --filter gateway migrate:new issues_min_policy` |
-| Roll back the last one (local/staging only) | `pnpm --filter gateway migrate:down` |
+| Roll back the last one (local and test only; refused when `APP_ENV` is `staging` or `prod`) | `pnpm --filter gateway migrate:down` |
 | Web (Better Auth) migrations | `pnpm --filter web migrate` |
 | Backup before destructive change | `infra/scripts/backup-mongo.sh` (owner) |
