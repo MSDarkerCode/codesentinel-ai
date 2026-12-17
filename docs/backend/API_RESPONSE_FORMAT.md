@@ -69,7 +69,7 @@ Rules:
   "error": {
     "code": "VALIDATION_ERROR",
     "message": "Some fields are invalid.",
-    "details": { "fields": [ { "field": "body.options.policy", "code": "invalid_value", "message": "Expected one of balanced, precision, recall" } ] },
+    "details": { "fields": [ { "path": "body.options.policy", "issue": "invalid_value", "expected": ["balanced", "precision", "recall"] } ] },
     "retryable": false,
     "requestId": "req_01JF5W3Q8M2Z",
     "docs": "https://<domain>/docs/errors#VALIDATION_ERROR"

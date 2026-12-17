@@ -19,7 +19,10 @@ const EnvSchema = z
     LOG_LEVEL: z.enum(LOG_LEVELS).default("info"),
     TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(10).default(1),
     PUBLIC_WEB_URL: z.url({ protocol: /^https?$/ }),
-    GIT_SHA: z.string().regex(/^[0-9a-f]{7,40}$/).optional(),
+    GIT_SHA: z
+      .string()
+      .regex(/^[0-9a-f]{7,40}$/)
+      .optional(),
     BUILT_AT: z.iso.datetime().optional(),
   })
   .superRefine((env, ctx) => {

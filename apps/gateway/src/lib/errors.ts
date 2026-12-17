@@ -58,7 +58,11 @@ const ML_DOWN = "AI models are temporarily unavailable.";
 
 export const CATALOG: Record<ErrorCode, CatalogEntry> = {
   VALIDATION_ERROR: { status: 400, retryable: false, message: fixed("Some fields are invalid.") },
-  MALFORMED_JSON: { status: 400, retryable: false, message: fixed("The request could not be read.") },
+  MALFORMED_JSON: {
+    status: 400,
+    retryable: false,
+    message: fixed("The request could not be read."),
+  },
   UNAUTHENTICATED: { status: 401, retryable: false, message: fixed("Please sign in again.") },
   TOKEN_EXPIRED: { status: 401, retryable: true, message: fixed("The access token has expired.") },
   TOKEN_REUSED: { status: 401, retryable: false, message: fixed("This token was already used.") },
@@ -99,7 +103,11 @@ export const CATALOG: Record<ErrorCode, CatalogEntry> = {
     retryable: false,
     message: fixed("This language isn't supported yet. Supported: C, C++, Python, JavaScript."),
   },
-  LANGUAGE_AMBIGUOUS: { status: 422, retryable: false, message: fixed("Please confirm the language.") },
+  LANGUAGE_AMBIGUOUS: {
+    status: 422,
+    retryable: false,
+    message: fixed("Please confirm the language."),
+  },
   PARSE_ERROR: {
     status: 422,
     retryable: false,
@@ -211,7 +219,9 @@ export function toFieldErrors(err: ZodError, part?: string): FieldError[] {
     };
     // Enum options come from the schema, not from the request, so they are safe to return.
     if (issue.code === "invalid_value") {
-      field.expected = issue.values.filter((v) => ["string", "number", "boolean"].includes(typeof v));
+      field.expected = issue.values.filter((v) =>
+        ["string", "number", "boolean"].includes(typeof v),
+      );
     }
     return field;
   });

@@ -26,9 +26,13 @@ export function normalize(err: unknown): AppError {
     return new AppError("VALIDATION_ERROR", { fields: toFieldErrors(err) }, { cause: err });
   }
   const parserType = parserErrorType(err);
-  if (parserType === "entity.too.large") return new AppError("PAYLOAD_TOO_LARGE", undefined, { cause: err });
+  if (parserType === "entity.too.large") {
+    return new AppError("PAYLOAD_TOO_LARGE", undefined, { cause: err });
+  }
   // Unparseable JSON, a wrong charset or a truncated body: the request could not be read.
-  if (parserType || clientStatus(err)) return new AppError("MALFORMED_JSON", undefined, { cause: err });
+  if (parserType || clientStatus(err)) {
+    return new AppError("MALFORMED_JSON", undefined, { cause: err });
+  }
   return new AppError("INTERNAL", undefined, { cause: err });
 }
 

@@ -152,6 +152,7 @@ The voyage-4-nano examples load with `trust_remote_code=True`; pin the exact mod
 | ajv / ajv-formats | 8.x / 3.x | JSON Schema validation in the contract harness (`packages/contracts`) | MIT / MIT |
 | yaml | 2.x | Load OpenAPI YAML in the contract harness (`packages/contracts`) | ISC |
 | supertest | 7.x | HTTP tests | MIT |
+| @types/node, @types/express, @types/cors, @types/supertest | 26.x / 5.x / 2.8.x / 7.x | Type definitions for the Gateway (`apps/gateway`, compile time only) | MIT |
 | @playwright/test | 1.66.x | E2E | Apache-2.0 |
 | testcontainers | 12.x | Ephemeral DBs | MIT |
 | turbo | 2.11.x | Task runner | MIT |

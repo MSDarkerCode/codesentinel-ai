@@ -41,7 +41,7 @@ Both processes share `modules/` and `data/`. Only `http/` is API-only and only `
 | Auth | jose (JWKS verification, HS256 tokens) |
 | HTTP client | undici `Pool` (ML), Octokit (GitHub), `@anthropic-ai/sdk`, `voyageai` (AI) |
 | Resilience | opossum circuit breaker |
-| Logs / traces / metrics | pino + pino-http · OpenTelemetry SDK · prom-client |
+| Logs / traces / metrics | pino (request lines from the `httpLogger` middleware) · OpenTelemetry SDK · prom-client |
 | PDF | PDFKit |
 | Tests | Vitest 5, Supertest 7, Testcontainers 12, fast fixtures |
 
@@ -142,7 +142,7 @@ Global order is fixed; per-route middleware is declared in the route registry ([
 |---|---|---|---|
 | 1 | `requestId` | all | [API_RESPONSE_FORMAT §4](API_RESPONSE_FORMAT.md) |
 | 2 | `otel` | all | Continue `traceparent` |
-| 3 | `httpLogger` | all | pino-http; redact `authorization`, `cookie`, `?st=`, bodies |
+| 3 | `httpLogger` | all | One pino line per request with the route template; never logs URLs (`?st=`), headers or bodies; redaction paths as a second line of defence |
 | 4 | `security` | all | helmet; CORS allow `PUBLIC_WEB_URL` only (for SSE/uploads/assist streams) |
 | 5 | `bodyParser` | per route | JSON ≤ 256 KB; raw ≤ 25 MB for webhooks; multipart for uploads |
 | 6 | `authenticate(kind)` | per route | `user` · `optionalUser` (guest-capable) · `streamToken(scope)` · `uploadToken` · `webhookSignature` ([AUTHENTICATION_FLOW §4](AUTHENTICATION_FLOW.md)) |
@@ -211,7 +211,7 @@ Processors MUST: validate job data against its schema ([API_CONTRACTS §4](../ar
 
 ## 8. Configuration
 
-All variables in [SYSTEM_DESIGN §9](../architecture/SYSTEM_DESIGN.md), validated by `config/env.ts` (Zod). Additional Gateway variables: `TRUST_PROXY_HOPS` (default 1), `PORT` (8080), `INTERNAL_PORT` (9464, metrics/health for worker), `ANTHROPIC_API_KEY`, `ATLAS_EMBEDDING_API_KEY` (AI, server-only), `INTERNAL_HMAC_KEY`, `REDIS_KEY_ENV`, `JWT_ALG` (default `EdDSA`, must match Better Auth's signing algorithm), `ML_CLIENT` (`http` \| `fake`, dev/test only).
+All variables in [SYSTEM_DESIGN §9](../architecture/SYSTEM_DESIGN.md), validated by `config/env.ts` (Zod). Additional Gateway variables: `TRUST_PROXY_HOPS` (default 1), `PORT` (8080), `GIT_SHA` and `BUILT_AT` (set at image build, required in staging and prod, served by `GET /version`), `INTERNAL_PORT` (9464, metrics/health for worker), `ANTHROPIC_API_KEY`, `ATLAS_EMBEDDING_API_KEY` (AI, server-only), `INTERNAL_HMAC_KEY`, `REDIS_KEY_ENV`, `JWT_ALG` (default `EdDSA`, must match Better Auth's signing algorithm), `ML_CLIENT` (`http` \| `fake`, dev/test only).
 
 - Secrets MUST come from the host's secret store; `.env` files are for local development only and MUST NOT be committed (`.env.example` lists names only).
 - Limits marked † MUST be read from config, never hard-coded (NFR-MNT-07).

@@ -12,7 +12,9 @@ export default defineConfig(
         "error",
         {
           paths: ["express", "cors", "helmet"],
-          patterns: [{ group: ["**/http/**"], message: "Modules take a Ctx, never Express types (L-2)." }],
+          patterns: [
+            { group: ["**/http/**"], message: "Modules take a Ctx, never Express types (L-2)." },
+          ],
         },
       ],
     },
