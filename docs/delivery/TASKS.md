@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 17 · ⬜ todo: 91 · 🟦 in_progress: 1 · 🟥 blocked: 22
+**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 18 · ⬜ todo: 91 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -168,7 +168,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
-| T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 | S | — | A-12, ADR-0012, C-BUS-05, DATASET_LICENSES | 🟦 |
+| T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 | S | — | A-12, ADR-0012, C-BUS-05, DATASET_LICENSES | ✅ |
 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | DA-DOC | S3 | L | T-MLS-003 | RAG_ARCHITECTURE, CHUNKING_STRATEGY, FR-RES-04 | ⬜ |
 
 ### KB: Knowledge base (RAG data) (2)
