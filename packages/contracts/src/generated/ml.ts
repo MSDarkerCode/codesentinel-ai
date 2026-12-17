@@ -176,6 +176,7 @@ export interface components {
     };
     /** @description MODEL_SERVING §3.1 (extra fields forbidden, SV-1). */
     AnalyzeRequest: {
+      /** @description Snippet limits (2,000 lines, 200 KB) are checked by the service and answered with 413 PAYLOAD_TOO_LARGE (MODEL_SERVING §3), so they are not schema keywords here. */
       code: string;
       /** @default auto */
       language: "auto" | components["schemas"]["Language"];
@@ -208,9 +209,25 @@ export interface components {
       agreement: number;
       agreement_ratio: components["schemas"]["Probability"];
     };
-    /** @description INFERENCE_PIPELINE §7. A model missing for the unit is null and makes the unit partial. */
+    /**
+     * @description Why a unit was not scored (MODEL_OUTPUT_SCHEMA §2.3); set exactly when scored is false.
+     * @enum {string}
+     */
+    UnscoredReason: "TOO_SMALL" | "EMPTY_AFTER_CLEANING" | "WINDOW_BUDGET" | "UNIT_CAP";
+    /** @description MODEL_OUTPUT_SCHEMA §2.3, CODE_QUALITY_METRICS §2. mi is null when Halstead volume or SLOC is 0. */
+    UnitMetrics: {
+      loc: number;
+      sloc: number;
+      cc: number;
+      nesting: number;
+      params: number;
+      mi: number | null;
+    };
+    /** @description MODEL_OUTPUT_SCHEMA §2.3 (UnitResult) and INFERENCE_PIPELINE §7. A model missing for the unit is null and makes the unit partial; an unscored unit carries unscored_reason. */
     Unit: {
       id: string;
+      /** @description Path for files; null for snippets. */
+      file: string | null;
       name: string;
       /** @enum {string} */
       kind: "function" | "method" | "module";
@@ -218,6 +235,7 @@ export interface components {
       end_line: number;
       unit_hash: string;
       scored: boolean;
+      unscored_reason?: components["schemas"]["UnscoredReason"];
       partial: boolean;
       scores: {
         codebert: components["schemas"]["CodebertScore"] | null;
@@ -229,6 +247,7 @@ export interface components {
       risk: number;
       features_digest: string;
       experimental: boolean;
+      metrics: components["schemas"]["UnitMetrics"];
       /** @description Unit source, present only when the request set return_unit_code (SV-3). */
       code?: string;
     };
@@ -239,9 +258,38 @@ export interface components {
       end_line: number;
       end_col: number;
     };
-    /** @description Fields shared by every finding (INFERENCE_PIPELINE §6.2). */
+    /**
+     * @description CODE_ANALYSIS_SPECIFICATION §3.
+     * @enum {string}
+     */
+    FindingKind: "security" | "bug" | "quality";
+    /**
+     * @description MODEL_OUTPUT_SCHEMA §4 taxonomy.
+     * @enum {string}
+     */
+    FindingCategory:
+      | "memory-safety"
+      | "injection"
+      | "path-traversal"
+      | "insecure-deserialization"
+      | "crypto-misuse"
+      | "information-exposure"
+      | "resource-management"
+      | "error-handling"
+      | "correctness"
+      | "concurrency"
+      | "maintainability"
+      | "defect-risk";
+    /** @description An XGBoost contribution named in an ensemble finding's message. */
+    TopFeature: {
+      name: string;
+      label: string;
+      contribution: number;
+    };
+    /** @description Fields shared by every finding (MODEL_OUTPUT_SCHEMA §2.4, INFERENCE_PIPELINE §6.2). */
     FindingBase: {
-      category: string;
+      kind: components["schemas"]["FindingKind"];
+      category: components["schemas"]["FindingCategory"];
       /** @enum {string} */
       severity: "low" | "medium" | "high" | "critical";
       confidence: components["schemas"]["Probability"];
@@ -255,9 +303,11 @@ export interface components {
     RuleFinding: {
       /** @constant */
       source: "rule";
+      /** @enum {string} */
+      engine: "fast" | "semgrep" | "bandit";
       rule_id: string;
       cwe?: string;
-      remediation?: string;
+      remediation: string;
     } & (components["schemas"]["FindingBase"] & {
       /**
        * @description discriminator enum property added by openapi-typescript
@@ -269,9 +319,17 @@ export interface components {
     EnsembleFinding: {
       /** @constant */
       source: "ensemble";
+      /** @constant */
+      engine: "ensemble";
+      /**
+       * @description Policy band only (INFERENCE_PIPELINE §6.2); ensemble findings are never critical.
+       * @enum {string}
+       */
+      severity?: "low" | "medium" | "high";
       /** @enum {string} */
       min_policy: "balanced" | "precision" | "recall";
-    } & (components["schemas"]["FindingBase"] & {
+      top_features: components["schemas"]["TopFeature"][];
+    } & (WithRequired<components["schemas"]["FindingBase"], "experimental"> & {
       /**
        * @description discriminator enum property added by openapi-typescript
        * @enum {string}
@@ -359,7 +417,7 @@ export interface components {
          *         "code": "PAYLOAD_TOO_LARGE",
          *         "message": "Snippet too large (max 2,000 lines).",
          *         "details": {
-         *           "limitLines": 2000
+         *           "limit_lines": 2000
          *         },
          *         "retryable": false,
          *         "request_id": "req_01JF5W3Q8M2Z"
@@ -627,6 +685,7 @@ export interface operations {
            *       "units": [
            *         {
            *           "id": "u_1-3",
+           *           "file": null,
            *           "name": "copy",
            *           "kind": "function",
            *           "start_line": 1,
@@ -670,12 +729,22 @@ export interface operations {
            *           },
            *           "risk": 83,
            *           "features_digest": "5b1e04c2",
-           *           "experimental": false
+           *           "experimental": false,
+           *           "metrics": {
+           *             "loc": 3,
+           *             "sloc": 3,
+           *             "cc": 1,
+           *             "nesting": 1,
+           *             "params": 2,
+           *             "mi": 78.4
+           *           }
            *         }
            *       ],
            *       "findings": [
            *         {
            *           "source": "rule",
+           *           "engine": "fast",
+           *           "kind": "security",
            *           "rule_id": "c.unsafe-strcpy",
            *           "cwe": "CWE-120",
            *           "category": "memory-safety",
@@ -694,7 +763,10 @@ export interface operations {
            *         },
            *         {
            *           "source": "ensemble",
+           *           "engine": "ensemble",
+           *           "kind": "security",
            *           "min_policy": "precision",
+           *           "experimental": false,
            *           "category": "memory-safety",
            *           "severity": "high",
            *           "confidence": 0.83,
@@ -706,7 +778,24 @@ export interface operations {
            *             "end_col": 1
            *           },
            *           "unit_id": "u_1-3",
-           *           "fingerprint": "fp1_ZYXWVUTSRQPONMLKJIHGFEDCBA"
+           *           "fingerprint": "fp1_ZYXWVUTSRQPONMLKJIHGFEDCBA",
+           *           "top_features": [
+           *             {
+           *               "name": "n_unsafe_copy_calls",
+           *               "label": "unbounded copy",
+           *               "contribution": 0.41
+           *             },
+           *             {
+           *               "name": "n_pointer_arith",
+           *               "label": "pointer arithmetic",
+           *               "contribution": 0.22
+           *             },
+           *             {
+           *               "name": "has_length_check",
+           *               "label": "no length check",
+           *               "contribution": 0.17
+           *             }
+           *           ]
            *         }
            *       ],
            *       "skipped": [],
@@ -735,3 +824,6 @@ export interface operations {
     };
   };
 }
+type WithRequired<T, K extends keyof T> = T & {
+  [P in K]-?: T[P];
+};

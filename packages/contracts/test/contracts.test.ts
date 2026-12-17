@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   loadContract,
+  requestExamples,
   responseExamples,
   validateExample,
   type ContractName,
@@ -104,14 +105,42 @@ describe("FR-SYS-02: one error envelope", () => {
   });
 });
 
-describe("examples match their schemas", () => {
-  for (const name of CONTRACTS) {
-    const examples = responseExamples(name);
-    it(`${name}.yaml has examples for every documented JSON response`, () => {
-      expect(examples.length).toBeGreaterThan(5);
-    });
-    it.each(examples.map((e) => [e.pointer, e] as const))(`${name}: %s`, (_pointer, example) => {
-      expect(validateExample(example).errors).toEqual([]);
-    });
+/** Pointers of JSON bodies (inline responses, component responses, request bodies) that lack an example. */
+const missingExamples = (doc: Json): string[] => {
+  const json = (node: Json | undefined) => node?.content?.["application/json"] as Json | undefined;
+  const missing: string[] = [];
+  const check = (pointer: string, node: Json | undefined) => {
+    const media = json(node);
+    if (media && !("example" in media)) missing.push(pointer);
+  };
+  for (const { path, method, op } of operations(doc)) {
+    const at = `/paths/${path}/${method}`;
+    if (op.requestBody && !op.requestBody.$ref) check(`${at}/requestBody`, op.requestBody);
+    for (const [status, response] of Object.entries(op.responses as Json))
+      if (!response.$ref) check(`${at}/responses/${status}`, response);
   }
+  for (const [name, response] of Object.entries((doc.components?.responses ?? {}) as Json))
+    check(`/components/responses/${name}`, response);
+  return missing;
+};
+
+describe("examples (API_CONTRACTS §10: an example for each response)", () => {
+  for (const name of CONTRACTS) {
+    it(`${name}.yaml has an example for every JSON response and request body`, () => {
+      expect(missingExamples(loadContract(name))).toEqual([]);
+    });
+    const examples = [...responseExamples(name), ...requestExamples(name)];
+    it.each(examples.map((e) => [e.pointer, e] as const))(
+      `${name}: %s matches its schema`,
+      (_p, e) => {
+        expect(validateExample(e).errors).toEqual([]);
+      },
+    );
+  }
+
+  it("collects the ML /v1/analyze request example", () => {
+    expect(requestExamples("ml").map((e) => e.pointer)).toContain(
+      "/paths/~1v1~1analyze/post/requestBody/content/application~1json/example",
+    );
+  });
 });

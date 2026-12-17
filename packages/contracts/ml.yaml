@@ -120,6 +120,7 @@ paths:
                 model_set: "2027.01.0"
                 units:
                   - id: u_1-3
+                    file: null
                     name: copy
                     kind: function
                     start_line: 1
@@ -147,8 +148,11 @@ paths:
                     risk: 83
                     features_digest: 5b1e04c2
                     experimental: false
+                    metrics: { loc: 3, sloc: 3, cc: 1, nesting: 1, params: 2, mi: 78.4 }
                 findings:
                   - source: rule
+                    engine: fast
+                    kind: security
                     rule_id: c.unsafe-strcpy
                     cwe: CWE-120
                     category: memory-safety
@@ -160,7 +164,10 @@ paths:
                     unit_id: u_1-3
                     fingerprint: fp1_ABCDEFGHIJKLMNOPQRSTUVWXYZ
                   - source: ensemble
+                    engine: ensemble
+                    kind: security
                     min_policy: precision
+                    experimental: false
                     category: memory-safety
                     severity: high
                     confidence: 0.83
@@ -168,6 +175,10 @@ paths:
                     range: { start_line: 1, start_col: 1, end_line: 3, end_col: 1 }
                     unit_id: u_1-3
                     fingerprint: fp1_ZYXWVUTSRQPONMLKJIHGFEDCBA
+                    top_features:
+                      - { name: n_unsafe_copy_calls, label: unbounded copy, contribution: 0.41 }
+                      - { name: n_pointer_arith, label: pointer arithmetic, contribution: 0.22 }
+                      - { name: has_length_check, label: no length check, contribution: 0.17 }
                 skipped: []
                 units_truncated: false
                 timings_ms:
@@ -240,7 +251,7 @@ components:
             error:
               code: PAYLOAD_TOO_LARGE
               message: Snippet too large (max 2,000 lines).
-              details: { limitLines: 2000 }
+              details: { limit_lines: 2000 }
               retryable: false
               request_id: req_01JF5W3Q8M2Z
     Unprocessable:
@@ -440,7 +451,12 @@ components:
       additionalProperties: false
       required: [code]
       properties:
-        code: { type: string, minLength: 1, maxLength: 204800 }
+        code:
+          type: string
+          minLength: 1
+          description: >-
+            Snippet limits (2,000 lines, 200 KB) are checked by the service and answered with 413
+            PAYLOAD_TOO_LARGE (MODEL_SERVING §3), so they are not schema keywords here.
         language:
           default: auto
           oneOf:
@@ -486,13 +502,40 @@ components:
         agreement: { type: integer, minimum: 0, maximum: 3 }
         agreement_ratio: { $ref: "#/components/schemas/Probability" }
 
-    Unit:
-      description: INFERENCE_PIPELINE §7. A model missing for the unit is null and makes the unit partial.
+    UnscoredReason:
+      description: Why a unit was not scored (MODEL_OUTPUT_SCHEMA §2.3); set exactly when scored is false.
+      type: string
+      enum: [TOO_SMALL, EMPTY_AFTER_CLEANING, WINDOW_BUDGET, UNIT_CAP]
+
+    UnitMetrics:
+      description: MODEL_OUTPUT_SCHEMA §2.3, CODE_QUALITY_METRICS §2. mi is null when Halstead volume or SLOC is 0.
       type: object
       additionalProperties: false
+      required: [loc, sloc, cc, nesting, params, mi]
+      properties:
+        loc: { type: integer, minimum: 0 }
+        sloc: { type: integer, minimum: 0 }
+        cc: { type: integer, minimum: 0 }
+        nesting: { type: integer, minimum: 0 }
+        params: { type: integer, minimum: 0 }
+        mi: { type: [number, "null"], minimum: 0, maximum: 100 }
+
+    Unit:
+      description: >-
+        MODEL_OUTPUT_SCHEMA §2.3 (UnitResult) and INFERENCE_PIPELINE §7. A model missing for the unit is null
+        and makes the unit partial; an unscored unit carries unscored_reason.
+      type: object
+      additionalProperties: false
+      if:
+        properties: { scored: { const: false } }
+      then:
+        required: [unscored_reason]
+        properties:
+          unscored_reason: { $ref: "#/components/schemas/UnscoredReason" }
       required:
         [
           id,
+          file,
           name,
           kind,
           start_line,
@@ -505,15 +548,21 @@ components:
           risk,
           features_digest,
           experimental,
+          metrics,
         ]
       properties:
         id: { type: string }
+        file:
+          description: Path for files; null for snippets.
+          type: [string, "null"]
+          maxLength: 500
         name: { type: string }
         kind: { type: string, enum: [function, method, module] }
         start_line: { type: integer, minimum: 1 }
         end_line: { type: integer, minimum: 1 }
         unit_hash: { type: string }
         scored: { type: boolean }
+        unscored_reason: { $ref: "#/components/schemas/UnscoredReason" }
         partial: { type: boolean }
         scores:
           type: object
@@ -540,6 +589,7 @@ components:
         risk: { type: integer, minimum: 0, maximum: 100 }
         features_digest: { type: string }
         experimental: { type: boolean }
+        metrics: { $ref: "#/components/schemas/UnitMetrics" }
         code:
           type: string
           description: Unit source, present only when the request set return_unit_code (SV-3).
@@ -555,15 +605,50 @@ components:
         end_line: { type: integer, minimum: 1 }
         end_col: { type: integer, minimum: 1 }
 
-    FindingBase:
-      description: Fields shared by every finding (INFERENCE_PIPELINE §6.2).
+    FindingKind:
+      description: CODE_ANALYSIS_SPECIFICATION §3.
+      type: string
+      enum: [security, bug, quality]
+
+    FindingCategory:
+      description: MODEL_OUTPUT_SCHEMA §4 taxonomy.
+      type: string
+      enum:
+        [
+          memory-safety,
+          injection,
+          path-traversal,
+          insecure-deserialization,
+          crypto-misuse,
+          information-exposure,
+          resource-management,
+          error-handling,
+          correctness,
+          concurrency,
+          maintainability,
+          defect-risk,
+        ]
+
+    TopFeature:
+      description: An XGBoost contribution named in an ensemble finding's message.
       type: object
-      required: [category, severity, confidence, message, range, unit_id, fingerprint]
+      additionalProperties: false
+      required: [name, label, contribution]
       properties:
-        category: { type: string }
+        name: { type: string }
+        label: { type: string }
+        contribution: { type: number }
+
+    FindingBase:
+      description: Fields shared by every finding (MODEL_OUTPUT_SCHEMA §2.4, INFERENCE_PIPELINE §6.2).
+      type: object
+      required: [kind, category, severity, confidence, message, range, unit_id, fingerprint]
+      properties:
+        kind: { $ref: "#/components/schemas/FindingKind" }
+        category: { $ref: "#/components/schemas/FindingCategory" }
         severity: { type: string, enum: [low, medium, high, critical] }
         confidence: { $ref: "#/components/schemas/Probability" }
-        message: { type: string }
+        message: { type: string, maxLength: 300 }
         range: { $ref: "#/components/schemas/Range" }
         unit_id: { type: string }
         fingerprint: { type: string, pattern: "^fp1_[A-Z2-7]{26}$" }
@@ -575,12 +660,13 @@ components:
         - $ref: "#/components/schemas/FindingBase"
       type: object
       unevaluatedProperties: false
-      required: [source, rule_id]
+      required: [source, engine, rule_id, remediation]
       properties:
         source: { type: string, const: rule }
+        engine: { type: string, enum: [fast, semgrep, bandit] }
         rule_id: { type: string }
         cwe: { type: string, pattern: "^CWE-[0-9]+$" }
-        remediation: { type: string }
+        remediation: { type: string, maxLength: 500 }
 
     EnsembleFinding:
       description: >-
@@ -590,10 +676,19 @@ components:
         - $ref: "#/components/schemas/FindingBase"
       type: object
       unevaluatedProperties: false
-      required: [source, min_policy]
+      required: [source, engine, min_policy, experimental, top_features]
       properties:
         source: { type: string, const: ensemble }
+        engine: { type: string, const: ensemble }
+        severity:
+          description: Policy band only (INFERENCE_PIPELINE §6.2); ensemble findings are never critical.
+          type: string
+          enum: [low, medium, high]
         min_policy: { type: string, enum: [balanced, precision, recall] }
+        top_features:
+          type: array
+          maxItems: 3
+          items: { $ref: "#/components/schemas/TopFeature" }
 
     Finding:
       oneOf:

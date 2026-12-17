@@ -15,7 +15,9 @@ export interface ResponseCheck {
   /** OpenAPI path template, e.g. "/v1/analyze" or "/scans/{scanId}". */
   path: string;
   status: number | "default";
+  /** Parsed JSON body; undefined (or "") for a response without a body, such as 204. */
   body: unknown;
+  /** Content-Type of the response; parameters such as "; charset=utf-8" are ignored. Default application/json. */
   mediaType?: string;
 }
 
@@ -25,7 +27,7 @@ export interface ValidationResult {
   errors: string[];
 }
 
-export interface ResponseExample {
+export interface ContractExample {
   contract: ContractName;
   /** JSON pointer of the example inside the contract, for readable test names. */
   pointer: string;
@@ -48,7 +50,7 @@ const compiled = new Map<string, ValidateFunction>();
 const contractId = (name: ContractName): string =>
   `https://contracts.codesentinel.invalid/${name}.yaml`;
 
-/** Parsed OpenAPI document; cached per process. */
+/** Parsed OpenAPI document; cached per process and shared with the validator, so treat it as read-only. */
 export function loadContract(name: ContractName): Json {
   let doc = documents.get(name);
   if (!doc) {
@@ -88,7 +90,11 @@ function deref(doc: Json, pointer: string): string {
   return typeof ref === "string" && ref.startsWith("#") ? deref(doc, ref.slice(1)) : pointer;
 }
 
-function responseSchemaPointer(check: ResponseCheck): string {
+const mediaTypeOf = (check: ResponseCheck): string =>
+  (check.mediaType ?? JSON_MEDIA).split(";")[0]?.trim().toLowerCase() ?? JSON_MEDIA;
+
+/** Pointer of the documented response object for the check's operation and status. */
+function responsePointer(check: ResponseCheck): string {
   const doc = loadContract(check.contract);
   const opPointer = `/paths/${escape(check.path)}/${check.method}`;
   if (!resolvePointer(doc, opPointer)) {
@@ -102,14 +108,7 @@ function responseSchemaPointer(check: ResponseCheck): string {
       `${check.contract}: ${check.method.toUpperCase()} ${check.path} documents no ${statusKey} response`,
     );
   }
-  const responsePointer = deref(doc, `${opPointer}/responses/${key}`);
-  const schemaPointer = `${responsePointer}/content/${escape(check.mediaType ?? JSON_MEDIA)}/schema`;
-  if (!resolvePointer(doc, schemaPointer)) {
-    throw new Error(
-      `${check.contract}: response ${key} of ${check.path} has no ${check.mediaType ?? JSON_MEDIA} schema`,
-    );
-  }
-  return schemaPointer;
+  return deref(doc, `${opPointer}/responses/${key}`);
 }
 
 function compile(contract: ContractName, schemaPointer: string): ValidateFunction {
@@ -124,15 +123,38 @@ function compile(contract: ContractName, schemaPointer: string): ValidateFunctio
 
 function result(validate: ValidateFunction, body: unknown): ValidationResult {
   const valid = validate(body);
-  const errors = (validate.errors ?? []).map(
-    (e) => `${e.instancePath || "/"} ${e.message ?? "is invalid"}`,
-  );
+  const errors = (validate.errors ?? []).map((e) => {
+    const extra =
+      (e.params as Record<string, unknown>)["additionalProperty"] ??
+      (e.params as Record<string, unknown>)["unevaluatedProperty"];
+    const name = typeof extra === "string" ? `: ${extra}` : "";
+    return `${e.instancePath || "/"} ${e.message ?? "is invalid"}${name}`;
+  });
   return { valid, errors };
 }
 
-/** Validates a response body against the contract; throws if the operation or status is not documented. */
+/**
+ * Validates a response body against the contract; throws if the operation, status or media type is not
+ * documented. A response documented without content (204, 302) is valid only with an empty body.
+ */
 export function validateResponse(check: ResponseCheck): ValidationResult {
-  return result(compile(check.contract, responseSchemaPointer(check)), check.body);
+  const doc = loadContract(check.contract);
+  const pointer = responsePointer(check);
+  if (!resolvePointer(doc, `${pointer}/content`)) {
+    const empty = check.body === undefined || check.body === "";
+    return {
+      valid: empty,
+      errors: empty ? [] : ["/ must be empty: the response documents no body"],
+    };
+  }
+  const media = mediaTypeOf(check);
+  const schemaPointer = `${pointer}/content/${escape(media)}/schema`;
+  if (!resolvePointer(doc, schemaPointer)) {
+    throw new Error(
+      `${check.contract}: response ${check.status} of ${check.path} has no ${media} schema`,
+    );
+  }
+  return result(compile(check.contract, schemaPointer), check.body);
 }
 
 /** Validates a value against a named component schema, e.g. ("ml", "AnalyzeRequest"). */
@@ -148,17 +170,20 @@ export function validateSchema(
   return result(compile(contract, pointer), value);
 }
 
-/** Validates a documented example (from responseExamples) against its schema. */
-export function validateExample(item: ResponseExample): ValidationResult {
+/** Validates a documented example (from responseExamples or requestExamples) against its schema. */
+export function validateExample(item: ContractExample): ValidationResult {
   return result(compile(item.contract, item.schemaPointer), item.example);
 }
 
-/** Every JSON response example in a contract, in path order, then component responses. */
-export function responseExamples(contract: ContractName): ResponseExample[] {
-  const doc = loadContract(contract);
-  const out: ResponseExample[] = [];
-  const collect = (responsePointer: string): void => {
-    const pointer = `${responsePointer}/content/${escape(JSON_MEDIA)}`;
+function operationPointers(doc: Json): string[] {
+  return Object.entries((doc["paths"] ?? {}) as Json).flatMap(([path, item]) =>
+    METHODS.filter((m) => (item as Json)[m]).map((m) => `/paths/${escape(path)}/${m}`),
+  );
+}
+
+function exampleCollector(contract: ContractName, doc: Json, out: ContractExample[]) {
+  return (ownerPointer: string): void => {
+    const pointer = `${ownerPointer}/content/${escape(JSON_MEDIA)}`;
     const media = resolvePointer(doc, pointer) as Json | undefined;
     if (media && "example" in media) {
       out.push({
@@ -169,16 +194,29 @@ export function responseExamples(contract: ContractName): ResponseExample[] {
       });
     }
   };
-  for (const [path, item] of Object.entries((doc["paths"] ?? {}) as Json)) {
-    for (const method of METHODS) {
-      const op = (item as Json)[method] as Json | undefined;
-      for (const status of Object.keys((op?.["responses"] ?? {}) as Json)) {
-        const pointer = `/paths/${escape(path)}/${method}/responses/${status}`;
-        if (deref(doc, pointer) === pointer) collect(pointer);
-      }
+}
+
+/** Every JSON response example in a contract, in path order, then component responses. */
+export function responseExamples(contract: ContractName): ContractExample[] {
+  const doc = loadContract(contract);
+  const out: ContractExample[] = [];
+  const collect = exampleCollector(contract, doc, out);
+  for (const op of operationPointers(doc)) {
+    for (const status of Object.keys((resolvePointer(doc, `${op}/responses`) ?? {}) as Json)) {
+      const pointer = `${op}/responses/${status}`;
+      if (deref(doc, pointer) === pointer) collect(pointer);
     }
   }
   const components = ((doc["components"] as Json | undefined)?.["responses"] ?? {}) as Json;
   for (const name of Object.keys(components)) collect(`/components/responses/${escape(name)}`);
+  return out;
+}
+
+/** Every JSON request-body example in a contract, in path order. */
+export function requestExamples(contract: ContractName): ContractExample[] {
+  const doc = loadContract(contract);
+  const out: ContractExample[] = [];
+  const collect = exampleCollector(contract, doc, out);
+  for (const op of operationPointers(doc)) collect(deref(doc, `${op}/requestBody`));
   return out;
 }

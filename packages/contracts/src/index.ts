@@ -10,13 +10,14 @@ export type {
 } from "./generated/ml.js";
 export {
   loadContract,
+  requestExamples,
   responseExamples,
   validateExample,
   validateResponse,
   validateSchema,
+  type ContractExample,
   type ContractName,
   type HttpMethod,
   type ResponseCheck,
-  type ResponseExample,
   type ValidationResult,
 } from "./harness.js";

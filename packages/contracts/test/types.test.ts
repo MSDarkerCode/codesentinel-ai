@@ -12,7 +12,11 @@ describe("generated types", () => {
     const health: Healthz = { status: "ok" };
     const finding: Finding = {
       source: "ensemble",
+      engine: "ensemble",
+      kind: "bug",
       min_policy: "precision",
+      experimental: false,
+      top_features: [{ name: "max_nesting", label: "deep nesting", contribution: 0.3 }],
       category: "defect-risk",
       severity: "high",
       confidence: 0.8,

@@ -264,6 +264,7 @@ T-CON-001 delivers the foundation (owner-approved scope). Every later item is ad
 - [ ] `ml.yaml`: `/v1/analyze/batch`, `/v1/segment`, `/v1/explain`; `/v1/verify-patch` and `/v1/embed/text` stay deferred with the AI track ([D-010](../delivery/DECISIONS.md))
 - [ ] `packages/contracts/jobs/*.v1.json`: 8 job schemas + envelope (Worker tasks)
 - [ ] `packages/contracts/events/*.v1.json`: envelope + 6 event types, plus the job error codes of ERROR_HANDLING §3.3 (SSE task)
+- [ ] `packages/contracts/ml/analysis-result.schema.json` ([MODEL_OUTPUT_SCHEMA](../analysis/MODEL_OUTPUT_SCHEMA.md)): the CA-08 unit and finding schemas live in `ml.yaml` components for now; move them into this file when a second consumer (batch endpoint or Gateway storage mapping) needs them
 - [ ] `packages/contracts/ml/manifest.schema.json` (model-set release task)
 - [ ] Generators: MSW handlers (Web); Python model check script (ML)
 - [ ] CI: lint, breaking-change diff, generated-files-up-to-date check (T-INF-004)
