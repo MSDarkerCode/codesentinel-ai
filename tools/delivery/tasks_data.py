@@ -125,7 +125,7 @@ t("T-INF-008", "ML memory gate: re-run the hosting spike with the real ML librar
 t("T-RUL-001", "Licence review of Semgrep rule sets and Bandit; recommend rule sources", "RUL", "DA-SEC", "S1", "S", [],
   ["A-12", "ADR-0012", "C-BUS-05", "DATASET_LICENSES"], "Licence memo", "Each candidate rule source has licence + allowed/not allowed")
 t("T-MLD-001", "Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums", "MLD", "DA-ML", "S1", "M", ["T-INF-002"],
-  ["ADR-0011", "C-BUS-04", "A-07", "DATASET_SPECIFICATION", "DATA_PREPROCESSING", "DATASET_LICENSES"], "ml-research/data/download_*.py", "Scripts reproduce files with matching checksums", "in_progress")
+  ["ADR-0011", "C-BUS-04", "A-07", "DATASET_SPECIFICATION", "DATA_PREPROCESSING", "DATASET_LICENSES"], "ml-research/data/download_*.py", "Scripts reproduce files with matching checksums", "done")
 t("T-HUM-004", "Approve dataset and rule-source licences (A-12, C-BUS-04)", "HUM", "HU-OWNER", "S1", "H1", ["T-RUL-001", "T-MLD-001"],
   ["A-12", "C-BUS-04", "ADR-0012", "DATASET_LICENSES"], "Approval in DECISIONS.md", "Approved list recorded")
 

@@ -29,12 +29,12 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 16/131 tasks done · 80/627 effort-hours (13%)
+**Overall:** 17/131 tasks done · 84/627 effort-hours (13%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
-| S1 | 2026-12-21 → 2026-12-27 | 16 | 10 | 1 | 0 | 64% | M0 |
+| S1 | 2026-12-21 → 2026-12-27 | 16 | 11 | 0 | 0 | 72% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 17 | 1 | 0 | 0 | 2% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 12 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
@@ -58,7 +58,7 @@
 | WRK Worker & async jobs | 3 | 0 | 0% |
 | INT GitHub integration | 2 | 0 | 0% |
 | WEB Web frontend | 19 | 0 | 0% |
-| MLD ML data, training & benchmarks | 8 | 0 | 0% |
+| MLD ML data, training & benchmarks | 8 | 1 | 8% |
 | MLS ML service | 8 | 1 | 7% |
 | RUL Static rules & rule docs | 2 | 0 | 0% |
 | KB Knowledge base (RAG data) | 2 | 0 | 0% |
