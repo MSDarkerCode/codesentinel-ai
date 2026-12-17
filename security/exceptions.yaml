@@ -1,0 +1,4 @@
+{
+  "_comment": "Dependency audit exceptions (docs/security/DEPENDENCY_SECURITY.md). JSON syntax, read by tools/security/audit_gate.py. Each entry needs id (advisory ID or alias), ecosystem (npm or pypi), reason, added and expires (YYYY-MM-DD, at most 30 days after added). Owner approval is required before an entry is added.",
+  "exceptions": []
+}

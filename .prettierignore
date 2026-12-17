@@ -5,6 +5,8 @@ docs/
 apps/ml/
 ml-research/
 tools/
+# JSON syntax in a .yaml file, read by tools/security/audit_gate.py
+security/exceptions.yaml
 
 # Generated or installed
 pnpm-lock.yaml
