@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**127 tasks** · agent effort ≈ **586 h** · owner tasks ≈ **29 h** · ✅ done: 13 · ⬜ todo: 91 · 🟦 in_progress: 1 · 🟥 blocked: 22
+**127 tasks** · agent effort ≈ **586 h** · owner tasks ≈ **29 h** · ✅ done: 14 · ⬜ todo: 91 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -46,7 +46,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | DA-INFRA | S1 | M | T-HUM-001 | ADR-0004, ADR-0026, SYSTEM_DESIGN | ✅ |
 | T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | DA-INFRA | S1 | S | T-INF-001 | ADR-0026, TECH_STACK | ✅ |
 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | DA-INFRA | S1 | M | T-GW-001, T-MLS-001, T-WEB-001 | NFR-PORT-01, NFR-PORT-02, US-044, DOCKER_ARCHITECTURE, ENVIRONMENT_CONFIGURATION | ⬜ |
-| T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | S1 | M | T-INF-001, T-INF-002 | NFR-PORT-03, NFR-MNT-01, NFR-MNT-03, CI_CD_PIPELINE | 🟦 |
+| T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | DA-INFRA | S1 | M | T-INF-001, T-INF-002 | NFR-PORT-03, NFR-MNT-01, NFR-MNT-03, CI_CD_PIPELINE | ✅ |
 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | DA-INFRA | S1 | M | T-MLS-001, T-HUM-001 | OQ-09, ADR-0021, A-13, A-14, DEPLOYMENT | ⬜ |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 | S | T-HUM-003 | A-18, ADR-0008, OQ-07 | ⬜ |
 | T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | DA-INFRA | S5 | L | T-INF-003, T-HUM-009 | NFR-PORT-03, NFR-PORT-04, ADR-0021, DEPLOYMENT, CI_CD_PIPELINE, ENVIRONMENT_CONFIGURATION, ROLLBACK_PLAN | ⬜ |

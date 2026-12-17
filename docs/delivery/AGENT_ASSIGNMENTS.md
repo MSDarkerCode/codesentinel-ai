@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | · | 8 | · | · | · | · | · | · | 4 | · | · | **52** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *8.0* | *8.8* | *14.0* | *7.0* | *7.0* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
+| *Owner incl. reviews* | *0.0* | *7.5* | *8.8* | *14.0* | *7.0* | *7.0* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *94* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -131,7 +131,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S1 | T-INF-001 | Monorepo scaffold: pnpm workspaces, Turborepo, shared tsconfig/eslint/prettier, folder layout | M | ✅ |
 | S1 | T-INF-002 | Python toolchain for apps/ml and ml-research: uv, ruff, mypy, pytest | S | ✅ |
 | S1 | T-INF-003 | Docker Compose local stack (web, gateway, worker, ml, mongo, redis, otel collector) | M | ⬜ |
-| S1 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | M | 🟦 |
+| S1 | T-INF-004 | CI pipeline: lint, typecheck, test per app with Turborepo affected graph | M | ✅ |
 | S1 | T-INF-005 | Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep | M | ⬜ |
 | S2 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | S | ⬜ |
 | S3 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | M | ⬜ |
