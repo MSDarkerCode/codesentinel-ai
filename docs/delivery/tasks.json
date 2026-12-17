@@ -652,7 +652,7 @@
       ],
       "deliverable": "Spike report in docs/delivery/spikes/",
       "acceptance": "Report compares hosts on the ADR-0021 criteria",
-      "status": "todo",
+      "status": "done",
       "hours": 4.0
     },
     {

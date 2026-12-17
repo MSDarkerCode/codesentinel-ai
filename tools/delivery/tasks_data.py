@@ -111,7 +111,7 @@ t("T-INF-004", "CI pipeline: lint, typecheck, test per app with Turborepo affect
 t("T-SEC-001", "Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md", "SEC", "DA-SEC", "S1", "S", ["T-INF-004"],
   ["NFR-SEC-08", "NFR-SEC-10", "SECURITY", "SECRET_DETECTION", "DEPENDENCY_SECURITY"], "CI jobs + SECURITY.md", "A planted fake secret fails CI")
 t("T-INF-005", "Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep", "INF", "DA-INFRA", "S1", "M", ["T-MLS-001", "T-HUM-001"],
-  ["OQ-09", "ADR-0021", "A-13", "A-14", "DEPLOYMENT"], "Spike report in docs/delivery/spikes/", "Report compares hosts on the ADR-0021 criteria")
+  ["OQ-09", "ADR-0021", "A-13", "A-14", "DEPLOYMENT"], "Spike report in docs/delivery/spikes/", "Report compares hosts on the ADR-0021 criteria", "done")
 t("T-HUM-003", "Choose container host from spike; accept or amend ADR-0021", "HUM", "HU-OWNER", "S1", "H1", ["T-INF-005"],
   ["ADR-0021", "OQ-09"], "ADR-0021 status updated", "Host chosen; DECISIONS.md entry")
 t("T-RUL-001", "Licence review of Semgrep rule sets and Bandit; recommend rule sources", "RUL", "DA-SEC", "S1", "S", [],

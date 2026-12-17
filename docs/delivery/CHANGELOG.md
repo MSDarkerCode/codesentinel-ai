@@ -43,6 +43,7 @@ Planned versions: `0.1.0` R1 (S6) · `0.2.0` R2 (S9) · `0.2.x` beta fixes (S10)
 - Operations documents (`docs/operations/`): deployment, Docker architecture, CI/CD pipeline (now authoritative for required checks), environment configuration, failure-handling runbooks, backup and recovery, rollback plan.
 - ML: model card for the deployed ensemble, drift monitoring, dataset/model licence register.
 - Claude Code kit: `CLAUDE.md`, `.claude/` (settings with permissions and format hook, path-scoped rules, skills `/next-task` `/start-task` `/verify` `/review` `/finish-task` `/pause-task` `/owner-task`, code and security reviewer subagents), `tools/delivery/next_task.py`, `tools/delivery/task_status.py`, `tools/dev/verify.sh`, `.gitignore`.
+- Hosting spike report (`docs/delivery/spikes/T-INF-005-hosting.md`): ML container with a dummy 150 MB model measured under constrained local Docker profiles, on Render free and on Railway's trial, compared on the ADR-0021 criteria, with options for T-HUM-003; spike-only tooling in `infra/spikes/ml-host/` (T-INF-005)
 
 ### Changed
 - Data: new `scan_units` collection (per-unit model outputs and metrics); `scans.ensembleConfig`; `issues.minPolicy`, `kind`, `engine`; new endpoint `DELETE /account/stored-code` (#45).

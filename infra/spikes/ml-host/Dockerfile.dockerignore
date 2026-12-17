@@ -1,0 +1,19 @@
+# BuildKit reads this file for infra/spikes/ml-host/Dockerfile (context = repo root).
+# Send only what the spike image copies.
+*
+!apps/ml/pyproject.toml
+!apps/ml/uv.lock
+!apps/ml/app/**
+!infra/spikes/ml-host/requirements.txt
+!infra/spikes/ml-host/model-requirements.txt
+!infra/spikes/ml-host/make_model.py
+!infra/spikes/ml-host/spike_app.py
+**/__pycache__
+
+# Secret shapes stay out even inside re-included folders (the last matching line wins).
+**/.env*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/secrets
