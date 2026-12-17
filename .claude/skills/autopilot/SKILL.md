@@ -12,7 +12,7 @@ Stop, state the question and the options, and wait if the task or its plan invol
 
 1. a change to budget, or anything that needs a card or payment;
 2. a new external account or secret;
-3. security posture (auth, limits, guardrails, untrusted-code handling, secrets handling);
+3. security posture: stop only for weakening or relaxing a security control, exposing a new public endpoint, or changing auth, token or secret handling. Adding scanners, tests, CI security checks or stricter rules does NOT need a stop;
 4. scope or requirements docs (`docs/requirements/**`), or a change to scope;
 5. accepting or changing an ADR;
 6. deleting data;
@@ -26,9 +26,10 @@ Merge PRs, add or remove labels, push to `main`, force-push, create accounts, re
 
 ## 1. Pick
 
-1. Run the `/next-task` logic: `python3 tools/delivery/next_task.py` and `--progress`. If a task is `in_progress`, `review` or `blocked`, the recommendation is to finish or unblock it first; otherwise take the single recommended ready task.
-2. If the task ID starts with `T-HUM-`: do NOT start it. Print its owner checklist (the `/owner-task` steps: `next_task.py --show <ID>`, referenced docs, numbered checklist, what to report back) and stop.
-3. If `--show` prints `NOT READY`, stop and name the blocking dependency.
+1. Sync first: if the working tree has uncommitted changes, stop and report them. Otherwise `git switch main && git pull --ff-only` before reading any task data.
+2. Run the `/next-task` logic: `python3 tools/delivery/next_task.py` and `--progress`. If a task is `in_progress`, `review` or `blocked`, the recommendation is to finish or unblock it first; otherwise take the single recommended ready task.
+3. If the task ID starts with `T-HUM-`: do NOT start it. Print its owner checklist (the `/owner-task` steps: `next_task.py --show <ID>`, referenced docs, numbered checklist, what to report back) and stop.
+4. If `--show` prints `NOT READY`, stop and name the blocking dependency.
 
 ## 2. Start
 
