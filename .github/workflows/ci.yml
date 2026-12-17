@@ -25,6 +25,8 @@ env:
   TURBO_TELEMETRY_DISABLED: "1"
   # turbo --affected compares against the PR base; on main pushes the flag is dropped and everything runs.
   AFFECTED: ${{ github.event_name == 'pull_request' && '--affected' || '' }}
+  # The checkout has origin/<base> but no local branch of that name, so point turbo at the remote ref.
+  TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
 
 jobs:
   static:
