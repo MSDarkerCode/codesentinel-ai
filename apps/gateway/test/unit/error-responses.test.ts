@@ -26,6 +26,16 @@ function probeRouter(): Router {
   router.get("/probe/conflict", () => {
     throw new AppError("CONFLICT");
   });
+  router.get("/probe/unavailable", () => {
+    throw new AppError("DEPENDENCY_UNAVAILABLE", { retryAfter: 30 });
+  });
+  router.get("/probe/unserializable", () => {
+    throw new AppError("CONFLICT", { version: BigInt(1) });
+  });
+  router.get("/probe/upstream-404", () => {
+    // Shaped like an HTTP-client error (Octokit, http-errors): a server-side failure, not the request.
+    throw Object.assign(new Error("fake-upstream Bad credentials"), { status: 404 });
+  });
   router.get("/probe/internal-with-details", () => {
     throw new AppError("INTERNAL", { query: "fake-internal-query" });
   });
@@ -62,7 +72,7 @@ describe("FR-SYS-02 error envelope", () => {
     }
   });
 
-  it("never returns details on 5xx", async () => {
+  it("never returns details on INTERNAL", async () => {
     const { app } = setup();
     const response = await request(app).get("/api/v1/probe/internal-with-details");
     expect(response.body.error.details).toBeUndefined();
@@ -79,6 +89,35 @@ describe("FR-SYS-02 error envelope", () => {
       details: { retryAfter: 12 },
       retryable: true,
     });
+  });
+
+  it("keeps documented details and sets Retry-After on 503", async () => {
+    const { app } = setup();
+    const response = await request(app).get("/api/v1/probe/unavailable");
+    expect(response.status).toBe(503);
+    expect(response.headers["retry-after"]).toBe("30");
+    expect(response.body.error).toMatchObject({
+      code: "DEPENDENCY_UNAVAILABLE",
+      details: { retryAfter: 30 },
+    });
+  });
+
+  it("answers with a JSON 500 when the error details cannot be serialized", async () => {
+    const { app, logs } = setup();
+    const response = await request(app).get("/api/v1/probe/unserializable");
+    expect(response.status).toBe(500);
+    expect(response.headers["content-type"]).toBe("application/json; charset=utf-8");
+    expect(response.body.error.code).toBe("INTERNAL");
+    expect(response.text).not.toMatch(/\bat\s|\.ts/);
+    expect(logs.named("request_failed")[0]).toMatchObject({ level: "error", code: "INTERNAL" });
+  });
+
+  it("treats an upstream error with a 4xx status as INTERNAL, not as the caller's fault", async () => {
+    const { app } = setup();
+    const response = await request(app).get("/api/v1/probe/upstream-404");
+    expect(response.status).toBe(500);
+    expect(response.body.error.code).toBe("INTERNAL");
+    expect(response.text).not.toContain("fake-upstream");
   });
 
   it.each([
@@ -121,7 +160,7 @@ describe("FR-SYS-02 error envelope", () => {
   });
 });
 
-describe("ERROR_HANDLING §7 log levels", () => {
+describe("API-G-12 error logging (ERROR_HANDLING §7)", () => {
   it.each([
     ["/api/v1/probe/crash", "error", "INTERNAL"],
     ["/api/v1/probe/unauthenticated", "warn", "UNAUTHENTICATED"],
@@ -145,6 +184,15 @@ describe("ERROR_HANDLING §7 log levels", () => {
     expect(logs.text).not.toContain("fake-internal-detail");
   });
 
+  it("logs the route template of a failed request inside a mounted router", async () => {
+    const { app, logs } = setup();
+    await request(app).get("/api/v1/probe/conflict");
+    expect(logs.named("request_failed")[0]?.http).toMatchObject({
+      route: "/api/v1/probe/conflict",
+      status: 409,
+    });
+  });
+
   it("logs no err fields for 4xx", async () => {
     const { app, logs } = setup();
     await request(app).get("/api/v1/probe/conflict");
@@ -153,6 +201,8 @@ describe("ERROR_HANDLING §7 log levels", () => {
 
   it("logs a crash after the response started as a failed, aborted request at error", async () => {
     const { app, logs } = setup();
+    // Express's fallback handler would print the raw error here; it must never be reached.
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
     await request(app)
       .get("/api/v1/probe/crash-after-start")
       .catch(() => undefined);
@@ -163,5 +213,8 @@ describe("ERROR_HANDLING §7 log levels", () => {
       aborted: true,
     });
     expect(logs.named("request_completed")).toHaveLength(0);
+    expect(consoleError).not.toHaveBeenCalled();
+    consoleError.mockRestore();
+    expect(logs.text).not.toContain("fake-internal-detail");
   });
 });

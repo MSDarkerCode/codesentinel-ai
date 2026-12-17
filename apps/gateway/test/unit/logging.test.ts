@@ -18,7 +18,7 @@ function itemsRouter(): Router {
   return router;
 }
 
-describe("LOGGING_MONITORING §3.1–3.2 request lines", () => {
+describe("FR-SYS-03 request log lines (LOGGING_MONITORING §3.1–3.2)", () => {
   it("carry the standard fields and the route template", async () => {
     const { app, logs } = makeApp({ v1Routers: [itemsRouter()] });
     await request(app).get("/api/v1/items/fake-item-id-123").set("X-Request-Id", "req_fields");
@@ -48,7 +48,7 @@ describe("LOGGING_MONITORING §3.1–3.2 request lines", () => {
   });
 });
 
-describe("LOGGING_MONITORING §3.4 redaction", () => {
+describe("SEC-09 log redaction (LOGGING_MONITORING §3.4)", () => {
   it("a request carrying code and tokens produces log lines with none of them", async () => {
     const { app, logs } = makeApp({ v1Routers: [itemsRouter()] });
     const secrets = [
@@ -80,6 +80,8 @@ describe("LOGGING_MONITORING §3.4 redaction", () => {
         password: "fake-password",
         headers: { authorization: "Bearer fake-jwt" },
         analysis: { code: "fake_code", snippet: "fake_snippet", apiKey: "fake-key" },
+        url: "/api/v1/stream?st=fake-stream",
+        user: { email: "fake-person@example.com", accessToken: "fake-access" },
       },
       "probe",
     );
@@ -90,8 +92,12 @@ describe("LOGGING_MONITORING §3.4 redaction", () => {
       password: REDACTED,
       headers: REDACTED,
       analysis: { code: REDACTED, snippet: REDACTED, apiKey: REDACTED },
+      url: REDACTED,
+      user: { email: REDACTED, accessToken: REDACTED },
     });
-    expect(logs.text).not.toMatch(/fake[-_](token|password|jwt|code|snippet|key)/);
+    expect(logs.text).not.toMatch(
+      /fake[-_](token|password|jwt|code|snippet|key|stream|person|access)/,
+    );
   });
 
   it("uses level names, not numbers", () => {

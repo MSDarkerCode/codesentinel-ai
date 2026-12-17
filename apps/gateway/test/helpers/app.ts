@@ -4,7 +4,11 @@ import type { DestinationStream } from "pino";
 import { createApp } from "../../src/app.ts";
 import { LOCAL_SHA, type Config } from "../../src/config/env.ts";
 import { createLogger } from "../../src/lib/logger.ts";
-import type { ReadinessCheck, ReadinessChecks } from "../../src/modules/health/readiness.ts";
+import {
+  readinessProbe,
+  type ReadinessCheck,
+  type ReadinessChecks,
+} from "../../src/modules/health/readiness.ts";
 
 export const WEB_ORIGIN = "http://localhost:3000";
 export const BUILT_AT = "2027-01-20T09:00:00.000Z";
@@ -67,7 +71,8 @@ export function makeApp(options: MakeApp = {}): { app: Express; logs: LogCapture
     {
       config,
       logger: createLogger(config, logs),
-      readinessChecks: options.readinessChecks ?? allOk,
+      // No result cache in tests: every request sees the checks configured for it.
+      readiness: readinessProbe(options.readinessChecks ?? allOk, Date.now, 0),
       modelSet: () => options.modelSet ?? null,
     },
     options.v1Routers,

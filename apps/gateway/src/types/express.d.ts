@@ -12,6 +12,8 @@ declare global {
       log: Logger;
     }
     interface Locals {
+      /** Mount prefix recorded by markMount (for the logged route template). */
+      mountPath?: string;
       /** Set by the error handler; read by the request logger. */
       failure?: { code: ErrorCode; err?: { type: string; stack?: string } };
     }

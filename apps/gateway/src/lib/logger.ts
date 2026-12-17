@@ -5,7 +5,7 @@ import type { Config } from "../config/env.ts";
 
 export type { Logger };
 
-export const SERVICE_NAME = "gateway-api";
+const SERVICE_NAME = "gateway-api";
 export const REDACTED = "[REDACTED]";
 
 /**
@@ -14,8 +14,14 @@ export const REDACTED = "[REDACTED]";
  * (`*.headers` covers authorization, cookie and set-cookie). A top-level `code` is the error code
  * of `request_failed` lines and stays; nested `code` keys are redacted.
  */
-const SENSITIVE = ["body", "content", "patch", "snippet", "source", "query", "headers", "st"];
-const CREDENTIALS = ["authorization", "cookie", "token", "secret", "password", "apiKey", "jwt"];
+const SENSITIVE = [
+  ...["body", "content", "patch", "snippet", "source", "query", "headers", "st"],
+  ...["url", "originalUrl", "email"],
+];
+const CREDENTIALS = [
+  ...["authorization", "cookie", "token", "secret", "password", "apiKey", "jwt"],
+  ...["accessToken", "refreshToken", "idToken"],
+];
 export const REDACT_PATHS = [
   "*.code",
   ...[...SENSITIVE, ...CREDENTIALS].flatMap((key) => [key, `*.${key}`]),

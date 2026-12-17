@@ -1,7 +1,11 @@
 // T-GW-001 acceptance "health endpoints respond" (FR-SYS-01, API_SPECIFICATION §2.8).
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import { checkReadiness, type ReadinessCheck } from "../../src/modules/health/readiness.ts";
+import {
+  checkReadiness,
+  readinessProbe,
+  type ReadinessCheck,
+} from "../../src/modules/health/readiness.ts";
 import { BUILT_AT, allOk, downCheck, makeApp, okCheck } from "../helpers/app.ts";
 
 /** A dependency that never answers; it must count as down once its timeout passes. */
@@ -67,7 +71,40 @@ describe("FR-SYS-01 /readyz", () => {
   });
 });
 
-describe("DEPLOYMENT §5 /version", () => {
+describe("FR-SYS-01 /readyz result sharing (public probe, no amplification)", () => {
+  function countingCheck(): ReadinessCheck & { calls: number } {
+    const check = {
+      calls: 0,
+      timeoutMs: 1000,
+      ping: async () => {
+        check.calls += 1;
+      },
+    };
+    return check;
+  }
+
+  it("runs one check per dependency for concurrent calls", async () => {
+    const mongo = countingCheck();
+    const probe = readinessProbe({ mongo, redis: okCheck, ml: okCheck }, () => 0);
+    await Promise.all(Array.from({ length: 10 }, () => probe()));
+    expect(mongo.calls).toBe(1);
+  });
+
+  it("reuses a result until the cache window passes", async () => {
+    const mongo = countingCheck();
+    let now = 0;
+    const probe = readinessProbe({ mongo }, () => now, 1000);
+    await probe();
+    now = 999;
+    await probe();
+    expect(mongo.calls).toBe(1);
+    now = 1000;
+    await probe();
+    expect(mongo.calls).toBe(2);
+  });
+});
+
+describe("FR-SYS-01 /version (DEPLOYMENT §5)", () => {
   it("returns the build SHA, build time and the model set", async () => {
     const { app } = makeApp({
       config: { build: { sha: "4acebdd9f1c2", builtAt: BUILT_AT } },

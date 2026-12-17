@@ -9,6 +9,8 @@ export type LogLevel = (typeof LOG_LEVELS)[number];
 
 /** Environments that run a built image: build metadata and HTTPS are mandatory there. */
 const DEPLOYED_ENVS: ReadonlySet<AppEnv> = new Set(["staging", "prod"]);
+/** Local and test runs sit behind at most one proxy (BACKEND_ARCHITECTURE §8 default). */
+const DEFAULT_TRUST_PROXY_HOPS = 1;
 /** Placeholder SHA for local and test runs, which have no image build. */
 export const LOCAL_SHA = "0000000";
 
@@ -17,7 +19,7 @@ const EnvSchema = z
     APP_ENV: z.enum(APP_ENVS).default("local"),
     PORT: z.coerce.number().int().min(0).max(65535).default(8080),
     LOG_LEVEL: z.enum(LOG_LEVELS).default("info"),
-    TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(10).default(1),
+    TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(10).optional(),
     PUBLIC_WEB_URL: z.url({ protocol: /^https?$/ }),
     GIT_SHA: z
       .string()
@@ -27,10 +29,11 @@ const EnvSchema = z
   })
   .superRefine((env, ctx) => {
     if (!DEPLOYED_ENVS.has(env.APP_ENV)) return;
-    if (!env.PUBLIC_WEB_URL.startsWith("https://")) {
+    if (new URL(env.PUBLIC_WEB_URL).protocol !== "https:") {
       ctx.addIssue({ code: "custom", path: ["PUBLIC_WEB_URL"], message: "https_required" });
     }
-    for (const name of ["GIT_SHA", "BUILT_AT"] as const) {
+    // A wrong hop count lets clients spoof their IP or lumps every client together (rate limits).
+    for (const name of ["GIT_SHA", "BUILT_AT", "TRUST_PROXY_HOPS"] as const) {
       if (env[name] === undefined) {
         ctx.addIssue({ code: "custom", path: [name], message: "required_when_deployed" });
       }
@@ -83,7 +86,7 @@ export function loadConfig(env: NodeJS.ProcessEnv, startedAt: Date): Config {
     appEnv: e.APP_ENV,
     port: e.PORT,
     logLevel: e.LOG_LEVEL,
-    trustProxyHops: e.TRUST_PROXY_HOPS,
+    trustProxyHops: e.TRUST_PROXY_HOPS ?? DEFAULT_TRUST_PROXY_HOPS,
     publicWebOrigin: new URL(e.PUBLIC_WEB_URL).origin,
     build: { sha: e.GIT_SHA ?? LOCAL_SHA, builtAt: e.BUILT_AT ?? startedAt.toISOString() },
   };

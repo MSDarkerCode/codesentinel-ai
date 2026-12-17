@@ -211,7 +211,7 @@ Processors MUST: validate job data against its schema ([API_CONTRACTS §4](../ar
 
 ## 8. Configuration
 
-All variables in [SYSTEM_DESIGN §9](../architecture/SYSTEM_DESIGN.md), validated by `config/env.ts` (Zod). Additional Gateway variables: `TRUST_PROXY_HOPS` (default 1), `PORT` (8080), `GIT_SHA` and `BUILT_AT` (set at image build, required in staging and prod, served by `GET /version`), `INTERNAL_PORT` (9464, metrics/health for worker), `ANTHROPIC_API_KEY`, `ATLAS_EMBEDDING_API_KEY` (AI, server-only), `INTERNAL_HMAC_KEY`, `REDIS_KEY_ENV`, `JWT_ALG` (default `EdDSA`, must match Better Auth's signing algorithm), `ML_CLIENT` (`http` \| `fake`, dev/test only).
+All variables in [SYSTEM_DESIGN §9](../architecture/SYSTEM_DESIGN.md), validated by `config/env.ts` (Zod). Additional Gateway variables: `TRUST_PROXY_HOPS` (default 1 in local/test; required in staging and prod), `PORT` (8080), `GIT_SHA` and `BUILT_AT` (set at image build, required in staging and prod, served by `GET /version`), `INTERNAL_PORT` (9464, metrics/health for worker), `ANTHROPIC_API_KEY`, `ATLAS_EMBEDDING_API_KEY` (AI, server-only), `INTERNAL_HMAC_KEY`, `REDIS_KEY_ENV`, `JWT_ALG` (default `EdDSA`, must match Better Auth's signing algorithm), `ML_CLIENT` (`http` \| `fake`, dev/test only).
 
 - Secrets MUST come from the host's secret store; `.env` files are for local development only and MUST NOT be committed (`.env.example` lists names only).
 - Limits marked † MUST be read from config, never hard-coded (NFR-MNT-07).

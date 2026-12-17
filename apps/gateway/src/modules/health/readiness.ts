@@ -36,6 +36,28 @@ async function probe(check: ReadinessCheck | undefined): Promise<DependencyStatu
   }
 }
 
+/**
+ * /readyz is public, so results are shared: concurrent calls wait for one in-flight check, and a
+ * result is reused for READINESS_CACHE_MS. Slower-changing dependencies may cache longer inside
+ * their own check (ML: 10 s, BACKEND_ARCHITECTURE §5.1).
+ */
+export const READINESS_CACHE_MS = 1_000;
+
+export function readinessProbe(
+  checks: ReadinessChecks,
+  nowMs: () => number = Date.now,
+  cacheMs: number = READINESS_CACHE_MS,
+): () => Promise<Readiness> {
+  let cached: { startedAt: number; result: Promise<Readiness> } | undefined;
+  return () => {
+    const now = nowMs();
+    if (!cached || now - cached.startedAt >= cacheMs) {
+      cached = { startedAt: now, result: checkReadiness(checks) };
+    }
+    return cached.result;
+  };
+}
+
 export async function checkReadiness(checks: ReadinessChecks): Promise<Readiness> {
   const results = await Promise.all(DEPENDENCIES.map((name) => probe(checks[name])));
   const status = Object.fromEntries(DEPENDENCIES.map((name, i) => [name, results[i]])) as Record<

@@ -12,16 +12,28 @@ export function failureLevel(status: number, code: string): Level {
   return "info";
 }
 
+/**
+ * Marks a mount point such as /api/v1. Express resets `req.baseUrl` when an error leaves a router,
+ * so the logger reads the prefix recorded here instead.
+ */
+export function markMount(): RequestHandler {
+  return (req, res, next) => {
+    res.locals.mountPath = req.baseUrl;
+    next();
+  };
+}
+
 /** Route template such as "/api/v1/scans/:scanId", or "unmatched". */
-function routeOf(req: Request): string {
+function routeOf(req: Request, res: Response): string {
   const path = (req.route as { path?: unknown } | undefined)?.path;
-  return typeof path === "string" ? `${req.baseUrl}${path}` : "unmatched";
+  if (typeof path !== "string") return "unmatched";
+  return `${res.locals.mountPath ?? req.baseUrl}${path}`;
 }
 
 function logRequest(req: Request, res: Response, durationMs: number): void {
   const http = {
     method: req.method,
-    route: routeOf(req),
+    route: routeOf(req, res),
     status: res.statusCode,
     durationMs: Math.round(durationMs),
   };

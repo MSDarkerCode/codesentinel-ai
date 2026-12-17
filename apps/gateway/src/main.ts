@@ -6,6 +6,7 @@ import { createApp } from "./app.ts";
 import { ConfigError, loadConfig, type Config } from "./config/env.ts";
 import { createBootLogger, createLogger, errorFields, type Logger } from "./lib/logger.ts";
 import { systemClock } from "./lib/time.ts";
+import { readinessProbe } from "./modules/health/readiness.ts";
 
 /** In-flight requests get this long to finish after SIGTERM. */
 const SHUTDOWN_GRACE_MS = 25_000;
@@ -49,7 +50,7 @@ function main(): void {
   process.on("unhandledRejection", (reason) => crash(logger, "unhandled_rejection", reason));
   process.on("uncaughtException", (err) => crash(logger, "uncaught_exception", err));
 
-  const app = createApp({ config, logger, readinessChecks: {}, modelSet: () => null });
+  const app = createApp({ config, logger, readiness: readinessProbe({}), modelSet: () => null });
   const server = app.listen(config.port, (err?: Error) => {
     if (err) crash(logger, "listen_failed", err);
     logger.info({ port: (server.address() as AddressInfo).port }, "server_started");

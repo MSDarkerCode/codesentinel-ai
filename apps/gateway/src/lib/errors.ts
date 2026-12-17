@@ -86,7 +86,13 @@ export const CATALOG: Record<ErrorCode, CatalogEntry> = {
   PAYLOAD_TOO_LARGE: {
     status: 413,
     retryable: false,
-    message: fixed("Snippet too large (max 2,000 lines). Try uploading files instead."),
+    // The snippet validator passes limitLines; the generic body limit has no snippet to talk about.
+    message: (d) => {
+      const lines = positiveInt(d, "limitLines");
+      return lines
+        ? `Snippet too large (max ${lines.toLocaleString("en-US")} lines). Try uploading files instead.`
+        : "The request is too large.";
+    },
   },
   UPLOAD_TOO_LARGE: {
     status: 413,

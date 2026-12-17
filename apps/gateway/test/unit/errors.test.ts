@@ -59,6 +59,8 @@ describe("UT-GW-07 error catalogue", () => {
     expect(CATALOG.RATE_LIMITED.message({ retryAfter: "12; fake" })).not.toContain("fake");
     expect(CATALOG.PARSE_ERROR.message({ line: 14 })).toContain("line 14");
     expect(CATALOG.PARSE_ERROR.message({ line: -1 })).not.toContain("-1");
+    expect(CATALOG.PAYLOAD_TOO_LARGE.message({ limitLines: 2000 })).toContain("max 2,000 lines");
+    expect(CATALOG.PAYLOAD_TOO_LARGE.message()).toBe("The request is too large.");
   });
 });
 
@@ -108,7 +110,7 @@ describe("UT-GW-07 toFieldErrors (ERROR_HANDLING §2 shape)", () => {
   });
 });
 
-describe("ERROR_HANDLING §4.1 normalize", () => {
+describe("UT-GW-07 normalize (ERROR_HANDLING §4.1)", () => {
   it.each([
     ["an AppError", new AppError("CONFLICT"), "CONFLICT"],
     ["a ZodError", zodError(z.string(), 1), "VALIDATION_ERROR"],
@@ -126,6 +128,21 @@ describe("ERROR_HANDLING §4.1 normalize", () => {
       "an unsupported charset",
       Object.assign(new Error("x"), { status: 415, type: "charset.unsupported" }),
       "MALFORMED_JSON",
+    ],
+    [
+      "an aborted body",
+      Object.assign(new Error("x"), { status: 400, type: "request.aborted" }),
+      "MALFORMED_JSON",
+    ],
+    [
+      "an HTTP-client error with a 4xx status",
+      Object.assign(new Error("x"), { status: 401 }),
+      "INTERNAL",
+    ],
+    [
+      "a server-side stream error",
+      Object.assign(new Error("x"), { status: 500, type: "stream.not.readable" }),
+      "INTERNAL",
     ],
     ["any other error", new Error("x"), "INTERNAL"],
     ["a thrown string", "x", "INTERNAL"],
