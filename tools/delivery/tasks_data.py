@@ -113,7 +113,7 @@ t("T-SEC-001", "Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo S
 t("T-INF-005", "Hosting spike: deploy ML hello-container with a dummy 150 MB model to 2 candidate hosts; measure RAM, cold start, sleep", "INF", "DA-INFRA", "S1", "M", ["T-MLS-001", "T-HUM-001"],
   ["OQ-09", "ADR-0021", "A-13", "A-14", "DEPLOYMENT"], "Spike report in docs/delivery/spikes/", "Report compares hosts on the ADR-0021 criteria", "done")
 t("T-HUM-003", "Choose container host from spike; accept or amend ADR-0021", "HUM", "HU-OWNER", "S1", "H1", ["T-INF-005"],
-  ["ADR-0021", "OQ-09"], "ADR-0021 status updated", "Host chosen; DECISIONS.md entry")
+  ["ADR-0021", "OQ-09"], "ADR-0021 status updated", "Host chosen; DECISIONS.md entry", "done")
 t("T-RUL-001", "Licence review of Semgrep rule sets and Bandit; recommend rule sources", "RUL", "DA-SEC", "S1", "S", [],
   ["A-12", "ADR-0012", "C-BUS-05", "DATASET_LICENSES"], "Licence memo", "Each candidate rule source has licence + allowed/not allowed")
 t("T-MLD-001", "Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums", "MLD", "DA-ML", "S1", "M", ["T-INF-002"],

@@ -109,7 +109,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-SEC-001 | Security baseline in CI: Gitleaks, pnpm audit, pip-audit, repo SECURITY.md | DA-SEC | S | T-INF-004 | ⬜ |
 | T-HUM-001 | Create accounts: GitHub repo, MongoDB Atlas, Redis provider, Vercel; invite agents' bot identity | HU-OWNER | H2 | — | ✅ |
 | T-HUM-002 | Decide monthly budget ceiling (OQ-01) and AI spend cap | HU-OWNER | H1 | — | ✅ |
-| T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | H1 | T-INF-005 | ⬜ |
+| T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | H1 | T-INF-005 | ✅ |
 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | H1 | T-RUL-001, T-MLD-001 | ⬜ |
 
 *Load:* DA-BE 8 h · DA-FE 4 h · DA-INFRA 18 h · DA-ML 8 h · DA-SEC 4 h · HU-OWNER 5 h · **owner time (own tasks + reviews) ≈ 7.0 h / 20 h**

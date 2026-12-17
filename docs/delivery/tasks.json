@@ -671,7 +671,7 @@
       ],
       "deliverable": "ADR-0021 status updated",
       "acceptance": "Host chosen; DECISIONS.md entry",
-      "status": "todo",
+      "status": "done",
       "hours": 1.0
     },
     {
