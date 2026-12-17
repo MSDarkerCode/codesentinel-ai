@@ -178,7 +178,7 @@ Rules: `.env` is git-ignored; `.env.example` has placeholders only; Gitleaks run
 
 | Item | Policy |
 |---|---|
-| Reporting | `SECURITY.md` in the repo root with a contact email; acknowledge within 72 h |
+| Reporting | GitHub private vulnerability reporting, described in `SECURITY.md` in the repo root (no email); acknowledge within 72 h |
 | Severity | CVSS-based: critical (fix ≤ 7 d), high (≤ 30 d), medium (next release), low (backlog) |
 | Dependencies | Renovate PRs; security updates merged first ([DEPENDENCY_SECURITY](../security/DEPENDENCY_SECURITY.md)) |
 | Runbooks | [FAILURE_HANDLING](../operations/FAILURE_HANDLING.md) (RB-06 leaked secret) |
