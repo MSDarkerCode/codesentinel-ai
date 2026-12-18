@@ -1,0 +1,28 @@
+id: c.memcpy-size-from-input
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-120
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn} copies '{size}' bytes into '{dst}' and that size is never compared in this function."
+remediation: Compare the size with the space in the destination before copying, and reject or clamp it.
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "memcpy" "memmove")
+    arguments: (argument_list . (_) @dst . (_) . (_) @size .)) @match
+predicate: size-unchecked
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/120.html
+tests:
+  positive:
+  - c.memcpy-size-from-input/pos_*
+  negative:
+  - c.memcpy-size-from-input/neg_*

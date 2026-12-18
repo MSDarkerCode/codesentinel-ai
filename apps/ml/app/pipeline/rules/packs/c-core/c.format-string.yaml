@@ -1,0 +1,36 @@
+id: c.format-string
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: injection
+cwe: CWE-134
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "The format string passed to {fn} is not a literal, so '%' in the data is read as a format."
+remediation: "Pass a literal format and the data as an argument: printf(\"%s\", text)."
+query: |
+  (call_expression
+      function: (identifier) @fn
+      (#any-of? @fn "printf" "vprintf" "wprintf")
+      arguments: (argument_list . (_) @arg)) @match
+    (call_expression
+      function: (identifier) @fn
+      (#any-of? @fn "fprintf" "sprintf" "vfprintf" "vsprintf" "dprintf" "syslog")
+      arguments: (argument_list . (_) . (_) @arg)) @match
+    (call_expression
+      function: (identifier) @fn
+      (#any-of? @fn "snprintf" "vsnprintf")
+      arguments: (argument_list . (_) . (_) . (_) @arg)) @match
+predicate: format-not-literal
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/134.html
+tests:
+  positive:
+  - c.format-string/pos_*
+  negative:
+  - c.format-string/neg_*

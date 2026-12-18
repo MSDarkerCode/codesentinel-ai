@@ -1,0 +1,28 @@
+id: c.system-call
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: injection
+cwe: CWE-78
+severity: critical
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn} runs '{arg}' through the shell, so crafted input can run other commands."
+remediation: "Avoid the shell: call execv with a fixed program and an argument list, and validate every value."
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "system" "popen")
+    arguments: (argument_list . (_) @arg)) @match
+predicate: arg-not-literal
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/78.html
+tests:
+  positive:
+  - c.system-call/pos_*
+  negative:
+  - c.system-call/neg_*

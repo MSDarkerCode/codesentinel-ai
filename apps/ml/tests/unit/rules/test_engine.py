@@ -80,9 +80,7 @@ def test_message_copies_only_identifiers_and_caps_their_length() -> None:
     )
     messages = [h.message for h in run_rules(prepare(source, "c")).hits]
     assert messages == [
-        "strcpy copies 'b->name' into 'a[0]' without checking its length.".replace(
-            "'b->name'", "'…'"
-        ).replace("'a[0]'", "'…'"),
+        "strcpy copies 'b->name' into '…' without checking its length.",
         "strcpy copies 'b' into '…' without checking its length.",
     ]
 

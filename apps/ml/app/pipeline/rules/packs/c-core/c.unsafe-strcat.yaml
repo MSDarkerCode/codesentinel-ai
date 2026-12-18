@@ -1,0 +1,27 @@
+id: c.unsafe-strcat
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-120
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "strcat appends '{src}' to '{dst}' without checking the space left."
+remediation: Check the remaining space first or use a bounded append such as snprintf or strlcat.
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "strcat" "wcscat")
+    arguments: (argument_list . (_) @dst . (_) @src .)) @match
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/120.html
+tests:
+  positive:
+  - c.unsafe-strcat/pos_*
+  negative:
+  - c.unsafe-strcat/neg_*

@@ -1,0 +1,27 @@
+id: c.unchecked-return
+version: 1
+languages:
+- c
+- cpp
+kind: bug
+category: error-handling
+cwe: CWE-252
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "The result of {fn} is ignored, so a failure goes unnoticed."
+remediation: Check the return value and handle the error, or cast it to void if ignoring it is intended.
+query: |
+  (expression_statement
+    (call_expression
+      function: (identifier) @fn
+      (#any-of? @fn "read" "write" "fread" "fwrite" "fopen" "snprintf" "recv" "send" "fgets"))) @match
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/252.html
+tests:
+  positive:
+  - c.unchecked-return/pos_*
+  negative:
+  - c.unchecked-return/neg_*

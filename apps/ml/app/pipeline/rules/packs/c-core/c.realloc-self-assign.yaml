@@ -1,0 +1,38 @@
+id: c.realloc-self-assign
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-401
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "'{lhs}' = realloc('{first}', ...) loses the old block when realloc fails."
+remediation: Assign the result to a temporary pointer, check it, and only then replace the original.
+query: |
+  (assignment_expression
+    left: (_) @lhs
+    right: (call_expression
+      function: (identifier) @fn
+      (#eq? @fn "realloc")
+      arguments: (argument_list . (_) @first))) @match
+
+  (assignment_expression
+    left: (_) @lhs
+    right: (cast_expression
+      value: (call_expression
+        function: (identifier) @fn
+        (#eq? @fn "realloc")
+        arguments: (argument_list . (_) @first)))) @match
+predicate: same-text
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/401.html
+tests:
+  positive:
+  - c.realloc-self-assign/pos_*
+  negative:
+  - c.realloc-self-assign/neg_*

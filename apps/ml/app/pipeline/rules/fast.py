@@ -37,7 +37,7 @@ CAPTURE_TEXT_MAX = 40
 #: What replaces a capture that is not a plain (dotted) identifier.
 CAPTURE_PLACEHOLDER = "…"
 
-_IDENTIFIER = re.compile(r"^[A-Za-z_$][A-Za-z0-9_$]*(\.[A-Za-z_$][A-Za-z0-9_$]*)*$")
+_IDENTIFIER = re.compile(r"^[A-Za-z_$][A-Za-z0-9_$]*((\.|->)[A-Za-z_$][A-Za-z0-9_$]*)*$")
 
 
 @dataclass(frozen=True, slots=True)
@@ -138,8 +138,12 @@ def _run_rule(
         if not anchors:
             continue
         anchor = anchors[0]
-        if check is not None and not check(MatchContext(language, source, captures, anchor, index)):
-            continue
+        if check is not None:
+            verdict = check(MatchContext(language, source, captures, anchor, index))
+            if not verdict:
+                continue
+            if isinstance(verdict, Node):
+                anchor = verdict
         found.append((anchor.start_byte, anchor.end_byte, _message(rule, captures, source), rule))
     return found
 

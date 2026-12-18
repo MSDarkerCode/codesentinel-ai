@@ -1,0 +1,28 @@
+id: c.sprintf-unbounded
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-120
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn} writes into the fixed array '{dst}' with no size limit."
+remediation: Use snprintf(buffer, sizeof buffer, ...) so the write cannot pass the end of the array.
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "sprintf" "vsprintf")
+    arguments: (argument_list . (_) @dst)) @match
+predicate: dest-is-local-array
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/120.html
+tests:
+  positive:
+  - c.sprintf-unbounded/pos_*
+  negative:
+  - c.sprintf-unbounded/neg_*

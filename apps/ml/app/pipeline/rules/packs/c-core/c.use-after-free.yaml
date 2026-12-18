@@ -1,0 +1,29 @@
+id: c.use-after-free
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-416
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "'{ptr}' is used here after it was freed earlier in this block."
+remediation: Do not touch the memory after free; set the pointer to NULL and reorder so the free comes last.
+query: |
+  (expression_statement
+    (call_expression
+      function: (identifier) @fn
+      (#eq? @fn "free")
+      arguments: (argument_list . (_) @ptr .))) @match
+predicate: used-after-free
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/416.html
+tests:
+  positive:
+  - c.use-after-free/pos_*
+  negative:
+  - c.use-after-free/neg_*

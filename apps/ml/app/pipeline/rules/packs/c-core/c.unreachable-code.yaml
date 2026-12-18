@@ -1,0 +1,30 @@
+id: c.unreachable-code
+version: 1
+languages:
+- c
+- cpp
+kind: bug
+category: correctness
+cwe: CWE-561
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "This statement can never run: it follows a return, break, continue or goto."
+remediation: Remove the dead statement, or move it before the jump if it was meant to run.
+query: |
+  [
+    (return_statement)
+    (break_statement)
+    (continue_statement)
+    (goto_statement)
+  ] @match
+predicate: statement-after-jump
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/561.html
+tests:
+  positive:
+  - c.unreachable-code/pos_*
+  negative:
+  - c.unreachable-code/neg_*

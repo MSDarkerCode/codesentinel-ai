@@ -1,0 +1,32 @@
+id: c.scanf-unbounded-s
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-120
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn} reads a string with %s or %[ and no field width, so long input overflows the buffer."
+remediation: Give the conversion a width one smaller than the buffer, such as %15s for char[16].
+query: |
+  (call_expression
+      function: (identifier) @fn
+      (#eq? @fn "scanf")
+      arguments: (argument_list . (_) @fmt)) @match
+    (call_expression
+      function: (identifier) @fn
+      (#any-of? @fn "fscanf" "sscanf")
+      arguments: (argument_list . (_) . (_) @fmt)) @match
+predicate: scanf-unbounded-conversion
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/120.html
+tests:
+  positive:
+  - c.scanf-unbounded-s/pos_*
+  negative:
+  - c.scanf-unbounded-s/neg_*

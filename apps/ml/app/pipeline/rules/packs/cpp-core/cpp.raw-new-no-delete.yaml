@@ -1,0 +1,24 @@
+id: cpp.raw-new-no-delete
+version: 1
+languages:
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-401
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: Memory from new is never deleted in this function and is not handed to an owner.
+remediation: Use std::unique_ptr or a stack object, or delete the memory on every path.
+query: |
+  (new_expression) @match
+predicate: new-without-delete
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/401.html
+tests:
+  positive:
+  - cpp.raw-new-no-delete/pos_*
+  negative:
+  - cpp.raw-new-no-delete/neg_*
