@@ -990,7 +990,7 @@
       ],
       "deliverable": "app/(auth)/login, proxy.ts",
       "acceptance": "Protected pages redirect and return correctly",
-      "status": "todo",
+      "status": "done",
       "hours": 2.0
     },
     {

@@ -143,7 +143,7 @@ t("T-AUTH-002", "JWT plugin + JWKS; Gateway jose verification middleware; Redis 
 t("T-AUTH-003", "Roles and bans: admin plugin, requireAdmin, disabled-user handling", "AUTH", "DA-BE", "S2", "S", ["T-AUTH-002"],
   ["FR-AUTH-05", "FR-AUTH-07", "US-040", "AUTHORIZATION_RULES"], "Middleware + tests", "Non-admin 403; disabled user 403 within one request", "done")
 t("T-AUTH-004", "Route protection (proxy.ts), login page, return-to, sign-out UI", "AUTH", "DA-FE", "S2", "S", ["T-AUTH-001"],
-  ["FR-AUTH-04", "US-001"], "app/(auth)/login, proxy.ts", "Protected pages redirect and return correctly")
+  ["FR-AUTH-04", "US-001"], "app/(auth)/login, proxy.ts", "Protected pages redirect and return correctly", "done")
 t("T-HUM-006", "Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006", "HUM", "HU-OWNER", "S2", "H1", ["T-AUTH-002"],
   ["ADR-0006", "OQ-04"], "ADR-0006 → Accepted", "DECISIONS.md entry", "done")
 t("T-DB-004", "Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account", "DB", "DA-BE", "S2", "S", ["T-AUTH-001", "T-DB-001"],

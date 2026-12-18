@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *7.5* | *15.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *92* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *7.2* | *15.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *91* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -150,7 +150,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
 | S1 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | M | ✅ |
-| S2 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | S | ⬜ |
+| S2 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | S | ✅ |
 | S2 | T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | M | ⬜ |
 | S2 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | L | ⬜ |
 | S2 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | M | ✅ |
