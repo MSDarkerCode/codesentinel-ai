@@ -1,0 +1,27 @@
+{
+  "units": [
+    {
+      "id": "u_2-4",
+      "name": "Stack.__init__",
+      "kind": "method",
+      "start_line": 2,
+      "end_line": 4,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_6-8",
+      "name": "Stack.push",
+      "kind": "method",
+      "start_line": 6,
+      "end_line": 8,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}

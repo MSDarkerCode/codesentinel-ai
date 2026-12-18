@@ -1,0 +1,27 @@
+{
+  "units": [
+    {
+      "id": "u_1-4",
+      "name": "sq",
+      "kind": "function",
+      "start_line": 1,
+      "end_line": 4,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_6-9",
+      "name": "log_it",
+      "kind": "function",
+      "start_line": 6,
+      "end_line": 9,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}

@@ -29,13 +29,13 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 31/138 tasks done · 122/641 effort-hours (19%)
+**Overall:** 32/138 tasks done · 130/641 effort-hours (20%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 20 | 10 | 0 | 0 | 38% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 20 | 11 | 0 | 0 | 50% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 16 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
@@ -59,7 +59,7 @@
 | INT GitHub integration | 2 | 0 | 0% |
 | WEB Web frontend | 19 | 2 | 9% |
 | MLD ML data, training & benchmarks | 8 | 1 | 8% |
-| MLS ML service | 8 | 1 | 7% |
+| MLS ML service | 8 | 2 | 21% |
 | RUL Static rules & rule docs | 2 | 1 | 20% |
 | KB Knowledge base (RAG data) | 2 | 0 | 0% |
 | AI AI assistance layer | 16 | 0 | 0% |
@@ -70,14 +70,14 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 7 | 28% |
 
-**Ready to start now (21):** all dependencies done
+**Ready to start now (22):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 |
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 |
 | T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | DA-BE | S2 |
-| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts) | DA-DOC | S2 |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack) | DA-DOC | S2 |
 | T-AUTH-005 | dev:token script and local JWKS for Gateway-only development | DA-BE | S3 |
 | T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | DA-BE | S2 |
 | T-AUTH-007 | Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush) | DA-BE | S3 |
@@ -86,8 +86,9 @@
 | T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | S2 |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |
-| T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 |
 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 |
+| T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | S3 |
+| T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 |
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | S3 |
 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | DA-BE | S3 |
 | T-QA-001 | Test infrastructure: Vitest, Supertest, Testcontainers, pytest fixtures, Playwright with seeded session | DA-QA | S3 |

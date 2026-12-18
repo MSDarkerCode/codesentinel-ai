@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *7.2* | *15.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *91* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *6.2* | *15.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *90* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -216,7 +216,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S1 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | M | ✅ |
 | S1 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | M | ✅ |
 | S2 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | L | ⬜ |
-| S2 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | L | ⬜ |
+| S2 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | L | ✅ |
 | S3 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | L | ⬜ |
 | S3 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | L | ⬜ |
 | S3 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | L | ⬜ |
@@ -280,7 +280,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S0 | T-PLN-002 | Phase 2 architecture documents + ADRs 0001–0026 | XL | ✅ |
 | S0 | T-PLN-003 | Phase 3 AI/LLM documents + ADRs 0027–0035 | XL | ✅ |
 | S2 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | M | ⬜ |
-| S2 | T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts) | S | ⬜ |
+| S2 | T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack) | S | ⬜ |
 | S3 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | L | ⬜ |
 | S10 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | M | ⬜ |
 

@@ -38,7 +38,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | EP-01 | Platform foundations | 20 | 72 | 11 | S1–S5 |
 | EP-02 | Identity & access | 10 | 24 | 5 | S2–S3 |
 | EP-03 | Detection models | 8 | 50 | 1 | S1–S10 |
-| EP-04 | Analysis engine | 8 | 54 | 1 | S1–S7 |
+| EP-04 | Analysis engine | 8 | 54 | 2 | S1–S7 |
 | EP-05 | Snippet analysis experience | 13 | 70 | 1 | S2–S6 |
 | EP-06 | History, memory & dashboard | 9 | 34 | 0 | S6–S9 |
 | EP-07 | Async scanning & GitHub | 9 | 48 | 0 | S7–S9 |
@@ -98,7 +98,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S2 | S |
 | T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | DA-BE | S2 | S |
 | T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | DA-BE | S2 | S |
-| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts) | DA-DOC | S2 | S |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack) | DA-DOC | S2 | S |
 | T-GW-002 | /me and /config endpoints; lazy preferences creation | DA-BE | S2 | S |
 | T-AUTH-005 | dev:token script and local JWKS for Gateway-only development | DA-BE | S3 | S |
 | T-AUTH-007 | Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush) | DA-BE | S3 | S |

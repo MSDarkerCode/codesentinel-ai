@@ -112,7 +112,8 @@ Licences in the tables below are the ones commonly published for each project. *
 | scikit-learn | 1.10.x | runtime | GBM, calibration | BSD-3-Clause |
 | shap | 0.54.x | runtime | Tree SHAP | MIT |
 | numpy, pandas, joblib | 2.5.x / 3.1.x / 1.6.x | runtime | Numerics, persistence | BSD-3-Clause |
-| tree-sitter, tree-sitter-language-pack | 0.27.x / 2.2.x | runtime | Parsing | MIT (grammars: check each) |
+| tree-sitter | 0.27.0 | runtime | Parsing | MIT |
+| tree-sitter-c, tree-sitter-cpp, tree-sitter-python, tree-sitter-javascript | 0.24.2 / 0.23.4 / 0.25.0 / 0.25.0 | runtime | Grammars (pinned exactly; installed offline, no runtime download) | MIT (checked on PyPI, tree-sitter org) |
 | lizard, radon | 1.26.x / 6.0.x | runtime | Metrics | MIT |
 | semgrep (engine CLI) | 1.189.x | runtime (async path) | Rules | LGPL-2.1 engine, run as a separate executable; **rule sets have their own licences** (A-12) |
 | bandit | 1.9.x | runtime (async path) | Python rules | Apache-2.0 |
@@ -178,7 +179,7 @@ Terms and allowed use for datasets, base models and KB sources are tracked in [D
 | Devign / CodeXGLUE defect-detection data | CodeXGLUE | As published **(verify)** | Training only; not redistributed |
 | Big-Vul | Original authors' release | As published **(verify)** | Training only; not redistributed |
 | Corpus snippets in `corpus_units` | Above datasets | Must permit hosting excerpts **(verify)** | Imported only if permitted (C-BUS-04) |
-| tree-sitter grammars | tree-sitter org / maintainers | Mostly MIT **(verify per grammar)** | Shipped |
+| tree-sitter grammars (c, cpp, python, javascript) | tree-sitter org / maintainers | MIT (checked on PyPI metadata for each pinned wheel) | Shipped |
 | Semgrep rule sets | Semgrep registry / community | Rule licence terms vary and may restrict hosted use **(verify)** | Pending A-12; custom rules as fallback ([ADR-0012](ADR/0012-static-analysis-engine.md)) |
 | Inter, JetBrains Mono fonts | Google Fonts / JetBrains | SIL OFL 1.1 | Shipped via `next/font` ([DESIGN_SYSTEM](DESIGN_SYSTEM.md)) |
 | lucide icons | lucide.dev | ISC | Shipped |

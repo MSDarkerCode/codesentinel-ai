@@ -1,0 +1,27 @@
+{
+  "units": [
+    {
+      "id": "u_1-4",
+      "name": "sq",
+      "kind": "function",
+      "start_line": 1,
+      "end_line": 4,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_5-5",
+      "name": "inc",
+      "kind": "function",
+      "start_line": 5,
+      "end_line": 5,
+      "parent_id": null,
+      "statements": 1,
+      "scored": false,
+      "unscored_reason": "TOO_SMALL"
+    }
+  ],
+  "units_truncated": false
+}

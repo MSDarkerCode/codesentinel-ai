@@ -1,0 +1,27 @@
+{
+  "units": [
+    {
+      "id": "u_2-5",
+      "name": "trace",
+      "kind": "function",
+      "start_line": 2,
+      "end_line": 5,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_7-10",
+      "name": "trace",
+      "kind": "function",
+      "start_line": 7,
+      "end_line": 10,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}
