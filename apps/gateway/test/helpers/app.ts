@@ -20,6 +20,11 @@ export function makeConfig(overrides: Partial<Config> = {}): Config {
     logLevel: "debug",
     trustProxyHops: 1,
     publicWebOrigin: WEB_ORIGIN,
+    auth: {
+      issuer: WEB_ORIGIN,
+      audience: "codesentinel-gateway",
+      jwksUrl: `${WEB_ORIGIN}/api/auth/jwks`,
+    },
     redis: { url: "redis://localhost:6379", keyEnv: undefined, connectTimeoutMs: undefined },
     mongo: {
       uri: "mongodb://localhost:27017",

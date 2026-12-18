@@ -9,10 +9,23 @@ import { closeMongo, connectMongo, mongoReadinessCheck } from "./data/mongo.ts";
 import { connectRedis, redisReadinessCheck, type RedisClients } from "./data/redis.ts";
 import { createBootLogger, createLogger, errorFields, type Logger } from "./lib/logger.ts";
 import { systemClock } from "./lib/time.ts";
+import { createUserJwtVerifier } from "./modules/auth/jwt.ts";
 import { readinessProbe } from "./modules/health/readiness.ts";
 
 /** In-flight requests get this long to finish after SIGTERM. */
 const SHUTDOWN_GRACE_MS = 25_000;
+/** At most one `jwks_fetch_failed` line per this long (the JWKS cooldown is 30 s). */
+const JWKS_LOG_INTERVAL_MS = 30_000;
+
+function throttle(fn: () => void, intervalMs: number): () => void {
+  let last = 0;
+  return () => {
+    const now = Date.now();
+    if (now - last < intervalMs) return;
+    last = now;
+    fn();
+  };
+}
 
 function crash(logger: Logger, msg: string, err: unknown): never {
   logger.fatal({ err: errorFields(err, true) }, msg);
@@ -87,6 +100,12 @@ async function main(): Promise<void> {
     mongo: mongoReadinessCheck(connection),
     redis: redisReadinessCheck(redis.cmd),
   });
+  // Warm the Web's key set without blocking boot: the Web may start after us, and an unreachable
+  // JWKS only makes user requests fail closed until it answers (AUTHENTICATION_FLOW §3.2).
+  const verifier = createUserJwtVerifier(config.auth, {
+    onJwksFailure: throttle(() => logger.warn("jwks_fetch_failed"), JWKS_LOG_INTERVAL_MS),
+  });
+  void verifier.warm();
   const app = createApp({ config, logger, readiness, modelSet: () => null });
   const server = app.listen(config.port, (err?: Error) => {
     if (err) crash(logger, "listen_failed", err);
