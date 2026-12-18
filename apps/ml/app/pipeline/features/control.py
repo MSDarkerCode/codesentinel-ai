@@ -119,7 +119,10 @@ def compute(view: UnitView) -> dict[str, float]:
             goto += 1
         elif kind == "return_statement":
             early += _is_early(
-                view, index, function_bodies[-1][1] if function_bodies else None, last_statements
+                view,
+                index,
+                function_bodies[-1][1] if function_bodies else view.header_body,
+                last_statements,
             )
         elif kind == "switch_statement":
             no_default += not _has_default(node)

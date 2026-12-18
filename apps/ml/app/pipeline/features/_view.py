@@ -69,6 +69,10 @@ class UnitView:
     comments: list[Node]
     #: The outermost function node of a function or method unit, `None` for a module unit.
     function: Node | None
+    #: A C/C++ header pair (T-MLS-010: `name(args) { ... }` read as a call or macro type plus a
+    #: block): the block, and the byte range of the header's argument list. `None` otherwise.
+    header_body: Node | None
+    header_params: tuple[int, int] | None
     deadline: Deadline
 
     def check(self) -> None:
@@ -79,6 +83,35 @@ class UnitView:
 
 def _timeout() -> PipelineError:
     return PipelineError("PARSE_ERROR", "TIMEOUT", stage="features")
+
+
+_HEADER_NODES = frozenset({"expression_statement", "macro_type_specifier"})
+
+
+def _header_pair(
+    nodes: list[Node], parents: list[int]
+) -> tuple[Node, tuple[int, int] | None] | None:
+    """The block and the argument list range of a header pair, if the unit is one."""
+    header: Node | None = None
+    for node, parent in zip(nodes, parents, strict=True):
+        if parent != -1 or node.type == "comment" or (node.type == ";" and node.is_missing):
+            continue
+        if node.type == "compound_statement":
+            if header is None:
+                return None
+            return node, _argument_range(header)
+        header = node if node.type in _HEADER_NODES else None
+    return None
+
+
+def _argument_range(header: Node) -> tuple[int, int] | None:
+    """Bytes of the last parenthesised group of the header: `(args)` of `name(args)`."""
+    if header.type == "expression_statement":
+        call = header.named_child(0)
+        arguments = call.child_by_field_name("arguments") if call is not None else None
+        return None if arguments is None else (arguments.start_byte, arguments.end_byte)
+    opening = next((child for child in header.children if child.type == "("), None)
+    return None if opening is None else (opening.start_byte, header.end_byte)
 
 
 def build_view(context: UnitContext, deadline: Deadline) -> UnitView:
@@ -117,6 +150,11 @@ def build_view(context: UnitContext, deadline: Deadline) -> UnitView:
                 if node.type in ATOMIC:
                     atomic_end = node.end_byte
         stack.extend((child, here) for child in reversed(node.children))
+    pair = (
+        _header_pair(nodes, parents)
+        if function is None and context.kind != "module" and parsed.language in ("c", "cpp")
+        else None
+    )
     return UnitView(
         parsed.language,
         parsed.source,
@@ -130,5 +168,7 @@ def build_view(context: UnitContext, deadline: Deadline) -> UnitView:
         tokens,
         comments,
         function,
+        None if pair is None else pair[0],
+        None if pair is None else pair[1],
         deadline,
     )

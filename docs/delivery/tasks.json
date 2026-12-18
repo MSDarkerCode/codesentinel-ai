@@ -1473,7 +1473,7 @@
       ],
       "deliverable": "pipeline/features/ + tests + FEATURE_ENGINEERING §3.2",
       "acceptance": "Header-pair units have n_params and n_early_returns like ordinary functions; golden digests updated with the reason in the commit; correction recorded in §3.2",
-      "status": "todo",
+      "status": "done",
       "hours": 2.0
     },
     {

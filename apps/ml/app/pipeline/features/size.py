@@ -36,9 +36,34 @@ def _parameter_list(function: Node) -> Node | None:
     return None
 
 
+def _header_params(view: UnitView, span: tuple[int, int]) -> int:
+    """Arguments of a header pair's `(…)`: top-level commas plus one, 0 for `()` and `(void)`."""
+    depth = 0
+    commas = 0
+    inside: list[bytes] = []
+    for token in view.tokens:
+        if token.start_byte < span[0] or token.end_byte > span[1]:
+            continue
+        word = view.source[token.start_byte : token.end_byte]
+        if word in (b"(", b"[", b"{"):
+            depth += 1
+            if depth == 1:
+                continue
+        elif word in (b")", b"]", b"}"):
+            depth -= 1
+            if depth == 0:
+                continue
+        elif word == b"," and depth == 1:
+            commas += 1
+        inside.append(word)
+    if not inside or inside == [b"void"]:
+        return 0
+    return commas + 1
+
+
 def _n_params(view: UnitView) -> int:
     if view.function is None:
-        return 0
+        return 0 if view.header_params is None else _header_params(view, view.header_params)
     parameters = _parameter_list(view.function)
     if parameters is None:
         return 0
