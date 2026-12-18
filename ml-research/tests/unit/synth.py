@@ -10,6 +10,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+_FILE_PREFIX = {"train": "train", "valid": "validation", "test": "test"}
 _OPS = ["+", "-", "*", "/", "%", "&", "|", "^", "<<", ">>"]
 _CMP = ["<", ">", "<=", ">=", "==", "!="]
 
@@ -36,10 +37,12 @@ def make_function(seed: int, statements: int = 8, name: str | None = None) -> st
 
 
 def near_duplicate(code: str) -> str:
-    """The same function with one numeric literal changed and a comment added."""
-    first_digit = next(i for i, ch in enumerate(code) if ch.isdigit() and i > code.index("{"))
-    changed = code[:first_digit] + "7" + code[first_digit + 1 :]
-    return changed.replace("{\n", "{ /* edited */\n", 1)
+    """The same function with one extra statement: a different normalized hash, Jaccard ~0.95.
+
+    Names, numbers and comments are abstracted by normalization, so changing only those would
+    give an exact duplicate, not a near one.
+    """
+    return code.replace("    return acc;", "    acc = acc ^ b;\n    return acc;")
 
 
 def write_devign(
@@ -70,7 +73,7 @@ def write_devign(
                 "commit_id": pa.array(commits, pa.string()),
             }
         )
-        path = directory / f"{split}.parquet"
+        path = directory / f"{_FILE_PREFIX[split]}-00000-of-00001.parquet"
         pq.write_table(table, path)
         paths[split] = path
     return paths
