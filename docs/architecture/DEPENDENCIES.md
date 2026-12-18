@@ -113,6 +113,7 @@ Licences in the tables below are the ones commonly published for each project. *
 | shap | 0.54.x | runtime | Tree SHAP | MIT |
 | numpy, pandas, joblib | 2.5.x / 3.1.x / 1.6.x | runtime | Numerics, persistence | BSD-3-Clause |
 | tree-sitter | 0.27.0 | runtime | Parsing | MIT |
+| pyyaml | >=6.0.5,<7 | runtime (`apps/ml`) | Loads the rule pack files with `safe_load` only (T-MLS-003) | MIT |
 | tree-sitter-c, tree-sitter-cpp, tree-sitter-python, tree-sitter-javascript | 0.24.2 / 0.23.4 / 0.25.0 / 0.25.0 | runtime | Grammars (pinned exactly; installed offline, no runtime download) | MIT (checked on PyPI, tree-sitter org) |
 | lizard, radon | 1.26.x / 6.0.x | runtime | Metrics | MIT |
 | semgrep (engine CLI) | 1.189.x | runtime (async path) | Rules | LGPL-2.1 engine, run as a separate executable; **rule sets have their own licences** (A-12) |
