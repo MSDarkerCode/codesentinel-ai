@@ -39,7 +39,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | EP-02 | Identity & access | 10 | 24 | 4 | S2–S3 |
 | EP-03 | Detection models | 8 | 50 | 1 | S1–S10 |
 | EP-04 | Analysis engine | 8 | 54 | 1 | S1–S7 |
-| EP-05 | Snippet analysis experience | 13 | 70 | 0 | S2–S6 |
+| EP-05 | Snippet analysis experience | 13 | 70 | 1 | S2–S6 |
 | EP-06 | History, memory & dashboard | 9 | 34 | 0 | S6–S9 |
 | EP-07 | Async scanning & GitHub | 9 | 48 | 0 | S7–S9 |
 | EP-08 | Explainability & exports | 4 | 22 | 0 | S8–S9 |

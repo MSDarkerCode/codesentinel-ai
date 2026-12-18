@@ -1212,7 +1212,7 @@
       ],
       "deliverable": "app/api/bff/[...path]/route.ts, lib/gateway.ts",
       "acceptance": "JWT never reaches the browser (test)",
-      "status": "in_progress",
+      "status": "done",
       "hours": 4.0
     },
     {

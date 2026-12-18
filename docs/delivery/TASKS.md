@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**138 tasks** · agent effort ≈ **612 h** · owner tasks ≈ **29 h** · ✅ done: 29 · ⬜ todo: 86 · 🟦 in_progress: 1 · 🟥 blocked: 22
+**138 tasks** · agent effort ≈ **612 h** · owner tasks ≈ **29 h** · ✅ done: 30 · ⬜ todo: 86 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -127,7 +127,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | S1 | M | T-INF-001 | DESIGN_SYSTEM, ADR-0022, FRONTEND_ARCHITECTURE | ✅ |
 | T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | S2 | M | T-WEB-001 | DESIGN_SYSTEM, NFR-USE-06, NFR-A11Y-02, ROUTING_SPECIFICATION, RESPONSIVE_DESIGN | ⬜ |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 | L | T-WEB-001 | DESIGN_SYSTEM, NFR-A11Y-03, COMPONENT_ARCHITECTURE | ⬜ |
-| T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | S2 | M | T-CON-001, T-AUTH-002 | SYSTEM_DESIGN, ADR-0003, FRONTEND_API_INTEGRATION | 🟦 |
+| T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | S2 | M | T-CON-001, T-AUTH-002 | SYSTEM_DESIGN, ADR-0003, FRONTEND_API_INTEGRATION | ✅ |
 | T-WEB-005 | Analyze page: Monaco (dynamic), language selector, example snippets, keyboard analyze | DA-FE | S3 | L | T-WEB-003, T-WEB-004 | FR-ANL-01, FR-ANL-02, FR-GST-03, US-004, US-005, US-042, UI_UX_SPECIFICATION, RESPONSIVE_DESIGN | ⬜ |
 | T-WEB-006 | Results panel: virtualized issue list, grouping/filters, Monaco markers + hover, issue detail drawer | DA-FE | S5 | L | T-WEB-005, T-GW-005 | FR-RES-01, FR-RES-02, FR-RES-03, FR-RES-04, FR-RES-07, US-013, US-014, US-015, COMPONENT_ARCHITECTURE, STATE_MANAGEMENT | ⬜ |
 | T-WEB-007 | Models tab: model cards, agreement matrix, ensemble breakdown, policy switch | DA-FE | S5 | L | T-WEB-006, T-GW-006 | FR-MOD-01, FR-MOD-02, FR-MOD-03, FR-MOD-04, US-019, US-020, US-021, UI_UX_SPECIFICATION, STATE_MANAGEMENT | ⬜ |

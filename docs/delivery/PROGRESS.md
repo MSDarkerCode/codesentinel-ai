@@ -29,13 +29,13 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 29/138 tasks done · 116/641 effort-hours (18%)
+**Overall:** 30/138 tasks done · 120/641 effort-hours (19%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 20 | 8 | 1 | 0 | 29% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 20 | 9 | 0 | 0 | 35% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 16 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
@@ -57,7 +57,7 @@
 | GW Gateway API | 18 | 2 | 8% |
 | WRK Worker & async jobs | 3 | 0 | 0% |
 | INT GitHub integration | 2 | 0 | 0% |
-| WEB Web frontend | 19 | 1 | 4% |
+| WEB Web frontend | 19 | 2 | 9% |
 | MLD ML data, training & benchmarks | 8 | 1 | 8% |
 | MLS ML service | 8 | 1 | 7% |
 | RUL Static rules & rule docs | 2 | 1 | 20% |
