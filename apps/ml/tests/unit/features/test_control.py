@@ -86,3 +86,22 @@ function outer(a) {
 def test_module_unit_is_never_recursive() -> None:
     source = "x = 1\ny = f(x)\nz = y\n"
     assert vector(source, "python")["is_recursive"] == 0
+
+
+def test_t_mls_011_header_pair_unit_judges_returns_against_its_block() -> None:
+    # `name(args) { ... }` has no function node (T-MLS-010): the block is the body.
+    source = "gen_code(int n)\n{\n    if (n) return 1;\n    n = 2;\n    return n;\n}\n"
+    assert vector(source, "c")["n_early_returns"] == 1
+
+
+def test_t_mls_011_header_pair_unit_with_only_a_final_return_has_no_early_return() -> None:
+    source = "gen_code(int n)\n{\n    n = 2;\n    return n;\n}\n"
+    assert vector(source, "c")["n_early_returns"] == 0
+
+
+def test_t_mls_011_header_pair_unit_matches_the_same_function_with_a_return_type() -> None:
+    body = "{\n    if (n) return 1;\n    n = 2;\n    return n;\n}\n"
+    pair = vector(f"gen_code(int n)\n{body}", "c")
+    ordinary = vector(f"int gen_code(int n)\n{body}", "c")
+    assert only(pair, "n_early_returns") == only(ordinary, "n_early_returns")
+    assert pair["n_params"] == ordinary["n_params"]

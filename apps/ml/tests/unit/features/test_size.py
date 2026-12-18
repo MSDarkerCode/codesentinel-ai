@@ -115,3 +115,39 @@ def test_a_statement_row_is_not_double_counted_with_a_trailing_comment() -> None
         "sloc": 3,
         "comment_ratio": pytest.approx(1 / 3, rel=1e-6),
     }
+
+
+_PAIR_BODY = "{\n    int x;\n    x = 1;\n    return x;\n}\n"
+
+
+@pytest.mark.parametrize(
+    ("header", "expected"),
+    [
+        ("gen_code(CPUState *cpu, bool search_pc, int n)", 3),
+        ("g_malloc(size_t n_bytes)", 1),
+        ("report_it(char *s, int n)", 2),
+        ("with_pointer(int (*cb)(int, int), int n)", 2),
+        ("shutdown_hook()", 0),
+        ("shutdown_hook(void)", 0),
+    ],
+)
+def test_t_mls_011_header_pair_unit_counts_the_parameters_of_its_argument_list(
+    header: str, expected: int
+) -> None:
+    # The unit has no function node (T-MLS-010), so the count comes from the header's `(…)`.
+    values = vector(f"{header}\n{_PAIR_BODY}", "c")
+    assert values["n_params"] == expected
+
+
+def test_t_mls_011_header_pair_unit_of_a_curried_macro_counts_the_last_argument_list() -> None:
+    values = vector(f"FUNC(add)(int a, int b)\n{_PAIR_BODY}", "c")
+    assert values["n_params"] == 2
+
+
+def test_t_mls_011_header_pair_unit_in_cpp_counts_its_parameters() -> None:
+    assert vector(f"init_box(int n, int m)\n{_PAIR_BODY}", "cpp")["n_params"] == 2
+
+
+def test_t_mls_011_a_module_unit_still_has_no_parameters() -> None:
+    source = "int a;\nint b;\nint c;\ngen_code(1, 2);\n"
+    assert vector(source, "c")["n_params"] == 0

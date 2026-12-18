@@ -94,15 +94,15 @@
   ],
   "c/12_typeless_headers.c": [
     {
-      "digest": "1925cbb276debbfd",
+      "digest": "a5c9ad1e61b60f05",
       "unit": "gen_code"
     },
     {
-      "digest": "9478fe651760ed25",
+      "digest": "f5e288bb4a812e0b",
       "unit": "g_malloc"
     },
     {
-      "digest": "0c05d45d6269770b",
+      "digest": "6a3e4b6d52f731ba",
       "unit": "shutdown_hook"
     }
   ],
