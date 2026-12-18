@@ -97,7 +97,7 @@ A **unit** is the granularity of model scoring (FR-ML-01).
 
 | Rule | Detail |
 |---|---|
-| Unit ID | `u_{start_line}-{end_line}` (snippets) or `{path}:u_{start}-{end}` (files); stable for identical input |
+| Unit ID | `u_{start_line}-{end_line}` (snippets) or `{path}:u_{start}-{end}` (files); stable for identical input. Units on the same lines (for example two arrow functions on one line) get a suffix in source order: `u_{start}-{end}_2`, `_3`, … |
 | Name | Identifier of the definition; methods as `Class.method`; anonymous assigned functions use the variable name |
 | Minimum size | Units with < 2 statements are kept for rules but **not** model-scored (scores `null`, reason `TOO_SMALL`) |
 | Limit | > 500 units in one snippet ⇒ only the 500 largest are model-scored; all get rules; response flag `units_truncated` |

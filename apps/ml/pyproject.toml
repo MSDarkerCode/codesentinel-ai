@@ -53,6 +53,8 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "S", "N"]
 
 [tool.mypy]
 python_version = "3.13"
+# Segmentation fixtures include deliberately broken Python.
+exclude = ["tests/golden/segment"]
 strict = true
 warn_unreachable = true
 plugins = ["pydantic.mypy"]
