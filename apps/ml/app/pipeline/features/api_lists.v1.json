@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "must_check": ["malloc", "calloc", "realloc", "read", "write", "fopen", "fread", "fwrite", "snprintf", "recv", "send"],
+  "copy": ["strcpy", "strcat", "sprintf", "vsprintf", "gets", "memcpy", "memmove", "wcscpy", "wcscat"],
+  "format": ["printf", "fprintf", "sprintf", "snprintf", "syslog", "vprintf", "vfprintf"],
+  "format_arg_index": { "printf": 0, "vprintf": 0, "fprintf": 1, "sprintf": 1, "vfprintf": 1, "syslog": 1, "snprintf": 2 },
+  "exec": {
+    "c": ["system", "popen", "execl", "execlp", "execv", "execvp"],
+    "python": ["os.system", "os.popen", "subprocess.call", "subprocess.run", "subprocess.Popen", "eval", "exec"],
+    "javascript": ["eval", "Function", "child_process.exec", "child_process.execSync", "setTimeout(string)"]
+  },
+  "deserialize": {
+    "python": ["pickle.loads", "pickle.load", "marshal.loads", "yaml.load", "shelve.open"],
+    "javascript": ["unserialize", "deserialize"]
+  },
+  "sql_sinks": ["execute", "executemany", "query", "raw"],
+  "file_open": {
+    "c": ["fopen", "freopen", "open", "creat"],
+    "python": ["open", "io.open", "os.open", "codecs.open"],
+    "javascript": ["fs.readFile", "fs.readFileSync", "fs.writeFile", "fs.writeFileSync", "fs.appendFile", "fs.appendFileSync", "fs.open", "fs.openSync", "fs.createReadStream", "fs.createWriteStream"]
+  },
+  "random": ["rand", "srand", "random.random", "random.randint", "Math.random"],
+  "html_sinks": ["innerHTML", "outerHTML", "document.write", "dangerouslySetInnerHTML", "insertAdjacentHTML"]
+}
