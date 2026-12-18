@@ -11,14 +11,13 @@ import type { MongoClient } from "mongodb";
 import { loadAuthConfig, type AuthConfig } from "./auth-env";
 import { authDb, authMongoClient } from "./auth-mongo";
 import { authKeyPrefix, connectAuthRedis, redisSecondaryStorage } from "./auth-redis";
+import { COOKIE_PREFIX, LOGIN_PATH } from "./auth-paths";
+
+export { COOKIE_PREFIX, LOGIN_PATH };
 
 /** Idle lifetime 7 days, refreshed at most once a day (FR-AUTH-02). */
 export const SESSION_EXPIRES_IN = 7 * 24 * 60 * 60;
 export const SESSION_UPDATE_AGE = 24 * 60 * 60;
-/** Cookie names become `cs.session_token`, or `__Secure-cs.session_token` over HTTPS. */
-export const COOKIE_PREFIX = "cs";
-/** Where Better Auth sends sign-in errors (`/login?error=…`, AUTHENTICATION_FLOW §2). */
-export const LOGIN_PATH = "/login";
 export const TEST_PROVIDER_ID = "test-idp";
 /** Gateway JWT lifetime: 5 minutes (AUTHENTICATION §4.1); the Gateway refuses anything longer. */
 export const GATEWAY_JWT_EXPIRES_IN = "5m";
