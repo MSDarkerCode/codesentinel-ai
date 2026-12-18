@@ -1321,7 +1321,7 @@
       ],
       "deliverable": "pipeline/features.py + features/v1.json",
       "acceptance": "Deterministic; unit tests per feature group",
-      "status": "in_progress",
+      "status": "done",
       "hours": 8.0
     },
     {

@@ -177,7 +177,7 @@ t("T-MLD-002", "Dedup + split pipeline: normalization hash, MinHash near-dups, o
 
 # ───────────────────────── S3 ─────────────────────────
 t("T-MLD-003", "Feature extractor v1 (FEATURE_SPEC) shared by training and service", "MLD", "DA-ML", "S3", "L", ["T-MLS-002"],
-  ["FR-ML-03", "SYSTEM_DESIGN", "ML_MODEL_SPECIFICATION", "FEATURE_ENGINEERING"], "pipeline/features.py + features/v1.json", "Deterministic; unit tests per feature group", "in_progress")
+  ["FR-ML-03", "SYSTEM_DESIGN", "ML_MODEL_SPECIFICATION", "FEATURE_ENGINEERING"], "pipeline/features.py + features/v1.json", "Deterministic; unit tests per feature group", "done")
 t("T-MLD-004", "Train XGBoost and Gradient Boosting with Optuna; MLflow tracking", "MLD", "DA-ML", "S3", "L", ["T-MLD-002", "T-MLD-003", "T-MLS-003", "T-MLS-010"],
   ["FR-ML-05", "FR-ML-06", "NFR-ML-05", "SM-06", "ML_MODEL_SPECIFICATION", "XGBOOST_SPECIFICATION", "GRADIENT_BOOSTING_SPECIFICATION", "MODEL_TRAINING"], "training/train_trees.py + MLflow runs", "Runs reproducible from seed + commit; first step: write processed/{setup}/{split}.features.parquet via extract() and add the MLT-07 training/serving parity test")
 t("T-MLD-005", "CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper", "MLD", "DA-ML", "S3", "L", ["T-MLD-002"],
