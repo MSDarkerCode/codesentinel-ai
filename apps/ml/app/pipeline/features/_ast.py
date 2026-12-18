@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from tree_sitter import Node
 
 from app.pipeline.features._tables import CALL_NODES
+from app.pipeline.features._view import UnitView
 from app.pipeline.parse import Language
 
 _WRAPPERS = frozenset({"parenthesized_expression", "cast_expression"})
@@ -26,13 +27,6 @@ def descendants(node: Node) -> Iterator[Node]:
         current = stack.pop()
         yield current
         stack.extend(reversed(current.children))
-
-
-def ancestors(node: Node) -> Iterator[Node]:
-    parent = node.parent
-    while parent is not None:
-        yield parent
-        parent = parent.parent
 
 
 def named_args(call: Node) -> list[Node]:
@@ -73,13 +67,12 @@ def declared_name(source: bytes, node: Node | None) -> str | None:
     return None
 
 
-def skip_wrappers(node: Node) -> tuple[Node, Node | None]:
-    """Climb out of parentheses and casts: (outermost wrapper, its parent)."""
-    parent = node.parent
-    while parent is not None and parent.type in _WRAPPERS:
-        node = parent
-        parent = parent.parent
-    return node, parent
+def climb_wrappers(view: UnitView, index: int) -> tuple[int, int]:
+    """Climb out of parentheses and casts: (index of the outermost wrapper, index of its parent)."""
+    parent = view.parents[index]
+    while parent >= 0 and view.nodes[parent].type in _WRAPPERS:
+        index, parent = parent, view.parents[parent]
+    return index, parent
 
 
 @dataclass(frozen=True, slots=True)

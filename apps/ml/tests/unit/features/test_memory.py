@@ -91,3 +91,12 @@ def test_features_are_zero_outside_c_and_cpp() -> None:
         "n_casts": 0,
     }
     assert values["n_array_index"] == 2  # row 21 applies to every language
+
+
+def test_c_only_calls_are_not_counted_in_python() -> None:
+    values = vector("def f(a):\n    free(a)\n    return malloc(1)\n", "python")
+    assert only(values, "n_alloc", "n_free", "alloc_free_delta") == {
+        "n_alloc": 0,
+        "n_free": 0,
+        "alloc_free_delta": 0,
+    }

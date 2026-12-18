@@ -1,0 +1,311 @@
+{
+  "c/01_basic.c": [
+    {
+      "digest": "e164c7e5f9753ab2",
+      "unit": "add"
+    },
+    {
+      "digest": "78ac67f11b900a6b",
+      "unit": "main"
+    }
+  ],
+  "c/02_macros.c": [
+    {
+      "digest": "60bb614aed43de0b",
+      "unit": "biggest"
+    }
+  ],
+  "c/03_ifdef.c": [
+    {
+      "digest": "37714b3810692cf1",
+      "unit": "trace"
+    },
+    {
+      "digest": "14ce8c637ad6cb02",
+      "unit": "trace"
+    }
+  ],
+  "c/04_pointers.c": [
+    {
+      "digest": "5b1dace91a8027b7",
+      "unit": "dup"
+    },
+    {
+      "digest": "595b35d00bdee489",
+      "unit": "swap"
+    }
+  ],
+  "c/05_struct_funcs.c": [
+    {
+      "digest": "d2a5840d9b7713e5",
+      "unit": "push"
+    }
+  ],
+  "c/06_prototypes_only.c": [],
+  "c/07_module_code.c": [
+    {
+      "digest": "0e8effe5f9aeccab",
+      "unit": "sum"
+    },
+    {
+      "digest": "509826e2f0a29345",
+      "unit": "<module>"
+    }
+  ],
+  "c/08_one_liner_functions.c": [
+    {
+      "digest": "53b30d18d8bb4a86",
+      "unit": "one"
+    },
+    {
+      "digest": "53b30d18d8bb4a86",
+      "unit": "two"
+    }
+  ],
+  "c/09_kr_and_static.c": [
+    {
+      "digest": "2022f02c7bbdd9db",
+      "unit": "sq"
+    },
+    {
+      "digest": "48c4126ea01dfa77",
+      "unit": "log_it"
+    }
+  ],
+  "c/10_syntax_error.c": [
+    {
+      "digest": "",
+      "unit": "error:PARSE_ERROR:SYNTAX"
+    }
+  ],
+  "cpp/01_class_methods.cpp": [
+    {
+      "digest": "1a27584bea998240",
+      "unit": "Point.Point"
+    },
+    {
+      "digest": "e5572a978b9d5893",
+      "unit": "Point.x"
+    }
+  ],
+  "cpp/02_qualified_out_of_class.cpp": [
+    {
+      "digest": "79499f25c35a3a8a",
+      "unit": "A.f"
+    }
+  ],
+  "cpp/03_lambda.cpp": [
+    {
+      "digest": "27599f7d6099d7f5",
+      "unit": "sq"
+    },
+    {
+      "digest": "7a4c53c801cbe6a7",
+      "unit": "main"
+    }
+  ],
+  "cpp/04_template.cpp": [
+    {
+      "digest": "f008e8f5d7868913",
+      "unit": "twice"
+    }
+  ],
+  "cpp/05_namespace.cpp": [
+    {
+      "digest": "3bffbdf838053acf",
+      "unit": "inc"
+    }
+  ],
+  "cpp/06_extern_c.cpp": [
+    {
+      "digest": "2d8c5853de6f2e94",
+      "unit": "c_fn"
+    }
+  ],
+  "cpp/07_nested_classes.cpp": [
+    {
+      "digest": "200815b77e7b6d3d",
+      "unit": "Inner.get"
+    },
+    {
+      "digest": "200815b77e7b6d3d",
+      "unit": "Outer.own"
+    }
+  ],
+  "cpp/08_ctor_dtor_operator.cpp": [
+    {
+      "digest": "887de29b67e17489",
+      "unit": "V.V"
+    },
+    {
+      "digest": "e9bc8f93d7f25abd",
+      "unit": "V.~V"
+    },
+    {
+      "digest": "a1a1f92c5a3586a3",
+      "unit": "V.operator=="
+    }
+  ],
+  "cpp/09_header_cpp_only.hpp": [
+    {
+      "digest": "9f29076aa2d0d201",
+      "unit": "Stack.push"
+    }
+  ],
+  "cpp/10_syntax_error.cpp": [
+    {
+      "digest": "",
+      "unit": "error:PARSE_ERROR:SYNTAX"
+    }
+  ],
+  "javascript/01_declarations.js": [
+    {
+      "digest": "5a0a74896bf856bd",
+      "unit": "add"
+    },
+    {
+      "digest": "0ad2a88a9feb0d17",
+      "unit": "gen"
+    }
+  ],
+  "javascript/02_arrows.js": [
+    {
+      "digest": "735b707bca9cf3b5",
+      "unit": "sq"
+    },
+    {
+      "digest": "74a0d4472a187958",
+      "unit": "inc"
+    }
+  ],
+  "javascript/03_class.js": [
+    {
+      "digest": "375e4f6695827dfa",
+      "unit": "Dog.constructor"
+    },
+    {
+      "digest": "2fe1fddac394ae84",
+      "unit": "Dog.bark"
+    }
+  ],
+  "javascript/04_object_methods.js": [
+    {
+      "digest": "b44eb10a1d9f7db3",
+      "unit": "a"
+    },
+    {
+      "digest": "1b7e62243d0006b1",
+      "unit": "b"
+    }
+  ],
+  "javascript/05_callbacks_not_units.js": [],
+  "javascript/06_assignment_forms.js": [
+    {
+      "digest": "2cd1a1f02bf7ce2f",
+      "unit": "handler"
+    },
+    {
+      "digest": "5e2112d8183a3274",
+      "unit": "run"
+    }
+  ],
+  "javascript/07_exports.js": [
+    {
+      "digest": "9a3df1b7d951b709",
+      "unit": "area"
+    },
+    {
+      "digest": "28ed8fdd79d1537a",
+      "unit": "half"
+    }
+  ],
+  "javascript/08_nested.js": [
+    {
+      "digest": "5c36ac9bd1828496",
+      "unit": "outer"
+    },
+    {
+      "digest": "f43999d9d0c2a2bf",
+      "unit": "inner"
+    }
+  ],
+  "javascript/09_module_code.js": [
+    {
+      "digest": "3ce8616674143178",
+      "unit": "<module>"
+    }
+  ],
+  "javascript/10_syntax_error.js": [
+    {
+      "digest": "",
+      "unit": "error:PARSE_ERROR:SYNTAX"
+    }
+  ],
+  "python/01_basic.py": [
+    {
+      "digest": "315d1da84ac67858",
+      "unit": "main"
+    }
+  ],
+  "python/02_decorators.py": [
+    {
+      "digest": "49ed7cb2342890da",
+      "unit": "index"
+    }
+  ],
+  "python/03_class_methods.py": [
+    {
+      "digest": "9908ea318d438720",
+      "unit": "Stack.__init__"
+    },
+    {
+      "digest": "fbf2202dc626775d",
+      "unit": "Stack.push"
+    }
+  ],
+  "python/04_nested_functions.py": [
+    {
+      "digest": "f9cae0132babf47b",
+      "unit": "outer"
+    },
+    {
+      "digest": "4d993b87d23aada2",
+      "unit": "inner"
+    }
+  ],
+  "python/05_async.py": [
+    {
+      "digest": "99fd3d935a413480",
+      "unit": "fetch"
+    }
+  ],
+  "python/06_module_code.py": [
+    {
+      "digest": "059facda20ab7d0f",
+      "unit": "<module>"
+    }
+  ],
+  "python/07_imports_only.py": [],
+  "python/08_nested_class.py": [
+    {
+      "digest": "384861adbf100965",
+      "unit": "B.m"
+    },
+    {
+      "digest": "384861adbf100965",
+      "unit": "A.n"
+    }
+  ],
+  "python/09_lambda_and_comprehension.py": [
+    {
+      "digest": "e669c1006b88d340",
+      "unit": "f"
+    }
+  ],
+  "python/10_syntax_error.py": [
+    {
+      "digest": "",
+      "unit": "error:PARSE_ERROR:SYNTAX"
+    }
+  ]
+}

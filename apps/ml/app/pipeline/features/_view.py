@@ -61,11 +61,20 @@ class UnitView:
     rule_hits: tuple[RuleHit, ...]
     #: Pre-order nodes that lie entirely inside the unit (comments and string insides included).
     nodes: list[Node]
+    #: `parents[i]` is the index in `nodes` of the parent of `nodes[i]`, -1 at the unit root.
+    #: `Node.parent` costs O(depth) in tree-sitter, so extractors climb with this list instead.
+    parents: list[int]
     #: Non-comment leaf tokens; a string or character literal is one token (as in `normalize`).
     tokens: list[Node]
     comments: list[Node]
     #: The outermost function node of a function or method unit, `None` for a module unit.
     function: Node | None
+    deadline: Deadline
+
+    def check(self) -> None:
+        """Raise the typed timeout when the budget is spent; long extractor loops call this."""
+        if self.deadline.expired():
+            raise _timeout()
 
 
 def _timeout() -> PipelineError:
@@ -77,22 +86,26 @@ def build_view(context: UnitContext, deadline: Deadline) -> UnitView:
     start, end = context.start_byte, context.end_byte
     function_types = FUNCTION_NODES[parsed.language]
     nodes: list[Node] = []
+    parents: list[int] = []
     tokens: list[Node] = []
     comments: list[Node] = []
     function: Node | None = None
     atomic_end = -1
     visited = 0
-    stack: list[Node] = [parsed.root]
+    stack: list[tuple[Node, int]] = [(parsed.root, -1)]
     while stack:
-        node = stack.pop()
+        node, parent = stack.pop()
         if node.end_byte <= start or node.start_byte >= end:
             continue
         visited += 1
         if visited % _DEADLINE_EVERY == 0 and deadline.expired():
             raise _timeout()
         inside = node.start_byte >= start and node.end_byte <= end
+        here = -1
         if inside:
+            here = len(nodes)
             nodes.append(node)
+            parents.append(parent)
             if node.type == "comment":
                 comments.append(node)
                 continue
@@ -103,7 +116,7 @@ def build_view(context: UnitContext, deadline: Deadline) -> UnitView:
                     tokens.append(node)
                 if node.type in ATOMIC:
                     atomic_end = node.end_byte
-        stack.extend(reversed(node.children))
+        stack.extend((child, here) for child in reversed(node.children))
     return UnitView(
         parsed.language,
         parsed.source,
@@ -113,7 +126,9 @@ def build_view(context: UnitContext, deadline: Deadline) -> UnitView:
         context.kind,
         context.rule_hits,
         nodes,
+        parents,
         tokens,
         comments,
         function,
+        deadline,
     )

@@ -43,6 +43,12 @@ def _is_case(node: Node) -> bool:
     return node.type == "case_statement" and first is not None and first.type == "case"
 
 
+def _is_else_if(view: UnitView, index: int) -> bool:
+    """An `if` directly under an `else` continues the `if` above it, so it adds no level."""
+    parent = view.parents[index]
+    return parent >= 0 and view.nodes[parent].type == "else_clause"
+
+
 def _is_logical(view: UnitView, node: Node) -> bool:
     if node.type != "binary_expression":
         return False
@@ -80,13 +86,11 @@ def compute(view: UnitView) -> dict[str, float]:
     n_decisions = n_branches = n_loops = n_returns = 0
     max_nesting = 0
     open_controls: list[int] = []  # end bytes of the control structures around the current node
-    for node in view.nodes:
+    for index, node in enumerate(view.nodes):
         kind = node.type
         while open_controls and open_controls[-1] <= node.start_byte:
             open_controls.pop()
-        if kind in nesting and not (
-            kind == "if_statement" and node.parent is not None and node.parent.type == "else_clause"
-        ):
+        if kind in nesting and not (kind == "if_statement" and _is_else_if(view, index)):
             open_controls.append(node.end_byte)
             max_nesting = max(max_nesting, len(open_controls))
         case = _is_case(node)

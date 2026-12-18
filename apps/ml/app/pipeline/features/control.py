@@ -8,10 +8,10 @@ from tree_sitter import Node
 from app.pipeline.features._api import API
 from app.pipeline.features._ast import (
     callee,
+    climb_wrappers,
     declared_name,
     descendants,
     first_child,
-    skip_wrappers,
     text,
 )
 from app.pipeline.features._tables import CALL_NODES, FUNCTION_NODES
@@ -36,12 +36,20 @@ def _last_statement(body: Node) -> Node | None:
     return None
 
 
-def _is_early(node: Node, body: Node | None) -> bool:
+def _is_early(
+    view: UnitView,
+    index: int,
+    body: Node | None,
+    last_statements: dict[int, int | None],
+) -> bool:
     """A return that is not the last statement of its nearest enclosing function body."""
-    if body is None or node.parent is None or node.parent.id != body.id:
+    parent = view.parents[index]
+    if body is None or parent < 0 or view.nodes[parent].id != body.id:
         return True
-    last = _last_statement(body)
-    return last is None or last.id != node.id
+    if body.id not in last_statements:
+        last = _last_statement(body)
+        last_statements[body.id] = None if last is None else last.id
+    return last_statements[body.id] != view.nodes[index].id
 
 
 def _has_default(switch: Node) -> bool:
@@ -66,23 +74,24 @@ def _checked_texts(view: UnitView, conditions: list[Node]) -> set[str]:
     return texts
 
 
-def _unchecked_target(view: UnitView, call: Node) -> tuple[bool, str | None]:
+def _unchecked_target(view: UnitView, call: int) -> tuple[bool, str | None]:
     """(result is dropped or stored, the variable it is stored in)."""
-    outer, parent = skip_wrappers(call)
-    if parent is None:
+    outer, parent_index = climb_wrappers(view, call)
+    if parent_index < 0:
         return False, None
+    parent, wrapped = view.nodes[parent_index], view.nodes[outer]
     if parent.type == "expression_statement":
         return True, None
     if parent.type == "init_declarator":
         value = parent.child_by_field_name("value")
-        if value is not None and value.id == outer.id:
+        if value is not None and value.id == wrapped.id:
             return True, declared_name(view.source, parent.child_by_field_name("declarator"))
     if parent.type == "assignment_expression":
         right = parent.child_by_field_name("right")
         operator = parent.child_by_field_name("operator")
         if (
             right is not None
-            and right.id == outer.id
+            and right.id == wrapped.id
             and operator is not None
             and operator.type == "="
         ):
@@ -98,8 +107,9 @@ def compute(view: UnitView) -> dict[str, float]:
     goto = early = no_default = recursive = 0
     function_bodies: list[tuple[int, Node | None]] = []  # (end byte, body) of enclosing functions
     conditions: list[Node] = []
-    must_check_calls: list[Node] = []
-    for node in view.nodes:
+    must_check_calls: list[int] = []
+    last_statements: dict[int, int | None] = {}  # body id -> id of its last statement
+    for index, node in enumerate(view.nodes):
         kind = node.type
         while function_bodies and function_bodies[-1][0] <= node.start_byte:
             function_bodies.pop()
@@ -108,7 +118,9 @@ def compute(view: UnitView) -> dict[str, float]:
         elif kind == "goto_statement":
             goto += 1
         elif kind == "return_statement":
-            early += _is_early(node, function_bodies[-1][1] if function_bodies else None)
+            early += _is_early(
+                view, index, function_bodies[-1][1] if function_bodies else None, last_statements
+            )
         elif kind == "switch_statement":
             no_default += not _has_default(node)
         elif kind == call_type:
@@ -117,7 +129,7 @@ def compute(view: UnitView) -> dict[str, float]:
                 if short_name and target.last == short_name:
                     recursive = 1
                 if target.bare and target.last in API.must_check:
-                    must_check_calls.append(node)
+                    must_check_calls.append(index)
         if kind in _CONDITION_OWNERS:
             condition = node.child_by_field_name("condition")
             if condition is not None:
@@ -126,6 +138,7 @@ def compute(view: UnitView) -> dict[str, float]:
     if must_check_calls:
         checked = _checked_texts(view, conditions)
         for call in must_check_calls:
+            view.check()
             stored, name = _unchecked_target(view, call)
             if stored and (name is None or name not in checked):
                 unchecked += 1
