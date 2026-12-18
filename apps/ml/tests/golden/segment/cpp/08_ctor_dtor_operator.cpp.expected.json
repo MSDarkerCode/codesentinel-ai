@@ -1,0 +1,38 @@
+{
+  "units": [
+    {
+      "id": "u_2-2",
+      "name": "V.V",
+      "kind": "method",
+      "start_line": 2,
+      "end_line": 2,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_3-3",
+      "name": "V.~V",
+      "kind": "method",
+      "start_line": 3,
+      "end_line": 3,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_4-7",
+      "name": "V.operator==",
+      "kind": "method",
+      "start_line": 4,
+      "end_line": 7,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}

@@ -1,0 +1,27 @@
+{
+  "units": [
+    {
+      "id": "u_3-5",
+      "name": "B.m",
+      "kind": "method",
+      "start_line": 3,
+      "end_line": 5,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_7-9",
+      "name": "A.n",
+      "kind": "method",
+      "start_line": 7,
+      "end_line": 9,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}

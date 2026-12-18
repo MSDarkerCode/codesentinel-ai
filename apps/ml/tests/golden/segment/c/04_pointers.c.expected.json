@@ -1,0 +1,27 @@
+{
+  "units": [
+    {
+      "id": "u_1-5",
+      "name": "dup",
+      "kind": "function",
+      "start_line": 1,
+      "end_line": 5,
+      "parent_id": null,
+      "statements": 3,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_7-11",
+      "name": "swap",
+      "kind": "function",
+      "start_line": 7,
+      "end_line": 11,
+      "parent_id": null,
+      "statements": 3,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}

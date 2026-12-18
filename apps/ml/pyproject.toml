@@ -40,6 +40,8 @@ module-root = ""
 [tool.ruff]
 target-version = "py313"
 line-length = 100
+# Segmentation fixtures are deliberately odd, broken or unused sample code, never executed.
+extend-exclude = ["tests/golden/segment"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "S", "N"]

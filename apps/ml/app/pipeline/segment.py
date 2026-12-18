@@ -150,7 +150,16 @@ def _scope_name(node: Node, source: bytes) -> str:
 
 
 def _is_statement(node: Node) -> bool:
+    """A statement or declaration; the braces of a block are not a statement of their own."""
+    if node.type == "compound_statement":
+        return False
     return node.type.endswith("statement") or node.type in _DECLARATIONS
+
+
+def _is_prototype(node: Node) -> bool:
+    """A C/C++ function declaration without a body: not code, so it is not a module statement."""
+    declarator = node.child_by_field_name("declarator") if node.type == "declaration" else None
+    return declarator is not None and declarator.type == "function_declarator"
 
 
 def segment(parsed: Parsed) -> Segmentation:
@@ -253,7 +262,7 @@ def _module_unit(root: Node, units: list[Unit]) -> Unit | None:
         at = bisect_left(starts, child.start_byte)
         if at < len(starts) and starts[at] < child.end_byte:
             continue  # contains a unit: the unit, not the module, owns it
-        if _is_statement(child):
+        if _is_statement(child) and not _is_prototype(child):
             counted.append(child)
             statements += 1
     if statements < MODULE_MIN_STATEMENTS:

@@ -1,0 +1,27 @@
+{
+  "units": [
+    {
+      "id": "u_3-3",
+      "name": "Point.Point",
+      "kind": "method",
+      "start_line": 3,
+      "end_line": 3,
+      "parent_id": null,
+      "statements": 0,
+      "scored": false,
+      "unscored_reason": "TOO_SMALL"
+    },
+    {
+      "id": "u_4-7",
+      "name": "Point.x",
+      "kind": "method",
+      "start_line": 4,
+      "end_line": 7,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}

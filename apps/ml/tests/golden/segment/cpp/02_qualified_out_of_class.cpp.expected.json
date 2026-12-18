@@ -1,0 +1,16 @@
+{
+  "units": [
+    {
+      "id": "u_5-8",
+      "name": "A.f",
+      "kind": "method",
+      "start_line": 5,
+      "end_line": 8,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}
