@@ -156,3 +156,12 @@ def test_hits_per_file_are_capped_and_flagged(monkeypatch: pytest.MonkeyPatch) -
 
 def test_a_pack_selection_restricts_the_rules() -> None:
     assert run_rules(prepare(C, "c"), packs=()).hits == ()
+
+
+@pytest.mark.parametrize("language", ["c", "cpp", "python", "javascript"])
+def test_rules_for_returns_only_rules_that_list_the_language(language: str) -> None:
+    rules = rules_for(language)  # type: ignore[arg-type]
+    assert rules
+    assert all(language in rule.file.languages for rule in rules)
+    prefixes = {"c": {"c"}, "cpp": {"c", "cpp"}, "python": {"py"}, "javascript": {"js"}}
+    assert {rule.id.split(".")[0] for rule in rules} == prefixes[language]
