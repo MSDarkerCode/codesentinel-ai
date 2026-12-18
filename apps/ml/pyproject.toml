@@ -46,6 +46,8 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "S", "N"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
+# Golden snippets are single-line string literals: wrapping them would change the test input.
+"tests/golden/*/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.13"

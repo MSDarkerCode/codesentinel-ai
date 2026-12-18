@@ -59,6 +59,15 @@ _C_MARKERS = frozenset(
         "preproc_if",
         "type_definition",
         "struct_specifier",
+        "union_specifier",
+        "enum_specifier",
+        "sizeof_expression",
+        "pointer_declarator",
+        "storage_class_specifier",
+        "sized_type_specifier",
+        "primitive_type",
+        "goto_statement",
+        "field_expression",
         "->",
     }
 )
@@ -72,6 +81,16 @@ _CPP_ONLY = frozenset(
         "access_specifier",
         "reference_declarator",
         "lambda_expression",
+        "new_expression",
+        "delete_expression",
+        "catch_clause",
+        "static_assert_declaration",
+        "linkage_specification",
+        "field_initializer_list",
+        "placeholder_type_specifier",
+        "template_type",
+        "namespace_identifier",
+        "nullptr",
     }
 )
 _MARKERS: dict[Language, frozenset[str]] = {
@@ -86,6 +105,17 @@ _MARKERS: dict[Language, frozenset[str]] = {
             "with_statement",
             "except_clause",
             "lambda",
+            "list_comprehension",
+            "dictionary_comprehension",
+            "set_comprehension",
+            "generator_expression",
+            "interpolation",
+            "raise_statement",
+            "assert_statement",
+            "global_statement",
+            "none",
+            "attribute",
+            "slice",
         }
     ),
     "javascript": frozenset(
@@ -100,6 +130,11 @@ _MARKERS: dict[Language, frozenset[str]] = {
             "generator_function_declaration",
             "function_expression",
             "await_expression",
+            "member_expression",
+            "for_in_statement",
+            "template_substitution",
+            "this",
+            "undefined",
             "===",
             "!==",
             "=>",
@@ -192,17 +227,39 @@ def detect(
     if len(tied) == 1:
         return Detection(best, scores[best], "score", parsed[best])
 
-    if set(tied) == {"c", "cpp"}:
-        lang = _tiebreak_c_cpp(parsed["c"], parsed["cpp"])
-        return Detection(lang, scores[lang], "tiebreak", parsed[lang])
+    if "c" in tied and "cpp" in tied:
+        family = _tiebreak_c_cpp(parsed["c"], parsed["cpp"])
+        tied = [family, *(lang for lang in tied if lang not in ("c", "cpp"))]
+        if len(tied) == 1:
+            return Detection(family, scores[family], "tiebreak", parsed[family])
 
     hits = {lang: marker_hits(parsed[lang]) for lang in tied}
     top = max(hits.values())
-    leaders = [lang for lang in tied if hits[lang] == top]
-    if top < 1 or len(leaders) != 1:
+    leaders = [lang for lang in tied if hits[lang] == top] if top >= 1 else tied
+    if len(leaders) > 1:
+        # Equal evidence from markers: the grammar that leaves fewer error and missing nodes wins.
+        broken = {lang: _broken_nodes(parsed[lang]) for lang in leaders}
+        fewest = min(broken.values())
+        leaders = [lang for lang in leaders if broken[lang] == fewest]
+    if len(leaders) != 1:
         raise PipelineError("LANGUAGE_AMBIGUOUS", "TIE", candidates=sorted(tied))
     lang = leaders[0]
     return Detection(lang, scores[lang], "tiebreak", parsed[lang])
+
+
+def _broken_nodes(parsed: Parsed) -> int:
+    """Number of ERROR and MISSING nodes in the tree (iterative)."""
+    if not parsed.root.has_error:
+        return 0
+    count = 0
+    stack = [parsed.root]
+    while stack:
+        node = stack.pop()
+        if node.is_error or node.is_missing:
+            count += 1
+        elif node.has_error:
+            stack.extend(node.children)
+    return count
 
 
 def _from_extension(filename: str | None) -> Language | None:

@@ -64,18 +64,24 @@ def test_ut_ml_02_comment_and_string_keywords_do_not_sway_detection() -> None:
 
 
 @pytest.mark.parametrize(
-    ("language", "source", "hits"),
+    ("language", "decoyed", "plain"),
     [
-        ("python", "# import os\ns = 'def f(): pass  # lambda'\n", 0),
-        ("javascript", "// import x from 'y'\nconst s = 'function f() { return 1 === 2 }';\n", 1),
-        ("c", '// #include <x.h>\nchar *s = "#define X 1 a->b";\n', 0),
+        ("python", "# import os\ns = 'def f(): pass  # lambda'\n", "s = ''\n"),
+        (
+            "javascript",
+            "// import x from 'y'\nconst s = 'function f() { return 1 === 2 }';\n",
+            "const s = '';\n",
+        ),
+        ("c", '// #include <x.h>\nchar *s = "#define X 1 a->b struct";\n', 'char *s = "";\n'),
     ],
 )
 def test_ut_ml_02_markers_in_own_tree_ignore_comments_and_strings(
-    language: str, source: str, hits: int
+    language: str, decoyed: str, plain: str
 ) -> None:
-    parsed = parse(sanitize(source), language, max_error_coverage=None)  # type: ignore[arg-type]
-    assert marker_hits(parsed) == hits
+    """Hits with decoys in a comment and a string equal hits without them."""
+    a = parse(sanitize(decoyed), language, max_error_coverage=None)  # type: ignore[arg-type]
+    b = parse(sanitize(plain), language, max_error_coverage=None)  # type: ignore[arg-type]
+    assert marker_hits(a) == marker_hits(b)
 
 
 def test_ut_ml_02_python_javascript_and_cpp_by_score() -> None:
