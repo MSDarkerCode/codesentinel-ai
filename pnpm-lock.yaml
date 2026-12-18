@@ -318,6 +318,9 @@ importers:
       clsx:
         specifier: 2.1.1
         version: 2.1.1
+      contracts:
+        specifier: workspace:*
+        version: link:../../packages/contracts
       ioredis:
         specifier: 6.2.0
         version: 6.2.0(supports-color@10.2.2)
