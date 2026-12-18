@@ -185,7 +185,7 @@ t("T-MLD-005", "CodeBERT fine-tuning script: resumable checkpoints, windowing, c
 t("T-HUM-007", "Run CodeBERT training sessions on free GPU notebooks; upload checkpoints", "HUM", "HU-OWNER", "S3", "H6", ["T-MLD-005"],
   ["A-06", "C-TEC-07"], "Checkpoints in model storage", "Best checkpoint + training log available")
 t("T-MLS-003", "Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation", "MLS", "DA-ML", "S3", "L", ["T-MLS-002", "T-HUM-004"],
-  ["FR-ML-02", "ADR-0012", "ADR-0025"], "pipeline/rules/ + rule metadata", "Positive/negative fixtures per rule pass", "in_progress")
+  ["FR-ML-02", "ADR-0012", "ADR-0025"], "pipeline/rules/ + rule metadata", "Positive/negative fixtures per rule pass", "done")
 t("T-MLS-009", "Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop", "MLS", "DA-ML", "S3", "S", ["T-MLS-002"],
   ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/detect.py + tests", "Held-out detection accuracy does not drop; the held-out C miss is fixed without tuning to a new set")
 t("T-MLS-010", "segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress", "MLS", "DA-ML", "S3", "S", ["T-MLS-002", "T-MLD-002"],

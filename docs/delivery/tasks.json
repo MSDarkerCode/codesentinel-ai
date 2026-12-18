@@ -1416,7 +1416,7 @@
       ],
       "deliverable": "pipeline/rules/ + rule metadata",
       "acceptance": "Positive/negative fixtures per rule pass",
-      "status": "in_progress",
+      "status": "done",
       "hours": 8.0
     },
     {
