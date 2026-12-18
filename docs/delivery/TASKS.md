@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**138 tasks** · agent effort ≈ **612 h** · owner tasks ≈ **29 h** · ✅ done: 30 · ⬜ todo: 86 · 🟥 blocked: 22
+**138 tasks** · agent effort ≈ **612 h** · owner tasks ≈ **29 h** · ✅ done: 31 · ⬜ todo: 85 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -77,7 +77,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | DA-BE | S2 | M | T-WEB-001, T-HUM-005, T-DB-002 | FR-AUTH-01, FR-AUTH-02, FR-AUTH-03, ADR-0006, US-001, US-002, AUTHENTICATION_FLOW | ✅ |
 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | DA-BE | S2 | M | T-AUTH-001, T-GW-001 | ADR-0006, NFR-SEC-02, AUTHENTICATION, AUTHENTICATION_FLOW | ✅ |
 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | DA-BE | S2 | S | T-AUTH-002 | FR-AUTH-05, FR-AUTH-07, US-040, AUTHORIZATION_RULES | ✅ |
-| T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S2 | S | T-AUTH-001 | FR-AUTH-04, US-001 | ⬜ |
+| T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S2 | S | T-AUTH-001 | FR-AUTH-04, US-001 | ✅ |
 | T-AUTH-005 | dev:token script and local JWKS for Gateway-only development | DA-BE | S3 | S | T-AUTH-002 | ADR-0006, T-AUTH-002 handoff | ⬜ |
 | T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | DA-BE | S2 | S | T-AUTH-003 | AUTHORIZATION_RULES, ADR-0006, T-AUTH-003 handoff | ⬜ |
 | T-AUTH-007 | Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush) | DA-BE | S3 | S | T-AUTH-003 | REDIS_DESIGN, T-AUTH-003 handoff | ⬜ |
@@ -125,7 +125,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | S1 | M | T-INF-001 | DESIGN_SYSTEM, ADR-0022, FRONTEND_ARCHITECTURE | ✅ |
-| T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | S2 | M | T-WEB-001 | DESIGN_SYSTEM, NFR-USE-06, NFR-A11Y-02, ROUTING_SPECIFICATION, RESPONSIVE_DESIGN | ⬜ |
+| T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | S2 | M | T-WEB-001, T-AUTH-004 | DESIGN_SYSTEM, NFR-USE-06, NFR-A11Y-02, ROUTING_SPECIFICATION, RESPONSIVE_DESIGN, AUTHORIZATION_RULES, T-AUTH-004 handoff | ⬜ |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 | L | T-WEB-001 | DESIGN_SYSTEM, NFR-A11Y-03, COMPONENT_ARCHITECTURE | ⬜ |
 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | S2 | M | T-CON-001, T-AUTH-002 | SYSTEM_DESIGN, ADR-0003, FRONTEND_API_INTEGRATION | ✅ |
 | T-WEB-005 | Analyze page: Monaco (dynamic), language selector, example snippets, keyboard analyze | DA-FE | S3 | L | T-WEB-003, T-WEB-004 | FR-ANL-01, FR-ANL-02, FR-GST-03, US-004, US-005, US-042, UI_UX_SPECIFICATION, RESPONSIVE_DESIGN | ⬜ |

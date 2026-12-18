@@ -143,7 +143,7 @@ t("T-AUTH-002", "JWT plugin + JWKS; Gateway jose verification middleware; Redis 
 t("T-AUTH-003", "Roles and bans: admin plugin, requireAdmin, disabled-user handling", "AUTH", "DA-BE", "S2", "S", ["T-AUTH-002"],
   ["FR-AUTH-05", "FR-AUTH-07", "US-040", "AUTHORIZATION_RULES"], "Middleware + tests", "Non-admin 403; disabled user 403 within one request", "done")
 t("T-AUTH-004", "Route protection (proxy.ts), login page, return-to, sign-out UI", "AUTH", "DA-FE", "S2", "S", ["T-AUTH-001"],
-  ["FR-AUTH-04", "US-001"], "app/(auth)/login, proxy.ts", "Protected pages redirect and return correctly")
+  ["FR-AUTH-04", "US-001"], "app/(auth)/login, proxy.ts", "Protected pages redirect and return correctly", "done")
 t("T-HUM-006", "Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006", "HUM", "HU-OWNER", "S2", "H1", ["T-AUTH-002"],
   ["ADR-0006", "OQ-04"], "ADR-0006 → Accepted", "DECISIONS.md entry", "done")
 t("T-DB-004", "Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account", "DB", "DA-BE", "S2", "S", ["T-AUTH-001", "T-DB-001"],
@@ -160,8 +160,8 @@ t("T-GW-018", "Maintenance-mode middleware: writes return 503 DEPENDENCY_UNAVAIL
   ["BACKUP_AND_RECOVERY", "SYSTEM_DESIGN", "T-GW-002 handoff"], "apps/gateway/src/http/middleware/maintenance.ts + registry hook", "With the flag on every write route answers 503 and reads still work; with it off nothing changes (tests)")
 t("T-INF-011", "Turbo cache inputs: web#typecheck and web#test:int also depend on the apps/gateway files the Web tests import (cache gap found in T-GW-002)", "INF", "DA-INFRA", "S3", "S", ["T-INF-004"],
   ["T-GW-002 handoff", "CI_CD_PIPELINE"], "turbo.json", "Changing an imported Gateway file invalidates the web typecheck and integration cache (test or documented turbo --dry run)")
-t("T-WEB-002", "App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries", "WEB", "DA-FE", "S2", "M", ["T-WEB-001"],
-  ["DESIGN_SYSTEM", "NFR-USE-06", "NFR-A11Y-02", "ROUTING_SPECIFICATION", "RESPONSIVE_DESIGN"], "app/(app)/layout.tsx", "Keyboard navigable; collapses below lg")
+t("T-WEB-002", "App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards", "WEB", "DA-FE", "S2", "M", ["T-WEB-001", "T-AUTH-004"],
+  ["DESIGN_SYSTEM", "NFR-USE-06", "NFR-A11Y-02", "ROUTING_SPECIFICATION", "RESPONSIVE_DESIGN", "AUTHORIZATION_RULES", "T-AUTH-004 handoff"], "app/(app)/layout.tsx, app/(app)/admin/layout.tsx, app/forbidden.tsx, lib/auth-guards.ts", "Keyboard navigable; collapses below lg; requireSession() on the (app) layout sends no or an invalid session to /login?next=… and a disabled user to /login?error=account_disabled; a forged session cookie is rejected by the layout (test); requireAdmin() on the admin layout renders the 403 forbidden page; SignOutButton sits in the top bar and signs out")
 t("T-WEB-003", "Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons", "WEB", "DA-FE", "S2", "L", ["T-WEB-001"],
   ["DESIGN_SYSTEM", "NFR-A11Y-03", "COMPONENT_ARCHITECTURE"], "components/* + stories/tests", "Contrast tokens used; icon+label for severity")
 t("T-WEB-004", "BFF proxy route with allow-list + typed Gateway client (openapi-typescript)", "WEB", "DA-FE", "S2", "M", ["T-CON-001", "T-AUTH-002"],

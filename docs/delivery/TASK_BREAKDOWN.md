@@ -36,7 +36,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 |---|---|---|---|---|---|
 | EP-00 | Planning | 4 | 48 | 4 | S0–S0 |
 | EP-01 | Platform foundations | 20 | 72 | 11 | S1–S5 |
-| EP-02 | Identity & access | 10 | 24 | 4 | S2–S3 |
+| EP-02 | Identity & access | 10 | 24 | 5 | S2–S3 |
 | EP-03 | Detection models | 8 | 50 | 1 | S1–S10 |
 | EP-04 | Analysis engine | 8 | 54 | 1 | S1–S7 |
 | EP-05 | Snippet analysis experience | 13 | 70 | 1 | S2–S6 |
@@ -139,7 +139,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 
 | Task | Title | Agent | Sprint | Size |
 |---|---|---|---|---|
-| T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | S2 | M |
+| T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | S2 | M |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 | L |
 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | S2 | M |
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | S3 | M |
