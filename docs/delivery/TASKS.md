@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**141 tasks** · agent effort ≈ **618 h** · owner tasks ≈ **29 h** · ✅ done: 36 · ⬜ todo: 83 · 🟥 blocked: 22
+**143 tasks** · agent effort ≈ **626 h** · owner tasks ≈ **29 h** · ✅ done: 36 · ⬜ todo: 84 · 🟦 in_progress: 1 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -144,7 +144,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-WEB-018 | Command palette and keyboard shortcuts | DA-FE | S9 | S | T-WEB-009 | FR-UX-01, FR-UX-02, US-018, US-037, UI_UX_SPECIFICATION | ⬜ |
 | T-WEB-019 | Fix UI: diff view, verification badge, copy patch | DA-FE | S11 | M | T-AI-011, T-WEB-017 | FR-AI-02, FR-AI-08 | 🟥 |
 
-### MLD: ML data, training & benchmarks (8)
+### MLD: ML data, training & benchmarks (9)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
@@ -153,7 +153,8 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | S3 | L | T-MLS-002 | FR-ML-03, SYSTEM_DESIGN, ML_MODEL_SPECIFICATION, FEATURE_ENGINEERING | ✅ |
 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | S3 | L | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010, T-MLS-011 | FR-ML-05, FR-ML-06, NFR-ML-05, SM-06, ML_MODEL_SPECIFICATION, XGBOOST_SPECIFICATION, GRADIENT_BOOSTING_SPECIFICATION, MODEL_TRAINING | ⬜ |
 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | S3 | L | T-MLD-002 | FR-ML-04, A-06, C-TEC-07, ML_MODEL_SPECIFICATION, CODEBERT_SPECIFICATION, MODEL_TRAINING | ⬜ |
-| T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | DA-ML | S4 | L | T-MLD-004, T-HUM-007 | FR-ML-07, FR-ML-08, ADR-0010, SM-06, SM-07, SM-08, SM-09, MODEL_EVALUATION, MODEL_COMPARISON | ⬜ |
+| T-MLD-009 | DS-3/DS-4 known-bad / known-good suites (synthetic, own code, committed under ml-research/project/): ≥ 60 known-bad and ≥ 60 known-good units per DATASET_SPECIFICATION §3; measure rule hits per rule on known-good (≤ 1) and replace the 0.60 priors with measured values in a new pack version | DA-ML | S4 | M | T-MLS-003 | NFR-ML-06, MLT-31, AC-F03-7, DATASET_SPECIFICATION, STATIC_ANALYSIS_DESIGN | ⬜ |
+| T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | DA-ML | S4 | L | T-MLD-004, T-HUM-007, T-MLD-009 | FR-ML-07, FR-ML-08, ADR-0010, SM-06, SM-07, SM-08, SM-09, MODEL_EVALUATION, MODEL_COMPARISON | ⬜ |
 | T-MLD-007 | ONNX export + dynamic INT8 quantization; F1 and latency comparison | DA-ML | S4 | M | T-HUM-007 | ADR-0009, NFR-ML-04, NFR-PERF-03, SM-10, A-09, MODEL_EVALUATION, CODEBERT_SPECIFICATION | ⬜ |
 | T-MLD-008 | Model cards and final benchmark report | DA-ML | S10 | S | T-HUM-008 | NFR-ML-07, SM-06, MODEL_EVALUATION, MODEL_COMPARISON, MODEL_REGISTRY, MODEL_CARD, MODEL_REGRESSION_TESTING | ⬜ |
 
@@ -163,22 +164,23 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 |---|---|---|---|---|---|---|---|
 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | DA-ML | S1 | M | T-INF-002, T-CON-001 | FR-SYS-01, NFR-SEC-03, ERROR_HANDLING, ML_ARCHITECTURE, MODEL_SERVING | ✅ |
 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 | L | T-MLS-001 | FR-ML-01, FR-ANL-02, A-11, DATA_PREPROCESSING | ✅ |
-| T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 | L | T-MLS-002, T-HUM-004 | FR-ML-02, ADR-0012, ADR-0025 | ⬜ |
+| T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 | L | T-MLS-002, T-HUM-004 | FR-ML-02, ADR-0012, ADR-0025 | 🟦 |
 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S3 | S | T-MLS-002 | FR-ML-01, DATA_PREPROCESSING | ⬜ |
 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | DA-ML | S3 | S | T-MLS-002, T-MLD-002 | FR-ML-01, DATA_PREPROCESSING | ✅ |
 | T-MLS-011 | features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit | DA-ML | S3 | S | T-MLD-003, T-MLS-010 | FR-ML-03, FEATURE_ENGINEERING | ✅ |
 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | DA-ML | S4 | L | T-MLD-006, T-MLD-007 | FR-ML-04, FR-ML-05, FR-ML-06, FR-ML-10, FR-ML-11, MODEL_REGISTRY, MODEL_VERSIONING | ⬜ |
-| T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | DA-ML | S4 | L | T-MLS-003, T-MLS-004 | FR-ANL-05, FR-ML-07, FR-ML-09, ADR-0015, ADR-0016, ML_MODEL_SPECIFICATION, INFERENCE_PIPELINE | ⬜ |
+| T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings; quality pack (quality.high-complexity, deep-nesting, long-function, many-params) using UnitResult.metrics | DA-ML | S4 | L | T-MLS-003, T-MLS-004 | FR-ANL-05, FR-ML-07, FR-ML-09, ADR-0015, ADR-0016, ML_MODEL_SPECIFICATION, INFERENCE_PIPELINE | ⬜ |
 | T-MLS-006 | ML performance: window batching, warm-up, readiness, memory budget validation | DA-ML | S5 | M | T-MLS-005 | NFR-PERF-01, NFR-PERF-03, A-10, MODEL_SERVING | ⬜ |
 | T-MLS-007 | /v1/analyze/batch, /v1/segment and async deep-rules engine (Semgrep/Bandit, approved sources) | DA-ML | S7 | L | T-MLS-005, T-HUM-004 | FR-ANL-08, FR-ML-02, ADR-0012, INFERENCE_PIPELINE, CODE_EXECUTION_SANDBOX | ⬜ |
 | T-MLS-008 | Explainability: SHAP for tree models; IG in separate ml-explain image | DA-ML | S8 | L | T-MLS-005 | FR-RES-05, FR-RES-06, ADR-0017, NFR-PERF-08, MODEL_SERVING, CODEBERT_SPECIFICATION | ⬜ |
 
-### RUL: Static rules & rule docs (2)
+### RUL: Static rules & rule docs (3)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-RUL-001 | Licence review of Semgrep rule sets and Bandit; recommend rule sources | DA-SEC | S1 | S | — | A-12, ADR-0012, C-BUS-05, DATASET_LICENSES | ✅ |
 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | DA-DOC | S3 | L | T-MLS-003 | RAG_ARCHITECTURE, CHUNKING_STRATEGY, FR-RES-04 | ⬜ |
+| T-RUL-003 | Rule backlog: c.signed-length, c.fopen-no-fclose, c.malloc-no-free, c.uninitialized-local, c.int-overflow-alloc, c.toctou-access, py.shadowed-builtin; each with fixtures; new pack version | DA-ML | S6 | M | T-MLS-003 | FR-ML-02, VULNERABILITY_DETECTION, BUG_DETECTION, STATIC_ANALYSIS_DESIGN | ⬜ |
 
 ### KB: Knowledge base (RAG data) (2)
 
@@ -238,7 +240,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 | M | T-HUM-003 | ADR-0021, D-012, SECURITY, ARCHITECTURE, API_CONTRACTS, SERVICE_COMMUNICATION, MODEL_SERVING, THREAT_MODEL | ⬜ |
-| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack) | DA-DOC | S2 | S | T-HUM-006 | ADR-0006, AUTHENTICATION, AUTHENTICATION_FLOW, ENVIRONMENT_CONFIGURATION, DOCKER_ARCHITECTURE | ⬜ |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack); CONFIDENCE_SCORING: rule confidence wording says 'estimated (prior)' until measured values exist | DA-DOC | S2 | S | T-HUM-006 | ADR-0006, AUTHENTICATION, AUTHENTICATION_FLOW, ENVIRONMENT_CONFIGURATION, DOCKER_ARCHITECTURE | ⬜ |
 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | DA-DOC | S10 | M | T-REL-002 | NFR-MNT-05, NFR-PRIV-05, OQ-17, SM-26, PRIVACY_POLICY_REQUIREMENTS, DATASET_LICENSES | ⬜ |
 
 ### REL: Releases (4)

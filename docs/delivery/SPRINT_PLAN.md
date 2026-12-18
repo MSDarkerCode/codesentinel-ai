@@ -62,13 +62,13 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | DA-INFRA | · | 18 | 4 | 8 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **56** |
 | DA-FE | · | 4 | 18 | 8 | · | 20 | 18 | 8 | 8 | 6 | · | 4 | · | **94** |
 | DA-BE | · | 8 | 22 | 14 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **134** |
-| DA-ML | · | 8 | 16 | 38 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **120** |
+| DA-ML | · | 8 | 16 | 38 | 32 | 4 | 4 | 8 | 8 | · | 2 | 8 | · | **128** |
 | DA-AI | · | · | · | · | · | · | · | 10 | 40 | 16 | · | 20 | 24 | **110** |
 | DA-QA | · | · | · | 4 | · | 4 | 4 | 4 | · | · | 8 | · | · | **24** |
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *5.2* | *14.5* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *88* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *5.2* | *14.5* | *7.5* | *7.5* | *6.2* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *90* |
 <!-- /GENERATED:workload -->
 
 ## 5. Sprint Details
@@ -129,7 +129,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | DA-BE | S | T-AUTH-001, T-DB-001 | ⬜ |
 | T-GW-002 | /me and /config endpoints; lazy preferences creation | DA-BE | S | T-AUTH-002, T-DB-001 | ✅ |
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | M | T-HUM-003 | ⬜ |
-| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack) | DA-DOC | S | T-HUM-006 | ⬜ |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack); CONFIDENCE_SCORING: rule confidence wording says 'estimated (prior)' until measured values exist | DA-DOC | S | T-HUM-006 | ⬜ |
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S | T-AUTH-001 | ✅ |
 | T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | M | T-WEB-001, T-AUTH-004 | ⬜ |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | L | T-WEB-001 | ⬜ |
@@ -162,7 +162,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | L | T-MLS-002 | ✅ |
 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | L | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010, T-MLS-011 | ⬜ |
 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | L | T-MLD-002 | ⬜ |
-| T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | L | T-MLS-002, T-HUM-004 | ⬜ |
+| T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | L | T-MLS-002, T-HUM-004 | 🟦 |
 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S | T-MLS-002 | ⬜ |
 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | DA-ML | S | T-MLS-002, T-MLD-002 | ✅ |
 | T-MLS-011 | features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit | DA-ML | S | T-MLD-003, T-MLS-010 | ✅ |
@@ -180,13 +180,14 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 |---|---|---|---|---|---|
 | T-GW-004 | ML client: undici pool, service JWT, retries, circuit breaker, in-process fallback rules | DA-BE | M | T-CON-001, T-MLS-001 | ⬜ |
 | T-GW-005 | Analysis orchestrator: normalize, hash, cache, personalize, persist; POST /analyze (sync + guest) | DA-BE | L | T-GW-004, T-GW-003, T-DB-003 | ⬜ |
-| T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | DA-ML | L | T-MLD-004, T-HUM-007 | ⬜ |
+| T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | DA-ML | L | T-MLD-004, T-HUM-007, T-MLD-009 | ⬜ |
 | T-MLD-007 | ONNX export + dynamic INT8 quantization; F1 and latency comparison | DA-ML | M | T-HUM-007 | ⬜ |
+| T-MLD-009 | DS-3/DS-4 known-bad / known-good suites (synthetic, own code, committed under ml-research/project/): ≥ 60 known-bad and ≥ 60 known-good units per DATASET_SPECIFICATION §3; measure rule hits per rule on known-good (≤ 1) and replace the 0.60 priors with measured values in a new pack version | DA-ML | M | T-MLS-003 | ⬜ |
 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | DA-ML | L | T-MLD-006, T-MLD-007 | ⬜ |
-| T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | DA-ML | L | T-MLS-003, T-MLS-004 | ⬜ |
+| T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings; quality pack (quality.high-complexity, deep-nesting, long-function, many-params) using UnitResult.metrics | DA-ML | L | T-MLS-003, T-MLS-004 | ⬜ |
 | T-HUM-008 | Review benchmark report; accept ensemble method (ADR-0010) and datasets (ADR-0011) | HU-OWNER | H2 | T-MLD-006, T-MLD-007 | ⬜ |
 
-*Load:* DA-BE 12 h · DA-ML 28 h · HU-OWNER 2 h · **owner time (own tasks + reviews) ≈ 7.0 h / 20 h**
+*Load:* DA-BE 12 h · DA-ML 32 h · HU-OWNER 2 h · **owner time (own tasks + reviews) ≈ 7.5 h / 20 h**
 
 ### S5 · 2027-01-18 → 2027-01-24
 
@@ -222,11 +223,12 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-WEB-011 | Settings page: preferences and theme | DA-FE | S | T-GW-007 | ⬜ |
 | T-WEB-012 | Landing page with live demo entry and architecture overview | DA-FE | M | T-WEB-008 | ⬜ |
 | T-REL-001 | R1 release: prod deploy, smoke tests, demo script, release notes | DA-INFRA | M | T-WEB-009, T-WEB-010, T-WEB-011, T-QA-002, T-QA-003, T-SEC-002 | ⬜ |
+| T-RUL-003 | Rule backlog: c.signed-length, c.fopen-no-fclose, c.malloc-no-free, c.uninitialized-local, c.int-overflow-alloc, c.toctou-access, py.shadowed-builtin; each with fixtures; new pack version | DA-ML | M | T-MLS-003 | ⬜ |
 | T-QA-003 | Accessibility (axe) and Lighthouse CI on landing, dashboard, analyze | DA-QA | M | T-WEB-009, T-WEB-012 | ⬜ |
 | T-SEC-002 | R1 security review: ownership tests for every resource, headers/CSP, ZAP baseline on staging | DA-SEC | M | T-GW-006, T-INF-007 | ⬜ |
 | T-HUM-010 | Approve R1 release (go/no-go) | HU-OWNER | H1 | T-REL-001 | ⬜ |
 
-*Load:* DA-BE 8 h · DA-FE 18 h · DA-INFRA 4 h · DA-QA 4 h · DA-SEC 4 h · HU-OWNER 1 h · **owner time (own tasks + reviews) ≈ 5.8 h / 20 h**
+*Load:* DA-BE 8 h · DA-FE 18 h · DA-INFRA 4 h · DA-ML 4 h · DA-QA 4 h · DA-SEC 4 h · HU-OWNER 1 h · **owner time (own tasks + reviews) ≈ 6.2 h / 20 h**
 
 ### S7 · 2027-02-01 → 2027-02-07
 

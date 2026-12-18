@@ -148,7 +148,7 @@ t("T-HUM-006", "Confirm Better Auth spike (plugin options on pinned version); ac
   ["ADR-0006", "OQ-04"], "ADR-0006 → Accepted", "DECISIONS.md entry", "done")
 t("T-DB-004", "Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account", "DB", "DA-BE", "S2", "S", ["T-AUTH-001", "T-DB-001"],
   ["ADR-0006", "DATABASE_SCHEMA", "T-AUTH-001 handoff"], "apps/web/migrations", "Migration idempotent; indexes present after `pnpm migrate`; duplicate account link rejected (test)")
-t("T-DOC-003", "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack)", "DOC", "DA-DOC", "S2", "S", ["T-HUM-006"],
+t("T-DOC-003", "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack); CONFIDENCE_SCORING: rule confidence wording says 'estimated (prior)' until measured values exist", "DOC", "DA-DOC", "S2", "S", ["T-HUM-006"],
   ["ADR-0006", "AUTHENTICATION", "AUTHENTICATION_FLOW", "ENVIRONMENT_CONFIGURATION", "DOCKER_ARCHITECTURE"], "docs/architecture/AUTHENTICATION*.md, docs/operations/*", "Docs match as-built config of T-AUTH-001 and T-AUTH-002; links validated")
 t("T-AUTH-005", "dev:token script and local JWKS for Gateway-only development", "AUTH", "DA-BE", "S3", "S", ["T-AUTH-002"],
   ["ADR-0006", "T-AUTH-002 handoff"], "apps/gateway/scripts/dev-token, README note", "Gateway runs and accepts a locally minted token without Web; refuses it outside local/test (test)")
@@ -185,7 +185,7 @@ t("T-MLD-005", "CodeBERT fine-tuning script: resumable checkpoints, windowing, c
 t("T-HUM-007", "Run CodeBERT training sessions on free GPU notebooks; upload checkpoints", "HUM", "HU-OWNER", "S3", "H6", ["T-MLD-005"],
   ["A-06", "C-TEC-07"], "Checkpoints in model storage", "Best checkpoint + training log available")
 t("T-MLS-003", "Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation", "MLS", "DA-ML", "S3", "L", ["T-MLS-002", "T-HUM-004"],
-  ["FR-ML-02", "ADR-0012", "ADR-0025"], "pipeline/rules/ + rule metadata", "Positive/negative fixtures per rule pass")
+  ["FR-ML-02", "ADR-0012", "ADR-0025"], "pipeline/rules/ + rule metadata", "Positive/negative fixtures per rule pass", "in_progress")
 t("T-MLS-009", "Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop", "MLS", "DA-ML", "S3", "S", ["T-MLS-002"],
   ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/detect.py + tests", "Held-out detection accuracy does not drop; the held-out C miss is fixed without tuning to a new set")
 t("T-MLS-010", "segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress", "MLS", "DA-ML", "S3", "S", ["T-MLS-002", "T-MLD-002"],
@@ -194,6 +194,8 @@ t("T-MLS-011", "features: units from T-MLS-010 header pairs get n_params from th
   ["FR-ML-03", "FEATURE_ENGINEERING"], "pipeline/features/ + tests + FEATURE_ENGINEERING §3.2", "Header-pair units have n_params and n_early_returns like ordinary functions; golden digests updated with the reason in the commit; correction recorded in §3.2", "done")
 t("T-RUL-002", "Rule docs (overview, why, safe patterns, false positives) for every fast rule", "RUL", "DA-DOC", "S3", "L", ["T-MLS-003"],
   ["RAG_ARCHITECTURE", "CHUNKING_STRATEGY", "FR-RES-04"], "rules/docs/*.md", "One doc per rule; schema-validated front matter")
+t("T-RUL-003", "Rule backlog: c.signed-length, c.fopen-no-fclose, c.malloc-no-free, c.uninitialized-local, c.int-overflow-alloc, c.toctou-access, py.shadowed-builtin; each with fixtures; new pack version", "RUL", "DA-ML", "S6", "M", ["T-MLS-003"],
+  ["FR-ML-02", "VULNERABILITY_DETECTION", "BUG_DETECTION", "STATIC_ANALYSIS_DESIGN"], "pipeline/rules/packs/ + fixtures", "Each rule has ≥ 2 positive and ≥ 2 negative fixtures that pass; pack version bumped; rule-signal features and model set versioned accordingly")
 t("T-GW-003", "Rate limiting (sliding window Lua), daily quotas, idempotency middleware", "GW", "DA-BE", "S3", "M", ["T-DB-002", "T-AUTH-002"],
   ["FR-SYS-04", "FR-SYS-05", "FR-GST-01", "NFR-SEC-11", "BUSINESS_LOGIC", "REQUEST_VALIDATION"], "middleware/rateLimit, quota, idempotency", "429 + Retry-After; replay returns same response")
 t("T-DB-003", "Scans, issues, feedback, suppressions, scan_sources models + index migrations", "DB", "DA-BE", "S3", "M", ["T-DB-001"],
@@ -206,7 +208,9 @@ t("T-OBS-001", "Observability baseline: OTel in all services, pino/structlog wit
   ["NFR-OBS-01", "NFR-OBS-02", "NFR-PRIV-03", "ADR-0023", "SECRET_DETECTION"], "otel setup + redaction test", "One trace spans web→gateway→ml locally")
 
 # ───────────────────────── S4 ─────────────────────────
-t("T-MLD-006", "Calibration, ensemble weights/thresholds and benchmark report (Devign test split)", "MLD", "DA-ML", "S4", "L", ["T-MLD-004", "T-HUM-007"],
+t("T-MLD-009", "DS-3/DS-4 known-bad / known-good suites (synthetic, own code, committed under ml-research/project/): ≥ 60 known-bad and ≥ 60 known-good units per DATASET_SPECIFICATION §3; measure rule hits per rule on known-good (≤ 1) and replace the 0.60 priors with measured values in a new pack version", "MLD", "DA-ML", "S4", "M", ["T-MLS-003"],
+  ["NFR-ML-06", "MLT-31", "AC-F03-7", "DATASET_SPECIFICATION", "STATIC_ANALYSIS_DESIGN"], "ml-research/project/ (DS-3, DS-4) + new rule pack version", "≥ 60 known-bad and ≥ 60 known-good units committed; rule hits per rule on known-good measured (≤ 1 each); rule confidence values measured and confidence_basis updated; numbers reported with the command")
+t("T-MLD-006", "Calibration, ensemble weights/thresholds and benchmark report (Devign test split)", "MLD", "DA-ML", "S4", "L", ["T-MLD-004", "T-HUM-007", "T-MLD-009"],
   ["FR-ML-07", "FR-ML-08", "ADR-0010", "SM-06", "SM-07", "SM-08", "SM-09", "MODEL_EVALUATION", "MODEL_COMPARISON"], "reports/benchmark-*.md + manifest thresholds", "Table filled from real runs; ECE reported; also test accuracy/F1 on the clean test subset (test rows with no exact or near copy in train), next to the official full-test numbers")
 t("T-MLD-007", "ONNX export + dynamic INT8 quantization; F1 and latency comparison", "MLD", "DA-ML", "S4", "M", ["T-HUM-007"],
   ["ADR-0009", "NFR-ML-04", "NFR-PERF-03", "SM-10", "A-09", "MODEL_EVALUATION", "CODEBERT_SPECIFICATION"], "model.int8.onnx + report", "F1 drop and p95 per-window latency recorded")
@@ -214,7 +218,7 @@ t("T-HUM-008", "Review benchmark report; accept ensemble method (ADR-0010) and d
   ["ADR-0010", "ADR-0011", "SM-07", "MODEL_EVALUATION"], "ADR statuses updated", "DECISIONS.md entries")
 t("T-MLS-004", "Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators", "MLS", "DA-ML", "S4", "L", ["T-MLD-006", "T-MLD-007"],
   ["FR-ML-04", "FR-ML-05", "FR-ML-06", "FR-ML-10", "FR-ML-11", "MODEL_REGISTRY", "MODEL_VERSIONING"], "models/*.py, /v1/models", "Loads manifest; versions exposed")
-t("T-MLS-005", "/v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings", "MLS", "DA-ML", "S4", "L", ["T-MLS-003", "T-MLS-004"],
+t("T-MLS-005", "/v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings; quality pack (quality.high-complexity, deep-nesting, long-function, many-params) using UnitResult.metrics", "MLS", "DA-ML", "S4", "L", ["T-MLS-003", "T-MLS-004"],
   ["FR-ANL-05", "FR-ML-07", "FR-ML-09", "ADR-0015", "ADR-0016", "ML_MODEL_SPECIFICATION", "INFERENCE_PIPELINE"], "api/v1/analyze.py", "Contract test passes; golden outputs stable")
 t("T-GW-004", "ML client: undici pool, service JWT, retries, circuit breaker, in-process fallback rules", "GW", "DA-BE", "S4", "M", ["T-CON-001", "T-MLS-001"],
   ["FR-ANL-12", "NFR-AVL-03", "NFR-AVL-05", "ERROR_HANDLING", "SERVICE_COMMUNICATION"], "modules/ml/*", "Breaker opens/closes per spec (fake clock tests)")
@@ -393,9 +397,9 @@ EPICS = {
     "EP-02": ("Identity & access", "Google sign-in, sessions, Gateway JWTs, roles, bans",
               ["T-AUTH-001", "T-AUTH-002", "T-AUTH-003", "T-AUTH-004", "T-AUTH-005", "T-AUTH-006", "T-AUTH-007", "T-DB-004", "T-DOC-003", "T-GW-002"]),
     "EP-03": ("Detection models", "Datasets, features, training, calibration, ONNX, benchmarks, model cards",
-              ["T-MLD-001", "T-MLD-002", "T-MLD-003", "T-MLD-004", "T-MLD-005", "T-MLD-006", "T-MLD-007", "T-MLD-008"]),
+              ["T-MLD-001", "T-MLD-002", "T-MLD-003", "T-MLD-004", "T-MLD-005", "T-MLD-006", "T-MLD-007", "T-MLD-008", "T-MLD-009"]),
     "EP-04": ("Analysis engine", "Parsing, rules, rule docs, inference runners, analyze and batch APIs, performance",
-              ["T-MLS-002", "T-MLS-003", "T-RUL-001", "T-RUL-002", "T-MLS-004", "T-MLS-005", "T-MLS-006", "T-MLS-007", "T-MLS-009", "T-MLS-010", "T-MLS-011"]),
+              ["T-MLS-002", "T-MLS-003", "T-RUL-001", "T-RUL-002", "T-MLS-004", "T-MLS-005", "T-MLS-006", "T-MLS-007", "T-MLS-009", "T-MLS-010", "T-MLS-011", "T-RUL-003"]),
     "EP-05": ("Snippet analysis experience", "Gateway orchestration, limits, results and model views, guest mode",
               ["T-GW-003", "T-GW-004", "T-GW-005", "T-GW-006", "T-GW-018", "T-WEB-002", "T-WEB-003", "T-WEB-004", "T-WEB-005",
                "T-WEB-006", "T-WEB-007", "T-WEB-008", "T-WEB-012"]),
