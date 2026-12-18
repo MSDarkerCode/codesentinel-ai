@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from app.pipeline import prepare
 from app.pipeline.segment import MAX_MODEL_UNITS
 
@@ -108,3 +110,73 @@ def test_ut_ml_03_unit_cap_keeps_the_largest_for_scoring() -> None:
 def test_ut_ml_03_segmentation_is_deterministic() -> None:
     source = "def f():\n    a = 1\n    return a\n"
     assert prepare(source, "python").segmentation == prepare(source, "python").segmentation
+
+
+# T-MLS-010: headers the grammar cannot read as a function (macro-wrapped or without a type).
+_BODY = "{\n    int x;\n    x = 1;\n    return x;\n}\n"
+
+
+def _only_unit(source: str, language: str = "c") -> tuple[str, str, int, int, int]:
+    (unit,) = prepare(source, language).segmentation.units
+    return unit.name, unit.kind, unit.start_line, unit.end_line, unit.statements
+
+
+def test_t_mls_010_macro_wrapped_name_inside_parentheses_is_the_unit_name() -> None:
+    # `MACRO(name)` parses as a function whose declarator is `(name)` with no inner declarator.
+    assert _only_unit("START_TEST(escaped_string)\n" + _BODY) == (
+        "escaped_string",
+        "function",
+        1,
+        6,
+        3,
+    )
+    assert _only_unit("DISAS_INSN(divw)\n" + _BODY)[0] == "divw"
+
+
+def test_t_mls_010_curried_macro_header_is_named_after_the_macro_argument() -> None:
+    assert _only_unit("FUNC(name)(int a, int b)\n" + _BODY)[0] == "name"
+
+
+@pytest.mark.parametrize("language", ["c", "cpp"])
+def test_t_mls_010_header_without_a_type_is_a_unit_with_its_block(language: str) -> None:
+    # `name(args)` then a block parses as a call plus a block; the unit spans both.
+    assert _only_unit("gen_code(CPUState *cpu, int n)\n" + _BODY, language) == (
+        "gen_code",
+        "function",
+        1,
+        6,
+        3,  # the header is not a statement of the unit
+    )
+
+
+def test_t_mls_010_an_unknown_type_in_the_parameters_does_not_hide_the_unit() -> None:
+    source = "gen_code(MIPSCPU *cpu, bool flag, int n)\n" + _BODY
+    assert _only_unit(source)[0] == "gen_code"
+
+
+def test_t_mls_010_macro_type_header_is_a_unit() -> None:
+    assert _only_unit("g_malloc(size_t n_bytes)\n" + _BODY)[0] == "g_malloc"
+
+
+def test_t_mls_010_two_headers_give_two_units_in_source_order() -> None:
+    source = "first(int a)\n" + _BODY + "second(int b)\n" + _BODY
+    units = prepare(source, "c").segmentation.units
+    assert [(u.name, u.start_line, u.end_line) for u in units] == [
+        ("first", 1, 6),
+        ("second", 7, 12),
+    ]
+
+
+def test_t_mls_010_a_real_call_statement_followed_by_a_block_is_not_a_unit() -> None:
+    units = prepare("foo(1);\n" + _BODY, "c").segmentation.units
+    assert [u.name for u in units] == []
+
+
+def test_t_mls_010_header_pairs_mix_with_ordinary_functions() -> None:
+    source = "int plain(int a)\n" + _BODY + "later(int b)\n" + _BODY
+    names = [u.name for u in prepare(source, "c").segmentation.units]
+    assert names == ["plain", "later"]
+
+
+def test_t_mls_010_python_and_javascript_are_not_affected() -> None:
+    assert prepare("foo(1)\n{ x }\n", "javascript").segmentation.units == ()

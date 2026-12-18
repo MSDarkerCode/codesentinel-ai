@@ -1,0 +1,38 @@
+{
+  "units": [
+    {
+      "id": "u_4-9",
+      "name": "parses_empty_list",
+      "kind": "function",
+      "start_line": 4,
+      "end_line": 9,
+      "parent_id": null,
+      "statements": 3,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_11-17",
+      "name": "add_word",
+      "kind": "function",
+      "start_line": 11,
+      "end_line": 17,
+      "parent_id": null,
+      "statements": 4,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_19-24",
+      "name": "helper",
+      "kind": "function",
+      "start_line": 19,
+      "end_line": 24,
+      "parent_id": null,
+      "statements": 3,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}
