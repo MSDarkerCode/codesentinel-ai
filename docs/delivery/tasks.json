@@ -212,6 +212,7 @@
         "T-GW-004",
         "T-GW-005",
         "T-GW-006",
+        "T-GW-018",
         "T-WEB-002",
         "T-WEB-003",
         "T-WEB-004",
@@ -1033,7 +1034,7 @@
     },
     {
       "id": "T-DOC-003",
-      "title": "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled",
+      "title": "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads",
       "ws": "DOC",
       "agent": "DA-DOC",
       "sprint": "S2",
@@ -1108,6 +1109,26 @@
       ],
       "deliverable": "apps/gateway/src/modules/auth + worker or timer wiring",
       "acceptance": "After a Redis flush the denylist is restored within the interval (test with an injected clock, no sleeps)",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-GW-018",
+      "title": "Maintenance-mode middleware: writes return 503 DEPENDENCY_UNAVAILABLE while the maintenance flag is on",
+      "ws": "GW",
+      "agent": "DA-BE",
+      "sprint": "S3",
+      "size": "S",
+      "deps": [
+        "T-GW-002"
+      ],
+      "refs": [
+        "BACKUP_AND_RECOVERY",
+        "SYSTEM_DESIGN",
+        "T-GW-002 handoff"
+      ],
+      "deliverable": "apps/gateway/src/http/middleware/maintenance.ts + registry hook",
+      "acceptance": "With the flag on every write route answers 503 and reads still work; with it off nothing changes (tests)",
       "status": "todo",
       "hours": 2.0
     },

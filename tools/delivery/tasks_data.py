@@ -148,7 +148,7 @@ t("T-HUM-006", "Confirm Better Auth spike (plugin options on pinned version); ac
   ["ADR-0006", "OQ-04"], "ADR-0006 → Accepted", "DECISIONS.md entry", "done")
 t("T-DB-004", "Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account", "DB", "DA-BE", "S2", "S", ["T-AUTH-001", "T-DB-001"],
   ["ADR-0006", "DATABASE_SCHEMA", "T-AUTH-001 handoff"], "apps/web/migrations", "Migration idempotent; indexes present after `pnpm migrate`; duplicate account link rejected (test)")
-t("T-DOC-003", "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled", "DOC", "DA-DOC", "S2", "S", ["T-HUM-006"],
+t("T-DOC-003", "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads", "DOC", "DA-DOC", "S2", "S", ["T-HUM-006"],
   ["ADR-0006", "AUTHENTICATION", "AUTHENTICATION_FLOW", "ENVIRONMENT_CONFIGURATION", "DOCKER_ARCHITECTURE"], "docs/architecture/AUTHENTICATION*.md, docs/operations/*", "Docs match as-built config of T-AUTH-001 and T-AUTH-002; links validated")
 t("T-AUTH-005", "dev:token script and local JWKS for Gateway-only development", "AUTH", "DA-BE", "S3", "S", ["T-AUTH-002"],
   ["ADR-0006", "T-AUTH-002 handoff"], "apps/gateway/scripts/dev-token, README note", "Gateway runs and accepts a locally minted token without Web; refuses it outside local/test (test)")
@@ -156,6 +156,8 @@ t("T-AUTH-006", "admin:grant script (`pnpm --filter web admin:grant --email ...`
   ["AUTHORIZATION_RULES", "ADR-0006", "T-AUTH-003 handoff"], "apps/web/scripts/admin-grant, README note", "Grants and revokes admin by email; refuses an unknown email; never prints secrets; role shows in the next minted JWT (test)")
 t("T-AUTH-007", "Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush)", "AUTH", "DA-BE", "S3", "S", ["T-AUTH-003"],
   ["REDIS_DESIGN", "T-AUTH-003 handoff"], "apps/gateway/src/modules/auth + worker or timer wiring", "After a Redis flush the denylist is restored within the interval (test with an injected clock, no sleeps)")
+t("T-GW-018", "Maintenance-mode middleware: writes return 503 DEPENDENCY_UNAVAILABLE while the maintenance flag is on", "GW", "DA-BE", "S3", "S", ["T-GW-002"],
+  ["BACKUP_AND_RECOVERY", "SYSTEM_DESIGN", "T-GW-002 handoff"], "apps/gateway/src/http/middleware/maintenance.ts + registry hook", "With the flag on every write route answers 503 and reads still work; with it off nothing changes (tests)")
 t("T-WEB-002", "App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries", "WEB", "DA-FE", "S2", "M", ["T-WEB-001"],
   ["DESIGN_SYSTEM", "NFR-USE-06", "NFR-A11Y-02", "ROUTING_SPECIFICATION", "RESPONSIVE_DESIGN"], "app/(app)/layout.tsx", "Keyboard navigable; collapses below lg")
 t("T-WEB-003", "Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons", "WEB", "DA-FE", "S2", "L", ["T-WEB-001"],
@@ -387,7 +389,7 @@ EPICS = {
     "EP-04": ("Analysis engine", "Parsing, rules, rule docs, inference runners, analyze and batch APIs, performance",
               ["T-MLS-002", "T-MLS-003", "T-RUL-001", "T-RUL-002", "T-MLS-004", "T-MLS-005", "T-MLS-006", "T-MLS-007"]),
     "EP-05": ("Snippet analysis experience", "Gateway orchestration, limits, results and model views, guest mode",
-              ["T-GW-003", "T-GW-004", "T-GW-005", "T-GW-006", "T-WEB-002", "T-WEB-003", "T-WEB-004", "T-WEB-005",
+              ["T-GW-003", "T-GW-004", "T-GW-005", "T-GW-006", "T-GW-018", "T-WEB-002", "T-WEB-003", "T-WEB-004", "T-WEB-005",
                "T-WEB-006", "T-WEB-007", "T-WEB-008", "T-WEB-012"]),
     "EP-06": ("History, memory & dashboard", "Preferences, trends, unified dashboard, feedback, insights, diffs",
               ["T-GW-007", "T-GW-008", "T-WEB-009", "T-WEB-010", "T-WEB-011", "T-GW-013", "T-WEB-016", "T-GW-014", "T-WEB-018"]),
