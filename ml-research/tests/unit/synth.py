@@ -16,7 +16,7 @@ _CMP = ["<", ">", "<=", ">=", "==", "!="]
 
 def make_function(seed: int, statements: int = 8, name: str | None = None) -> str:
     """A deterministic, structurally distinct C function (different seeds, different tokens)."""
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # noqa: S311 - synthetic test data
     lines = [f"int {name or f'fn_{seed}'}(int a, int b) {{", "    int acc = a;"]
     for index in range(statements):
         kind = rng.randrange(4)
