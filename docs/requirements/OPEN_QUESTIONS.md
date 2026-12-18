@@ -29,7 +29,7 @@ Each open question needs a **decision**. A recommendation is given where one is 
 | OQ-01 | What is the confirmed monthly budget ceiling? | Budget | M | P0 | Open |
 | OQ-02 | Which dataset(s) and split will be used for training and benchmarking? | ML | H | P2 | Proposed → ADR-0011 |
 | OQ-03 | Should TypeScript and Java be supported in R1 (rules only)? | Scope | M | P1 | Decided → ADR-0025 |
-| OQ-04 | JWT sessions or database/Redis sessions? | Auth | M | P1 | Proposed → ADR-0006 |
+| OQ-04 | JWT sessions or database/Redis sessions? | Auth | M | P1 | Decided → ADR-0006 |
 | OQ-05 | Ensemble method: weighted average or stacking? | ML | M | P2 | Proposed → ADR-0010 |
 | OQ-06 | GitHub App or OAuth App + token for repository access? | Integration | M | P5 | Decided → ADR-0013 |
 | OQ-07 | How should live progress reach the browser given hosting limits? | Architecture | H | P1 | Proposed → ADR-0008 |
@@ -80,6 +80,7 @@ Each open question needs a **decision**. A recommendation is given where one is 
 - **Affects:** FR-ANL-03, SCOPE §5.
 
 ### OQ-04: Session strategy
+- **Decision (2026-12-18):** Accepted with amendments, [ADR-0006](../architecture/ADR/0006-better-auth-and-gateway-jwt.md) and [D-014](../delivery/DECISIONS.md).
 - **Update (Phase 2):** the auth library is now **Better Auth** ([ADR-0006](../architecture/ADR/0006-better-auth-and-gateway-jwt.md)); sessions in MongoDB with Redis secondary storage, plus 5-minute JWTs for the Gateway.
 - **Original options:** (a) Auth.js JWT sessions (stateless cookie); (b) Auth.js database sessions in MongoDB; (c) sessions in Redis via an adapter.
 - **Trade-offs:** (a) simplest but harder to revoke instantly; (b)/(c) allow instant revocation for disabled users (FR-AUTH-07).

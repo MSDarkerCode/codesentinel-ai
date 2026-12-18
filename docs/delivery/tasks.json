@@ -168,6 +168,9 @@
         "T-AUTH-002",
         "T-AUTH-003",
         "T-AUTH-004",
+        "T-AUTH-005",
+        "T-DB-004",
+        "T-DOC-003",
         "T-GW-002"
       ]
     ],
@@ -1002,8 +1005,70 @@
       ],
       "deliverable": "ADR-0006 → Accepted",
       "acceptance": "DECISIONS.md entry",
-      "status": "todo",
+      "status": "done",
       "hours": 1.0
+    },
+    {
+      "id": "T-DB-004",
+      "title": "Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account",
+      "ws": "DB",
+      "agent": "DA-BE",
+      "sprint": "S2",
+      "size": "S",
+      "deps": [
+        "T-AUTH-001",
+        "T-DB-001"
+      ],
+      "refs": [
+        "ADR-0006",
+        "DATABASE_SCHEMA",
+        "T-AUTH-001 handoff"
+      ],
+      "deliverable": "apps/web/migrations",
+      "acceptance": "Migration idempotent; indexes present after `pnpm migrate`; duplicate account link rejected (test)",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-DOC-003",
+      "title": "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis",
+      "ws": "DOC",
+      "agent": "DA-DOC",
+      "sprint": "S2",
+      "size": "S",
+      "deps": [
+        "T-HUM-006"
+      ],
+      "refs": [
+        "ADR-0006",
+        "AUTHENTICATION",
+        "AUTHENTICATION_FLOW",
+        "ENVIRONMENT_CONFIGURATION",
+        "DOCKER_ARCHITECTURE"
+      ],
+      "deliverable": "docs/architecture/AUTHENTICATION*.md, docs/operations/*",
+      "acceptance": "Docs match as-built config of T-AUTH-001 and T-AUTH-002; links validated",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-AUTH-005",
+      "title": "dev:token script and local JWKS for Gateway-only development",
+      "ws": "AUTH",
+      "agent": "DA-BE",
+      "sprint": "S3",
+      "size": "S",
+      "deps": [
+        "T-AUTH-002"
+      ],
+      "refs": [
+        "ADR-0006",
+        "T-AUTH-002 handoff"
+      ],
+      "deliverable": "apps/gateway/scripts/dev-token, README note",
+      "acceptance": "Gateway runs and accepts a locally minted token without Web; refuses it outside local/test (test)",
+      "status": "todo",
+      "hours": 2.0
     },
     {
       "id": "T-WEB-002",

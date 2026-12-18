@@ -36,7 +36,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 |---|---|---|---|---|---|
 | EP-00 | Planning | 4 | 48 | 4 | S0–S0 |
 | EP-01 | Platform foundations | 19 | 70 | 11 | S1–S5 |
-| EP-02 | Identity & access | 5 | 14 | 2 | S2–S2 |
+| EP-02 | Identity & access | 8 | 20 | 2 | S2–S3 |
 | EP-03 | Detection models | 8 | 50 | 1 | S1–S10 |
 | EP-04 | Analysis engine | 8 | 54 | 1 | S1–S7 |
 | EP-05 | Snippet analysis experience | 12 | 68 | 0 | S2–S6 |
@@ -46,7 +46,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | EP-09 | AI assistance | 20 | 126 | 0 | S7–S12 |
 | EP-10 | Admin & account | 3 | 10 | 0 | S6–S9 |
 | EP-11 | Quality, security & release | 14 | 54 | 1 | S1–S12 |
-| EP-12 | Owner decisions & accounts | 16 | 29 | 6 | S1–S12 |
+| EP-12 | Owner decisions & accounts | 16 | 29 | 7 | S1–S12 |
 
 ### EP-00: Planning
 
@@ -95,7 +95,10 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | DA-BE | S2 | M |
 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | DA-BE | S2 | S |
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S2 | S |
+| T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | DA-BE | S2 | S |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis | DA-DOC | S2 | S |
 | T-GW-002 | /me and /config endpoints; lazy preferences creation | DA-BE | S2 | S |
+| T-AUTH-005 | dev:token script and local JWKS for Gateway-only development | DA-BE | S3 | S |
 
 ### EP-03: Detection models
 
