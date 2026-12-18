@@ -66,7 +66,7 @@ created_at: "2027-01-15T10:00:00Z"
 approved_by: "owner"                    # set by publish.py after T-HUM-008
 pipeline:
   ml_app_commit: "a1b2c3d"              # commit of apps/ml/app/pipeline used in training
-  grammars: { c: "…", cpp: "…", python: "…", javascript: "…" }    # exact grammar versions from tree-sitter-language-pack
+  grammars: { c: "…", cpp: "…", python: "…", javascript: "…" }    # exact versions of the four grammar packages (`grammar_versions()`)
   feature_spec: "v1"
   rule_pack: "2027.01"
   risk_formula: "risk-1"

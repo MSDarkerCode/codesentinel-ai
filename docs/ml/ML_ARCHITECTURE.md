@@ -157,7 +157,7 @@ Full step-by-step contract and budgets: [INFERENCE_PIPELINE](INFERENCE_PIPELINE.
 
 ## 7. Dependencies (pinned majors)
 
-Runtime: FastAPI 0.168, Uvicorn 0.57 / Gunicorn 27, Pydantic 2 + pydantic-settings, ONNX Runtime 1.32, Transformers 5.27 (tokenizer only at runtime), XGBoost 3.4, scikit-learn 1.10, SHAP 0.54, py-tree-sitter 0.27 + tree-sitter-language-pack 2.2, lizard, radon, NumPy 2.5, joblib, PyJWT, structlog, prometheus-client, OpenTelemetry. `ml-explain` adds PyTorch 2.15 (CPU) + Captum 0.9. Research adds datasets, MLflow, Optuna, Optimum + onnx. Source: [TECH_STACK §5](../architecture/TECH_STACK.md).
+Runtime: FastAPI 0.168, Uvicorn 0.57 / Gunicorn 27, Pydantic 2 + pydantic-settings, ONNX Runtime 1.32, Transformers 5.27 (tokenizer only at runtime), XGBoost 3.4, scikit-learn 1.10, SHAP 0.54, py-tree-sitter 0.27.0 + four pinned grammar wheels (tree-sitter-c, -cpp, -python, -javascript), lizard, radon, NumPy 2.5, joblib, PyJWT, structlog, prometheus-client, OpenTelemetry. `ml-explain` adds PyTorch 2.15 (CPU) + Captum 0.9. Research adds datasets, MLflow, Optuna, Optimum + onnx. Source: [TECH_STACK §5](../architecture/TECH_STACK.md).
 
 ---
 

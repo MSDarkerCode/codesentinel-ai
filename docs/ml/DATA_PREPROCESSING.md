@@ -60,11 +60,14 @@ Sanitizing never changes code semantics; reported line numbers refer to the sani
 |---|---|
 | 1 Hint | If the caller sends `language` ≠ `auto`, use it (no detection) |
 | 2 Extension | For files: `.c .h` → c (`.h` re-checked for C++ syntax) · `.cc .cpp .cxx .hpp .hh` → cpp · `.py` → python · `.js .mjs .cjs` → javascript |
-| 3 Candidates | Without hint/extension: candidates = all four languages |
-| 4 Score | Parse with each candidate grammar; `score = 1 − error_nodes / total_nodes`; C vs C++ tie-break: C++-only tokens (`class`, `template`, `namespace`, `::`, `std::`) ⇒ cpp |
-| 5 Decide | Best score ≥ 0.6 and ≥ 0.1 ahead of the second ⇒ that language, `confidence = score`. Best < 0.6 ⇒ `UNSUPPORTED_LANGUAGE` (lists supported languages). Two within 0.1 ⇒ `LANGUAGE_AMBIGUOUS` with `candidates` |
+| 3 Candidates | Without hint/extension: candidates = all four languages, parsed under **one** shared 2 s budget (not 2 s each) |
+| 4 Score | `score = 1 − byte_coverage`, where `byte_coverage` is the share of source bytes inside ERROR or MISSING nodes (a MISSING node counts as 1 byte). The node-count ratio `1 − error_nodes / total_nodes` was dropped: it barely separates the languages |
+| 5 Decide | Best score ≥ 0.6 and ≥ 0.1 ahead of the second ⇒ that language, `confidence = score`. Best < 0.6 ⇒ `UNSUPPORTED_LANGUAGE` (lists supported languages) |
+| 6 Tie-break | Only when the top candidates are within 0.1. C and C++ are resolved first: any C++-only node in the C++ tree (`class_specifier`, `template_declaration`, `namespace_definition`, `qualified_identifier`, `using_declaration`, `access_specifier`, `reference_declarator`, `lambda_expression`, `new_expression`, `catch_clause`, `nullptr`, …) ⇒ cpp, else c. Then the remaining candidates are compared by **marker hits**: node types and tokens counted in each candidate's own tree, outside ERROR, comment and string nodes (so `import` or `def` inside a C comment or string never counts). A unique maximum with at least one hit wins; equal hits fall back to the fewest ERROR/MISSING nodes; still equal ⇒ `LANGUAGE_AMBIGUOUS` with `candidates` |
 
-Target: ≥ 95% correct on the DS-5 detection set (AC-F02-3).
+Some snippets are valid in several languages with no distinguishing token (a bare `switch`, `new Foo().bar()`); they end as `LANGUAGE_AMBIGUOUS` or a valid reading, never a crash.
+
+Target: ≥ 95% correct on the DS-5 detection set (AC-F02-3). The 206-snippet synthetic golden set in `apps/ml/tests/golden/detect/` checks the algorithm; it is not DS-5 and does not measure assumption A-11.
 
 ---
 
@@ -72,9 +75,9 @@ Target: ≥ 95% correct on the DS-5 detection set (AC-F02-3).
 
 | Rule | Detail |
 |---|---|
-| Grammars | From `tree-sitter-language-pack` 2.2.x, pinned in `uv.lock`; grammar versions are recorded in the model-set manifest (`pipeline.grammars`) because they affect segmentation and features |
+| Grammars | Four pinned PyPI wheels on py-tree-sitter 0.27.0: `tree-sitter-c`, `tree-sitter-cpp`, `tree-sitter-python`, `tree-sitter-javascript` (exact versions in `uv.lock`). They install offline; nothing is downloaded at runtime (`tree-sitter-language-pack` was rejected: it fetches grammars on demand). `grammar_versions()` reads the installed versions; they go in the model-set manifest (`pipeline.grammars`) because they affect segmentation and features |
 | Parser cache | One `Parser` per language per worker, created at startup |
-| Timeout | `parser.timeout_micros = 2_000_000` (2 s); exceeding ⇒ `PARSE_ERROR` (reason `TIMEOUT`) |
+| Timeout | py-tree-sitter 0.27 has no `timeout_micros`. The parse reads the source in chunks and passes `progress_callback`, which cancels once the deadline (2 s, injectable clock) has passed; exceeding ⇒ `PARSE_ERROR` (reason `TIMEOUT`). A cancelled parser is `reset()` before reuse |
 | Error tolerance | Trees with error nodes are kept. If error nodes cover > 30% of the source ⇒ `PARSE_ERROR` with `details.line` = first error line |
 | C preprocessor | Not expanded. `#define`/`#include` lines are kept; tree-sitter-c parses them as preprocessor nodes; macro invocations are treated as calls |
 
