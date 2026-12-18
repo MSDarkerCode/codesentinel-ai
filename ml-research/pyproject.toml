@@ -35,6 +35,11 @@ python_version = "3.13"
 strict = true
 mypy_path = "data"
 
+# pyarrow ships no type stubs.
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["data"]
