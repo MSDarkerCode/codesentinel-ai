@@ -104,13 +104,13 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-INFRA | · | 18 | 4 | 8 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **56** |
 | DA-FE | · | 4 | 18 | 8 | · | 20 | 18 | 8 | 8 | 6 | · | 4 | · | **94** |
 | DA-BE | · | 8 | 22 | 14 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **134** |
-| DA-ML | · | 8 | 16 | 32 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **114** |
+| DA-ML | · | 8 | 16 | 36 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **118** |
 | DA-AI | · | · | · | · | · | · | · | 10 | 40 | 16 | · | 20 | 24 | **110** |
 | DA-QA | · | · | · | 4 | · | 4 | 4 | 4 | · | · | 8 | · | · | **24** |
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *6.2* | *15.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *90* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *5.2* | *15.8* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *90* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -209,18 +209,20 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S9 | T-GW-017 | Account deletion purge job + danger-zone UI | M | ⬜ |
 | S9 | T-INT-002 | Webhook receiver, PR scan job, summary/inline PR comments | L | ⬜ |
 
-### DA-ML: ML engineer agent (training, FastAPI ML service) (17 tasks, 114 h)
+### DA-ML: ML engineer agent (training, FastAPI ML service) (19 tasks, 118 h)
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
 | S1 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | M | ✅ |
 | S1 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | M | ✅ |
-| S2 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | L | ⬜ |
+| S2 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | L | ✅ |
 | S2 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | L | ✅ |
 | S3 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | L | ⬜ |
 | S3 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | L | ⬜ |
 | S3 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | L | ⬜ |
 | S3 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | L | ⬜ |
+| S3 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | S | ⬜ |
+| S3 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | S | ⬜ |
 | S4 | T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | L | ⬜ |
 | S4 | T-MLD-007 | ONNX export + dynamic INT8 quantization; F1 and latency comparison | M | ⬜ |
 | S4 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | L | ⬜ |

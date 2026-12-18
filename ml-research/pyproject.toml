@@ -3,7 +3,11 @@ name = "codesentinel-ml-research"
 version = "0.0.0"
 description = "Training, export and evaluation for CodeSentinel AI (not deployed)"
 requires-python = ">=3.13,<3.14"
-dependencies = ["codesentinel-ml"]
+dependencies = [
+  "codesentinel-ml",
+  "numpy==2.5.5",
+  "pyarrow==26.0.1",
+]
 
 [dependency-groups]
 dev = [
@@ -30,6 +34,11 @@ extend = "../apps/ml/pyproject.toml"
 python_version = "3.13"
 strict = true
 mypy_path = "data"
+
+# pyarrow ships no type stubs.
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

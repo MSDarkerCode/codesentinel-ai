@@ -20,7 +20,7 @@
 - `check_ownership.py --task T-SEC-001 --base main`: six paths outside DA-SEC, all **owner-approved exceptions (2026-12-18)**: `.github/workflows/ci.yml` (DA-INFRA), `.gitleaks.toml`, `.prettierignore`, `security/exceptions.yaml`, `tools/security/audit_gate.py`, `tools/security/test_audit_gate.py` (DA-LEAD). Owner will add the `ownership-approved` label. The doc fix in `docs/architecture/SECURITY.md` is also owner-approved. Required reviewer: HU-OWNER.
 
 ### Interfaces produced or changed
-- CI check name **`security-fast`** (not yet a required check; owner adds it).
+- CI check name **`security-fast`** (now a required check: done, verified by the owner on 2026-12-18 via `gh api`).
 - `python3 tools/security/audit_gate.py --pnpm FILE --pip FILE [--pip FILE] [--exceptions FILE]`; exit 0 pass, 1 gate failed, 2 bad input.
 - `python3 -m unittest discover -s tools/security` runs the gate tests.
 
@@ -31,14 +31,14 @@
 - Tools pinned: gitleaks 8.30.1 (sha256 in the workflow), pip-audit 2.10.1, existing action SHAs.
 
 ### Known issues / limitations
-- **GitHub private vulnerability reporting is disabled** on the repository, so the SECURITY.md link does not work until the owner enables it (Settings, Security). Secret scanning, push protection and Dependabot security updates are also disabled (owner decision).
+- ~~GitHub private vulnerability reporting is disabled on the repository, so the SECURITY.md link does not work until the owner enables it~~ **Done: enabled, verified by the owner on 2026-12-18 via `gh api`.** Secret scanning, push protection and Dependabot security updates are also disabled (owner decision).
 - The job depends on api.osv.dev being reachable; if it is down, pip-audit findings become unknown and fail the job.
 - `uvx pip-audit==2.10.1` pins only the tool, not its own dependencies.
 - CVSS v4-only advisories without a GitHub label are treated as unknown (fail closed).
 - The planted-secret behaviour in CI is untested on GitHub.
 
 ### Next steps
-1. HU-OWNER: add the `ownership-approved` label, add **`security-fast`** to the required checks, enable private vulnerability reporting, review and squash-merge.
+1. HU-OWNER: add the `ownership-approved` label, add **`security-fast`** to the required checks (done, verified 2026-12-18), enable private vulnerability reporting (done, verified 2026-12-18), review and squash-merge.
 2. Proposed tasks: Semgrep on own code (own rules only, D-013) in `security-fast`; licence check; a nightly full-history and full-audit workflow (SECRET_DETECTION, DEPENDENCY_SECURITY); run the gate tests from `tools/dev/verify.sh`; Renovate or Dependabot config; decide on GitHub secret scanning and push protection.
 3. Allowlist `tests/fixtures/hostile/secrets/**` in `.gitleaks.toml` when those fixtures arrive (SECRET_DETECTION).
 

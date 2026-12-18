@@ -173,12 +173,12 @@ t("T-INF-006", "SSE spike: 5-minute stream through Vercel and the chosen host; b
 t("T-MLS-002", "Language detection, tree-sitter parsing and unit segmentation (functions/methods/module)", "MLS", "DA-ML", "S2", "L", ["T-MLS-001"],
   ["FR-ML-01", "FR-ANL-02", "A-11", "DATA_PREPROCESSING"], "pipeline/detect.py, parse.py, segment.py", "Golden tests for C, C++, Python, JS incl. macros", "done")
 t("T-MLD-002", "Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only", "MLD", "DA-ML", "S2", "L", ["T-MLD-001", "T-HUM-004"],
-  ["ADR-0011", "NFR-ML-01", "DATASET_SPECIFICATION"], "ml-research/data/prepare.py + report", "No test-split duplicates in train (asserted)")
+  ["ADR-0011", "NFR-ML-01", "DATASET_SPECIFICATION"], "ml-research/data/prepare.py + report", "No Big-Vul training unit duplicates a Devign valid/test unit (asserted, MLT-22); Devign official train-vs-test overlap reported", "done")
 
 # ───────────────────────── S3 ─────────────────────────
 t("T-MLD-003", "Feature extractor v1 (FEATURE_SPEC) shared by training and service", "MLD", "DA-ML", "S3", "L", ["T-MLS-002"],
   ["FR-ML-03", "SYSTEM_DESIGN", "ML_MODEL_SPECIFICATION", "FEATURE_ENGINEERING"], "pipeline/features.py + features/v1.json", "Deterministic; unit tests per feature group")
-t("T-MLD-004", "Train XGBoost and Gradient Boosting with Optuna; MLflow tracking", "MLD", "DA-ML", "S3", "L", ["T-MLD-002", "T-MLD-003"],
+t("T-MLD-004", "Train XGBoost and Gradient Boosting with Optuna; MLflow tracking", "MLD", "DA-ML", "S3", "L", ["T-MLD-002", "T-MLD-003", "T-MLS-010"],
   ["FR-ML-05", "FR-ML-06", "NFR-ML-05", "SM-06", "ML_MODEL_SPECIFICATION", "XGBOOST_SPECIFICATION", "GRADIENT_BOOSTING_SPECIFICATION", "MODEL_TRAINING"], "training/train_trees.py + MLflow runs", "Runs reproducible from seed + commit")
 t("T-MLD-005", "CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper", "MLD", "DA-ML", "S3", "L", ["T-MLD-002"],
   ["FR-ML-04", "A-06", "C-TEC-07", "ML_MODEL_SPECIFICATION", "CODEBERT_SPECIFICATION", "MODEL_TRAINING"], "training/train_codebert.py + notebook", "1-epoch dry run on a subset completes; resume works")
@@ -186,6 +186,10 @@ t("T-HUM-007", "Run CodeBERT training sessions on free GPU notebooks; upload che
   ["A-06", "C-TEC-07"], "Checkpoints in model storage", "Best checkpoint + training log available")
 t("T-MLS-003", "Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation", "MLS", "DA-ML", "S3", "L", ["T-MLS-002", "T-HUM-004"],
   ["FR-ML-02", "ADR-0012", "ADR-0025"], "pipeline/rules/ + rule metadata", "Positive/negative fixtures per rule pass")
+t("T-MLS-009", "Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop", "MLS", "DA-ML", "S3", "S", ["T-MLS-002"],
+  ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/detect.py + tests", "Held-out detection accuracy does not drop; the held-out C miss is fixed without tuning to a new set")
+t("T-MLS-010", "segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress", "MLS", "DA-ML", "S3", "S", ["T-MLS-002", "T-MLD-002"],
+  ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/segment.py + tests + new S-A report", "Macro-wrapped headers give a unit; new UNSEGMENTED count reported (was 1,439 of 27,318 rows in data-2026.12.1); segmentation golden and held-out detection do not regress")
 t("T-RUL-002", "Rule docs (overview, why, safe patterns, false positives) for every fast rule", "RUL", "DA-DOC", "S3", "L", ["T-MLS-003"],
   ["RAG_ARCHITECTURE", "CHUNKING_STRATEGY", "FR-RES-04"], "rules/docs/*.md", "One doc per rule; schema-validated front matter")
 t("T-GW-003", "Rate limiting (sliding window Lua), daily quotas, idempotency middleware", "GW", "DA-BE", "S3", "M", ["T-DB-002", "T-AUTH-002"],
@@ -201,7 +205,7 @@ t("T-OBS-001", "Observability baseline: OTel in all services, pino/structlog wit
 
 # ───────────────────────── S4 ─────────────────────────
 t("T-MLD-006", "Calibration, ensemble weights/thresholds and benchmark report (Devign test split)", "MLD", "DA-ML", "S4", "L", ["T-MLD-004", "T-HUM-007"],
-  ["FR-ML-07", "FR-ML-08", "ADR-0010", "SM-06", "SM-07", "SM-08", "SM-09", "MODEL_EVALUATION", "MODEL_COMPARISON"], "reports/benchmark-*.md + manifest thresholds", "Table filled from real runs; ECE reported")
+  ["FR-ML-07", "FR-ML-08", "ADR-0010", "SM-06", "SM-07", "SM-08", "SM-09", "MODEL_EVALUATION", "MODEL_COMPARISON"], "reports/benchmark-*.md + manifest thresholds", "Table filled from real runs; ECE reported; also test accuracy/F1 on the clean test subset (test rows with no exact or near copy in train), next to the official full-test numbers")
 t("T-MLD-007", "ONNX export + dynamic INT8 quantization; F1 and latency comparison", "MLD", "DA-ML", "S4", "M", ["T-HUM-007"],
   ["ADR-0009", "NFR-ML-04", "NFR-PERF-03", "SM-10", "A-09", "MODEL_EVALUATION", "CODEBERT_SPECIFICATION"], "model.int8.onnx + report", "F1 drop and p95 per-window latency recorded")
 t("T-HUM-008", "Review benchmark report; accept ensemble method (ADR-0010) and datasets (ADR-0011)", "HUM", "HU-OWNER", "S4", "H2", ["T-MLD-006", "T-MLD-007"],
@@ -389,7 +393,7 @@ EPICS = {
     "EP-03": ("Detection models", "Datasets, features, training, calibration, ONNX, benchmarks, model cards",
               ["T-MLD-001", "T-MLD-002", "T-MLD-003", "T-MLD-004", "T-MLD-005", "T-MLD-006", "T-MLD-007", "T-MLD-008"]),
     "EP-04": ("Analysis engine", "Parsing, rules, rule docs, inference runners, analyze and batch APIs, performance",
-              ["T-MLS-002", "T-MLS-003", "T-RUL-001", "T-RUL-002", "T-MLS-004", "T-MLS-005", "T-MLS-006", "T-MLS-007"]),
+              ["T-MLS-002", "T-MLS-003", "T-RUL-001", "T-RUL-002", "T-MLS-004", "T-MLS-005", "T-MLS-006", "T-MLS-007", "T-MLS-009", "T-MLS-010"]),
     "EP-05": ("Snippet analysis experience", "Gateway orchestration, limits, results and model views, guest mode",
               ["T-GW-003", "T-GW-004", "T-GW-005", "T-GW-006", "T-GW-018", "T-WEB-002", "T-WEB-003", "T-WEB-004", "T-WEB-005",
                "T-WEB-006", "T-WEB-007", "T-WEB-008", "T-WEB-012"]),

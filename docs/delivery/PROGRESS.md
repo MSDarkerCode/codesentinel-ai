@@ -29,14 +29,14 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 32/138 tasks done · 130/641 effort-hours (20%)
+**Overall:** 33/140 tasks done · 138/645 effort-hours (21%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 20 | 11 | 0 | 0 | 50% | — |
-| S3 | 2027-01-04 → 2027-01-10 | 16 | 0 | 0 | 0 | 0% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 20 | 12 | 0 | 0 | 62% | — |
+| S3 | 2027-01-04 → 2027-01-10 | 18 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
 | S6 | 2027-01-25 → 2027-01-31 | 11 | 0 | 0 | 0 | 0% | M3 |
@@ -58,8 +58,8 @@
 | WRK Worker & async jobs | 3 | 0 | 0% |
 | INT GitHub integration | 2 | 0 | 0% |
 | WEB Web frontend | 19 | 2 | 9% |
-| MLD ML data, training & benchmarks | 8 | 1 | 8% |
-| MLS ML service | 8 | 2 | 21% |
+| MLD ML data, training & benchmarks | 8 | 2 | 24% |
+| MLS ML service | 10 | 2 | 20% |
 | RUL Static rules & rule docs | 2 | 1 | 20% |
 | KB Knowledge base (RAG data) | 2 | 0 | 0% |
 | AI AI assistance layer | 16 | 0 | 0% |
@@ -70,7 +70,7 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 7 | 28% |
 
-**Ready to start now (22):** all dependencies done
+**Ready to start now (24):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
@@ -86,9 +86,11 @@
 | T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | S2 |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |
-| T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 |
 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | S3 |
+| T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | S3 |
 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 |
+| T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S3 |
+| T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | DA-ML | S3 |
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | S3 |
 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | DA-BE | S3 |
 | T-QA-001 | Test infrastructure: Vitest, Supertest, Testcontainers, pytest fixtures, Playwright with seeded session | DA-QA | S3 |
