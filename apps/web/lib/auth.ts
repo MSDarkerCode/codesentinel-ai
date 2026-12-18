@@ -1,11 +1,11 @@
 // The single Better Auth wrapper (ARCHITECTURE AR-6, ADR-0006): Google sign-in, MongoDB for users and
-// sessions, Redis as secondary storage, short-lived JWTs for the Gateway (T-AUTH-002). The admin
-// plugin arrives with T-AUTH-003.
-import { betterAuth } from "better-auth";
+// sessions, Redis as secondary storage, short-lived JWTs for the Gateway (T-AUTH-002), and the admin
+// plugin for the `role` and `banned` fields (T-AUTH-003).
+import { betterAuth, type BetterAuthPlugin } from "better-auth";
 import { randomUUID } from "node:crypto";
 import { APIError } from "better-auth/api";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { genericOAuth, jwt } from "better-auth/plugins";
+import { admin, genericOAuth, jwt } from "better-auth/plugins";
 import type { Redis } from "ioredis";
 import type { MongoClient } from "mongodb";
 import { loadAuthConfig, type AuthConfig } from "./auth-env";
@@ -25,6 +25,64 @@ export const GATEWAY_JWT_EXPIRES_IN = "5m";
 /** Signing keys rotate every 90 days; a retired key stays published for an hour (AUTHENTICATION §5.3). */
 export const JWKS_ROTATION_INTERVAL = 90 * 24 * 60 * 60;
 export const JWKS_GRACE_PERIOD = 60 * 60;
+
+/**
+ * Every HTTP endpoint of the admin plugin, all switched off. Roles are granted only by the owner
+ * outside the product (AUTHORIZATION_RULES AS-1), admin screens use the Gateway (AZ-5), and
+ * impersonation would let an admin read another user's data. The plugin is here for its `role` and
+ * `banned` user fields and its sign-in ban check. Server-side `auth.api.*` calls are not affected.
+ * A test fails when a Better Auth upgrade adds an endpoint that is missing from this list.
+ */
+export const ADMIN_PLUGIN_PATHS = [
+  "/admin/set-role",
+  "/admin/get-user",
+  "/admin/create-user",
+  "/admin/update-user",
+  "/admin/list-users",
+  "/admin/list-user-sessions",
+  "/admin/unban-user",
+  "/admin/ban-user",
+  "/admin/impersonate-user",
+  "/admin/stop-impersonating",
+  "/admin/revoke-user-session",
+  "/admin/revoke-user-sessions",
+  "/admin/remove-user",
+  "/admin/set-user-password",
+  "/admin/has-permission",
+] as const;
+
+const accountDisabled = () =>
+  new APIError("FORBIDDEN", { code: "account_disabled", message: "This account is disabled" });
+
+/**
+ * Refuses a session to a banned user with our own `account_disabled` code (AUTH-06). Listed before
+ * `admin()` in `plugins`, because plugin hooks run in that order and the admin plugin's own check
+ * would otherwise answer first with its `BANNED_USER` code. An expired timed ban no longer counts.
+ */
+const bannedUserGate = {
+  id: "cs-banned-user-gate",
+  init: () => ({
+    options: {
+      databaseHooks: {
+        session: {
+          create: {
+            before: async (
+              session: { userId: string },
+              ctx: {
+                context: { internalAdapter: { findUserById: (id: string) => Promise<unknown> } };
+              } | null,
+            ) => {
+              const user = (await ctx?.context.internalAdapter.findUserById(session.userId)) as
+                { banned?: boolean | null; banExpires?: Date | string | null } | null | undefined;
+              const expired = user?.banExpires ? new Date(user.banExpires) <= new Date() : false;
+              if (user?.banned === true && !expired) throw accountDisabled();
+            },
+          },
+        },
+      },
+    },
+  }),
+} satisfies BetterAuthPlugin;
 
 const unverifiedEmail = () =>
   new APIError("FORBIDDEN", { code: "unverified_email", message: "Email address is not verified" });
@@ -111,8 +169,10 @@ export function createAuth(config: AuthConfig, deps: AuthDeps) {
     },
     // The token endpoint would hand a browser its own Gateway JWT; JWTs are minted server-side only
     // (ADR-0006) with auth.api.getToken, which this does not affect. JWKS stays at /api/auth/jwks.
-    disabledPaths: ["/token"],
+    disabledPaths: ["/token", ...ADMIN_PLUGIN_PATHS],
     plugins: [
+      bannedUserGate,
+      admin({ defaultRole: "user", adminRoles: ["admin"] }),
       jwt({
         jwks: {
           // EdDSA / Ed25519 is the plugin default; the Gateway pins it.
@@ -124,7 +184,7 @@ export function createAuth(config: AuthConfig, deps: AuthDeps) {
           issuer: config.origin,
           audience: config.jwtAudience,
           expirationTime: GATEWAY_JWT_EXPIRES_IN,
-          // `role` comes from the admin plugin once T-AUTH-003 adds it. `jti` is not set by the plugin.
+          // `role` is the admin plugin's user field. `jti` is not set by the plugin.
           definePayload: ({ user }) => ({
             role: user.role === "admin" ? "admin" : "user",
             jti: randomUUID(),

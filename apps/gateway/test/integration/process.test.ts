@@ -13,6 +13,8 @@ import {
   isMongoUnreachable,
   mongoReadinessCheck,
 } from "../../src/data/mongo.ts";
+import { userLimitsModel } from "../../src/data/models/userLimits.ts";
+import { connectRedis } from "../../src/data/redis.ts";
 import { normalize } from "../../src/http/middleware/error.ts";
 import { checkReadiness } from "../../src/modules/health/readiness.ts";
 import {
@@ -109,7 +111,7 @@ describe("T-DB-001 acceptance: `pnpm migrate` is idempotent and creates the inde
   });
 });
 
-async function startApi(uri: string, redis: string) {
+async function startApi(uri: string, redis: string, dbName = freshDbName()) {
   const child = spawn(process.execPath, ["src/main.ts"], {
     cwd: ROOT,
     env: env({
@@ -117,7 +119,7 @@ async function startApi(uri: string, redis: string) {
       PUBLIC_WEB_URL: "http://localhost:3000",
       PORT: "0",
       MONGODB_URI: uri,
-      MONGODB_DB: freshDbName(),
+      MONGODB_DB: dbName,
       REDIS_URL: redis,
       REDIS_CONNECT_TIMEOUT_MS: "500",
     }),
@@ -158,6 +160,36 @@ describe("FR-SYS-01 the running API process with Mongo and Redis", () => {
     const logged = JSON.stringify(api.lines);
     expect(logged).not.toContain(mongoUri(container));
     expect(logged).not.toContain(redisUrl(redisContainer));
+  }, 40_000);
+
+  it("FR-AUTH-07 rebuilds cs:auth:deny from user_limits.disabled before listening", async () => {
+    const dbName = freshDbName();
+    const seed = await connectMongo({
+      uri: mongoUri(container),
+      dbName,
+      serverSelectionTimeoutMs: 5_000,
+    });
+    await userLimitsModel(seed).create([
+      { userId: "usr_off", disabled: true },
+      { userId: "usr_on", disabled: false },
+    ]);
+    await seed.close();
+    const redis = await connectRedis({ url: redisUrl(redisContainer) });
+    await redis.cmd.sadd("cs:auth:deny", "usr_stale");
+
+    const api = await startApi(mongoUri(container), redisUrl(redisContainer), dbName);
+    const rebuilt = api.lines.findIndex((l) => l.msg === "denylist_rebuilt");
+    expect(rebuilt).toBeGreaterThanOrEqual(0);
+    expect(rebuilt).toBeLessThan(api.lines.findIndex((l) => l.msg === "server_started"));
+    expect(api.lines[rebuilt]).toMatchObject({ count: 1 });
+    expect(await redis.cmd.smembers("cs:auth:deny")).toEqual(["usr_off"]);
+    // Only a count is logged, never a user ID.
+    expect(JSON.stringify(api.lines)).not.toContain("usr_off");
+
+    api.child.kill("SIGTERM");
+    expect(await api.exited).toBe(0);
+    await redis.cmd.del("cs:auth:deny");
+    await redis.close();
   }, 40_000);
 
   it("T-DB-002 fails fast with redis_unavailable, closing Mongo, when no Redis answers", () => {

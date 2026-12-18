@@ -9,6 +9,10 @@ import { closeMongo, connectMongo, mongoReadinessCheck } from "./data/mongo.ts";
 import { connectRedis, redisReadinessCheck, type RedisClients } from "./data/redis.ts";
 import { createBootLogger, createLogger, errorFields, type Logger } from "./lib/logger.ts";
 import { systemClock } from "./lib/time.ts";
+import { userLimitsModel } from "./data/models/userLimits.ts";
+import { createKeys } from "./data/keys.ts";
+import { createDenylist } from "./modules/auth/denylist.ts";
+import { createDisabledUsers } from "./modules/auth/disabled-users.ts";
 import { createUserJwtVerifier } from "./modules/auth/jwt.ts";
 import { readinessProbe } from "./modules/health/readiness.ts";
 
@@ -92,6 +96,22 @@ async function main(): Promise<void> {
   } catch (err) {
     logger.fatal({ err: errorFields(err, false) }, "redis_unavailable");
     await closeMongo(connection).catch(() => undefined);
+    process.exitCode = 1;
+    return;
+  }
+
+  // Rebuild the disabled-user denylist from MongoDB before listening, so no request is served
+  // against a Redis that lost its copy (REDIS_DESIGN §4.4). Like the two stores, this fails fast.
+  const denylist = createDenylist(redis.cmd, createKeys(config.redis.keyEnv));
+  try {
+    await createDisabledUsers({
+      limits: userLimitsModel(connection),
+      denylist,
+      log: logger,
+    }).rebuild();
+  } catch (err) {
+    logger.fatal({ err: errorFields(err, false) }, "denylist_rebuild_failed");
+    await Promise.all([closeMongo(connection), redis.close()]).catch(() => undefined);
     process.exitCode = 1;
     return;
   }

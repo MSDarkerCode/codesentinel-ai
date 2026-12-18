@@ -3,6 +3,7 @@ import { Redis } from "ioredis";
 import { MongoClient } from "mongodb";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  ADMIN_PLUGIN_PATHS,
   COOKIE_PREFIX,
   GATEWAY_JWT_EXPIRES_IN,
   JWKS_GRACE_PERIOD,
@@ -13,6 +14,9 @@ import {
   createAuth,
 } from "../lib/auth";
 import { loadAuthConfig } from "../lib/auth-env";
+
+/** Order matters: our ban gate must run before the admin plugin's own ban check (AUTH-06). */
+const PLUGINS = ["cs-banned-user-gate", "admin", "jwt"];
 
 const env = {
   APP_ENV: "test",
@@ -112,18 +116,18 @@ describe("createAuth configuration", () => {
   });
 
   it("T-AUTH-002 disables the token endpoint over HTTP", () => {
-    expect(build().options.disabledPaths).toEqual(["/token"]);
+    expect(build().options.disabledPaths).toEqual(["/token", ...ADMIN_PLUGIN_PATHS]);
   });
 
   it("registers no test identity provider unless test mode was accepted", () => {
-    expect((build().options.plugins ?? []).map((p) => p.id)).toEqual(["jwt"]);
+    expect((build().options.plugins ?? []).map((p) => p.id)).toEqual(PLUGINS);
     const test = build({
       AUTH_TEST_MODE: "1",
       AUTH_TEST_IDP_URL: "http://127.0.0.1:9",
       GOOGLE_CLIENT_ID: undefined,
       GOOGLE_CLIENT_SECRET: undefined,
     }).options;
-    expect(test.plugins?.map((p) => p.id)).toEqual(["jwt", "generic-oauth"]);
+    expect(test.plugins?.map((p) => p.id)).toEqual([...PLUGINS, "generic-oauth"]);
     expect(Object.keys(test.socialProviders ?? {})).toEqual([]);
   });
 

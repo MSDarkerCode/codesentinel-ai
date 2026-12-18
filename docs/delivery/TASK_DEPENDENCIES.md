@@ -173,6 +173,8 @@ flowchart LR
     T_DB_001 --> T_DB_004
     T_DOC_003["T-DOC-003<br/>DA-DOC"]
     T_HUM_006 --> T_DOC_003
+    T_AUTH_006["T-AUTH-006<br/>DA-BE"]
+    T_AUTH_003 --> T_AUTH_006
     T_WEB_002["T-WEB-002<br/>DA-FE"]
     T_WEB_003["T-WEB-003<br/>DA-FE"]
     T_WEB_004["T-WEB-004<br/>DA-FE"]
@@ -215,6 +217,7 @@ flowchart LR
 flowchart LR
     T_INF_010["T-INF-010<br/>DA-INFRA"]
     T_AUTH_005["T-AUTH-005<br/>DA-BE"]
+    T_AUTH_007["T-AUTH-007<br/>DA-BE"]
     T_MLD_003["T-MLD-003<br/>DA-ML"]
     T_MLD_004["T-MLD-004<br/>DA-ML"]
     T_MLD_003 --> T_MLD_004
@@ -232,6 +235,7 @@ flowchart LR
     subgraph prev["From earlier sprints"]
         T_AUTH_001["T-AUTH-001"]
         T_AUTH_002["T-AUTH-002"]
+        T_AUTH_003["T-AUTH-003"]
         T_DB_001["T-DB-001"]
         T_DB_002["T-DB-002"]
         T_GW_001["T-GW-001"]
@@ -248,6 +252,7 @@ flowchart LR
     T_HUM_003 -.-> T_INF_010
     T_INF_009 -.-> T_INF_010
     T_AUTH_002 -.-> T_AUTH_005
+    T_AUTH_003 -.-> T_AUTH_007
     T_MLS_002 -.-> T_MLD_003
     T_MLD_002 -.-> T_MLD_004
     T_MLD_002 -.-> T_MLD_005
@@ -682,12 +687,14 @@ flowchart LR
 | T-DB-002 | S2 | T-GW-001 | T-AUTH-001, T-GW-003, T-WRK-001, T-AI-006 |
 | T-AUTH-001 | S2 | T-WEB-001, T-HUM-005, T-DB-002 | T-AUTH-002, T-AUTH-004, T-DB-004, T-QA-001, T-GW-017 |
 | T-AUTH-002 | S2 | T-AUTH-001, T-GW-001 | T-AUTH-003, T-HUM-006, T-AUTH-005, T-WEB-004, T-GW-002, T-GW-003 |
-| T-AUTH-003 | S2 | T-AUTH-002 | T-GW-009 |
+| T-AUTH-003 | S2 | T-AUTH-002 | T-AUTH-006, T-AUTH-007, T-GW-009 |
 | T-AUTH-004 | S2 | T-AUTH-001 | — |
 | T-HUM-006 | S2 | T-AUTH-002 | T-DOC-003 |
 | T-DB-004 | S2 | T-AUTH-001, T-DB-001 | — |
 | T-DOC-003 | S2 | T-HUM-006 | — |
 | T-AUTH-005 | S3 | T-AUTH-002 | — |
+| T-AUTH-006 | S2 | T-AUTH-003 | — |
+| T-AUTH-007 | S3 | T-AUTH-003 | — |
 | T-WEB-002 | S2 | T-WEB-001 | — |
 | T-WEB-003 | S2 | T-WEB-001 | T-WEB-005 |
 | T-WEB-004 | S2 | T-CON-001, T-AUTH-002 | T-WEB-005 |
