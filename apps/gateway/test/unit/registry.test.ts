@@ -4,7 +4,7 @@ import { Router } from "express";
 import request from "supertest";
 import { z } from "zod";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { DEFAULT_FLAGS, type Flags } from "../../src/config/flags.ts";
+import { DEFAULT_FLAGS, type Flags } from "../../src/config/env.ts";
 import {
   defineRoute,
   registerRoutes,

@@ -1,7 +1,12 @@
 // SYSTEM_DESIGN §10 feature flags and the public limits (ENVIRONMENT_CONFIGURATION §3).
 import { describe, expect, it } from "vitest";
-import { ConfigError, loadConfig } from "../../src/config/env.ts";
-import { DEFAULT_FLAGS, FLAG_NAMES, parseFlags } from "../../src/config/flags.ts";
+import {
+  ConfigError,
+  DEFAULT_FLAGS,
+  FLAG_NAMES,
+  loadConfig,
+  parseFlags,
+} from "../../src/config/env.ts";
 import { publicConfig } from "../../src/modules/flags/publicConfig.ts";
 
 const BASE = {

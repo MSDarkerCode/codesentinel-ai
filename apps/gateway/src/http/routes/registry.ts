@@ -4,7 +4,7 @@
 import { Router, type RequestHandler } from "express";
 import type { ZodType } from "zod";
 import { z } from "zod";
-import type { Flags, FlagName } from "../../config/flags.ts";
+import type { Flags, FlagName } from "../../config/env.ts";
 import { AppError, toFieldErrors } from "../../lib/errors.ts";
 import { ctxFrom, type Ctx } from "../../lib/ctx.ts";
 import type { Clock } from "../../lib/time.ts";

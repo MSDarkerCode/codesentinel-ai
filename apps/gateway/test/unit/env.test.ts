@@ -1,7 +1,6 @@
 // RV-8 config/env.ts (ENVIRONMENT_CONFIGURATION §4). Process-level boot checks: test/process.
 import { describe, expect, it } from "vitest";
-import { ConfigError, LOCAL_SHA, loadConfig } from "../../src/config/env.ts";
-import { DEFAULT_FLAGS } from "../../src/config/flags.ts";
+import { ConfigError, DEFAULT_FLAGS, LOCAL_SHA, loadConfig } from "../../src/config/env.ts";
 
 const STARTED_AT = new Date("2027-01-20T09:00:00.000Z");
 const MONGO = { MONGODB_URI: "mongodb://localhost:27017/?replicaSet=rs0" };

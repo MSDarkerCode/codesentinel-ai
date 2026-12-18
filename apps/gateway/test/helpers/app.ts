@@ -2,8 +2,7 @@
 import type { Express, Router } from "express";
 import type { DestinationStream } from "pino";
 import { createApp } from "../../src/app.ts";
-import { LOCAL_SHA, type Config } from "../../src/config/env.ts";
-import { DEFAULT_FLAGS } from "../../src/config/flags.ts";
+import { DEFAULT_FLAGS, LOCAL_SHA, type Config } from "../../src/config/env.ts";
 import { createLogger } from "../../src/lib/logger.ts";
 import {
   readinessProbe,

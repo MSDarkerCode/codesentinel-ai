@@ -1,7 +1,7 @@
 // GET /config (API_SPECIFICATION #2): what the browser may know about flags and limits. Flags hide
 // UI; the Gateway enforces them on the routes themselves (AZ-6).
 import type { Config } from "../../config/env.ts";
-import type { Flags } from "../../config/flags.ts";
+import type { Flags } from "../../config/env.ts";
 
 export type Language = "c" | "cpp" | "python" | "javascript";
 export type PublicConfig = {
