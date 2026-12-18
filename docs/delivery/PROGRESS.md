@@ -83,7 +83,7 @@
 | T-AUTH-007 | Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush) | DA-BE | S3 |
 | T-GW-018 | Maintenance-mode middleware: writes return 503 DEPENDENCY_UNAVAILABLE while the maintenance flag is on | DA-BE | S3 |
 | T-INF-011 | Turbo cache inputs: web#typecheck and web#test:int also depend on the apps/gateway files the Web tests import (cache gap found in T-GW-002) | DA-INFRA | S3 |
-| T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | S2 |
+| T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | S2 |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |
 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 |

@@ -131,7 +131,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | M | T-HUM-003 | ⬜ |
 | T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts) | DA-DOC | S | T-HUM-006 | ⬜ |
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S | T-AUTH-001 | ✅ |
-| T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | M | T-WEB-001 | ⬜ |
+| T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | M | T-WEB-001, T-AUTH-004 | ⬜ |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | L | T-WEB-001 | ⬜ |
 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | M | T-CON-001, T-AUTH-002 | ✅ |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S | T-HUM-003 | ⬜ |

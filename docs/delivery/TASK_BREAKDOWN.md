@@ -139,7 +139,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 
 | Task | Title | Agent | Sprint | Size |
 |---|---|---|---|---|
-| T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | S2 | M |
+| T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | S2 | M |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 | L |
 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | S2 | M |
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | S3 | M |

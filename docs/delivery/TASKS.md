@@ -125,7 +125,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | S1 | M | T-INF-001 | DESIGN_SYSTEM, ADR-0022, FRONTEND_ARCHITECTURE | ✅ |
-| T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | S2 | M | T-WEB-001 | DESIGN_SYSTEM, NFR-USE-06, NFR-A11Y-02, ROUTING_SPECIFICATION, RESPONSIVE_DESIGN | ⬜ |
+| T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | S2 | M | T-WEB-001, T-AUTH-004 | DESIGN_SYSTEM, NFR-USE-06, NFR-A11Y-02, ROUTING_SPECIFICATION, RESPONSIVE_DESIGN, AUTHORIZATION_RULES, T-AUTH-004 handoff | ⬜ |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 | L | T-WEB-001 | DESIGN_SYSTEM, NFR-A11Y-03, COMPONENT_ARCHITECTURE | ⬜ |
 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | S2 | M | T-CON-001, T-AUTH-002 | SYSTEM_DESIGN, ADR-0003, FRONTEND_API_INTEGRATION | ✅ |
 | T-WEB-005 | Analyze page: Monaco (dynamic), language selector, example snippets, keyboard analyze | DA-FE | S3 | L | T-WEB-003, T-WEB-004 | FR-ANL-01, FR-ANL-02, FR-GST-03, US-004, US-005, US-042, UI_UX_SPECIFICATION, RESPONSIVE_DESIGN | ⬜ |
