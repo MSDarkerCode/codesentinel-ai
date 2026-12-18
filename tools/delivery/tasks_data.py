@@ -163,7 +163,7 @@ t("T-WEB-003", "Design-system components: SeverityBadge, RiskScore, ModelChip, A
 t("T-WEB-004", "BFF proxy route with allow-list + typed Gateway client (openapi-typescript)", "WEB", "DA-FE", "S2", "M", ["T-CON-001", "T-AUTH-002"],
   ["SYSTEM_DESIGN", "ADR-0003", "FRONTEND_API_INTEGRATION"], "app/api/bff/[...path]/route.ts, lib/gateway.ts", "JWT never reaches the browser (test)")
 t("T-GW-002", "/me and /config endpoints; lazy preferences creation", "GW", "DA-BE", "S2", "S", ["T-AUTH-002", "T-DB-001"],
-  ["FR-AUTH-03", "FR-PREF-01", "API_SPECIFICATION"], "routes/v1/me, config", "First call creates default preferences")
+  ["FR-AUTH-03", "FR-PREF-01", "API_SPECIFICATION"], "routes/v1/me, config", "First call creates default preferences", "done")
 t("T-INF-006", "SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts", "INF", "DA-INFRA", "S2", "S", ["T-HUM-003"],
   ["A-18", "ADR-0008", "OQ-07"], "Spike report", "Recommendation to accept/amend ADR-0008")
 t("T-MLS-002", "Language detection, tree-sitter parsing and unit segmentation (functions/methods/module)", "MLS", "DA-ML", "S2", "L", ["T-MLS-001"],

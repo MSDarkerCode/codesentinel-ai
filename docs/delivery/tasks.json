@@ -1192,7 +1192,7 @@
       ],
       "deliverable": "routes/v1/me, config",
       "acceptance": "First call creates default preferences",
-      "status": "todo",
+      "status": "done",
       "hours": 2.0
     },
     {

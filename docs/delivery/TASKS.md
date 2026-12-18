@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**136 tasks** · agent effort ≈ **608 h** · owner tasks ≈ **29 h** · ✅ done: 28 · ⬜ todo: 86 · 🟥 blocked: 22
+**136 tasks** · agent effort ≈ **608 h** · owner tasks ≈ **29 h** · ✅ done: 29 · ⬜ todo: 85 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -86,7 +86,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-GW-001 | Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation | DA-BE | S1 | M | T-INF-001, T-CON-001 | FR-SYS-01, FR-SYS-02, FR-SYS-03, SYSTEM_DESIGN, BACKEND_ARCHITECTURE, API_RESPONSE_FORMAT | ✅ |
-| T-GW-002 | /me and /config endpoints; lazy preferences creation | DA-BE | S2 | S | T-AUTH-002, T-DB-001 | FR-AUTH-03, FR-PREF-01, API_SPECIFICATION | ⬜ |
+| T-GW-002 | /me and /config endpoints; lazy preferences creation | DA-BE | S2 | S | T-AUTH-002, T-DB-001 | FR-AUTH-03, FR-PREF-01, API_SPECIFICATION | ✅ |
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | S3 | M | T-DB-002, T-AUTH-002 | FR-SYS-04, FR-SYS-05, FR-GST-01, NFR-SEC-11, BUSINESS_LOGIC, REQUEST_VALIDATION | ⬜ |
 | T-GW-004 | ML client: undici pool, service JWT, retries, circuit breaker, in-process fallback rules | DA-BE | S4 | M | T-CON-001, T-MLS-001 | FR-ANL-12, NFR-AVL-03, NFR-AVL-05, ERROR_HANDLING, SERVICE_COMMUNICATION | ⬜ |
 | T-GW-005 | Analysis orchestrator: normalize, hash, cache, personalize, persist; POST /analyze (sync + guest) | DA-BE | S4 | L | T-GW-004, T-GW-003, T-DB-003 | FR-ANL-03, FR-ANL-04, FR-ANL-05, FR-ANL-11, FR-HIST-01, FR-GST-02, US-011, US-012, BUSINESS_LOGIC, REQUEST_VALIDATION | ⬜ |
