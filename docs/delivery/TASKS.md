@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**131 tasks** · agent effort ≈ **598 h** · owner tasks ≈ **29 h** · ✅ done: 26 · ⬜ todo: 83 · 🟥 blocked: 22
+**134 tasks** · agent effort ≈ **604 h** · owner tasks ≈ **29 h** · ✅ done: 27 · ⬜ todo: 85 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -60,15 +60,16 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 |---|---|---|---|---|---|---|---|
 | T-CON-001 | OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness | DA-BE | S1 | M | T-INF-001 | FR-SYS-02, FR-SYS-06, FR-SYS-07, ADR-0024, API_SPECIFICATION, API_CONTRACTS | ✅ |
 
-### DB: Data layer (MongoDB, Redis) (3)
+### DB: Data layer (MongoDB, Redis) (4)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | S2 | M | T-GW-001 | DATABASE_SCHEMA, ADR-0005 | ✅ |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S2 | S | T-GW-001 | REDIS_DESIGN, DATABASE_SCHEMA, ADR-0005 | ✅ |
+| T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | DA-BE | S2 | S | T-AUTH-001, T-DB-001 | ADR-0006, DATABASE_SCHEMA, T-AUTH-001 handoff | ⬜ |
 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | DA-BE | S3 | M | T-DB-001 | DATABASE_SCHEMA, FR-HIST-01, NFR-DATA-02 | ⬜ |
 
-### AUTH: Authentication & authorization (4)
+### AUTH: Authentication & authorization (5)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
@@ -76,6 +77,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | DA-BE | S2 | M | T-AUTH-001, T-GW-001 | ADR-0006, NFR-SEC-02, AUTHENTICATION, AUTHENTICATION_FLOW | ✅ |
 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | DA-BE | S2 | S | T-AUTH-002 | FR-AUTH-05, FR-AUTH-07, US-040, AUTHORIZATION_RULES | ⬜ |
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S2 | S | T-AUTH-001 | FR-AUTH-04, US-001 | ⬜ |
+| T-AUTH-005 | dev:token script and local JWKS for Gateway-only development | DA-BE | S3 | S | T-AUTH-002 | ADR-0006, T-AUTH-002 handoff | ⬜ |
 
 ### GW: Gateway API (17)
 
@@ -224,11 +226,12 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-SEC-002 | R1 security review: ownership tests for every resource, headers/CSP, ZAP baseline on staging | DA-SEC | S6 | M | T-GW-006, T-INF-007 | NFR-SEC-04, NFR-SEC-09, NFR-SEC-13, SECURITY, THREAT_MODEL, SECURITY_TEST_PLAN, AUTH_TESTING | ⬜ |
 | T-SEC-003 | Final security review: ZAP, Trivy, pip-audit, threat-model and AI guardrail review | DA-SEC | S10 | M | T-REL-002 | SM-16, NFR-SEC-13, GUARDRAILS, THREAT_MODEL, SECURITY_TEST_PLAN, PRIVACY_POLICY_REQUIREMENTS | ⬜ |
 
-### DOC: Documentation & release content (2)
+### DOC: Documentation & release content (3)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 | M | T-HUM-003 | ADR-0021, D-012, SECURITY, ARCHITECTURE, API_CONTRACTS, SERVICE_COMMUNICATION, MODEL_SERVING, THREAT_MODEL | ⬜ |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis | DA-DOC | S2 | S | T-HUM-006 | ADR-0006, AUTHENTICATION, AUTHENTICATION_FLOW, ENVIRONMENT_CONFIGURATION, DOCKER_ARCHITECTURE | ⬜ |
 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | DA-DOC | S10 | M | T-REL-002 | NFR-MNT-05, NFR-PRIV-05, OQ-17, SM-26, PRIVACY_POLICY_REQUIREMENTS, DATASET_LICENSES | ⬜ |
 
 ### REL: Releases (4)
@@ -249,7 +252,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-HUM-003 | Choose container host from spike; accept or amend ADR-0021 | HU-OWNER | S1 | H1 | T-INF-005 | ADR-0021, OQ-09 | ✅ |
 | T-HUM-004 | Approve dataset and rule-source licences (A-12, C-BUS-04) | HU-OWNER | S1 | H1 | T-RUL-001, T-MLD-001 | A-12, C-BUS-04, ADR-0012, DATASET_LICENSES | ✅ |
 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | S2 | H1 | T-HUM-001 | C-BUS-02, A-16, AUTHENTICATION | ✅ |
-| T-HUM-006 | Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006 | HU-OWNER | S2 | H1 | T-AUTH-002 | ADR-0006, OQ-04 | ⬜ |
+| T-HUM-006 | Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006 | HU-OWNER | S2 | H1 | T-AUTH-002 | ADR-0006, OQ-04 | ✅ |
 | T-HUM-007 | Run CodeBERT training sessions on free GPU notebooks; upload checkpoints | HU-OWNER | S3 | H6 | T-MLD-005 | A-06, C-TEC-07 | ⬜ |
 | T-HUM-008 | Review benchmark report; accept ensemble method (ADR-0010) and datasets (ADR-0011) | HU-OWNER | S4 | H2 | T-MLD-006, T-MLD-007 | ADR-0010, ADR-0011, SM-07, MODEL_EVALUATION | ⬜ |
 | T-HUM-009 | Provision staging/prod secrets: Atlas per-service users, Redis, host, Vercel env | HU-OWNER | S5 | H2 | T-HUM-003 | SECURITY, NFR-SEC-08 | ⬜ |

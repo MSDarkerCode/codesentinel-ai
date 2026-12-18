@@ -145,7 +145,13 @@ t("T-AUTH-003", "Roles and bans: admin plugin, requireAdmin, disabled-user handl
 t("T-AUTH-004", "Route protection (proxy.ts), login page, return-to, sign-out UI", "AUTH", "DA-FE", "S2", "S", ["T-AUTH-001"],
   ["FR-AUTH-04", "US-001"], "app/(auth)/login, proxy.ts", "Protected pages redirect and return correctly")
 t("T-HUM-006", "Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006", "HUM", "HU-OWNER", "S2", "H1", ["T-AUTH-002"],
-  ["ADR-0006", "OQ-04"], "ADR-0006 → Accepted", "DECISIONS.md entry")
+  ["ADR-0006", "OQ-04"], "ADR-0006 → Accepted", "DECISIONS.md entry", "done")
+t("T-DB-004", "Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account", "DB", "DA-BE", "S2", "S", ["T-AUTH-001", "T-DB-001"],
+  ["ADR-0006", "DATABASE_SCHEMA", "T-AUTH-001 handoff"], "apps/web/migrations", "Migration idempotent; indexes present after `pnpm migrate`; duplicate account link rejected (test)")
+t("T-DOC-003", "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis", "DOC", "DA-DOC", "S2", "S", ["T-HUM-006"],
+  ["ADR-0006", "AUTHENTICATION", "AUTHENTICATION_FLOW", "ENVIRONMENT_CONFIGURATION", "DOCKER_ARCHITECTURE"], "docs/architecture/AUTHENTICATION*.md, docs/operations/*", "Docs match as-built config of T-AUTH-001 and T-AUTH-002; links validated")
+t("T-AUTH-005", "dev:token script and local JWKS for Gateway-only development", "AUTH", "DA-BE", "S3", "S", ["T-AUTH-002"],
+  ["ADR-0006", "T-AUTH-002 handoff"], "apps/gateway/scripts/dev-token, README note", "Gateway runs and accepts a locally minted token without Web; refuses it outside local/test (test)")
 t("T-WEB-002", "App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries", "WEB", "DA-FE", "S2", "M", ["T-WEB-001"],
   ["DESIGN_SYSTEM", "NFR-USE-06", "NFR-A11Y-02", "ROUTING_SPECIFICATION", "RESPONSIVE_DESIGN"], "app/(app)/layout.tsx", "Keyboard navigable; collapses below lg")
 t("T-WEB-003", "Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons", "WEB", "DA-FE", "S2", "L", ["T-WEB-001"],
@@ -371,7 +377,7 @@ EPICS = {
               ["T-INF-001", "T-INF-002", "T-CON-001", "T-GW-001", "T-MLS-001", "T-WEB-001", "T-INF-003", "T-INF-004",
                "T-INF-005", "T-INF-006", "T-INF-007", "T-INF-008", "T-INF-009", "T-INF-010", "T-DB-001", "T-DB-002", "T-DB-003", "T-OBS-001", "T-QA-001"]),
     "EP-02": ("Identity & access", "Google sign-in, sessions, Gateway JWTs, roles, bans",
-              ["T-AUTH-001", "T-AUTH-002", "T-AUTH-003", "T-AUTH-004", "T-GW-002"]),
+              ["T-AUTH-001", "T-AUTH-002", "T-AUTH-003", "T-AUTH-004", "T-AUTH-005", "T-DB-004", "T-DOC-003", "T-GW-002"]),
     "EP-03": ("Detection models", "Datasets, features, training, calibration, ONNX, benchmarks, model cards",
               ["T-MLD-001", "T-MLD-002", "T-MLD-003", "T-MLD-004", "T-MLD-005", "T-MLD-006", "T-MLD-007", "T-MLD-008"]),
     "EP-04": ("Analysis engine", "Parsing, rules, rule docs, inference runners, analyze and batch APIs, performance",

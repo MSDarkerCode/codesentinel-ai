@@ -11,7 +11,7 @@ Decisions for CodeSentinel AI, recorded per [ADR-0001](0001-record-architecture-
 | [0003](0003-gateway-single-public-api.md) | Gateway is the only public business API; ML is private | Accepted | SP-03, NFR-SEC-03, AP-1 |
 | [0004](0004-monorepo-pnpm-turborepo.md) | Monorepo with pnpm workspaces and Turborepo | Accepted | OQ-18, NFR-MNT-04, C-TIME-01 |
 | [0005](0005-mongodb-redis-persistence.md) | MongoDB Atlas for long-term memory, Redis for short-term memory | Accepted | C-TEC-01, OBJ-5, FR-MEM-*, FR-HIST-* |
-| [0006](0006-better-auth-and-gateway-jwt.md) | Better Auth for Google sign-in; short-lived JWTs for the Gateway | Proposed | FR-AUTH-01–07, OQ-04, C-TEC-01 |
+| [0006](0006-better-auth-and-gateway-jwt.md) | Better Auth for Google sign-in; short-lived JWTs for the Gateway | Accepted (amended) | FR-AUTH-01–07, OQ-04, C-TEC-01 |
 | [0007](0007-bullmq-job-queue.md) | BullMQ on Redis with a separate worker process | Accepted | FR-ANL-08, NFR-AVL-04, NFR-SCAL-03 |
 | [0008](0008-live-progress-sse.md) | Live progress via SSE directly to the Gateway, with polling fallback | Proposed | FR-ANL-09, OQ-07, A-18, C-TEC-11 |
 | [0009](0009-cpu-inference-onnx-int8.md) | CPU inference with ONNX Runtime and INT8 quantization | Accepted | C-TEC-04, C-TEC-05, NFR-PERF-01/03, NFR-ML-04 |

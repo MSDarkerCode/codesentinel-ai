@@ -128,6 +128,14 @@ Anything an agent decides that changes a documented behaviour must become a *Pro
 - **Consequences:** A-12 is validated with the own-rules fallback. OQ-12 is decided (option c with own rules only). T-MLD-002, T-MLS-003 and T-MLS-007 are unblocked, with Devign as the only dataset. DA-ML follow-up (not in this task): fill `ml-research/data/sources.yaml` (Devign file list and 40-character revision), set `devign` to `approved: true`, run `download_devign.py --record`, commit `checksums.json`. DA-SEC follow-up: `THIRD_PARTY_NOTICES.md`. T-MLS-007 should enforce the rule-source allow-list (proposed in the memo). If Big-Vul is accepted later, record a new decision.
 - **Links:** T-HUM-004 · T-RUL-001 · T-MLD-001 · A-12 · C-BUS-04 · C-BUS-05 · OQ-12 · ADR-0012 · LIC-6
 
+### D-014: Better Auth accepted with amendments (ADR-0006)
+- **Date:** 2026-12-18 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Context:** ADR-0006 was Proposed until the spike confirmed plugin options on the pinned version. T-AUTH-001 and T-AUTH-002 built and verified them on Better Auth 1.7.30, and real Google sign-in and sign-out worked locally.
+- **Decision:** ADR-0006 is **Accepted with amendments**. Better Auth is pinned at 1.7.30. Sessions are stored in MongoDB and Redis (`session.storeSessionInDatabase: true`), and sign-out removes both. Google tokens are not kept: they are nulled in the account create and update hooks, with `encryptOAuthTokens: true` as a backstop. The Gateway JWT is EdDSA/Ed25519, lasts 5 minutes, and carries `iss`, `aud`, `sub`, `role`, `jti`, `iat` and `exp` (`jti` set in `definePayload`). It is minted server-side only: `/api/auth/token` is disabled and `disableSettingJwtHeader: true`. Keys rotate every 90 days with a 1-hour grace period. The Gateway verifies against `/api/auth/jwks`, fails closed, and keeps a Redis denylist for disabled users. Origin and CSRF checks are pinned on, because Better Auth disables them when `NODE_ENV=test`. The OAuth state is a cookie, not a `verification` row.
+- **Alternatives:** Keep ADR-0006 Proposed (fallback plan: Auth.js v4); not chosen.
+- **Consequences:** OQ-04 is Decided. Three follow-up tasks are logged: T-DB-004 (identity index migration), T-DOC-003 (auth doc refresh), T-AUTH-005 (`dev:token` and local JWKS).
+- **Links:** T-HUM-006 · OQ-04 · ADR-0006 · T-AUTH-001 · T-AUTH-002
+
 ---
 
 ## 4. Architecture Decisions (summary)
@@ -136,8 +144,8 @@ Full records: [ADR index](../architecture/ADR/README.md). Status as of 2026-12-1
 
 | Status | ADRs |
 |---|---|
-| **Accepted** (20) | 0001, 0002, 0003, 0004, 0005, 0007, 0009, 0013, 0019, 0020, 0022, 0023, 0024, 0025, 0026, 0031, 0032, 0033, 0034, 0012 |
-| **Proposed** (15): awaiting owner confirmation / spike | 0006 Better Auth (T-HUM-006) · 0008 SSE (T-INF-006) · 0010 ensemble (T-HUM-008) · 0011 datasets (T-HUM-008) · 0014 code retention · 0015 fingerprints · 0016 risk score · 0017 IG explanations · 0018 vector search (amended) · 0021 hosting (Accepted, pending the memory gate; D-012) · 0027 LLM layer (T-HUM-011) · 0028 primary LLM · 0029 embeddings (T-AI-003 bake-off) · 0030 knowledge store · 0035 consent policy |
+| **Accepted** (21) | 0001, 0002, 0003, 0004, 0005, 0006 (amended, D-014), 0007, 0009, 0013, 0019, 0020, 0022, 0023, 0024, 0025, 0026, 0031, 0032, 0033, 0034, 0012 |
+| **Proposed** (14): awaiting owner confirmation / spike | 0008 SSE (T-INF-006) · 0010 ensemble (T-HUM-008) · 0011 datasets (T-HUM-008) · 0014 code retention · 0015 fingerprints · 0016 risk score · 0017 IG explanations · 0018 vector search (amended) · 0021 hosting (Accepted, pending the memory gate; D-012) · 0027 LLM layer (T-HUM-011) · 0028 primary LLM · 0029 embeddings (T-AI-003 bake-off) · 0030 knowledge store · 0035 consent policy |
 
 *(The generated ADR index is authoritative; this table is a convenience snapshot.)*
 
@@ -148,7 +156,6 @@ Full records: [ADR index](../architecture/ADR/README.md). Status as of 2026-12-1
 | Decision | Task | Sprint | Blocks |
 |---|---|---|---|
 | Container host (OQ-09, ADR-0021) | T-HUM-003 | S1 | Deploy pipeline (T-INF-007), SSE spike |
-| Better Auth acceptance (ADR-0006) | T-HUM-006 | S2 | — (fallback plan exists) |
 | Ensemble + datasets acceptance (ADR-0010/0011) | T-HUM-008 | S4 | Model cards, R1 claims |
 | Python/JS model-finding policy (OQ-29) | T-HUM-008 | S4 | AC-F05-4, model findings for non-C languages |
 | AI stream transport (OQ-30) | T-HUM-011 | S7 | T-AI-004, T-WEB-017 |
