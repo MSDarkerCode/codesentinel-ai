@@ -176,7 +176,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S1 | T-CON-001 | OpenAPI contracts package: gateway.yaml, ml.yaml, error envelope, TS codegen, contract-test harness | M | ✅ |
 | S1 | T-GW-001 | Gateway skeleton: Express 5, middleware chain, error handler, /healthz, /readyz, config validation | M | ✅ |
 | S2 | T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | M | ✅ |
-| S2 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | M | ⬜ |
+| S2 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | M | 🟦 |
 | S2 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | S | ⬜ |
 | S2 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | M | ✅ |
 | S2 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | S | ✅ |

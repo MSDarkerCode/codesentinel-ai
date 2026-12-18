@@ -85,6 +85,26 @@ describe("loadAuthConfig", () => {
   });
 });
 
+describe("T-AUTH-002 JWT audience", () => {
+  it("defaults to codesentinel-gateway, takes a valid override and rejects a malformed one", () => {
+    expect(loadAuthConfig(base).jwtAudience).toBe("codesentinel-gateway");
+    expect(loadAuthConfig({ ...base, JWT_AUDIENCE_GATEWAY: "gw-test" }).jwtAudience).toBe(
+      "gw-test",
+    );
+    expect(issuesOf({ ...base, JWT_AUDIENCE_GATEWAY: "has space" })).toHaveLength(1);
+  });
+
+  it("the issuer is the origin of PUBLIC_WEB_URL whatever its slash or path", () => {
+    for (const url of [
+      "http://localhost:3000",
+      "http://localhost:3000/",
+      "http://localhost:3000/a/b?c=1",
+    ]) {
+      expect(loadAuthConfig({ ...base, PUBLIC_WEB_URL: url }).origin).toBe("http://localhost:3000");
+    }
+  });
+});
+
 describe("test identity provider guard (AUTHENTICATION_FLOW §8)", () => {
   const testMode = { ...base, AUTH_TEST_MODE: "1", AUTH_TEST_IDP_URL: "http://127.0.0.1:9999" };
 
