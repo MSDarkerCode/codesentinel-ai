@@ -103,14 +103,14 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-LEAD | 8 | · | · | · | · | · | · | · | · | · | 2 | · | · | **10** |
 | DA-INFRA | · | 18 | 4 | 6 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **54** |
 | DA-FE | · | 4 | 18 | 8 | · | 20 | 18 | 8 | 8 | 6 | · | 4 | · | **94** |
-| DA-BE | · | 8 | 20 | 10 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **128** |
+| DA-BE | · | 8 | 22 | 12 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **132** |
 | DA-ML | · | 8 | 16 | 32 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **114** |
 | DA-AI | · | · | · | · | · | · | · | 10 | 40 | 16 | · | 20 | 24 | **110** |
 | DA-QA | · | · | · | 4 | · | 4 | 4 | 4 | · | · | 8 | · | · | **24** |
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *8.0* | *14.5* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *91* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *8.2* | *14.8* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *92* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -169,7 +169,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S9 | T-WEB-018 | Command palette and keyboard shortcuts | S | ⬜ |
 | S11 | T-WEB-019 | Fix UI: diff view, verification badge, copy patch | M | 🟥 |
 
-### DA-BE: Backend agent (Express gateway, worker, data) (31 tasks, 128 h)
+### DA-BE: Backend agent (Express gateway, worker, data) (33 tasks, 132 h)
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
@@ -178,11 +178,13 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S2 | T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | M | ✅ |
 | S2 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | M | ✅ |
 | S2 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | S | ✅ |
+| S2 | T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | S | ⬜ |
 | S2 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | M | ✅ |
 | S2 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | S | ✅ |
 | S2 | T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | S | ⬜ |
 | S2 | T-GW-002 | /me and /config endpoints; lazy preferences creation | S | ⬜ |
 | S3 | T-AUTH-005 | dev:token script and local JWKS for Gateway-only development | S | ⬜ |
+| S3 | T-AUTH-007 | Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush) | S | ⬜ |
 | S3 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | M | ⬜ |
 | S3 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | M | ⬜ |
 | S4 | T-GW-004 | ML client: undici pool, service JWT, retries, circuit breaker, in-process fallback rules | M | ⬜ |
@@ -276,7 +278,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S0 | T-PLN-002 | Phase 2 architecture documents + ADRs 0001–0026 | XL | ✅ |
 | S0 | T-PLN-003 | Phase 3 AI/LLM documents + ADRs 0027–0035 | XL | ✅ |
 | S2 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | M | ⬜ |
-| S2 | T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis | S | ⬜ |
+| S2 | T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled | S | ⬜ |
 | S3 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | L | ⬜ |
 | S10 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | M | ⬜ |
 

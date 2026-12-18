@@ -61,14 +61,14 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | DA-LEAD | 8 | · | · | · | · | · | · | · | · | · | 2 | · | · | **10** |
 | DA-INFRA | · | 18 | 4 | 6 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **54** |
 | DA-FE | · | 4 | 18 | 8 | · | 20 | 18 | 8 | 8 | 6 | · | 4 | · | **94** |
-| DA-BE | · | 8 | 20 | 10 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **128** |
+| DA-BE | · | 8 | 22 | 12 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **132** |
 | DA-ML | · | 8 | 16 | 32 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **114** |
 | DA-AI | · | · | · | · | · | · | · | 10 | 40 | 16 | · | 20 | 24 | **110** |
 | DA-QA | · | · | · | 4 | · | 4 | 4 | 4 | · | · | 8 | · | · | **24** |
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *8.0* | *14.5* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *91* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *8.2* | *14.8* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *92* |
 <!-- /GENERATED:workload -->
 
 ## 5. Sprint Details
@@ -123,12 +123,13 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | DA-BE | M | T-WEB-001, T-HUM-005, T-DB-002 | ✅ |
 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | DA-BE | M | T-AUTH-001, T-GW-001 | ✅ |
 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | DA-BE | S | T-AUTH-002 | ✅ |
+| T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | DA-BE | S | T-AUTH-003 | ⬜ |
 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | M | T-GW-001 | ✅ |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S | T-GW-001 | ✅ |
 | T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | DA-BE | S | T-AUTH-001, T-DB-001 | ⬜ |
 | T-GW-002 | /me and /config endpoints; lazy preferences creation | DA-BE | S | T-AUTH-002, T-DB-001 | ⬜ |
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | M | T-HUM-003 | ⬜ |
-| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis | DA-DOC | S | T-HUM-006 | ⬜ |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled | DA-DOC | S | T-HUM-006 | ⬜ |
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S | T-AUTH-001 | ⬜ |
 | T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | M | T-WEB-001 | ⬜ |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | L | T-WEB-001 | ⬜ |
@@ -140,7 +141,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | H1 | T-HUM-001 | ✅ |
 | T-HUM-006 | Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006 | HU-OWNER | H1 | T-AUTH-002 | ✅ |
 
-*Load:* DA-BE 20 h · DA-DOC 6 h · DA-FE 18 h · DA-INFRA 4 h · DA-ML 16 h · HU-OWNER 2 h · **owner time (own tasks + reviews) ≈ 8.0 h / 20 h**
+*Load:* DA-BE 22 h · DA-DOC 6 h · DA-FE 18 h · DA-INFRA 4 h · DA-ML 16 h · HU-OWNER 2 h · **owner time (own tasks + reviews) ≈ 8.2 h / 20 h**
 
 ### S3 · 2027-01-04 → 2027-01-10
 
@@ -149,6 +150,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | ID | Task | Agent | Size | Depends on | Status |
 |---|---|---|---|---|---|
 | T-AUTH-005 | dev:token script and local JWKS for Gateway-only development | DA-BE | S | T-AUTH-002 | ⬜ |
+| T-AUTH-007 | Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush) | DA-BE | S | T-AUTH-003 | ⬜ |
 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | DA-BE | M | T-DB-001 | ⬜ |
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | M | T-DB-002, T-AUTH-002 | ⬜ |
 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | DA-DOC | L | T-MLS-003 | ⬜ |
@@ -162,7 +164,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-QA-001 | Test infrastructure: Vitest, Supertest, Testcontainers, pytest fixtures, Playwright with seeded session | DA-QA | M | T-GW-001, T-MLS-001, T-AUTH-001 | ⬜ |
 | T-HUM-007 | Run CodeBERT training sessions on free GPU notebooks; upload checkpoints | HU-OWNER | H6 | T-MLD-005 | ⬜ |
 
-*Load:* DA-BE 10 h · DA-DOC 8 h · DA-FE 8 h · DA-INFRA 6 h · DA-ML 32 h · DA-QA 4 h · HU-OWNER 6 h · **owner time (own tasks + reviews) ≈ 14.5 h / 20 h**
+*Load:* DA-BE 12 h · DA-DOC 8 h · DA-FE 8 h · DA-INFRA 6 h · DA-ML 32 h · DA-QA 4 h · HU-OWNER 6 h · **owner time (own tasks + reviews) ≈ 14.8 h / 20 h**
 
 ### S4 · 2027-01-11 → 2027-01-17
 

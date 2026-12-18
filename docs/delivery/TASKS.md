@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**134 tasks** · agent effort ≈ **604 h** · owner tasks ≈ **29 h** · ✅ done: 28 · ⬜ todo: 84 · 🟥 blocked: 22
+**136 tasks** · agent effort ≈ **608 h** · owner tasks ≈ **29 h** · ✅ done: 28 · ⬜ todo: 86 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -69,7 +69,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | DA-BE | S2 | S | T-AUTH-001, T-DB-001 | ADR-0006, DATABASE_SCHEMA, T-AUTH-001 handoff | ⬜ |
 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | DA-BE | S3 | M | T-DB-001 | DATABASE_SCHEMA, FR-HIST-01, NFR-DATA-02 | ⬜ |
 
-### AUTH: Authentication & authorization (5)
+### AUTH: Authentication & authorization (7)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
@@ -78,6 +78,8 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | DA-BE | S2 | S | T-AUTH-002 | FR-AUTH-05, FR-AUTH-07, US-040, AUTHORIZATION_RULES | ✅ |
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S2 | S | T-AUTH-001 | FR-AUTH-04, US-001 | ⬜ |
 | T-AUTH-005 | dev:token script and local JWKS for Gateway-only development | DA-BE | S3 | S | T-AUTH-002 | ADR-0006, T-AUTH-002 handoff | ⬜ |
+| T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | DA-BE | S2 | S | T-AUTH-003 | AUTHORIZATION_RULES, ADR-0006, T-AUTH-003 handoff | ⬜ |
+| T-AUTH-007 | Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush) | DA-BE | S3 | S | T-AUTH-003 | REDIS_DESIGN, T-AUTH-003 handoff | ⬜ |
 
 ### GW: Gateway API (17)
 
@@ -231,7 +233,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 | M | T-HUM-003 | ADR-0021, D-012, SECURITY, ARCHITECTURE, API_CONTRACTS, SERVICE_COMMUNICATION, MODEL_SERVING, THREAT_MODEL | ⬜ |
-| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis | DA-DOC | S2 | S | T-HUM-006 | ADR-0006, AUTHENTICATION, AUTHENTICATION_FLOW, ENVIRONMENT_CONFIGURATION, DOCKER_ARCHITECTURE | ⬜ |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled | DA-DOC | S2 | S | T-HUM-006 | ADR-0006, AUTHENTICATION, AUTHENTICATION_FLOW, ENVIRONMENT_CONFIGURATION, DOCKER_ARCHITECTURE | ⬜ |
 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | DA-DOC | S10 | M | T-REL-002 | NFR-MNT-05, NFR-PRIV-05, OQ-17, SM-26, PRIVACY_POLICY_REQUIREMENTS, DATASET_LICENSES | ⬜ |
 
 ### REL: Releases (4)

@@ -25,7 +25,7 @@
 - AUTH-16: a user cannot raise their own role (`role` is not accepted as input on `update-user`).
 - Rebuild: stale members dropped, empty set, 2500 users (more than one SADD batch), a Redis flush restored by `rebuild`, and the real process rebuilds before `server_started` (no user ID in the log).
 - Mutation checks, all fail the tests and were restored: admin paths removed from `disabledPaths`; `bannedUserGate` removed; the ban condition forced false; the role comparison forced true; `replaceAll` removed from `rebuild`; the Redis `deny` removed from `disable`.
-- `check_ownership.py --task T-AUTH-003 --base main` flags three DA-FE test files: `apps/web/test/auth-admin.test.ts`, `apps/web/test/auth-config.test.ts`, `apps/web/test/integration/admin.test.ts`. Required reviewers DA-FE and DA-SEC. Same kind of flag the owner approved for the earlier auth tests; the owner confirms in the PR (label added by the owner, not by me).
+- `check_ownership.py --task T-AUTH-003 --base main` flags three DA-FE test files: `apps/web/test/auth-admin.test.ts`, `apps/web/test/auth-config.test.ts`, `apps/web/test/integration/admin.test.ts`. Required reviewers DA-FE and DA-SEC. Owner-approved (2026-12-18); the owner adds the PR label.
 
 ### Interfaces produced or changed
 - Gateway: `requireAdmin`, `requireRole`; `Denylist.replaceAll`; `createDisabledUsers(...) → { rebuild, disable, enable }`. No new env variable, no new error code (`FORBIDDEN` and `ACCOUNT_DISABLED` existed).
@@ -34,6 +34,7 @@
 
 ### Decisions made (and why)
 - **All admin-plugin HTTP endpoints are disabled.** AS-1 says admin is granted only by the owner outside the product, AZ-5 says admins do not read user content (impersonation would), and admin screens use the Gateway. Server-side `auth.api.*` still works for the later `admin:grant` script.
+- **Owner decisions (2026-12-18):** keep all admin-plugin endpoints disabled and keep the local ban-gate plugin before the admin plugin's own check.
 - **Order of the two writes** in `disable` (Redis, then MongoDB) and `enable` (MongoDB, then Redis): a half-failure always leaves the user blocked, never wrongly unblocked.
 - **A local plugin for the ban gate.** Better Auth runs plugin hooks before the top-level `databaseHooks`, so the admin plugin's own check answered first with `BANNED_USER`. AUTH-06 and AUTHENTICATION_FLOW say `account_disabled`, so our check runs earlier, by plugin order. A test pins the order.
 - The rebuild is part of boot, before `listen`, so no request is served against an empty copy.
@@ -56,7 +57,6 @@
 - `cs:auth:deny` is still the only key set without a TTL; only `replaceAll`, `deny` and `undeny` write it.
 
 ### Proposed new tasks or doc changes (out of scope here)
-- `admin:grant` script (AS-1) and the Web internal route that mirrors a Gateway disable into `user.banned`, with HMAC (AUTH-26) · DA-BE.
-- Periodic denylist reconcile (for example every 5 minutes) to cover a Redis flush · DA-BE.
-- REDIS_DESIGN §4.4 line 115 says the source is `user.disabled`; it is `user_limits.disabled` (DATABASE_SCHEMA §6.2) · DA-DOC, fits T-DOC-003.
+- Logged as tasks (owner-approved): T-AUTH-006 `admin:grant` script, T-AUTH-007 periodic denylist reconcile; the REDIS_DESIGN §4.4 correction joined T-DOC-003.
+- The Web internal route that mirrors a Gateway disable into `user.banned`, with HMAC (AUTH-26) · DA-BE.
 - AUTHENTICATION §3.1 snippet: add the admin plugin as built, with the disabled paths · T-DOC-003.
