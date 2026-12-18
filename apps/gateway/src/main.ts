@@ -5,11 +5,16 @@ import type { AddressInfo } from "node:net";
 import type { Connection } from "mongoose";
 import { createApp } from "./app.ts";
 import { ConfigError, loadConfig, type Config } from "./config/env.ts";
-import { closeMongo, connectMongo, mongoReadinessCheck } from "./data/mongo.ts";
+import { closeMongo, connectMongo, dbOf, mongoReadinessCheck } from "./data/mongo.ts";
 import { connectRedis, redisReadinessCheck, type RedisClients } from "./data/redis.ts";
 import { createBootLogger, createLogger, errorFields, type Logger } from "./lib/logger.ts";
 import { systemClock } from "./lib/time.ts";
+import { preferencesModel } from "./data/models/preferences.ts";
 import { userLimitsModel } from "./data/models/userLimits.ts";
+import { createUsersReader } from "./data/users.ts";
+import { v1Router } from "./http/routes/v1/index.ts";
+import { createAccount } from "./modules/account/me.ts";
+import { createPreferences } from "./modules/preferences/preferences.ts";
 import { createKeys } from "./data/keys.ts";
 import { createDenylist } from "./modules/auth/denylist.ts";
 import { createDisabledUsers } from "./modules/auth/disabled-users.ts";
@@ -102,13 +107,11 @@ async function main(): Promise<void> {
 
   // Rebuild the disabled-user denylist from MongoDB before listening, so no request is served
   // against a Redis that lost its copy (REDIS_DESIGN §4.4). Like the two stores, this fails fast.
-  const denylist = createDenylist(redis.cmd, createKeys(config.redis.keyEnv));
+  const keys = createKeys(config.redis.keyEnv);
+  const denylist = createDenylist(redis.cmd, keys);
+  const limits = userLimitsModel(connection);
   try {
-    await createDisabledUsers({
-      limits: userLimitsModel(connection),
-      denylist,
-      log: logger,
-    }).rebuild();
+    await createDisabledUsers({ limits, denylist, log: logger }).rebuild();
   } catch (err) {
     logger.fatal({ err: errorFields(err, false) }, "denylist_rebuild_failed");
     await Promise.all([closeMongo(connection), redis.close()]).catch(() => undefined);
@@ -126,7 +129,18 @@ async function main(): Promise<void> {
     onJwksFailure: throttle(() => logger.warn("jwks_fetch_failed"), JWKS_LOG_INTERVAL_MS),
   });
   void verifier.warm();
-  const app = createApp({ config, logger, readiness, modelSet: () => null });
+  const account = createAccount({
+    users: createUsersReader(dbOf(connection)),
+    preferences: createPreferences(preferencesModel(connection)),
+    limits,
+    redis: redis.cmd,
+    keys,
+  });
+  const v1 = v1Router(
+    { account, config },
+    { auth: { verifier, denylist }, flags: config.flags, clock: systemClock },
+  );
+  const app = createApp({ config, logger, readiness, modelSet: () => null }, [v1]);
   const server = app.listen(config.port, (err?: Error) => {
     if (err) crash(logger, "listen_failed", err);
     logger.info({ port: (server.address() as AddressInfo).port }, "server_started");

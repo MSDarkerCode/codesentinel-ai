@@ -2,7 +2,7 @@
 import type { Express, Router } from "express";
 import type { DestinationStream } from "pino";
 import { createApp } from "../../src/app.ts";
-import { LOCAL_SHA, type Config } from "../../src/config/env.ts";
+import { DEFAULT_FLAGS, LOCAL_SHA, type Config } from "../../src/config/env.ts";
 import { createLogger } from "../../src/lib/logger.ts";
 import {
   readinessProbe,
@@ -32,6 +32,13 @@ export function makeConfig(overrides: Partial<Config> = {}): Config {
       serverSelectionTimeoutMs: undefined,
     },
     build: { sha: LOCAL_SHA, builtAt: BUILT_AT },
+    flags: { ...DEFAULT_FLAGS },
+    limits: {
+      snippetMaxLines: 2000,
+      snippetMaxBytes: 204_800,
+      uploadMaxFiles: 50,
+      uploadMaxZipBytes: 10_485_760,
+    },
     ...overrides,
   };
 }

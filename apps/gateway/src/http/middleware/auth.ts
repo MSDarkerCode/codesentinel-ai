@@ -17,10 +17,15 @@ export function bearerToken(header: string | undefined): string | undefined {
 
 export type AuthDeps = { verifier: UserJwtVerifier; denylist: Denylist };
 
-export function requireUser({ verifier, denylist }: AuthDeps): RequestHandler {
+/** Verifies the bearer token and the denylist. `required: false` lets a request with no header through as a guest. */
+function authenticate({ verifier, denylist }: AuthDeps, required: boolean): RequestHandler {
   return async (req, _res, next) => {
     try {
-      const token = bearerToken(req.get("authorization"));
+      const header = req.get("authorization");
+      // A guest sends no Authorization header at all. A header that is present but unusable is
+      // refused on every route, so a broken or tampered token never degrades to guest access.
+      if (!required && header === undefined) return next();
+      const token = bearerToken(header);
       if (!token) throw new AppError("UNAUTHENTICATED");
       const result = await verifier.verify(token);
       if (!result.ok) {
@@ -36,3 +41,7 @@ export function requireUser({ verifier, denylist }: AuthDeps): RequestHandler {
     }
   };
 }
+
+export const requireUser = (deps: AuthDeps): RequestHandler => authenticate(deps, true);
+/** For routes open to guests (#2, #3): no header means guest, any header must be a valid token. */
+export const optionalUser = (deps: AuthDeps): RequestHandler => authenticate(deps, false);

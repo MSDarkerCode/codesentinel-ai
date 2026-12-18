@@ -1,6 +1,59 @@
 // Validated configuration (SYSTEM_DESIGN §9, ENVIRONMENT_CONFIGURATION §4, REQUEST_VALIDATION RV-8).
 // The process refuses to start on invalid configuration. Each task adds the variables it uses.
+// This file imports `zod` and nothing else: the Web's cross-service test loads it as it is
+// (apps/web/test/integration/gateway-jwt.test.ts), so a relative import here breaks the Web typecheck.
 import { z } from "zod";
+
+// Feature flags (SYSTEM_DESIGN §10): environment-driven, read once at boot. `FLAGS` is a comma list
+// of `name=on|off` that overrides the defaults below, e.g. `prBot=on,semanticSearch=off`.
+export const FLAG_NAMES = [
+  "uploads",
+  "repoScan",
+  "prBot",
+  "mlExplain",
+  "semanticSearch",
+  "llmFix",
+  "guestMode",
+  "maintenance",
+  "statusBanner",
+] as const;
+export type FlagName = (typeof FLAG_NAMES)[number];
+export type Flags = Record<FlagName, boolean>;
+
+export const DEFAULT_FLAGS: Flags = {
+  uploads: true,
+  repoScan: true,
+  prBot: false,
+  mlExplain: true,
+  semanticSearch: false,
+  llmFix: false,
+  guestMode: true,
+  maintenance: false,
+  statusBanner: false,
+};
+
+export type FlagsParse = { ok: true; flags: Flags } | { ok: false; issue: string };
+
+/** A bad entry refuses boot: a typo in a flag must not silently leave a feature on or off. */
+export function parseFlags(raw: string | undefined): FlagsParse {
+  const flags: Flags = { ...DEFAULT_FLAGS };
+  const entries = (raw ?? "")
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  for (const entry of entries) {
+    const [name, value, ...rest] = entry.split("=");
+    if (rest.length > 0 || name === undefined || value === undefined) {
+      return { ok: false, issue: "flags_malformed" };
+    }
+    const flag = FLAG_NAMES.find((known) => known === name.trim());
+    if (!flag) return { ok: false, issue: "flags_unknown_name" };
+    const state = value.trim();
+    if (state !== "on" && state !== "off") return { ok: false, issue: "flags_value_not_on_off" };
+    flags[flag] = state === "on";
+  }
+  return { ok: true, flags };
+}
 
 export const APP_ENVS = ["local", "test", "preview", "staging", "prod"] as const;
 export const LOG_LEVELS = ["debug", "info", "warn", "error"] as const;
@@ -59,6 +112,16 @@ const EnvSchema = z
       .regex(/^[0-9a-f]{7,40}$/)
       .optional(),
     BUILT_AT: z.iso.datetime().optional(),
+    // Feature flags, `name=on|off` comma list (SYSTEM_DESIGN §10); unset keeps the defaults.
+    FLAGS: z
+      .string()
+      .refine((raw) => parseFlags(raw).ok, { message: "flags_invalid" })
+      .optional(),
+    // Public limits (SYSTEM_DESIGN §9 †). SNIPPET_MAX_* must equal the ML service's values.
+    SNIPPET_MAX_LINES: z.coerce.number().int().min(1).max(100_000).default(2000),
+    SNIPPET_MAX_BYTES: z.coerce.number().int().min(1).max(10_485_760).default(204_800),
+    UPLOAD_MAX_FILES: z.coerce.number().int().min(1).max(1000).default(50),
+    UPLOAD_MAX_ZIP_BYTES: z.coerce.number().int().min(1).max(104_857_600).default(10_485_760),
   })
   .superRefine((env, ctx) => {
     if (!DEPLOYED_ENVS.has(env.APP_ENV)) return;
@@ -91,6 +154,14 @@ export type Config = {
   redis: { url: string; keyEnv: string | undefined; connectTimeoutMs: number | undefined };
   mongo: { uri: string; dbName: string; serverSelectionTimeoutMs: number | undefined };
   build: { sha: string; builtAt: string };
+  flags: Flags;
+  /** Limits shown to clients in GET /config and enforced by the routes that use them. */
+  limits: {
+    snippetMaxLines: number;
+    snippetMaxBytes: number;
+    uploadMaxFiles: number;
+    uploadMaxZipBytes: number;
+  };
 };
 
 export type ConfigIssue = { variable: string; issue: string };
@@ -111,6 +182,13 @@ function withoutEmpty(env: NodeJS.ProcessEnv): Record<string, string> {
   return Object.fromEntries(
     Object.entries(env).filter((entry): entry is [string, string] => Boolean(entry[1])),
   );
+}
+
+/** The schema already refused an invalid list, so this only unwraps it. */
+function flagsOf(raw: string | undefined): Flags {
+  const parsed = parseFlags(raw);
+  if (!parsed.ok) throw new ConfigError([{ variable: "FLAGS", issue: parsed.issue }]);
+  return parsed.flags;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv, startedAt: Date): Config {
@@ -147,5 +225,12 @@ export function loadConfig(env: NodeJS.ProcessEnv, startedAt: Date): Config {
       serverSelectionTimeoutMs: e.MONGODB_SERVER_SELECTION_TIMEOUT_MS,
     },
     build: { sha: e.GIT_SHA ?? LOCAL_SHA, builtAt: e.BUILT_AT ?? startedAt.toISOString() },
+    flags: flagsOf(e.FLAGS),
+    limits: {
+      snippetMaxLines: e.SNIPPET_MAX_LINES,
+      snippetMaxBytes: e.SNIPPET_MAX_BYTES,
+      uploadMaxFiles: e.UPLOAD_MAX_FILES,
+      uploadMaxZipBytes: e.UPLOAD_MAX_ZIP_BYTES,
+    },
   };
 }

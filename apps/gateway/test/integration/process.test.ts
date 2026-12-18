@@ -13,10 +13,12 @@ import {
   isMongoUnreachable,
   mongoReadinessCheck,
 } from "../../src/data/mongo.ts";
+import { Types } from "mongoose";
 import { userLimitsModel } from "../../src/data/models/userLimits.ts";
 import { connectRedis } from "../../src/data/redis.ts";
 import { normalize } from "../../src/http/middleware/error.ts";
 import { checkReadiness } from "../../src/modules/health/readiness.ts";
+import { ISSUER, TestIdp } from "../helpers/idp.ts";
 import {
   freePort,
   freshDbName,
@@ -111,7 +113,12 @@ describe("T-DB-001 acceptance: `pnpm migrate` is idempotent and creates the inde
   });
 });
 
-async function startApi(uri: string, redis: string, dbName = freshDbName()) {
+async function startApi(
+  uri: string,
+  redis: string,
+  dbName = freshDbName(),
+  extraEnv: Record<string, string> = {},
+) {
   const child = spawn(process.execPath, ["src/main.ts"], {
     cwd: ROOT,
     env: env({
@@ -122,6 +129,7 @@ async function startApi(uri: string, redis: string, dbName = freshDbName()) {
       MONGODB_DB: dbName,
       REDIS_URL: redis,
       REDIS_CONNECT_TIMEOUT_MS: "500",
+      ...extraEnv,
     }),
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -190,6 +198,49 @@ describe("FR-SYS-01 the running API process with Mongo and Redis", () => {
     expect(await api.exited).toBe(0);
     await redis.cmd.del("cs:auth:deny");
     await redis.close();
+  }, 40_000);
+
+  it("T-GW-002 serves /me and /config through the real wiring, with a user JWT from a JWKS", async () => {
+    const idp = new TestIdp();
+    await idp.start();
+    const dbName = freshDbName();
+    const seed = await connectMongo({
+      uri: mongoUri(container),
+      dbName,
+      serverSelectionTimeoutMs: 5_000,
+    });
+    const _id = new Types.ObjectId();
+    await dbOf(seed)
+      .collection("user")
+      .insertOne({ _id, name: "Wired User", email: "wired@example.com", role: "user" });
+    await seed.close();
+
+    const api = await startApi(mongoUri(container), redisUrl(redisContainer), dbName, {
+      PUBLIC_WEB_URL: ISSUER,
+      JWKS_URL: idp.url,
+    });
+    const base = `http://127.0.0.1:${api.port}/api/v1`;
+    const token = await idp.mint({ sub: _id.toHexString() });
+
+    expect((await fetch(`${base}/me`)).status).toBe(401);
+    const me = await fetch(`${base}/me`, { headers: { authorization: `Bearer ${token}` } });
+    expect(me.status).toBe(200);
+    expect(await me.json()).toMatchObject({
+      user: { id: _id.toHexString(), name: "Wired User", role: "user" },
+      preferences: { theme: "system" },
+      recent: [],
+    });
+    const config = await fetch(`${base}/config`);
+    expect(config.status).toBe(200);
+    expect(await config.json()).toMatchObject({ flags: { guestMode: true, prBot: false } });
+
+    api.child.kill("SIGTERM");
+    expect(await api.exited).toBe(0);
+    // Neither the token nor the email reaches the logs.
+    const logged = JSON.stringify(api.lines);
+    expect(logged).not.toContain(token);
+    expect(logged).not.toContain("wired@example.com");
+    await idp.stop();
   }, 40_000);
 
   it("T-DB-002 fails fast with redis_unavailable, closing Mongo, when no Redis answers", () => {
