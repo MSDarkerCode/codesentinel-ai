@@ -54,5 +54,6 @@
 `docs/architecture/DEPENDENCIES.md` (DA-LEAD) and the regenerated `docs/delivery/**` files.
 
 ### Proposed new tasks (out of scope here)
-- DA-ML: `segment.py` emits a unit for `parenthesized_declarator` macro-wrapped headers (reduces UNSEGMENTED).
+- Logged as T-MLS-010 (DA-ML, S3, S; a dependency of T-MLD-004, so training does not start on the current 5% unsegmented): `segment.py` emits a unit for `parenthesized_declarator` macro-wrapped headers; re-run S-A and report the new UNSEGMENTED count.
+- T-MLD-006 scope extended: also report test accuracy/F1 on the clean test subset (test rows with no exact or near copy in train), next to the official full-test numbers.
 - `TECH_STACK.md` line 104 is already in T-DOC-003.

@@ -203,7 +203,8 @@
         "T-MLS-005",
         "T-MLS-006",
         "T-MLS-007",
-        "T-MLS-009"
+        "T-MLS-009",
+        "T-MLS-010"
       ]
     ],
     "EP-05": [
@@ -1332,7 +1333,8 @@
       "size": "L",
       "deps": [
         "T-MLD-002",
-        "T-MLD-003"
+        "T-MLD-003",
+        "T-MLS-010"
       ],
       "refs": [
         "FR-ML-05",
@@ -1428,6 +1430,26 @@
       ],
       "deliverable": "pipeline/detect.py + tests",
       "acceptance": "Held-out detection accuracy does not drop; the held-out C miss is fixed without tuning to a new set",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
+      "id": "T-MLS-010",
+      "title": "segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S3",
+      "size": "S",
+      "deps": [
+        "T-MLS-002",
+        "T-MLD-002"
+      ],
+      "refs": [
+        "FR-ML-01",
+        "DATA_PREPROCESSING"
+      ],
+      "deliverable": "pipeline/segment.py + tests + new S-A report",
+      "acceptance": "Macro-wrapped headers give a unit; new UNSEGMENTED count reported (was 1,439 of 27,318 rows in data-2026.12.1); segmentation golden and held-out detection do not regress",
       "status": "todo",
       "hours": 2.0
     },
@@ -1592,7 +1614,7 @@
         "MODEL_COMPARISON"
       ],
       "deliverable": "reports/benchmark-*.md + manifest thresholds",
-      "acceptance": "Table filled from real runs; ECE reported",
+      "acceptance": "Table filled from real runs; ECE reported; also test accuracy/F1 on the clean test subset (test rows with no exact or near copy in train), next to the official full-test numbers",
       "status": "todo",
       "hours": 8.0
     },
