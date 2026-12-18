@@ -1,0 +1,30 @@
+id: py.requests-verify-false
+version: 1
+languages:
+- python
+kind: security
+category: crypto-misuse
+cwe: CWE-295
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{mod}.{fn} is called with verify=False, so the server certificate is not checked."
+remediation: Remove verify=False; if a private CA is needed, pass verify="/path/to/ca.pem".
+query: |
+  (call
+    function: (attribute
+      object: (identifier) @mod
+      attribute: (identifier) @fn)
+    (#any-of? @mod "requests" "httpx")
+    (#any-of? @fn "get" "post" "put" "patch" "delete" "head" "request" "stream")
+    arguments: (argument_list
+      (keyword_argument name: (identifier) @kw (#eq? @kw "verify") value: (false)))) @match
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/295.html
+tests:
+  positive:
+  - py.requests-verify-false/pos_*
+  negative:
+  - py.requests-verify-false/neg_*

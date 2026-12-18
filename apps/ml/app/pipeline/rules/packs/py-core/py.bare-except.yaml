@@ -1,0 +1,24 @@
+id: py.bare-except
+version: 1
+languages:
+- python
+kind: bug
+category: error-handling
+cwe: CWE-396
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: This handler catches everything, including KeyboardInterrupt and SystemExit.
+remediation: Catch the specific exceptions you expect, or Exception at the widest.
+query: |
+  (except_clause) @match
+predicate: bare-except
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/396.html
+tests:
+  positive:
+  - py.bare-except/pos_*
+  negative:
+  - py.bare-except/neg_*

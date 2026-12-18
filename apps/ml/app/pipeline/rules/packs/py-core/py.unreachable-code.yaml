@@ -1,0 +1,27 @@
+id: py.unreachable-code
+version: 1
+languages:
+- python
+kind: bug
+category: correctness
+cwe: CWE-561
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "This statement can never run: it follows a return or raise."
+remediation: Remove the dead statement, or move it before the return or raise if it was meant to run.
+query: |
+  [
+    (return_statement)
+    (raise_statement)
+  ] @match
+predicate: statement-after-jump
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/561.html
+tests:
+  positive:
+  - py.unreachable-code/pos_*
+  negative:
+  - py.unreachable-code/neg_*

@@ -1,0 +1,24 @@
+id: py.except-pass
+version: 1
+languages:
+- python
+kind: bug
+category: error-handling
+cwe: CWE-390
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: This handler swallows the error silently.
+remediation: Log the error, re-raise it, or handle it; use contextlib.suppress if ignoring is intended.
+query: |
+  (except_clause
+    (block . (pass_statement) .)) @match
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/390.html
+tests:
+  positive:
+  - py.except-pass/pos_*
+  negative:
+  - py.except-pass/neg_*

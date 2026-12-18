@@ -1,0 +1,35 @@
+id: py.pickle-load
+version: 1
+languages:
+- python
+kind: security
+category: insecure-deserialization
+cwe: CWE-502
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{mod}.{fn} can run code that is hidden in the data it reads."
+remediation: Use a data-only format such as JSON, or load pickles only from files you created and signed.
+query: |
+  (call
+    function: (attribute
+      object: (identifier) @mod
+      attribute: (identifier) @fn)
+    (#any-of? @mod "pickle" "cPickle" "_pickle" "dill" "marshal")
+    (#any-of? @fn "load" "loads")) @match
+
+  (call
+    function: (attribute
+      object: (identifier) @mod
+      attribute: (identifier) @fn)
+    (#eq? @mod "shelve")
+    (#eq? @fn "open")) @match
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/502.html
+tests:
+  positive:
+  - py.pickle-load/pos_*
+  negative:
+  - py.pickle-load/neg_*

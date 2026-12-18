@@ -1,0 +1,27 @@
+id: py.sql-string-build
+version: 1
+languages:
+- python
+kind: security
+category: injection
+cwe: CWE-89
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "The SQL passed to {fn} is built from a string and values, so input can change the query."
+remediation: "Pass values as parameters: cursor.execute(\"... WHERE id = %s\", (value,))."
+query: |
+  (call
+    function: (attribute attribute: (identifier) @fn)
+    (#any-of? @fn "execute" "executemany" "executescript")
+    arguments: (argument_list . (_) @arg)) @match
+predicate: sql-built-string
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/89.html
+tests:
+  positive:
+  - py.sql-string-build/pos_*
+  negative:
+  - py.sql-string-build/neg_*

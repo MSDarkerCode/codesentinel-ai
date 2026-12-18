@@ -1,0 +1,24 @@
+id: py.is-literal-compare
+version: 1
+languages:
+- python
+kind: bug
+category: correctness
+cwe: CWE-597
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "'is' compares identity, not value, so comparing with a literal gives unreliable results."
+remediation: "Use == (or != ) to compare values; keep 'is' for None, True and False."
+query: |
+  (comparison_operator) @match
+predicate: is-literal-compare
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/597.html
+tests:
+  positive:
+  - py.is-literal-compare/pos_*
+  negative:
+  - py.is-literal-compare/neg_*

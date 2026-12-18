@@ -16,6 +16,7 @@ from tree_sitter import Language as TSLanguage
 from tree_sitter import Query, QueryError
 
 from app.pipeline.parse import _LANGUAGE_CAPSULES, SUPPORTED_LANGUAGES, Language
+from app.pipeline.rules import predicates_c, predicates_js, predicates_py  # noqa: F401 - register
 from app.pipeline.rules.model import Rule, RuleFile
 from app.pipeline.rules.predicates import PREDICATES
 

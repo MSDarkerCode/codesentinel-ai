@@ -1,0 +1,27 @@
+id: py.path-from-input
+version: 1
+languages:
+- python
+kind: security
+category: path-traversal
+cwe: CWE-22
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: This file path is built from a parameter and the function never normalises it.
+remediation: Resolve the path and check that it stays inside the allowed folder before opening it.
+query: |
+  (call
+    function: (identifier) @fn
+    (#eq? @fn "open")
+    arguments: (argument_list . (_) @arg)) @match
+predicate: path-built-from-parameters
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/22.html
+tests:
+  positive:
+  - py.path-from-input/pos_*
+  negative:
+  - py.path-from-input/neg_*
