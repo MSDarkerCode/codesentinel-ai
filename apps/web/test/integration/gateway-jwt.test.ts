@@ -8,7 +8,7 @@ import { decodeJwt, decodeProtectedHeader, type JWK } from "jose";
 import type { StartedTestContainer } from "testcontainers";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { GATEWAY_JWT_EXPIRES_IN } from "../../lib/auth";
-import { mintGatewayToken } from "../../lib/gateway-token";
+import { mintGatewayToken } from "../../lib/auth-gateway-token";
 // The Gateway's code, imported as it is (tests only): both files depend on `jose` and `zod` alone.
 // @ts-expect-error TS5097 the Gateway imports with .ts extensions; the Web's tsconfig does not allow them
 import { loadConfig as loadGatewayConfig } from "../../../gateway/src/config/env.ts";
