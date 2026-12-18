@@ -1,0 +1,27 @@
+id: js.open-redirect
+version: 1
+languages:
+- javascript
+kind: security
+category: injection
+cwe: CWE-601
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "The redirect target '{arg}' comes from the request, so a crafted link can send users to another site."
+remediation: Redirect only to relative paths or to an allow-list of known hosts; ignore full URLs from the request.
+query: |
+  (call_expression
+    function: (member_expression property: (property_identifier) @fn)
+    (#eq? @fn "redirect")
+    arguments: (arguments (_) @arg)) @match
+predicate: request-derived
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/601.html
+tests:
+  positive:
+  - js.open-redirect/pos_*
+  negative:
+  - js.open-redirect/neg_*

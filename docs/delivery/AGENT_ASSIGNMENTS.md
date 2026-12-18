@@ -104,13 +104,13 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-INFRA | · | 18 | 4 | 8 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **56** |
 | DA-FE | · | 4 | 18 | 8 | · | 20 | 18 | 8 | 8 | 6 | · | 4 | · | **94** |
 | DA-BE | · | 8 | 22 | 14 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **134** |
-| DA-ML | · | 8 | 16 | 38 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **120** |
+| DA-ML | · | 8 | 16 | 38 | 32 | 4 | 4 | 8 | 8 | · | 2 | 8 | · | **128** |
 | DA-AI | · | · | · | · | · | · | · | 10 | 40 | 16 | · | 20 | 24 | **110** |
 | DA-QA | · | · | · | 4 | · | 4 | 4 | 4 | · | · | 8 | · | · | **24** |
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *5.2* | *14.5* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *88* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *5.2* | *13.5* | *7.5* | *7.5* | *6.2* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *88* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -209,7 +209,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S9 | T-GW-017 | Account deletion purge job + danger-zone UI | M | ⬜ |
 | S9 | T-INT-002 | Webhook receiver, PR scan job, summary/inline PR comments | L | ⬜ |
 
-### DA-ML: ML engineer agent (training, FastAPI ML service) (20 tasks, 120 h)
+### DA-ML: ML engineer agent (training, FastAPI ML service) (22 tasks, 128 h)
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
@@ -220,15 +220,17 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S3 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | L | ✅ |
 | S3 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | L | ⬜ |
 | S3 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | L | ⬜ |
-| S3 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | L | ⬜ |
+| S3 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | L | ✅ |
 | S3 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | S | ⬜ |
 | S3 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | S | ✅ |
 | S3 | T-MLS-011 | features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit | S | ✅ |
 | S4 | T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | L | ⬜ |
 | S4 | T-MLD-007 | ONNX export + dynamic INT8 quantization; F1 and latency comparison | M | ⬜ |
+| S4 | T-MLD-009 | DS-3/DS-4 known-bad / known-good suites (synthetic, own code, committed under ml-research/project/): ≥ 60 known-bad and ≥ 60 known-good units per DATASET_SPECIFICATION §3; measure rule hits per rule on known-good (≤ 1) and replace the 0.60 priors with measured values in a new pack version | M | ⬜ |
 | S4 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | L | ⬜ |
-| S4 | T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | L | ⬜ |
+| S4 | T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings; quality pack (quality.high-complexity, deep-nesting, long-function, many-params) using UnitResult.metrics | L | ⬜ |
 | S5 | T-MLS-006 | ML performance: window batching, warm-up, readiness, memory budget validation | M | ⬜ |
+| S6 | T-RUL-003 | Rule backlog: c.signed-length, c.fopen-no-fclose, c.malloc-no-free, c.uninitialized-local, c.int-overflow-alloc, c.toctou-access, py.shadowed-builtin; each with fixtures; new pack version | M | ⬜ |
 | S7 | T-MLS-007 | /v1/analyze/batch, /v1/segment and async deep-rules engine (Semgrep/Bandit, approved sources) | L | ⬜ |
 | S8 | T-MLS-008 | Explainability: SHAP for tree models; IG in separate ml-explain image | L | ⬜ |
 | S10 | T-MLD-008 | Model cards and final benchmark report | S | ⬜ |
@@ -283,7 +285,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S0 | T-PLN-002 | Phase 2 architecture documents + ADRs 0001–0026 | XL | ✅ |
 | S0 | T-PLN-003 | Phase 3 AI/LLM documents + ADRs 0027–0035 | XL | ✅ |
 | S2 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | M | ⬜ |
-| S2 | T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack) | S | ⬜ |
+| S2 | T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack); CONFIDENCE_SCORING: rule confidence wording says 'estimated (prior)' until measured values exist | S | ⬜ |
 | S3 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | L | ⬜ |
 | S10 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | M | ⬜ |
 

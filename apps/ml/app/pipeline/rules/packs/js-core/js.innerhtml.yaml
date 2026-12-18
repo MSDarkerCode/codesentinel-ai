@@ -1,0 +1,40 @@
+id: js.innerhtml
+version: 1
+languages:
+- javascript
+kind: security
+category: injection
+cwe: CWE-79
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "'{arg}' is written into the page as HTML, so markup in it runs as part of the page."
+remediation: Use textContent for text, or pass the value through a sanitiser such as DOMPurify.sanitize before it is written.
+query: |
+  (assignment_expression
+    left: (member_expression property: (property_identifier) @prop)
+    (#any-of? @prop "innerHTML" "outerHTML")
+    right: (_) @arg) @match
+
+  (call_expression
+    function: (member_expression property: (property_identifier) @prop)
+    (#eq? @prop "insertAdjacentHTML")
+    arguments: (arguments (_) (_) @arg)) @match
+
+  (call_expression
+    function: (member_expression
+      object: (identifier) @obj
+      property: (property_identifier) @prop)
+    (#eq? @obj "document")
+    (#any-of? @prop "write" "writeln")
+    arguments: (arguments . (_) @arg)) @match
+predicate: html-not-sanitized
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/79.html
+tests:
+  positive:
+  - js.innerhtml/pos_*
+  negative:
+  - js.innerhtml/neg_*

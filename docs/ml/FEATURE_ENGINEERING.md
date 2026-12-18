@@ -173,7 +173,7 @@ All extractors receive a `UnitContext` (tree-sitter node of the unit, its source
 
 **Lexical (36–41).** Identifier = a token whose type ends in `identifier` (so field and type names count; names inside f-strings and templates do not). `n_unique_ids` = distinct texts; `avg_id_len` = mean character length over all identifier tokens; `literal_ratio` = (string + character + number literals) ÷ `n_tokens`; `n_string_literals` excludes `#include <…>` paths and character literals; `n_magic_numbers` = number literals whose value is not −1, 0, 1 or 2 (digit separators, `u/l/f/n/j` suffixes, hex/binary/octal read; an unreadable literal counts as magic; the C grammar reads `-1` as one literal).
 
-**Rule signal (42–45).** Hits of kind `security` or `bug` whose byte range lies inside the unit, by severity. The fast rules arrive with T-MLS-003, so the training matrix is built only after they exist (T-MLD-004's first step); until then callers pass no hits.
+**Rule signal (42–45).** Hits of kind `security` or `bug` whose byte range lies inside the unit, by severity. The fast rules exist since T-MLS-003 (`run_rules(prepared)`; `Hit.to_rule_hit()` feeds `contexts_for`). A hit outside every unit has no `unit_id` and counts for no unit. The training matrix is built with the rule pack in T-MLD-004's first step.
 
 **Language mask.** After extraction every feature whose `languages` (in `v1.json`) does not include the unit's language is set to 0.
 

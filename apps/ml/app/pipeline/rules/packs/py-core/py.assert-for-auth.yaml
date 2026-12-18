@@ -1,0 +1,24 @@
+id: py.assert-for-auth
+version: 1
+languages:
+- python
+kind: security
+category: information-exposure
+cwe: CWE-617
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: An assert is used as an access check, and python -O removes every assert.
+remediation: Raise an explicit error (such as PermissionError) instead of using assert for access control.
+query: |
+  (assert_statement) @match
+predicate: assert-checks-authorization
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/617.html
+tests:
+  positive:
+  - py.assert-for-auth/pos_*
+  negative:
+  - py.assert-for-auth/neg_*

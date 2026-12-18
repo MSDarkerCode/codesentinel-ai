@@ -37,8 +37,8 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | EP-00 | Planning | 4 | 48 | 4 | S0–S0 |
 | EP-01 | Platform foundations | 20 | 72 | 11 | S1–S5 |
 | EP-02 | Identity & access | 10 | 24 | 5 | S2–S3 |
-| EP-03 | Detection models | 8 | 50 | 3 | S1–S10 |
-| EP-04 | Analysis engine | 11 | 60 | 4 | S1–S7 |
+| EP-03 | Detection models | 9 | 54 | 3 | S1–S10 |
+| EP-04 | Analysis engine | 12 | 64 | 5 | S1–S7 |
 | EP-05 | Snippet analysis experience | 13 | 70 | 1 | S2–S6 |
 | EP-06 | History, memory & dashboard | 9 | 34 | 0 | S6–S9 |
 | EP-07 | Async scanning & GitHub | 9 | 48 | 0 | S7–S9 |
@@ -98,7 +98,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | DA-FE | S2 | S |
 | T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | DA-BE | S2 | S |
 | T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | DA-BE | S2 | S |
-| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack) | DA-DOC | S2 | S |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack); CONFIDENCE_SCORING: rule confidence wording says 'estimated (prior)' until measured values exist | DA-DOC | S2 | S |
 | T-GW-002 | /me and /config endpoints; lazy preferences creation | DA-BE | S2 | S |
 | T-AUTH-005 | dev:token script and local JWKS for Gateway-only development | DA-BE | S3 | S |
 | T-AUTH-007 | Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush) | DA-BE | S3 | S |
@@ -116,6 +116,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | S3 | L |
 | T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | DA-ML | S4 | L |
 | T-MLD-007 | ONNX export + dynamic INT8 quantization; F1 and latency comparison | DA-ML | S4 | M |
+| T-MLD-009 | DS-3/DS-4 known-bad / known-good suites (synthetic, own code, committed under ml-research/project/): ≥ 60 known-bad and ≥ 60 known-good units per DATASET_SPECIFICATION §3; measure rule hits per rule on known-good (≤ 1) and replace the 0.60 priors with measured values in a new pack version | DA-ML | S4 | M |
 | T-MLD-008 | Model cards and final benchmark report | DA-ML | S10 | S |
 
 ### EP-04: Analysis engine
@@ -132,8 +133,9 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | T-MLS-011 | features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit | DA-ML | S3 | S |
 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | DA-DOC | S3 | L |
 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | DA-ML | S4 | L |
-| T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | DA-ML | S4 | L |
+| T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings; quality pack (quality.high-complexity, deep-nesting, long-function, many-params) using UnitResult.metrics | DA-ML | S4 | L |
 | T-MLS-006 | ML performance: window batching, warm-up, readiness, memory budget validation | DA-ML | S5 | M |
+| T-RUL-003 | Rule backlog: c.signed-length, c.fopen-no-fclose, c.malloc-no-free, c.uninitialized-local, c.int-overflow-alloc, c.toctou-access, py.shadowed-builtin; each with fixtures; new pack version | DA-ML | S6 | M |
 | T-MLS-007 | /v1/analyze/batch, /v1/segment and async deep-rules engine (Semgrep/Bandit, approved sources) | DA-ML | S7 | L |
 
 ### EP-05: Snippet analysis experience

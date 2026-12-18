@@ -1,0 +1,25 @@
+id: c.switch-no-break
+version: 1
+languages:
+- c
+- cpp
+kind: bug
+category: correctness
+cwe: CWE-484
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: This case falls through into the next one without a break or a comment.
+remediation: Add break, or a comment such as /* fall through */ (or [[fallthrough]]) if it is intended.
+query: |
+  (case_statement) @match
+predicate: case-falls-through
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/484.html
+tests:
+  positive:
+  - c.switch-no-break/pos_*
+  negative:
+  - c.switch-no-break/neg_*

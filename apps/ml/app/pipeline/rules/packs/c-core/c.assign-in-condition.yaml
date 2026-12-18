@@ -1,0 +1,34 @@
+id: c.assign-in-condition
+version: 1
+languages:
+- c
+- cpp
+kind: bug
+category: correctness
+cwe: CWE-481
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: This condition assigns a value with a single =; did you mean == ?
+remediation: Use == to compare, or wrap the assignment in an extra pair of parentheses if it is intended.
+query: |
+  (if_statement
+    condition: (_
+      (assignment_expression operator: "=") @match))
+
+  (while_statement
+    condition: (_
+      (assignment_expression operator: "=") @match))
+
+  (do_statement
+    condition: (_
+      (assignment_expression operator: "=") @match))
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/481.html
+tests:
+  positive:
+  - c.assign-in-condition/pos_*
+  negative:
+  - c.assign-in-condition/neg_*

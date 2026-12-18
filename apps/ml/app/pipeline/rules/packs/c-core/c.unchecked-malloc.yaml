@@ -1,0 +1,49 @@
+id: c.unchecked-malloc
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-690
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "The result of {fn} is stored in '{var}' and never checked for NULL."
+remediation: Test the pointer against NULL right after the allocation and handle the failure before using it.
+query: |
+  (init_declarator
+    declarator: (pointer_declarator declarator: (identifier) @var)
+    value: (call_expression
+      function: (identifier) @fn
+      (#any-of? @fn "malloc" "calloc" "realloc")) @match)
+
+  (init_declarator
+    declarator: (pointer_declarator declarator: (identifier) @var)
+    value: (cast_expression
+      value: (call_expression
+        function: (identifier) @fn
+        (#any-of? @fn "malloc" "calloc" "realloc")) @match))
+
+  (assignment_expression
+    left: (_) @var
+    right: (call_expression
+      function: (identifier) @fn
+      (#any-of? @fn "malloc" "calloc" "realloc")) @match)
+
+  (assignment_expression
+    left: (_) @var
+    right: (cast_expression
+      value: (call_expression
+        function: (identifier) @fn
+        (#any-of? @fn "malloc" "calloc" "realloc")) @match))
+predicate: allocation-unchecked
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/690.html
+tests:
+  positive:
+  - c.unchecked-malloc/pos_*
+  negative:
+  - c.unchecked-malloc/neg_*

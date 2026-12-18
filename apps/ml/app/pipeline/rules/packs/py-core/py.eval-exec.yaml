@@ -1,0 +1,27 @@
+id: py.eval-exec
+version: 1
+languages:
+- python
+kind: security
+category: injection
+cwe: CWE-95
+severity: critical
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn} runs '{arg}' as code, so data that reaches it can run arbitrary Python."
+remediation: "Do not evaluate text as code: parse data with json or ast.literal_eval, or map choices to functions."
+query: |
+  (call
+    function: (identifier) @fn
+    (#any-of? @fn "eval" "exec")
+    arguments: (argument_list . (_) @arg)) @match
+predicate: arg-not-literal
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/95.html
+tests:
+  positive:
+  - py.eval-exec/pos_*
+  negative:
+  - py.eval-exec/neg_*

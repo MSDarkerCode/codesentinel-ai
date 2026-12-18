@@ -1,0 +1,30 @@
+id: py.flask-debug
+version: 1
+languages:
+- python
+kind: security
+category: information-exposure
+cwe: CWE-489
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{obj}.run(debug=True) starts the debugger, which lets visitors run code on the server."
+remediation: Never ship debug=True; set it from an environment variable that is off in production.
+query: |
+  (call
+    function: (attribute
+      object: (identifier) @obj
+      attribute: (identifier) @fn)
+    (#match? @obj "app")
+    (#eq? @fn "run")
+    arguments: (argument_list
+      (keyword_argument name: (identifier) @kw (#eq? @kw "debug") value: (true)))) @match
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/489.html
+tests:
+  positive:
+  - py.flask-debug/pos_*
+  negative:
+  - py.flask-debug/neg_*

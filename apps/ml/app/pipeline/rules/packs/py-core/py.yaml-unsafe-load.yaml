@@ -1,0 +1,30 @@
+id: py.yaml-unsafe-load
+version: 1
+languages:
+- python
+kind: security
+category: insecure-deserialization
+cwe: CWE-502
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "yaml.{fn} can build arbitrary Python objects from the document."
+remediation: Use yaml.safe_load, or pass Loader=yaml.SafeLoader.
+query: |
+  (call
+    function: (attribute
+      object: (identifier) @mod
+      attribute: (identifier) @fn)
+    (#eq? @mod "yaml")
+    (#any-of? @fn "load" "load_all" "unsafe_load" "unsafe_load_all")
+    arguments: (argument_list) @args) @match
+predicate: yaml-loader-not-safe
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/502.html
+tests:
+  positive:
+  - py.yaml-unsafe-load/pos_*
+  negative:
+  - py.yaml-unsafe-load/neg_*

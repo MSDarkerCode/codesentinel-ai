@@ -188,7 +188,8 @@
         "T-MLD-005",
         "T-MLD-006",
         "T-MLD-007",
-        "T-MLD-008"
+        "T-MLD-008",
+        "T-MLD-009"
       ]
     ],
     "EP-04": [
@@ -205,7 +206,8 @@
         "T-MLS-007",
         "T-MLS-009",
         "T-MLS-010",
-        "T-MLS-011"
+        "T-MLS-011",
+        "T-RUL-003"
       ]
     ],
     "EP-05": [
@@ -1038,7 +1040,7 @@
     },
     {
       "id": "T-DOC-003",
-      "title": "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack)",
+      "title": "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts), TECH_STACK §5 line 104 (py-tree-sitter + four pinned grammar wheels, not tree-sitter-language-pack); CONFIDENCE_SCORING: rule confidence wording says 'estimated (prior)' until measured values exist",
       "ws": "DOC",
       "agent": "DA-DOC",
       "sprint": "S2",
@@ -1350,7 +1352,7 @@
         "MODEL_TRAINING"
       ],
       "deliverable": "training/train_trees.py + MLflow runs",
-      "acceptance": "Runs reproducible from seed + commit; first step: write processed/{setup}/{split}.features.parquet via extract() and add the MLT-07 training/serving parity test; feature-extraction failures (TIMEOUT, PAYLOAD_TOO_LARGE, PARSE_ERROR) are counted per split and source in the data report; no row is dropped silently",
+      "acceptance": "Runs reproducible from seed + commit; first step: write processed/{setup}/{split}.features.parquet via extract() and add the MLT-07 training/serving parity test; feature-extraction failures (TIMEOUT, PAYLOAD_TOO_LARGE, PARSE_ERROR) are counted per split and source in the data report; no row is dropped silently; features and rule hits use the serving prepare() path (same limits as /v1/analyze); rows it rejects (SYNTAX, LINES, MINIFIED; 626 of 20,556 train rows in T-MLS-003's measurement) are excluded and counted per split in the data report",
       "status": "todo",
       "hours": 8.0
     },
@@ -1414,7 +1416,7 @@
       ],
       "deliverable": "pipeline/rules/ + rule metadata",
       "acceptance": "Positive/negative fixtures per rule pass",
-      "status": "todo",
+      "status": "done",
       "hours": 8.0
     },
     {
@@ -1495,6 +1497,27 @@
       "acceptance": "One doc per rule; schema-validated front matter",
       "status": "todo",
       "hours": 8.0
+    },
+    {
+      "id": "T-RUL-003",
+      "title": "Rule backlog: c.signed-length, c.fopen-no-fclose, c.malloc-no-free, c.uninitialized-local, c.int-overflow-alloc, c.toctou-access, py.shadowed-builtin; each with fixtures; new pack version",
+      "ws": "RUL",
+      "agent": "DA-ML",
+      "sprint": "S6",
+      "size": "M",
+      "deps": [
+        "T-MLS-003"
+      ],
+      "refs": [
+        "FR-ML-02",
+        "VULNERABILITY_DETECTION",
+        "BUG_DETECTION",
+        "STATIC_ANALYSIS_DESIGN"
+      ],
+      "deliverable": "pipeline/rules/packs/ + fixtures",
+      "acceptance": "Each rule has ≥ 2 positive and ≥ 2 negative fixtures that pass; pack version bumped; rule-signal features and model set versioned accordingly",
+      "status": "todo",
+      "hours": 4.0
     },
     {
       "id": "T-GW-003",
@@ -1615,6 +1638,28 @@
       "hours": 4.0
     },
     {
+      "id": "T-MLD-009",
+      "title": "DS-3/DS-4 known-bad / known-good suites (synthetic, own code, committed under ml-research/project/): ≥ 60 known-bad and ≥ 60 known-good units per DATASET_SPECIFICATION §3; measure rule hits per rule on known-good (≤ 1) and replace the 0.60 priors with measured values in a new pack version",
+      "ws": "MLD",
+      "agent": "DA-ML",
+      "sprint": "S4",
+      "size": "M",
+      "deps": [
+        "T-MLS-003"
+      ],
+      "refs": [
+        "NFR-ML-06",
+        "MLT-31",
+        "AC-F03-7",
+        "DATASET_SPECIFICATION",
+        "STATIC_ANALYSIS_DESIGN"
+      ],
+      "deliverable": "ml-research/project/ (DS-3, DS-4) + new rule pack version",
+      "acceptance": "≥ 60 known-bad and ≥ 60 known-good units committed; rule hits per rule on known-good measured (≤ 1 each); rule confidence values measured and confidence_basis updated; numbers reported with the command",
+      "status": "todo",
+      "hours": 4.0
+    },
+    {
       "id": "T-MLD-006",
       "title": "Calibration, ensemble weights/thresholds and benchmark report (Devign test split)",
       "ws": "MLD",
@@ -1623,7 +1668,8 @@
       "size": "L",
       "deps": [
         "T-MLD-004",
-        "T-HUM-007"
+        "T-HUM-007",
+        "T-MLD-009"
       ],
       "refs": [
         "FR-ML-07",
@@ -1714,7 +1760,7 @@
     },
     {
       "id": "T-MLS-005",
-      "title": "/v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings",
+      "title": "/v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings; quality pack (quality.high-complexity, deep-nesting, long-function, many-params) using UnitResult.metrics",
       "ws": "MLS",
       "agent": "DA-ML",
       "sprint": "S4",

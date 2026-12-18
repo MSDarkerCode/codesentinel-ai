@@ -33,19 +33,21 @@ kind: security                    # security | bug | quality
 category: memory-safety           # CODE_ANALYSIS_SPECIFICATION §3.1
 cwe: CWE-120
 severity: high
-confidence: 0.90                  # measured precision on fixtures + known-good suite (§6)
+confidence: 0.60                  # estimated (prior) until T-MLD-009 measures it on the known-good suite (§6)
+confidence_basis: prior           # prior | measured
+origin: own                       # own rules only (§7)
 message: "strcpy copies '{src}' into '{dst}' without checking its length."
 remediation: "Check the length first or use a bounded copy such as snprintf or strlcpy."
 query: |
   (call_expression
      function: (identifier) @fn (#eq? @fn "strcpy")
      arguments: (argument_list (_) @dst (_) @src)) @match
-predicate: null                   # optional Python predicate name in rules/predicates.py
+predicate: null                   # optional predicate name from the registry (app/pipeline/rules/predicates*.py)
 anchor: match                     # capture used for range + fingerprint anchor
 references: ["https://cwe.mitre.org/data/definitions/120.html"]
 tests:
-  positive: ["fixtures/c.unsafe-strcpy/pos_*.c"]
-  negative: ["fixtures/c.unsafe-strcpy/neg_*.c"]
+  positive: ["c.unsafe-strcpy/pos_*"]      # under apps/ml/tests/unit/rules/fixtures/
+  negative: ["c.unsafe-strcpy/neg_*"]
 ```
 
 | Field rule | Detail |
@@ -53,8 +55,8 @@ tests:
 | `id` | `{lang}.{slug}`, stable forever; renaming = new rule + deprecation |
 | `message` | Plain language, ≤ 140 chars, may interpolate capture text (identifiers only, truncated to 40 chars) |
 | `predicate` | For checks a query can't express (e.g. "destination is a fixed-size array", "format argument is not a literal") |
-| `confidence` | Not a guess: set from fixture + known-good precision, re-measured each pack release |
-| Docs | Every rule has `rules/docs/{id}.md` (what, why, fix, examples) used by the UI drawer and the AI knowledge base |
+| `confidence` | Pack 2026.12 ships `0.60` with `confidence_basis: prior` (an estimate, not a measurement). T-MLD-009 replaces it with measured values in a later pack. It does not feed the risk score: `s_max` uses severity weights |
+| Docs | Every rule has `rules/docs/{id}.md` (written by T-RUL-002; the lint checks them only when a docs folder is given) (what, why, fix, examples) used by the UI drawer and the AI knowledge base |
 
 ---
 
@@ -96,11 +98,11 @@ dedupe(findings)                                       # same rule + overlapping
 
 | Pack | Languages | R1 size (target) |
 |---|---|---|
-| `c-core` | C, C++ | ~20 |
-| `cpp-core` | C++ | ~8 |
-| `py-core` | Python | ~20 |
-| `js-core` | JavaScript (TypeScript in R2) | ~20 |
-| `quality` | All | 4 metric rules ([CODE_QUALITY_METRICS §4](CODE_QUALITY_METRICS.md)) |
+| `c-core` | C, C++ | 20 |
+| `cpp-core` | C++ | 1 in pack 2026.12 (`cpp.raw-new-no-delete`) |
+| `py-core` | Python | 20 |
+| `js-core` | JavaScript (TypeScript in R2) | 19 |
+| `quality` | All | 4 metric rules (T-MLS-005) ([CODE_QUALITY_METRICS §4](CODE_QUALITY_METRICS.md)) |
 
 Packs are released together as `YYYY.MM` (e.g. `2027.01`). A pack release changes fast findings and rule-signal features, so it creates a new model set ([MODEL_VERSIONING §2](../ml/MODEL_VERSIONING.md)). Rules can be **disabled** by default (`enabled: false`) without a version change only if they are not used as features (quality rules are excluded from features).
 
@@ -130,7 +132,8 @@ Own rules are written from public weakness descriptions (CWE) and our own exampl
 
 | Task | Command (from `apps/ml`) |
 |---|---|
-| Run all rule fixture tests | `uv run pytest tests/rules` |
+| Run all rule fixture tests | `uv run pytest tests/unit/rules` |
 | Run one rule on a file | `uv run python -m app.pipeline.rules.run --rule c.unsafe-strcpy --file sample.c` |
-| Validate pack files and docs | `uv run python -m app.pipeline.rules.lint rules/packs rules/docs` |
-| Measure rule precision for a pack release | `uv run python -m app.pipeline.rules.measure --pack c-core --report reports/rules-2027.01.md` |
+| Validate pack files (and docs when a folder is given) | `uv run python -m app.pipeline.rules.lint` |
+| Time the pack and each rule over a folder | `uv run python -m app.pipeline.rules.bench --dir DIR --language c` |
+| Measure rule precision for a pack release | Not built yet (T-MLD-009) |

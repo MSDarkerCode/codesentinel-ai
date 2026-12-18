@@ -1,0 +1,40 @@
+id: py.subprocess-shell
+version: 1
+languages:
+- python
+kind: security
+category: injection
+cwe: CWE-78
+severity: critical
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "subprocess.{fn} runs '{arg}' through the shell, so crafted input can run other commands."
+remediation: Pass the command as a list and leave shell off, and validate every value that goes into it.
+query: |
+  (call
+    function: (attribute
+      object: (identifier) @mod
+      attribute: (identifier) @fn)
+    (#eq? @mod "subprocess")
+    (#any-of? @fn "run" "call" "check_call" "check_output" "Popen")
+    arguments: (argument_list
+      . (_) @arg
+      (keyword_argument name: (identifier) @kw (#eq? @kw "shell") value: (true)))) @match
+
+  (call
+    function: (attribute
+      object: (identifier) @mod
+      attribute: (identifier) @fn)
+    (#eq? @mod "subprocess")
+    (#any-of? @fn "getoutput" "getstatusoutput")
+    arguments: (argument_list . (_) @arg)) @match
+predicate: arg-not-literal
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/78.html
+tests:
+  positive:
+  - py.subprocess-shell/pos_*
+  negative:
+  - py.subprocess-shell/neg_*

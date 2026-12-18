@@ -1,0 +1,28 @@
+id: c.exec-call
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: injection
+cwe: CWE-78
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn} starts a program whose path '{arg}' is not a fixed string."
+remediation: Use an absolute, fixed program path, or pick it from an allow-list, and validate the arguments.
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "execl" "execlp" "execle" "execv" "execvp" "execve" "execvpe")
+    arguments: (argument_list . (_) @arg)) @match
+predicate: arg-not-literal
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/78.html
+tests:
+  positive:
+  - c.exec-call/pos_*
+  negative:
+  - c.exec-call/neg_*

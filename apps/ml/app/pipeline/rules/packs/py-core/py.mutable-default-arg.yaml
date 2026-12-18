@@ -1,0 +1,35 @@
+id: py.mutable-default-arg
+version: 1
+languages:
+- python
+kind: bug
+category: correctness
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "The default value of '{name}' is a mutable object shared by every call."
+remediation: Use None as the default and create the list, dict or set inside the function.
+query: |
+  (default_parameter
+    name: (identifier) @name
+    value: [(list) (dictionary) (set)]) @match
+
+  (typed_default_parameter
+    name: (identifier) @name
+    value: [(list) (dictionary) (set)]) @match
+
+  (default_parameter
+    name: (identifier) @name
+    value: (call function: (identifier) @ctor (#any-of? @ctor "list" "dict" "set"))) @match
+
+  (typed_default_parameter
+    name: (identifier) @name
+    value: (call function: (identifier) @ctor (#any-of? @ctor "list" "dict" "set"))) @match
+anchor: match
+references: []
+tests:
+  positive:
+  - py.mutable-default-arg/pos_*
+  negative:
+  - py.mutable-default-arg/neg_*

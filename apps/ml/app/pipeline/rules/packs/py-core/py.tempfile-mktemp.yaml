@@ -1,0 +1,28 @@
+id: py.tempfile-mktemp
+version: 1
+languages:
+- python
+kind: security
+category: information-exposure
+cwe: CWE-377
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: tempfile.mktemp returns a name that another process can claim before the file is created.
+remediation: Use tempfile.mkstemp or NamedTemporaryFile, which create the file safely.
+query: |
+  (call
+    function: (attribute
+      object: (identifier) @mod
+      attribute: (identifier) @fn)
+    (#eq? @mod "tempfile")
+    (#eq? @fn "mktemp")) @match
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/377.html
+tests:
+  positive:
+  - py.tempfile-mktemp/pos_*
+  negative:
+  - py.tempfile-mktemp/neg_*

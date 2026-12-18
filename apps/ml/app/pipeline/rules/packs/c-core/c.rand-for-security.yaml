@@ -1,0 +1,27 @@
+id: c.rand-for-security
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: crypto-misuse
+cwe: CWE-338
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn}() is predictable, but this function deals with keys, tokens or secrets."
+remediation: Use a cryptographic source such as getrandom, /dev/urandom or arc4random_buf.
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "rand" "random" "rand_r" "lrand48")) @match
+predicate: security-sensitive-function
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/338.html
+tests:
+  positive:
+  - c.rand-for-security/pos_*
+  negative:
+  - c.rand-for-security/neg_*

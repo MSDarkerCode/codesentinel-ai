@@ -1,0 +1,26 @@
+id: c.tmpnam
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: information-exposure
+cwe: CWE-377
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn} returns a name that another process can claim before the file is created."
+remediation: Use mkstemp, which creates and opens the file in one step.
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "tmpnam" "tempnam" "mktemp")) @match
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/377.html
+tests:
+  positive:
+  - c.tmpnam/pos_*
+  negative:
+  - c.tmpnam/neg_*

@@ -1,0 +1,29 @@
+id: c.double-free
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-415
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "'{ptr}' is freed here after it was already freed earlier in this block."
+remediation: Free the pointer once and set it to NULL right after, or restructure so only one path frees it.
+query: |
+  (expression_statement
+    (call_expression
+      function: (identifier) @fn
+      (#eq? @fn "free")
+      arguments: (argument_list . (_) @ptr .))) @match
+predicate: freed-again
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/415.html
+tests:
+  positive:
+  - c.double-free/pos_*
+  negative:
+  - c.double-free/neg_*

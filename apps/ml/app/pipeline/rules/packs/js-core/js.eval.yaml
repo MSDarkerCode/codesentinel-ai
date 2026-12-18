@@ -1,0 +1,32 @@
+id: js.eval
+version: 1
+languages:
+- javascript
+kind: security
+category: injection
+cwe: CWE-95
+severity: critical
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn} turns '{arg}' into code, so data that reaches it can run arbitrary JavaScript."
+remediation: "Do not run text as code: parse data with JSON.parse, or map choices to functions."
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#eq? @fn "eval")
+    arguments: (arguments . (_) @arg)) @match
+
+  (new_expression
+    constructor: (identifier) @fn
+    (#eq? @fn "Function")
+    arguments: (arguments (_) @arg)) @match
+predicate: arg-not-literal
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/95.html
+tests:
+  positive:
+  - js.eval/pos_*
+  negative:
+  - js.eval/neg_*

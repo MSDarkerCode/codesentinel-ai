@@ -26,19 +26,21 @@ Honest limit: without a bug-labelled dataset, model quality for general bugs is 
 
 ## 2. R1 Bug Rule Set
 
+Pack `2026.12` ships the rules that are not struck through; struck-through rules are deferred to T-RUL-003. `js.parseint-no-radix` (low, correctness) was added to the JavaScript set. The pack files are authoritative for severities.
+
 ### 2.1 C / C++
 
 | Rule ID | Pattern | Category | CWE | Severity |
 |---|---|---|---|---|
 | `c.unchecked-return` | Discarded result of must-check APIs (`read`, `write`, `fread`, `fopen`, `snprintf`, `recv`) | error-handling | 252 | medium |
-| `c.fopen-no-fclose` | `fopen` in a unit with no `fclose` on that handle and the handle not returned | resource-management | 404 / 775 | medium |
-| `c.malloc-no-free` | Local allocation never freed, returned or stored | resource-management | 401 | low |
+| ~~`c.fopen-no-fclose`~~ (T-RUL-003) | `fopen` in a unit with no `fclose` on that handle and the handle not returned | resource-management | 404 / 775 | medium |
+| ~~`c.malloc-no-free`~~ (T-RUL-003) | Local allocation never freed, returned or stored | resource-management | 401 | low |
 | `c.assign-in-condition` | `if (x = y)` (single `=` in a condition, not parenthesized) | correctness | 481 | medium |
 | `c.switch-no-break` | Non-empty `case` falling through without a comment or `[[fallthrough]]` | correctness | 484 | low |
 | `c.unreachable-code` | Statements after `return`/`break`/`goto` in the same block | correctness | 561 | low |
-| `c.uninitialized-local` | Local variable read before any assignment on the straight-line path | correctness | 457 | medium |
-| `c.int-overflow-alloc` | `malloc(a * b)` without an overflow check | correctness | 190 / 680 | medium |
-| `c.toctou-access` | `access()` followed by `open()` on the same path | concurrency | 367 | medium |
+| ~~`c.uninitialized-local`~~ (T-RUL-003) | Local variable read before any assignment on the straight-line path | correctness | 457 | medium |
+| ~~`c.int-overflow-alloc`~~ (T-RUL-003) | `malloc(a * b)` without an overflow check | correctness | 190 / 680 | medium |
+| ~~`c.toctou-access`~~ (T-RUL-003) | `access()` followed by `open()` on the same path | concurrency | 367 | medium |
 
 ### 2.2 Python
 
@@ -50,7 +52,7 @@ Honest limit: without a bug-labelled dataset, model quality for general bugs is 
 | `py.open-no-context` | `open()` not in `with` and not closed in the unit | resource-management | 775 | low |
 | `py.is-literal-compare` | `x is "str"` / `x is 1` | correctness | 597 | medium |
 | `py.unreachable-code` | Statements after `return`/`raise` | correctness | 561 | low |
-| `py.shadowed-builtin` | Assigning to `list`, `dict`, `id`, `type`, `input` | correctness | — | low |
+| ~~`py.shadowed-builtin`~~ (T-RUL-003) | Assigning to `list`, `dict`, `id`, `type`, `input` | correctness | — | low |
 
 ### 2.3 JavaScript
 

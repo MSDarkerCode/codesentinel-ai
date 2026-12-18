@@ -1,0 +1,29 @@
+id: js.unreachable-code
+version: 1
+languages:
+- javascript
+kind: bug
+category: correctness
+cwe: CWE-561
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "This statement can never run: it follows a return, throw, break or continue."
+remediation: Remove the dead statement, or move it before the jump if it was meant to run.
+query: |
+  [
+    (return_statement)
+    (throw_statement)
+    (break_statement)
+    (continue_statement)
+  ] @match
+predicate: statement-after-jump
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/561.html
+tests:
+  positive:
+  - js.unreachable-code/pos_*
+  negative:
+  - js.unreachable-code/neg_*

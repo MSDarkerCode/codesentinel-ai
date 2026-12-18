@@ -1,0 +1,30 @@
+id: c.sizeof-pointer
+version: 1
+languages:
+- c
+- cpp
+kind: security
+category: memory-safety
+cwe: CWE-467
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "sizeof('{var}') is the size of a pointer, not of the buffer it points to."
+remediation: Pass the real buffer length (a parameter or a constant) instead of sizeof on the pointer.
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "memcpy" "memmove" "memset" "strncpy" "strncat" "snprintf" "fgets" "read" "recv")
+    arguments: (argument_list
+      (sizeof_expression
+        value: [(identifier) @var (parenthesized_expression (identifier) @var)]))) @match
+predicate: sizeof-of-pointer
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/467.html
+tests:
+  positive:
+  - c.sizeof-pointer/pos_*
+  negative:
+  - c.sizeof-pointer/neg_*

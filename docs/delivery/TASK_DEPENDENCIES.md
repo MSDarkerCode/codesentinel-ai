@@ -67,7 +67,7 @@ Longest dependency chain among open tasks: **18 tasks, ≈ 104 effort-hours** (s
 | 8 | T-MLD-004: Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | S3 | DA-ML | 8 |
 | 9 | T-MLD-006: Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | S4 | DA-ML | 8 |
 | 10 | T-MLS-004: Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | S4 | DA-ML | 8 |
-| 11 | T-MLS-005: /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | S4 | DA-ML | 8 |
+| 11 | T-MLS-005: /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings; quality pack (quality.high-complexity, deep-nesting, long-function, many-params) using UnitResult.metrics | S4 | DA-ML | 8 |
 | 12 | T-MLS-007: /v1/analyze/batch, /v1/segment and async deep-rules engine (Semgrep/Bandit, approved sources) | S7 | DA-ML | 8 |
 | 13 | T-WRK-002: Upload/repo scan processor: batching, checkpoints, cancel, aggregation | S7 | DA-BE | 8 |
 | 14 | T-INT-002: Webhook receiver, PR scan job, summary/inline PR comments | S9 | DA-BE | 8 |
@@ -295,7 +295,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    T_MLD_009["T-MLD-009<br/>DA-ML"]
     T_MLD_006["T-MLD-006<br/>DA-ML"]
+    T_MLD_009 --> T_MLD_006
     T_MLD_007["T-MLD-007<br/>DA-ML"]
     T_HUM_008["T-HUM-008<br/>HU-OWNER"]
     T_MLD_006 --> T_HUM_008
@@ -317,6 +319,7 @@ flowchart LR
         T_MLS_001["T-MLS-001"]
         T_MLS_003["T-MLS-003"]
     end
+    T_MLS_003 -.-> T_MLD_009
     T_MLD_004 -.-> T_MLD_006
     T_HUM_007 -.-> T_MLD_006
     T_HUM_007 -.-> T_MLD_007
@@ -376,6 +379,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    T_RUL_003["T-RUL-003<br/>DA-ML"]
     T_GW_007["T-GW-007<br/>DA-BE"]
     T_GW_008["T-GW-008<br/>DA-BE"]
     T_WEB_009["T-WEB-009<br/>DA-FE"]
@@ -403,11 +407,13 @@ flowchart LR
         T_GW_002["T-GW-002"]
         T_GW_006["T-GW-006"]
         T_INF_007["T-INF-007"]
+        T_MLS_003["T-MLS-003"]
         T_OBS_001["T-OBS-001"]
         T_QA_002["T-QA-002"]
         T_WEB_007["T-WEB-007"]
         T_WEB_008["T-WEB-008"]
     end
+    T_MLS_003 -.-> T_RUL_003
     T_GW_002 -.-> T_GW_007
     T_GW_006 -.-> T_GW_008
     T_WEB_007 -.-> T_WEB_009
@@ -728,17 +734,19 @@ flowchart LR
 | T-MLD-004 | S3 | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010, T-MLS-011 | T-MLD-006 |
 | T-MLD-005 | S3 | T-MLD-002 | T-HUM-007 |
 | T-HUM-007 | S3 | T-MLD-005 | T-MLD-006, T-MLD-007 |
-| T-MLS-003 | S3 | T-MLS-002, T-HUM-004 | T-INF-008, T-MLD-004, T-RUL-002, T-MLS-005 |
+| T-MLS-003 | S3 | T-MLS-002, T-HUM-004 | T-INF-008, T-MLD-004, T-RUL-002, T-RUL-003, T-MLD-009, T-MLS-005 |
 | T-MLS-009 | S3 | T-MLS-002 | — |
 | T-MLS-010 | S3 | T-MLS-002, T-MLD-002 | T-MLD-004, T-MLS-011 |
 | T-MLS-011 | S3 | T-MLD-003, T-MLS-010 | T-MLD-004 |
 | T-RUL-002 | S3 | T-MLS-003 | T-KB-001 |
+| T-RUL-003 | S6 | T-MLS-003 | — |
 | T-GW-003 | S3 | T-DB-002, T-AUTH-002 | T-GW-005, T-GW-010 |
 | T-DB-003 | S3 | T-DB-001 | T-GW-005, T-WRK-001, T-INT-001 |
 | T-WEB-005 | S3 | T-WEB-003, T-WEB-004 | T-WEB-006, T-WEB-008 |
 | T-QA-001 | S3 | T-GW-001, T-MLS-001, T-AUTH-001 | T-QA-002 |
 | T-OBS-001 | S3 | T-GW-001, T-MLS-001, T-WEB-001 | T-GW-009, T-AI-008, T-OBS-002 |
-| T-MLD-006 | S4 | T-MLD-004, T-HUM-007 | T-HUM-008, T-MLS-004 |
+| T-MLD-009 | S4 | T-MLS-003 | T-MLD-006 |
+| T-MLD-006 | S4 | T-MLD-004, T-HUM-007, T-MLD-009 | T-HUM-008, T-MLS-004 |
 | T-MLD-007 | S4 | T-HUM-007 | T-HUM-008, T-MLS-004 |
 | T-HUM-008 | S4 | T-MLD-006, T-MLD-007 | T-MLD-008 |
 | T-MLS-004 | S4 | T-MLD-006, T-MLD-007 | T-INF-008, T-MLS-005 |

@@ -1,0 +1,33 @@
+id: js.tls-reject-unauthorized
+version: 1
+languages:
+- javascript
+kind: security
+category: crypto-misuse
+cwe: CWE-295
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: Certificate checks are switched off, so a network attacker can pose as the server.
+remediation: "Leave certificate validation on; trust a private CA with the 'ca' option instead of disabling checks."
+query: |
+  (pair
+    key: (property_identifier) @key
+    (#eq? @key "rejectUnauthorized")
+    value: (false)) @match
+
+  (assignment_expression
+    left: (member_expression
+      property: (property_identifier) @key)
+    (#eq? @key "NODE_TLS_REJECT_UNAUTHORIZED")
+    right: (string) @value
+    (#match? @value "^.0.$")) @match
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/295.html
+tests:
+  positive:
+  - js.tls-reject-unauthorized/pos_*
+  negative:
+  - js.tls-reject-unauthorized/neg_*

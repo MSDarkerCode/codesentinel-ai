@@ -1,0 +1,26 @@
+id: py.open-no-context
+version: 1
+languages:
+- python
+kind: bug
+category: resource-management
+cwe: CWE-775
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: This file is opened without with and is never closed in this function.
+remediation: Open it with a with block so it is closed even when an error occurs.
+query: |
+  (call
+    function: (identifier) @fn
+    (#eq? @fn "open")) @match
+predicate: open-not-managed
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/775.html
+tests:
+  positive:
+  - py.open-no-context/pos_*
+  negative:
+  - py.open-no-context/neg_*
