@@ -173,7 +173,7 @@ t("T-INF-006", "SSE spike: 5-minute stream through Vercel and the chosen host; b
 t("T-MLS-002", "Language detection, tree-sitter parsing and unit segmentation (functions/methods/module)", "MLS", "DA-ML", "S2", "L", ["T-MLS-001"],
   ["FR-ML-01", "FR-ANL-02", "A-11", "DATA_PREPROCESSING"], "pipeline/detect.py, parse.py, segment.py", "Golden tests for C, C++, Python, JS incl. macros", "done")
 t("T-MLD-002", "Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only", "MLD", "DA-ML", "S2", "L", ["T-MLD-001", "T-HUM-004"],
-  ["ADR-0011", "NFR-ML-01", "DATASET_SPECIFICATION"], "ml-research/data/prepare.py + report", "No Big-Vul training unit duplicates a Devign valid/test unit (asserted, MLT-22); Devign official train-vs-test overlap reported", "in_progress")
+  ["ADR-0011", "NFR-ML-01", "DATASET_SPECIFICATION"], "ml-research/data/prepare.py + report", "No Big-Vul training unit duplicates a Devign valid/test unit (asserted, MLT-22); Devign official train-vs-test overlap reported", "done")
 
 # ───────────────────────── S3 ─────────────────────────
 t("T-MLD-003", "Feature extractor v1 (FEATURE_SPEC) shared by training and service", "MLD", "DA-ML", "S3", "L", ["T-MLS-002"],

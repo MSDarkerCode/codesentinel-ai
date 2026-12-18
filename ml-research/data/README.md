@@ -18,7 +18,25 @@ uv run python data/download_devign.py --record # first approved download only: s
 uv run python data/download_bigvul.py
 ```
 
-- Both scripts refuse while the source is `"approved": false` in `sources.yaml` (LIC-1). The owner approves licences in T-HUM-004; then the file lists, the Devign commit revision and the checksums are filled in.
+- Both scripts refuse while the source is `"approved": false` in `sources.yaml` (LIC-1). Devign (L-01) is approved at the pinned Hugging Face revision with recorded checksums. Big-Vul (L-02) stays unapproved (D-013, LIC-6).
 - Each script prints the expected size first. Downloads over 1 GiB, or of unknown size, need `--yes`.
 - `--record` stores the hash of files that have no entry yet; it never overwrites an existing checksum. A mismatch deletes the partial file and fails.
 - **Limitation:** the Big-Vul authors' release has no revision to pin. Integrity relies on the sha256 recorded at the first approved download, so a later change at the source is detected but not reproducible.
+
+## Dedup and split (T-MLD-002)
+
+```
+uv run python data/prepare.py --setup S-A                   # Devign only (the comparable setup)
+uv run python data/prepare.py --setup S-A --check-licences  # gate only
+uv run python data/prepare.py --setup S-B                   # refused until Big-Vul is approved
+```
+
+Verifies checksums, digests every function with the shared pipeline, drops label conflicts and exact duplicates from the Devign training split, reports (does not remove) the Devign official-split overlap, and for S-B removes Big-Vul functions that match Devign or each other, then asserts that no Big-Vul training unit duplicates a Devign valid or test unit (MLT-22).
+
+| Output | Where | Committed |
+|---|---|---|
+| Split meta files | `processed/{setup}/{train,valid,test}.meta.parquet` | No (git-ignored) |
+| Manifest | `manifests/data-YYYY.MM.n.json` | Yes: counts, rates, hashes, versions, timings only |
+| Report | `../reports/data-YYYY.MM.n.md` | Yes: same rule |
+
+`git status` must show nothing under `raw/`, `interim/` or `processed/` before any commit. The manifest and report writers refuse code-like values.

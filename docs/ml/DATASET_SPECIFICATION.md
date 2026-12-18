@@ -157,6 +157,21 @@ Cross-validation for tree-model tuning uses **StratifiedGroupKFold (k=5) grouped
 
 S-A is near balanced. S-B is ~10–15% positive after merging (estimate; measured in the data report). Handling is part of model training ([ML_MODEL_SPECIFICATION §5](ML_MODEL_SPECIFICATION.md)): class weights, `scale_pos_weight`, or negative undersampling to 1:3 for CodeBERT. Validation and test keep their natural distribution.
 
+### 5.6a As built (T-MLD-002)
+
+`ml-research/data/prepare.py` implements §5.1–§5.5 and the data checks of §7 that need no features (MLT-20 to MLT-23). Where the build differs from the text above:
+
+| Topic | As built |
+|---|---|
+| Output files | `processed/{setup}/{train,valid,test}.meta.parquet` (uid, source, project, commit_id, cwe, language, label, official_split, unit_hash, token_count, statements, flags). Features and tokens (§5.7) arrive with T-MLD-003 and T-MLD-005 |
+| Unit | First non-module unit from `apps/ml/app/pipeline`. No function found (for example a macro-wrapped header) ⇒ whole text, flag `UNSEGMENTED`, same as DATA_PREPROCESSING §8. Text that cannot be parsed ⇒ hash of its whitespace-separated words, flag `UNPARSED:<reason>`. Devign rows are never dropped for either |
+| Parse quality (Big-Vul only) | Dropped when the byte-coverage of ERROR/MISSING nodes exceeds 0.10 (the metric of DATA_PREPROCESSING §3), when it cannot be parsed or decoded, or when the unit has fewer than 3 statements |
+| Near duplicates | MinHash, 128 permutations, token 5-grams, seed 42, derived with `hashlib` (never the built-in `hash()`). LSH banding (32 bands of 4) proposes candidates and the exact Jaccard similarity of the 5-gram sets (≥ 0.9) decides, so no false duplicates; banding can miss a pair |
+| Leakage assertion (MLT-22) | Independent of LSH: exact hashes by set, near duplicates by an exhaustive scan of every Big-Vul training unit against Devign valid and test. Any hit fails the run |
+| Devign train vs valid/test | **Owner decision (Q1, T-MLD-002):** reported, not removed. The report lists, per pair, the rows with an exact copy and the rows with a near copy |
+| Big-Vul | Deferred (D-013, LIC-6). The S-B path is implemented and tested on synthetic data and stays refused until `sources.yaml` marks `bigvul` approved. The Big-Vul CSV column names in `_schema.py` come from the MSR 2020 release and are **not verified against the real file** |
+| Public files | `manifests/data-YYYY.MM.n.json` and `reports/data-YYYY.MM.n.md` hold counts, rates, hashes, versions and timings only; the writers refuse code-like values. Raw, interim and processed data are git-ignored |
+
 ### 5.7 Features and tokenization
 
 - Features: FEATURE_SPEC v1 extracted for every unit → `processed/{setup}/{split}.features.parquet`.

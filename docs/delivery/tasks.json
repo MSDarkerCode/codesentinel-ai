@@ -1299,7 +1299,7 @@
       ],
       "deliverable": "ml-research/data/prepare.py + report",
       "acceptance": "No Big-Vul training unit duplicates a Devign valid/test unit (asserted, MLT-22); Devign official train-vs-test overlap reported",
-      "status": "in_progress",
+      "status": "done",
       "hours": 8.0
     },
     {

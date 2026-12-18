@@ -76,7 +76,7 @@ uv run python data/prepare.py --setup S-A
 uv run python data/prepare.py --setup S-B
 ```
 
-Outputs: `data/processed/{setup}/{train,valid,test}.{features.parquet,tokens.arrow,meta.parquet}`, `data/manifests/data-YYYY.MM.n.json`, `reports/data-{version}.md`. Rules: [DATASET_SPECIFICATION §5–§7](DATASET_SPECIFICATION.md).
+Outputs: `data/processed/{setup}/{train,valid,test}.{features.parquet,tokens.arrow,meta.parquet}` (T-MLD-002 writes `meta.parquet`; features and tokens follow with T-MLD-003 and T-MLD-005), `data/manifests/data-YYYY.MM.n.json`, `reports/data-{version}.md`. Rules: [DATASET_SPECIFICATION §5–§7](DATASET_SPECIFICATION.md).
 
 ---
 
