@@ -1,0 +1,24 @@
+id: js.parseint-no-radix
+version: 1
+languages:
+- javascript
+kind: bug
+category: correctness
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "parseInt is called without a radix, so strings such as '08' or '0x10' may parse differently than expected."
+remediation: "Pass the radix explicitly: parseInt(value, 10)."
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#eq? @fn "parseInt")
+    arguments: (arguments . (_) .)) @match
+anchor: match
+references: []
+tests:
+  positive:
+  - js.parseint-no-radix/pos_*
+  negative:
+  - js.parseint-no-radix/neg_*

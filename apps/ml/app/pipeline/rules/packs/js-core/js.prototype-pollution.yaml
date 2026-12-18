@@ -1,0 +1,25 @@
+id: js.prototype-pollution
+version: 1
+languages:
+- javascript
+kind: security
+category: injection
+cwe: CWE-1321
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "'{key}' comes from another object's keys and is used as a key here, so '__proto__' can alter every object."
+remediation: "Skip '__proto__', 'constructor' and 'prototype' keys, check hasOwnProperty, or merge into Object.create(null)."
+query: |
+  (assignment_expression
+    left: (subscript_expression index: (identifier) @key)) @match
+predicate: computed-key-from-loop
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/1321.html
+tests:
+  positive:
+  - js.prototype-pollution/pos_*
+  negative:
+  - js.prototype-pollution/neg_*

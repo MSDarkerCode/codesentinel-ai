@@ -1,0 +1,27 @@
+id: js.sql-string-build
+version: 1
+languages:
+- javascript
+kind: security
+category: injection
+cwe: CWE-89
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "The query passed to {fn} is built from a string, so input can change the SQL."
+remediation: "Use placeholders and pass the values separately, for example db.query('... WHERE id = $1', [id])."
+query: |
+  (call_expression
+    function: (member_expression property: (property_identifier) @fn)
+    (#any-of? @fn "query" "execute" "raw" "prepare")
+    arguments: (arguments . (_) @arg)) @match
+predicate: built-string
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/89.html
+tests:
+  positive:
+  - js.sql-string-build/pos_*
+  negative:
+  - js.sql-string-build/neg_*

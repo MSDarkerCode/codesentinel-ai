@@ -1,0 +1,35 @@
+id: js.child-process-exec
+version: 1
+languages:
+- javascript
+kind: security
+category: injection
+cwe: CWE-78
+severity: critical
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "{fn} runs '{arg}' through a shell, so crafted input can run other commands."
+remediation: Use execFile or spawn with an argument array, and validate every value that goes into the command.
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "exec" "execSync")
+    arguments: (arguments . (_) @arg)) @match
+
+  (call_expression
+    function: (member_expression
+      object: (identifier) @mod
+      property: (property_identifier) @fn)
+    (#any-of? @mod "child_process" "cp" "childProcess")
+    (#any-of? @fn "exec" "execSync")
+    arguments: (arguments . (_) @arg)) @match
+predicate: arg-not-literal
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/78.html
+tests:
+  positive:
+  - js.child-process-exec/pos_*
+  negative:
+  - js.child-process-exec/neg_*

@@ -1,0 +1,27 @@
+id: js.assign-in-condition
+version: 1
+languages:
+- javascript
+kind: bug
+category: correctness
+cwe: CWE-481
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "'=' assigns inside this condition; a comparison with === was probably meant."
+remediation: Use === to compare. If the assignment is intended, move it to its own statement before the condition.
+query: |
+  (if_statement
+    condition: (parenthesized_expression (assignment_expression) @match))
+
+  (while_statement
+    condition: (parenthesized_expression (assignment_expression) @match))
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/481.html
+tests:
+  positive:
+  - js.assign-in-condition/pos_*
+  negative:
+  - js.assign-in-condition/neg_*

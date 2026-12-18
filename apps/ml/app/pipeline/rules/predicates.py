@@ -270,7 +270,7 @@ def is_free_of(context: MatchContext, statement: Node, target: str) -> bool:
 
 @predicate("statement-after-jump")
 def statement_after_jump(context: MatchContext) -> bool | Node:
-    """A statement follows `return`, `break`, `continue` or `goto` in the same block."""
+    """A statement follows a `return`, `raise`, `throw`, `break`, `continue` or `goto`."""
     jump = context.anchor
     parent = context.index.parent(jump)
     if parent is None or parent.type not in {
@@ -287,6 +287,8 @@ def statement_after_jump(context: MatchContext) -> bool | Node:
         "labeled_statement",
         "case_statement",
         "ERROR",
+        "function_declaration",  # hoisted, so reachable after a return
+        "generator_function_declaration",
     } or following.type.startswith("preproc"):
         return False
     return following
@@ -306,3 +308,41 @@ def secret_context(context: MatchContext) -> bool:
                 words |= split_words(context.text(target))
             break
     return bool(words & SECRET_WORDS)
+
+
+_SECRET_NAMES = frozenset({"password", "passwd", "secret", "token", "apikey"})
+_NOT_SECRET_NAMES = frozenset(
+    {"url", "uri", "path", "file", "name", "prompt", "label", "header", "env", "type", "endpoint"}
+    | {"field", "format", "regex", "pattern", "help", "message", "hint", "placeholder", "prefix"}
+)
+_SECRET_MIN_LENGTH = 16
+
+
+def string_content(context: MatchContext, node: Node) -> str:
+    """The text of a plain string literal without its quotes (Python and JavaScript)."""
+    parts = [
+        context.text(child)
+        for child in node.children
+        if child.type in {"string_content", "string_fragment"}
+    ]
+    return "".join(parts)
+
+
+def has_interpolation(node: Node) -> bool:
+    return any(child.type in {"interpolation", "template_substitution"} for child in node.children)
+
+
+@predicate("secret-like-assignment")
+def secret_like_assignment(context: MatchContext) -> bool:
+    """A secret-named variable set to a long literal without spaces, not read from anywhere."""
+    name, value = context.first("name"), context.first("value")
+    if name is None or value is None or value.type != "string" or has_interpolation(value):
+        return False
+    words = split_words(context.text(name))
+    named_secret = (
+        bool(words & _SECRET_NAMES) or {"api", "key"} <= words or {"private", "key"} <= words
+    )
+    if not named_secret or words & _NOT_SECRET_NAMES:
+        return False
+    content = string_content(context, value)
+    return len(content) >= _SECRET_MIN_LENGTH and not any(c.isspace() for c in content)

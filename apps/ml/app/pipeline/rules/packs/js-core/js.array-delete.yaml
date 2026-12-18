@@ -1,0 +1,24 @@
+id: js.array-delete
+version: 1
+languages:
+- javascript
+kind: bug
+category: correctness
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: delete on an array element leaves a hole and keeps the length unchanged.
+remediation: Use splice(index, 1) to remove the element, or filter to build a new array.
+query: |
+  (unary_expression
+    operator: "delete"
+    argument: (subscript_expression index: (_) @idx)) @match
+predicate: array-index-like
+anchor: match
+references: []
+tests:
+  positive:
+  - js.array-delete/pos_*
+  negative:
+  - js.array-delete/neg_*

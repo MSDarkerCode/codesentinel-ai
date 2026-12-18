@@ -1,0 +1,29 @@
+id: js.unhandled-promise
+version: 1
+languages:
+- javascript
+kind: bug
+category: correctness
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: A promise is started here and nobody waits for it or handles its failure.
+remediation: Await the call, return it, or end the chain with .catch(...) so a failure is not lost.
+query: |
+  (expression_statement
+    (call_expression
+      function: (member_expression property: (property_identifier) @then)
+      (#eq? @then "then")) @match)
+
+  (expression_statement
+    (call_expression
+      function: (identifier) @callee) @match)
+predicate: unhandled-promise
+anchor: match
+references: []
+tests:
+  positive:
+  - js.unhandled-promise/pos_*
+  negative:
+  - js.unhandled-promise/neg_*

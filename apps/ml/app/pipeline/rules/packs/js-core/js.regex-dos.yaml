@@ -1,0 +1,24 @@
+id: js.regex-dos
+version: 1
+languages:
+- javascript
+kind: security
+category: injection
+cwe: CWE-1333
+severity: medium
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "The pattern '{pat}' repeats a group that itself repeats, so some inputs make the match take exponential time."
+remediation: Rewrite the pattern without nested quantifiers, bound the input length, or use a linear-time engine such as RE2.
+query: |
+  (regex pattern: (regex_pattern) @pat) @match
+predicate: regex-nested-quantifier
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/1333.html
+tests:
+  positive:
+  - js.regex-dos/pos_*
+  negative:
+  - js.regex-dos/neg_*

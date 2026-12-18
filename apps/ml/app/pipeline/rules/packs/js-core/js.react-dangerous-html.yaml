@@ -1,0 +1,32 @@
+id: js.react-dangerous-html
+version: 1
+languages:
+- javascript
+kind: security
+category: injection
+cwe: CWE-79
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "dangerouslySetInnerHTML is given '{arg}', so markup in it is inserted into the page unescaped."
+remediation: Render the value as text, or sanitise it first (for example DOMPurify.sanitize).
+query: |
+  (jsx_attribute
+    (property_identifier) @prop
+    (#eq? @prop "dangerouslySetInnerHTML")
+    (jsx_expression
+      (object
+        (pair
+          key: (property_identifier) @key
+          (#eq? @key "__html")
+          value: (_) @arg)))) @match
+predicate: html-not-sanitized
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/79.html
+tests:
+  positive:
+  - js.react-dangerous-html/pos_*
+  negative:
+  - js.react-dangerous-html/neg_*

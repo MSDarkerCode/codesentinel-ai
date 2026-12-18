@@ -1,0 +1,24 @@
+id: js.loose-equality-null
+version: 1
+languages:
+- javascript
+kind: bug
+category: correctness
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: A loose comparison with null is mixed with other loose comparisons, which coerce types in surprising ways.
+remediation: "Use === and !== throughout, and write the null check as 'x === null || x === undefined'."
+query: |
+  (binary_expression
+    operator: ["==" "!="]
+    right: [(null) (undefined)]) @match
+predicate: loose-null-mixed
+anchor: match
+references: []
+tests:
+  positive:
+  - js.loose-equality-null/pos_*
+  negative:
+  - js.loose-equality-null/neg_*

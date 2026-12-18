@@ -1,0 +1,38 @@
+id: js.path-join-input
+version: 1
+languages:
+- javascript
+kind: security
+category: injection
+cwe: CWE-22
+severity: high
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: "A file path is built from '{arg}' without checking it stays inside the intended folder."
+remediation: "Resolve the path, then confirm it starts with the allowed base folder; reject '..' and absolute paths."
+query: |
+  (call_expression
+    function: (member_expression
+      object: (identifier) @mod
+      property: (property_identifier) @fn)
+    (#eq? @mod "fs")
+    (#any-of? @fn "readFile" "readFileSync" "createReadStream" "writeFile" "writeFileSync" "unlink" "unlinkSync")
+    arguments: (arguments . (_) @arg)) @match
+
+  (call_expression
+    function: (member_expression
+      object: (identifier) @mod
+      property: (property_identifier) @fn)
+    (#eq? @mod "path")
+    (#any-of? @fn "join" "resolve")
+    arguments: (arguments (_) @arg)) @match
+predicate: path-from-input
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/22.html
+tests:
+  positive:
+  - js.path-join-input/pos_*
+  negative:
+  - js.path-join-input/neg_*

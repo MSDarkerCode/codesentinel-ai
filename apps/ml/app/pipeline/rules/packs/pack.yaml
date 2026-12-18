@@ -5,3 +5,4 @@ packs:
   c-core: [c, cpp]
   cpp-core: [cpp]
   py-core: [python]
+  js-core: [javascript]

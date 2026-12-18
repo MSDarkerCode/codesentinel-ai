@@ -1,0 +1,24 @@
+id: js.empty-catch
+version: 1
+languages:
+- javascript
+kind: bug
+category: error-handling
+cwe: CWE-390
+severity: low
+confidence: 0.6
+confidence_basis: prior
+origin: own
+message: This catch block is empty, so the error disappears without a trace.
+remediation: Handle the error, log it, or rethrow it; if ignoring it is right, say why in a comment.
+query: |
+  (catch_clause) @match
+predicate: empty-catch-block
+anchor: match
+references:
+- https://cwe.mitre.org/data/definitions/390.html
+tests:
+  positive:
+  - js.empty-catch/pos_*
+  negative:
+  - js.empty-catch/neg_*

@@ -11,6 +11,7 @@ from app.pipeline.rules.predicates import (
     descendants,
     enclosing_function,
     function_name,
+    has_interpolation,
     is_literal,
     predicate,
     split_words,
@@ -49,16 +50,6 @@ _AUTH_WORDS = frozenset(
         "logged",
     }
 )
-_SECRET_NAMES = frozenset({"password", "passwd", "secret", "token", "apikey"})
-_NOT_SECRET_NAMES = frozenset(
-    {"url", "uri", "path", "file", "name", "prompt", "label", "header", "env", "type", "endpoint"}
-    | {"field", "format", "regex", "pattern", "help", "message", "hint", "placeholder", "prefix"}
-)
-_SECRET_MIN_LENGTH = 16
-
-
-def _has_interpolation(node: Node) -> bool:
-    return any(child.type == "interpolation" for child in node.children)
 
 
 def _string_content(context: MatchContext, node: Node) -> str:
@@ -72,7 +63,7 @@ def sql_built_string(context: MatchContext) -> bool:
     if node is None:
         return False
     if node.type == "string":
-        return _has_interpolation(node)
+        return has_interpolation(node)
     if node.type == "binary_operator":
         operator = node.child_by_field_name("operator")
         left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
@@ -131,7 +122,7 @@ def path_built_from_parameters(context: MatchContext) -> bool:
     if node is None or function is None or is_literal(node) or node.type == "identifier":
         return False
     built = node.type in {"binary_operator", "call"} or (
-        node.type == "string" and _has_interpolation(node)
+        node.type == "string" and has_interpolation(node)
     )
     if not built:
         return False
@@ -161,22 +152,6 @@ def password_context(context: MatchContext) -> bool:
         for word in split_words(context.text(node))
     }
     return bool(words & _PASSWORD_WORDS)
-
-
-@predicate("secret-like-assignment")
-def secret_like_assignment(context: MatchContext) -> bool:
-    """A secret-named variable set to a long literal without spaces, not read from anywhere."""
-    name, value = context.first("name"), context.first("value")
-    if name is None or value is None or value.type != "string" or _has_interpolation(value):
-        return False
-    words = split_words(context.text(name))
-    named_secret = (
-        bool(words & _SECRET_NAMES) or {"api", "key"} <= words or {"private", "key"} <= words
-    )
-    if not named_secret or words & _NOT_SECRET_NAMES:
-        return False
-    content = _string_content(context, value)
-    return len(content) >= _SECRET_MIN_LENGTH and not any(c.isspace() for c in content)
 
 
 @predicate("assert-checks-authorization")
