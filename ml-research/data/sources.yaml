@@ -1,13 +1,26 @@
 {
-  "_note": "JSON is valid YAML; the file stays stdlib-parsable. LIC-3: a source is downloadable only when approved is true. approved stays false until the owner approves the licence memo (T-HUM-004). Each file entry is {name, url}; https only.",
+  "_note": "JSON is valid YAML; the file stays stdlib-parsable. LIC-3: a source is downloadable only when approved is true. devign approved by the owner (T-HUM-004, D-013, L-01). bigvul stays false until a new decision entry exists (D-013, LIC-6). Each file entry is {name, url}; https only.",
   "sources": {
     "devign": {
       "title": "Devign via CodeXGLUE defect detection (Hugging Face mirror google/code_x_glue_cc_defect_detection)",
       "licence_id": "L-01",
-      "approved": false,
+      "approved": true,
       "pinning": "revision",
-      "revision": null,
-      "files": []
+      "revision": "69bd48c03223c2104342acd9a807caf61ac3efb8",
+      "files": [
+        {
+          "name": "train-00000-of-00001.parquet",
+          "url": "https://huggingface.co/datasets/google/code_x_glue_cc_defect_detection/resolve/69bd48c03223c2104342acd9a807caf61ac3efb8/data/train-00000-of-00001.parquet"
+        },
+        {
+          "name": "validation-00000-of-00001.parquet",
+          "url": "https://huggingface.co/datasets/google/code_x_glue_cc_defect_detection/resolve/69bd48c03223c2104342acd9a807caf61ac3efb8/data/validation-00000-of-00001.parquet"
+        },
+        {
+          "name": "test-00000-of-00001.parquet",
+          "url": "https://huggingface.co/datasets/google/code_x_glue_cc_defect_detection/resolve/69bd48c03223c2104342acd9a807caf61ac3efb8/data/test-00000-of-00001.parquet"
+        }
+      ]
     },
     "bigvul": {
       "title": "Big-Vul (MSR 2020), authors' release",

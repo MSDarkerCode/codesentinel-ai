@@ -1,4 +1,17 @@
 {
   "schema": 1,
-  "files": {}
+  "files": {
+    "devign/test-00000-of-00001.parquet": {
+      "sha256": "259c944eb4f8689e83895de476a00fe4cadf4839636769e725d3744fc36cfcd5",
+      "size": 2227970
+    },
+    "devign/train-00000-of-00001.parquet": {
+      "sha256": "e319c83e2e816a10aeeebe78668aa95b757b04e555700bf5f826766b0e80bb06",
+      "size": 17847670
+    },
+    "devign/validation-00000-of-00001.parquet": {
+      "sha256": "a17a76ed040d7f8657d1ff741f967b44704c008101ac958e2990ad468203cfa4",
+      "size": 2214315
+    }
+  }
 }

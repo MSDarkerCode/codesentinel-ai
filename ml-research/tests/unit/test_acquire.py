@@ -131,12 +131,28 @@ def test_unapproved_source_is_refused_before_any_network_call(tmp_path: Path) ->
     assert not env.raw.exists()
 
 
-def test_shipped_sources_are_unapproved_and_not_downloadable() -> None:
-    for source_id in ("devign", "bigvul"):
-        source = _acquire.load_source(_acquire.DATA_DIR / "sources.yaml", source_id)
-        assert source.approved is False
-        with pytest.raises(AcquisitionError):
-            _acquire.check_gate(source)
+def test_shipped_bigvul_is_unapproved_and_not_downloadable() -> None:
+    """D-013 / LIC-6: Big-Vul stays off until a new decision entry exists."""
+    source = _acquire.load_source(_acquire.DATA_DIR / "sources.yaml", "bigvul")
+    assert source.approved is False
+    with pytest.raises(AcquisitionError):
+        _acquire.check_gate(source)
+
+
+def test_shipped_devign_is_approved_pinned_and_fully_checksummed() -> None:
+    """L-01 approved (T-HUM-004): pinned 40-char revision, https URLs, every file has a hash."""
+    source = _acquire.load_source(_acquire.DATA_DIR / "sources.yaml", "devign")
+    assert source.approved is True
+    _acquire.check_gate(source)  # raises unless the revision is pinned in every URL
+    recorded = _acquire.load_checksums(_acquire.DATA_DIR / "checksums.json")
+    assert [f.name for f in source.files] == [
+        "train-00000-of-00001.parquet",
+        "validation-00000-of-00001.parquet",
+        "test-00000-of-00001.parquet",
+    ]
+    for file in source.files:
+        assert file.url.startswith("https://huggingface.co/datasets/")
+        assert f"devign/{file.name}" in recorded
 
 
 def test_missing_checksum_requires_record(tmp_path: Path) -> None:
