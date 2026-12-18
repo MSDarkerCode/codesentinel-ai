@@ -189,7 +189,7 @@ t("T-MLS-003", "Fast rules engine (tree-sitter queries) + top-20 rules per langu
 t("T-MLS-009", "Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop", "MLS", "DA-ML", "S3", "S", ["T-MLS-002"],
   ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/detect.py + tests", "Held-out detection accuracy does not drop; the held-out C miss is fixed without tuning to a new set")
 t("T-MLS-010", "segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress", "MLS", "DA-ML", "S3", "S", ["T-MLS-002", "T-MLD-002"],
-  ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/segment.py + tests + new S-A report", "Macro-wrapped headers give a unit; new UNSEGMENTED count reported (was 1,439 of 27,318 rows in data-2026.12.1); segmentation golden and held-out detection do not regress")
+  ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/segment.py + tests + new S-A report", "Macro-wrapped headers give a unit; new UNSEGMENTED count reported (was 1,439 of 27,318 rows in data-2026.12.1); segmentation golden and held-out detection do not regress", "done")
 t("T-RUL-002", "Rule docs (overview, why, safe patterns, false positives) for every fast rule", "RUL", "DA-DOC", "S3", "L", ["T-MLS-003"],
   ["RAG_ARCHITECTURE", "CHUNKING_STRATEGY", "FR-RES-04"], "rules/docs/*.md", "One doc per rule; schema-validated front matter")
 t("T-GW-003", "Rate limiting (sliding window Lua), daily quotas, idempotency middleware", "GW", "DA-BE", "S3", "M", ["T-DB-002", "T-AUTH-002"],

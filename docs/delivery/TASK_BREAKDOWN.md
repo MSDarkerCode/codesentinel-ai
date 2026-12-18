@@ -38,7 +38,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | EP-01 | Platform foundations | 20 | 72 | 11 | S1–S5 |
 | EP-02 | Identity & access | 10 | 24 | 5 | S2–S3 |
 | EP-03 | Detection models | 8 | 50 | 3 | S1–S10 |
-| EP-04 | Analysis engine | 10 | 58 | 2 | S1–S7 |
+| EP-04 | Analysis engine | 10 | 58 | 3 | S1–S7 |
 | EP-05 | Snippet analysis experience | 13 | 70 | 1 | S2–S6 |
 | EP-06 | History, memory & dashboard | 9 | 34 | 0 | S6–S9 |
 | EP-07 | Async scanning & GitHub | 9 | 48 | 0 | S7–S9 |
