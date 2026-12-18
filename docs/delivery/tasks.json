@@ -943,7 +943,7 @@
       ],
       "deliverable": "auth middleware + tests",
       "acceptance": "Tampered/expired/wrong-aud tokens rejected (tests)",
-      "status": "in_progress",
+      "status": "done",
       "hours": 4.0
     },
     {
