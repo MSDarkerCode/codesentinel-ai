@@ -159,8 +159,8 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-INF-010 | Free-hours and sleep policy on Render free: chained wake-up, allowed uptime probes, health-check behaviour | DA-INFRA | S | T-HUM-003, T-INF-009 | ⬜ |
 | T-INF-011 | Turbo cache inputs: web#typecheck and web#test:int also depend on the apps/gateway files the Web tests import (cache gap found in T-GW-002) | DA-INFRA | S | T-INF-004 | ⬜ |
 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | DA-INFRA | M | T-GW-001, T-MLS-001, T-WEB-001 | ⬜ |
-| T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | L | T-MLS-002 | ⬜ |
-| T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | L | T-MLD-002, T-MLD-003, T-MLS-010 | ⬜ |
+| T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | L | T-MLS-002 | 🟦 |
+| T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | L | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010 | ⬜ |
 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | L | T-MLD-002 | ⬜ |
 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | L | T-MLS-002, T-HUM-004 | ⬜ |
 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S | T-MLS-002 | ⬜ |
