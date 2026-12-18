@@ -222,7 +222,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S3 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | L | ⬜ |
 | S3 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | L | ⬜ |
 | S3 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | S | ⬜ |
-| S3 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | S | ⬜ |
+| S3 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | S | 🟦 |
 | S4 | T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | L | ⬜ |
 | S4 | T-MLD-007 | ONNX export + dynamic INT8 quantization; F1 and latency comparison | M | ⬜ |
 | S4 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | L | ⬜ |

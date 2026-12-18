@@ -103,6 +103,12 @@ A **unit** is the granularity of model scoring (FR-ML-01).
 | Limit | > 500 units in one snippet ⇒ only the 500 largest are model-scored; all get rules; response flag `units_truncated` |
 | Overlap | Nested units: parent range still covers the child for display; parent model text excludes child bodies (replaced by a one-line stub) to avoid double scoring |
 
+**C/C++ headers the grammar cannot read as a function (T-MLS-010).** Dataset functions often start with a macro or lack a return type. Two shapes become units:
+- `MACRO(name) { ... }` (a test-framework or `DISAS_INSN(name)`-style macro): the grammar yields a function whose declarator is `(name)`; the unit name is the identifier inside the parentheses (`MACRO(name)(args)` is also named `name`).
+- `name(args) { ... }` with no return type, or `macro_type(args) { ... }`: the grammar yields a call (or macro type) followed by a separate block at the top level. The pair is one unit when the call ends in a **missing** `;` (the parser had to invent it); `foo(1); { ... }` with a real `;` is not a unit. The unit spans the header and the block, is named after the callee (or the macro's first argument), and its statements are those of the block.
+
+Still not segmented: a function whose body contains something the grammar cannot parse is read as an error tree whose header and block are loose top-level pieces; dataset rows like that fall back to the whole text (§8, flag `UNSEGMENTED`). Measured on Devign with `ml-research/data/prepare.py` (reports `data-2026.12.1` and `data-2026.12.2`).
+
 ---
 
 ## 6. Normalization (hashing only)

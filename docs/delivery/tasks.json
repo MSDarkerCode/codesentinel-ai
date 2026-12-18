@@ -1451,7 +1451,7 @@
       ],
       "deliverable": "pipeline/segment.py + tests + new S-A report",
       "acceptance": "Macro-wrapped headers give a unit; new UNSEGMENTED count reported (was 1,439 of 27,318 rows in data-2026.12.1); segmentation golden and held-out detection do not regress",
-      "status": "todo",
+      "status": "in_progress",
       "hours": 2.0
     },
     {
