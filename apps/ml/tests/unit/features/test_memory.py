@@ -93,8 +93,10 @@ def test_features_are_zero_outside_c_and_cpp() -> None:
     assert values["n_array_index"] == 2  # row 21 applies to every language
 
 
-def test_c_only_calls_are_not_counted_in_python() -> None:
-    values = vector("def f(a):\n    free(a)\n    return malloc(1)\n", "python")
+def test_c_only_features_are_masked_for_javascript() -> None:
+    # `new Foo()` and `free(a)` look like an allocation and a free to the extractor; row 23-25 are
+    # C/C++ only, so the language mask must zero them.
+    values = vector("function f(a) {\n  const b = new Foo();\n  free(a);\n}\n", "javascript")
     assert only(values, "n_alloc", "n_free", "alloc_free_delta") == {
         "n_alloc": 0,
         "n_free": 0,

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import dataclasses
-import random
 
 import numpy as np
 import pytest
@@ -77,8 +76,11 @@ def test_mlt_03_five_hundred_units_re_extract_to_identical_bytes() -> None:
 def test_fi_2_the_row_of_a_unit_does_not_depend_on_its_neighbours_or_order() -> None:
     units = _units(40)
     together = extract(units)
-    shuffled = list(range(len(units)))
-    random.Random(7).shuffle(shuffled)
+    shuffled = [
+        *range(len(units) - 1, -1, -2),
+        *range(len(units) - 2, -1, -2),
+    ]  # a fixed permutation
+    assert sorted(shuffled) == list(range(len(units)))
     reordered = extract([units[i] for i in shuffled])
     for position, original in enumerate(shuffled):
         assert reordered[position].tobytes() == together[original].tobytes()
