@@ -180,3 +180,13 @@ def test_t_mls_010_header_pairs_mix_with_ordinary_functions() -> None:
 
 def test_t_mls_010_python_and_javascript_are_not_affected() -> None:
     assert prepare("foo(1)\n{ x }\n", "javascript").segmentation.units == ()
+
+
+def test_t_mls_010_known_limitation_a_macro_line_before_a_function_is_read_as_its_type() -> None:
+    """Pins today's behaviour so that any change shows up: `END_TEST` on the line before
+    `DISAS_INSN(add_word)` is read as the return type, so the unit starts on the `END_TEST` line
+    and is named after the macro (`DISAS_INSN`), not the function (`add_word`).
+    Known limitation (T-MLS-010 handoff), not a goal."""
+    source = "END_TEST\n\nDISAS_INSN(add_word)\n" + _BODY
+    (unit,) = prepare(source, "c").segmentation.units
+    assert (unit.name, unit.start_line, unit.end_line) == ("DISAS_INSN", 1, 8)

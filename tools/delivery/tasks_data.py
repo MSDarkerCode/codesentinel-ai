@@ -178,7 +178,7 @@ t("T-MLD-002", "Dedup + split pipeline: normalization hash, MinHash near-dups, o
 # ───────────────────────── S3 ─────────────────────────
 t("T-MLD-003", "Feature extractor v1 (FEATURE_SPEC) shared by training and service", "MLD", "DA-ML", "S3", "L", ["T-MLS-002"],
   ["FR-ML-03", "SYSTEM_DESIGN", "ML_MODEL_SPECIFICATION", "FEATURE_ENGINEERING"], "pipeline/features.py + features/v1.json", "Deterministic; unit tests per feature group", "done")
-t("T-MLD-004", "Train XGBoost and Gradient Boosting with Optuna; MLflow tracking", "MLD", "DA-ML", "S3", "L", ["T-MLD-002", "T-MLD-003", "T-MLS-003", "T-MLS-010"],
+t("T-MLD-004", "Train XGBoost and Gradient Boosting with Optuna; MLflow tracking", "MLD", "DA-ML", "S3", "L", ["T-MLD-002", "T-MLD-003", "T-MLS-003", "T-MLS-010", "T-MLS-011"],
   ["FR-ML-05", "FR-ML-06", "NFR-ML-05", "SM-06", "ML_MODEL_SPECIFICATION", "XGBOOST_SPECIFICATION", "GRADIENT_BOOSTING_SPECIFICATION", "MODEL_TRAINING"], "training/train_trees.py + MLflow runs", "Runs reproducible from seed + commit; first step: write processed/{setup}/{split}.features.parquet via extract() and add the MLT-07 training/serving parity test; feature-extraction failures (TIMEOUT, PAYLOAD_TOO_LARGE, PARSE_ERROR) are counted per split and source in the data report; no row is dropped silently")
 t("T-MLD-005", "CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper", "MLD", "DA-ML", "S3", "L", ["T-MLD-002"],
   ["FR-ML-04", "A-06", "C-TEC-07", "ML_MODEL_SPECIFICATION", "CODEBERT_SPECIFICATION", "MODEL_TRAINING"], "training/train_codebert.py + notebook", "1-epoch dry run on a subset completes; resume works")
@@ -190,6 +190,8 @@ t("T-MLS-009", "Detector: C code that uses C++ keywords as identifiers (new, cla
   ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/detect.py + tests", "Held-out detection accuracy does not drop; the held-out C miss is fixed without tuning to a new set")
 t("T-MLS-010", "segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress", "MLS", "DA-ML", "S3", "S", ["T-MLS-002", "T-MLD-002"],
   ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/segment.py + tests + new S-A report", "Macro-wrapped headers give a unit; new UNSEGMENTED count reported (was 1,439 of 27,318 rows in data-2026.12.1); segmentation golden and held-out detection do not regress", "done")
+t("T-MLS-011", "features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit", "MLS", "DA-ML", "S3", "S", ["T-MLD-003", "T-MLS-010"],
+  ["FR-ML-03", "FEATURE_ENGINEERING"], "pipeline/features/ + tests + FEATURE_ENGINEERING §3.2", "Header-pair units have n_params and n_early_returns like ordinary functions; golden digests updated with the reason in the commit; correction recorded in §3.2")
 t("T-RUL-002", "Rule docs (overview, why, safe patterns, false positives) for every fast rule", "RUL", "DA-DOC", "S3", "L", ["T-MLS-003"],
   ["RAG_ARCHITECTURE", "CHUNKING_STRATEGY", "FR-RES-04"], "rules/docs/*.md", "One doc per rule; schema-validated front matter")
 t("T-GW-003", "Rate limiting (sliding window Lua), daily quotas, idempotency middleware", "GW", "DA-BE", "S3", "M", ["T-DB-002", "T-AUTH-002"],
@@ -393,7 +395,7 @@ EPICS = {
     "EP-03": ("Detection models", "Datasets, features, training, calibration, ONNX, benchmarks, model cards",
               ["T-MLD-001", "T-MLD-002", "T-MLD-003", "T-MLD-004", "T-MLD-005", "T-MLD-006", "T-MLD-007", "T-MLD-008"]),
     "EP-04": ("Analysis engine", "Parsing, rules, rule docs, inference runners, analyze and batch APIs, performance",
-              ["T-MLS-002", "T-MLS-003", "T-RUL-001", "T-RUL-002", "T-MLS-004", "T-MLS-005", "T-MLS-006", "T-MLS-007", "T-MLS-009", "T-MLS-010"]),
+              ["T-MLS-002", "T-MLS-003", "T-RUL-001", "T-RUL-002", "T-MLS-004", "T-MLS-005", "T-MLS-006", "T-MLS-007", "T-MLS-009", "T-MLS-010", "T-MLS-011"]),
     "EP-05": ("Snippet analysis experience", "Gateway orchestration, limits, results and model views, guest mode",
               ["T-GW-003", "T-GW-004", "T-GW-005", "T-GW-006", "T-GW-018", "T-WEB-002", "T-WEB-003", "T-WEB-004", "T-WEB-005",
                "T-WEB-006", "T-WEB-007", "T-WEB-008", "T-WEB-012"]),

@@ -53,7 +53,7 @@ flowchart LR
 ## 3. Critical Path
 
 <!-- GENERATED:critical-path -->
-Longest dependency chain among open tasks: **17 tasks, ≈ 102 effort-hours** (sequential, assuming unlimited parallelism elsewhere).
+Longest dependency chain among open tasks: **18 tasks, ≈ 104 effort-hours** (sequential, assuming unlimited parallelism elsewhere).
 
 | # | Task | Sprint | Agent | Hours |
 |---|---|---|---|---|
@@ -63,17 +63,18 @@ Longest dependency chain among open tasks: **17 tasks, ≈ 102 effort-hours** (s
 | 4 | T-MLS-001: ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | S1 | DA-ML | 4 |
 | 5 | T-MLS-002: Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | S2 | DA-ML | 8 |
 | 6 | T-MLD-003: Feature extractor v1 (FEATURE_SPEC) shared by training and service | S3 | DA-ML | 8 |
-| 7 | T-MLD-004: Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | S3 | DA-ML | 8 |
-| 8 | T-MLD-006: Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | S4 | DA-ML | 8 |
-| 9 | T-MLS-004: Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | S4 | DA-ML | 8 |
-| 10 | T-MLS-005: /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | S4 | DA-ML | 8 |
-| 11 | T-MLS-007: /v1/analyze/batch, /v1/segment and async deep-rules engine (Semgrep/Bandit, approved sources) | S7 | DA-ML | 8 |
-| 12 | T-WRK-002: Upload/repo scan processor: batching, checkpoints, cancel, aggregation | S7 | DA-BE | 8 |
-| 13 | T-INT-002: Webhook receiver, PR scan job, summary/inline PR comments | S9 | DA-BE | 8 |
-| 14 | T-REL-002: R2 release: deploy, smoke tests, release notes | S9 | DA-INFRA | 4 |
-| 15 | T-QA-005: Full regression: E2E, cross-browser, final load tests vs. NFR targets | S10 | DA-QA | 8 |
-| 16 | T-REL-003: Beta launch: invite 10–20 users, feedback survey, monitoring plan | S10 | DA-LEAD | 2 |
-| 17 | T-REL-004: R3 release | S12 | DA-INFRA | 2 |
+| 7 | T-MLS-011: features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit | S3 | DA-ML | 2 |
+| 8 | T-MLD-004: Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | S3 | DA-ML | 8 |
+| 9 | T-MLD-006: Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | S4 | DA-ML | 8 |
+| 10 | T-MLS-004: Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | S4 | DA-ML | 8 |
+| 11 | T-MLS-005: /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | S4 | DA-ML | 8 |
+| 12 | T-MLS-007: /v1/analyze/batch, /v1/segment and async deep-rules engine (Semgrep/Bandit, approved sources) | S7 | DA-ML | 8 |
+| 13 | T-WRK-002: Upload/repo scan processor: batching, checkpoints, cancel, aggregation | S7 | DA-BE | 8 |
+| 14 | T-INT-002: Webhook receiver, PR scan job, summary/inline PR comments | S9 | DA-BE | 8 |
+| 15 | T-REL-002: R2 release: deploy, smoke tests, release notes | S9 | DA-INFRA | 4 |
+| 16 | T-QA-005: Full regression: E2E, cross-browser, final load tests vs. NFR targets | S10 | DA-QA | 8 |
+| 17 | T-REL-003: Beta launch: invite 10–20 users, feedback survey, monitoring plan | S10 | DA-LEAD | 2 |
+| 18 | T-REL-004: R3 release | S12 | DA-INFRA | 2 |
 
 ```mermaid
 flowchart LR
@@ -82,7 +83,8 @@ flowchart LR
     T_CON_001["T-CON-001"] --> T_MLS_001["T-MLS-001"]
     T_MLS_001["T-MLS-001"] --> T_MLS_002["T-MLS-002"]
     T_MLS_002["T-MLS-002"] --> T_MLD_003["T-MLD-003"]
-    T_MLD_003["T-MLD-003"] --> T_MLD_004["T-MLD-004"]
+    T_MLD_003["T-MLD-003"] --> T_MLS_011["T-MLS-011"]
+    T_MLS_011["T-MLS-011"] --> T_MLD_004["T-MLD-004"]
     T_MLD_004["T-MLD-004"] --> T_MLD_006["T-MLD-006"]
     T_MLD_006["T-MLD-006"] --> T_MLS_004["T-MLS-004"]
     T_MLS_004["T-MLS-004"] --> T_MLS_005["T-MLS-005"]
@@ -226,12 +228,16 @@ flowchart LR
     T_MLD_003 --> T_MLD_004
     T_MLS_003 --> T_MLD_004
     T_MLS_010 --> T_MLD_004
+    T_MLS_011 --> T_MLD_004
     T_MLD_005["T-MLD-005<br/>DA-ML"]
     T_HUM_007["T-HUM-007<br/>HU-OWNER"]
     T_MLD_005 --> T_HUM_007
     T_MLS_003["T-MLS-003<br/>DA-ML"]
     T_MLS_009["T-MLS-009<br/>DA-ML"]
     T_MLS_010["T-MLS-010<br/>DA-ML"]
+    T_MLS_011["T-MLS-011<br/>DA-ML"]
+    T_MLD_003 --> T_MLS_011
+    T_MLS_010 --> T_MLS_011
     T_RUL_002["T-RUL-002<br/>DA-DOC"]
     T_MLS_003 --> T_RUL_002
     T_GW_003["T-GW-003<br/>DA-BE"]
@@ -718,13 +724,14 @@ flowchart LR
 | T-INF-006 | S2 | T-HUM-003 | T-GW-011 |
 | T-MLS-002 | S2 | T-MLS-001 | T-MLD-003, T-MLS-003, T-MLS-009, T-MLS-010 |
 | T-MLD-002 | S2 | T-MLD-001, T-HUM-004 | T-MLD-004, T-MLD-005, T-MLS-010 |
-| T-MLD-003 | S3 | T-MLS-002 | T-MLD-004 |
-| T-MLD-004 | S3 | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010 | T-MLD-006 |
+| T-MLD-003 | S3 | T-MLS-002 | T-MLD-004, T-MLS-011 |
+| T-MLD-004 | S3 | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010, T-MLS-011 | T-MLD-006 |
 | T-MLD-005 | S3 | T-MLD-002 | T-HUM-007 |
 | T-HUM-007 | S3 | T-MLD-005 | T-MLD-006, T-MLD-007 |
 | T-MLS-003 | S3 | T-MLS-002, T-HUM-004 | T-INF-008, T-MLD-004, T-RUL-002, T-MLS-005 |
 | T-MLS-009 | S3 | T-MLS-002 | — |
-| T-MLS-010 | S3 | T-MLS-002, T-MLD-002 | T-MLD-004 |
+| T-MLS-010 | S3 | T-MLS-002, T-MLD-002 | T-MLD-004, T-MLS-011 |
+| T-MLS-011 | S3 | T-MLD-003, T-MLS-010 | T-MLD-004 |
 | T-RUL-002 | S3 | T-MLS-003 | T-KB-001 |
 | T-GW-003 | S3 | T-DB-002, T-AUTH-002 | T-GW-005, T-GW-010 |
 | T-DB-003 | S3 | T-DB-001 | T-GW-005, T-WRK-001, T-INT-001 |

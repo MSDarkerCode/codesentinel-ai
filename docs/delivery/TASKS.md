@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**140 tasks** · agent effort ≈ **616 h** · owner tasks ≈ **29 h** · ✅ done: 35 · ⬜ todo: 83 · 🟥 blocked: 22
+**141 tasks** · agent effort ≈ **618 h** · owner tasks ≈ **29 h** · ✅ done: 35 · ⬜ todo: 84 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -151,13 +151,13 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | S1 | M | T-INF-002 | ADR-0011, C-BUS-04, A-07, DATASET_SPECIFICATION, DATA_PREPROCESSING, DATASET_LICENSES | ✅ |
 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 | L | T-MLD-001, T-HUM-004 | ADR-0011, NFR-ML-01, DATASET_SPECIFICATION | ✅ |
 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | S3 | L | T-MLS-002 | FR-ML-03, SYSTEM_DESIGN, ML_MODEL_SPECIFICATION, FEATURE_ENGINEERING | ✅ |
-| T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | S3 | L | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010 | FR-ML-05, FR-ML-06, NFR-ML-05, SM-06, ML_MODEL_SPECIFICATION, XGBOOST_SPECIFICATION, GRADIENT_BOOSTING_SPECIFICATION, MODEL_TRAINING | ⬜ |
+| T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | S3 | L | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010, T-MLS-011 | FR-ML-05, FR-ML-06, NFR-ML-05, SM-06, ML_MODEL_SPECIFICATION, XGBOOST_SPECIFICATION, GRADIENT_BOOSTING_SPECIFICATION, MODEL_TRAINING | ⬜ |
 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | S3 | L | T-MLD-002 | FR-ML-04, A-06, C-TEC-07, ML_MODEL_SPECIFICATION, CODEBERT_SPECIFICATION, MODEL_TRAINING | ⬜ |
 | T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | DA-ML | S4 | L | T-MLD-004, T-HUM-007 | FR-ML-07, FR-ML-08, ADR-0010, SM-06, SM-07, SM-08, SM-09, MODEL_EVALUATION, MODEL_COMPARISON | ⬜ |
 | T-MLD-007 | ONNX export + dynamic INT8 quantization; F1 and latency comparison | DA-ML | S4 | M | T-HUM-007 | ADR-0009, NFR-ML-04, NFR-PERF-03, SM-10, A-09, MODEL_EVALUATION, CODEBERT_SPECIFICATION | ⬜ |
 | T-MLD-008 | Model cards and final benchmark report | DA-ML | S10 | S | T-HUM-008 | NFR-ML-07, SM-06, MODEL_EVALUATION, MODEL_COMPARISON, MODEL_REGISTRY, MODEL_CARD, MODEL_REGRESSION_TESTING | ⬜ |
 
-### MLS: ML service (10)
+### MLS: ML service (11)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
@@ -166,6 +166,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 | L | T-MLS-002, T-HUM-004 | FR-ML-02, ADR-0012, ADR-0025 | ⬜ |
 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S3 | S | T-MLS-002 | FR-ML-01, DATA_PREPROCESSING | ⬜ |
 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | DA-ML | S3 | S | T-MLS-002, T-MLD-002 | FR-ML-01, DATA_PREPROCESSING | ✅ |
+| T-MLS-011 | features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit | DA-ML | S3 | S | T-MLD-003, T-MLS-010 | FR-ML-03, FEATURE_ENGINEERING | ⬜ |
 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | DA-ML | S4 | L | T-MLD-006, T-MLD-007 | FR-ML-04, FR-ML-05, FR-ML-06, FR-ML-10, FR-ML-11, MODEL_REGISTRY, MODEL_VERSIONING | ⬜ |
 | T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | DA-ML | S4 | L | T-MLS-003, T-MLS-004 | FR-ANL-05, FR-ML-07, FR-ML-09, ADR-0015, ADR-0016, ML_MODEL_SPECIFICATION, INFERENCE_PIPELINE | ⬜ |
 | T-MLS-006 | ML performance: window batching, warm-up, readiness, memory budget validation | DA-ML | S5 | M | T-MLS-005 | NFR-PERF-01, NFR-PERF-03, A-10, MODEL_SERVING | ⬜ |
