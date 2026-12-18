@@ -107,7 +107,11 @@ def _text(node: Node | None, source: bytes) -> str:
 def _declarator_name(node: Node | None, source: bytes) -> str:
     """Walk a C/C++ declarator chain down to the name; `A::g` becomes `A.g`."""
     while node is not None and node.type in _DECLARATOR_WRAPPERS:
-        node = node.child_by_field_name("declarator")
+        inner = node.child_by_field_name("declarator")
+        if inner is None and node.type == "parenthesized_declarator":
+            # `MACRO(name) { ... }`: the name sits directly inside the parentheses.
+            inner = next((c for c in node.named_children if c.type != "comment"), None)
+        node = inner
     return _text(node, source).replace("::", ".")
 
 
@@ -145,6 +149,56 @@ def _unit_name(language: Language, node: Node, source: bytes) -> str:
     return _text(node.child_by_field_name("name"), source)
 
 
+def _call_name(call: Node, source: bytes) -> str:
+    """Name of a header written as a call: `name(args)` or `MACRO(name)(args)`."""
+    target = call.child_by_field_name("function")
+    if target is None:
+        return ""
+    if target.type == "call_expression":  # MACRO(name)(args): the macro argument is the name
+        arguments = target.child_by_field_name("arguments")
+        first = arguments.named_child(0) if arguments is not None else None
+        if first is not None and first.type in {"identifier", "type_identifier"}:
+            return _text(first, source)
+        return _call_name(target, source)
+    return _text(target, source) if target.type == "identifier" else ""
+
+
+def _header_name(header: Node, source: bytes) -> str:
+    if header.type == "macro_type_specifier":
+        return _text(header.child_by_field_name("name") or header.named_child(0), source)
+    call = header.named_child(0)
+    if call is None or call.type != "call_expression":
+        return ""
+    # A real statement ends in `;`. Here the parser had to invent it (a MISSING node), which means
+    # the text is a header followed by a block, not a call: `name(args) { ... }`.
+    terminator = header.children[-1]
+    if terminator.type == ";" and not terminator.is_missing:
+        return ""
+    return _call_name(call, source)
+
+
+def _header_pairs(root: Node, source: bytes) -> dict[int, Node]:
+    """Top-level C/C++ `header { body }` pairs the grammar could not read as a function.
+
+    Macro-wrapped or type-less headers (`FUNC(name)(args) {`, `name(args) {`) parse as a call or a
+    macro type followed by a separate block. Maps the header node id to its block.
+    """
+    pairs: dict[int, Node] = {}
+    previous: Node | None = None
+    for child in root.children:
+        if child.type == "comment" or (child.type == ";" and child.is_missing):
+            continue
+        if (
+            previous is not None
+            and child.type == "compound_statement"
+            and previous.type in {"expression_statement", "macro_type_specifier"}
+            and _header_name(previous, source)
+        ):
+            pairs[previous.id] = child
+        previous = child
+    return pairs
+
+
 def _scope_name(node: Node, source: bytes) -> str:
     return _text(node.child_by_field_name("name"), source)
 
@@ -170,11 +224,23 @@ def segment(parsed: Parsed) -> Segmentation:
     # Stack of (node, class scope chain, innermost unit index). Children are pushed reversed so
     # units come out in source order.
     stack: list[tuple[Node, tuple[str, ...], int | None]] = [(root, (), None)]
+    pairs = _header_pairs(root, source) if language in ("c", "cpp") else {}
+    body_owner: dict[int, int] = {}  # id of a header's block -> index of its draft
     while stack:
         node, scope, owner = stack.pop()
         kind_scope = scope
         current = owner
-        if node.type in function_nodes:
+        if node.id in pairs:
+            drafts.append(
+                _Draft(_header_name(node, source), "function", node, pairs[node.id], owner)
+            )
+            body_owner[pairs[node.id].id] = len(drafts) - 1
+            for child in reversed(node.children):
+                stack.append((child, kind_scope, owner))
+            continue  # the header is not a statement of the unit
+        if node.id in body_owner:
+            current = body_owner[node.id]
+        elif node.type in function_nodes:
             name = _unit_name(language, node, source)
             if name:
                 kind: Literal["function", "method"] = (

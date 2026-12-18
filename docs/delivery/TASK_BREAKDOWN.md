@@ -38,7 +38,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | EP-01 | Platform foundations | 20 | 72 | 11 | S1–S5 |
 | EP-02 | Identity & access | 10 | 24 | 5 | S2–S3 |
 | EP-03 | Detection models | 8 | 50 | 3 | S1–S10 |
-| EP-04 | Analysis engine | 10 | 58 | 2 | S1–S7 |
+| EP-04 | Analysis engine | 11 | 60 | 3 | S1–S7 |
 | EP-05 | Snippet analysis experience | 13 | 70 | 1 | S2–S6 |
 | EP-06 | History, memory & dashboard | 9 | 34 | 0 | S6–S9 |
 | EP-07 | Async scanning & GitHub | 9 | 48 | 0 | S7–S9 |
@@ -129,6 +129,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 | L |
 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S3 | S |
 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | DA-ML | S3 | S |
+| T-MLS-011 | features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit | DA-ML | S3 | S |
 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | DA-DOC | S3 | L |
 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | DA-ML | S4 | L |
 | T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | DA-ML | S4 | L |

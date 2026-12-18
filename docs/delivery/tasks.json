@@ -204,7 +204,8 @@
         "T-MLS-006",
         "T-MLS-007",
         "T-MLS-009",
-        "T-MLS-010"
+        "T-MLS-010",
+        "T-MLS-011"
       ]
     ],
     "EP-05": [
@@ -1335,7 +1336,8 @@
         "T-MLD-002",
         "T-MLD-003",
         "T-MLS-003",
-        "T-MLS-010"
+        "T-MLS-010",
+        "T-MLS-011"
       ],
       "refs": [
         "FR-ML-05",
@@ -1451,6 +1453,26 @@
       ],
       "deliverable": "pipeline/segment.py + tests + new S-A report",
       "acceptance": "Macro-wrapped headers give a unit; new UNSEGMENTED count reported (was 1,439 of 27,318 rows in data-2026.12.1); segmentation golden and held-out detection do not regress",
+      "status": "done",
+      "hours": 2.0
+    },
+    {
+      "id": "T-MLS-011",
+      "title": "features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S3",
+      "size": "S",
+      "deps": [
+        "T-MLD-003",
+        "T-MLS-010"
+      ],
+      "refs": [
+        "FR-ML-03",
+        "FEATURE_ENGINEERING"
+      ],
+      "deliverable": "pipeline/features/ + tests + FEATURE_ENGINEERING §3.2",
+      "acceptance": "Header-pair units have n_params and n_early_returns like ordinary functions; golden digests updated with the reason in the commit; correction recorded in §3.2",
       "status": "todo",
       "hours": 2.0
     },

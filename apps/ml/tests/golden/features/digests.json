@@ -78,6 +78,34 @@
       "unit": "error:PARSE_ERROR:SYNTAX"
     }
   ],
+  "c/11_macro_headers.c": [
+    {
+      "digest": "3a940b8d761ba43c",
+      "unit": "parses_empty_list"
+    },
+    {
+      "digest": "ffceaa9baf08c076",
+      "unit": "add_word"
+    },
+    {
+      "digest": "d0fab23a85ba0967",
+      "unit": "helper"
+    }
+  ],
+  "c/12_typeless_headers.c": [
+    {
+      "digest": "1925cbb276debbfd",
+      "unit": "gen_code"
+    },
+    {
+      "digest": "9478fe651760ed25",
+      "unit": "g_malloc"
+    },
+    {
+      "digest": "0c05d45d6269770b",
+      "unit": "shutdown_hook"
+    }
+  ],
   "cpp/01_class_methods.cpp": [
     {
       "digest": "1a27584bea998240",
@@ -156,6 +184,16 @@
     {
       "digest": "",
       "unit": "error:PARSE_ERROR:SYNTAX"
+    }
+  ],
+  "cpp/11_typeless_header.cpp": [
+    {
+      "digest": "c2d1b836494a4cc7",
+      "unit": "Box.size"
+    },
+    {
+      "digest": "68e0cba0ac801a96",
+      "unit": "init_box"
     }
   ],
   "javascript/01_declarations.js": [

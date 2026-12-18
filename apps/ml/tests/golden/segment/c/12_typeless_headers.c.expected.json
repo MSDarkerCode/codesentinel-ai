@@ -1,0 +1,38 @@
+{
+  "units": [
+    {
+      "id": "u_2-7",
+      "name": "gen_code",
+      "kind": "function",
+      "start_line": 2,
+      "end_line": 7,
+      "parent_id": null,
+      "statements": 3,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_9-14",
+      "name": "g_malloc",
+      "kind": "function",
+      "start_line": 9,
+      "end_line": 14,
+      "parent_id": null,
+      "statements": 3,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_18-22",
+      "name": "shutdown_hook",
+      "kind": "function",
+      "start_line": 18,
+      "end_line": 22,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}

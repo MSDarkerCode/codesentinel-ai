@@ -1,0 +1,27 @@
+{
+  "units": [
+    {
+      "id": "u_4-4",
+      "name": "Box.size",
+      "kind": "method",
+      "start_line": 4,
+      "end_line": 4,
+      "parent_id": null,
+      "statements": 2,
+      "scored": true,
+      "unscored_reason": null
+    },
+    {
+      "id": "u_7-12",
+      "name": "init_box",
+      "kind": "function",
+      "start_line": 7,
+      "end_line": 12,
+      "parent_id": null,
+      "statements": 3,
+      "scored": true,
+      "unscored_reason": null
+    }
+  ],
+  "units_truncated": false
+}
