@@ -18,14 +18,14 @@
   - Web unit `test/auth-admin.test.ts`; integration `test/integration/admin.test.ts`; `auth-config.test.ts` updated for the new plugin list and path list.
 
 ### Evidence
-- `tools/dev/verify.sh e2e` (includes `full`): see the PR description for the summary line; `e2e` is still skipped (no compose test file yet).
+- `tools/dev/verify.sh e2e` (includes `full`) passed: `task-data node:lint node:typecheck node:test ml:ruff ml:mypy ml:unit research:ruff research:mypy research:test node:test:int node:test:contract ml:api ml:contract secrets`; skipped `ml:golden` (no `tests/golden`) and `e2e` (no compose test file or `e2e:smoke` script yet).
 - Acceptance "Non-admin 403": `authorize.test.ts` (AUTH-31, FR-AUTH-05) and `integration/disabled-users.test.ts` ("non-admin gets 403 and an admin gets 200"). Unknown role values (`Admin`, `superuser`, `admin,user`, empty, array, object, boolean) are plain users.
 - Acceptance "disabled user 403 within one request": `integration/disabled-users.test.ts`: the same still-valid token gets 200, then 403 `ACCOUNT_DISABLED` straight after `disable`, then 200 after `enable`. A disabled admin is refused before the role check.
 - AUTH-06: `integration/admin.test.ts`: banned user → `/login?error=account_disabled`, no session; lifted ban → signs in; expired timed ban → signs in; running timed ban → refused.
 - AUTH-16: a user cannot raise their own role (`role` is not accepted as input on `update-user`).
 - Rebuild: stale members dropped, empty set, 2500 users (more than one SADD batch), a Redis flush restored by `rebuild`, and the real process rebuilds before `server_started` (no user ID in the log).
 - Mutation checks, all fail the tests and were restored: admin paths removed from `disabledPaths`; `bannedUserGate` removed; the ban condition forced false; the role comparison forced true; `replaceAll` removed from `rebuild`; the Redis `deny` removed from `disable`.
-- `check_ownership.py --task T-AUTH-003 --base main`: see PR; `apps/web/test/**` is DA-FE (owner-approved before for the auth tests).
+- `check_ownership.py --task T-AUTH-003 --base main` flags three DA-FE test files: `apps/web/test/auth-admin.test.ts`, `apps/web/test/auth-config.test.ts`, `apps/web/test/integration/admin.test.ts`. Required reviewers DA-FE and DA-SEC. Same kind of flag the owner approved for the earlier auth tests; the owner confirms in the PR (label added by the owner, not by me).
 
 ### Interfaces produced or changed
 - Gateway: `requireAdmin`, `requireRole`; `Denylist.replaceAll`; `createDisabledUsers(...) → { rebuild, disable, enable }`. No new env variable, no new error code (`FORBIDDEN` and `ACCOUNT_DISABLED` existed).

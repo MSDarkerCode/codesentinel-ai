@@ -29,13 +29,13 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 27/134 tasks done · 112/633 effort-hours (18%)
+**Overall:** 28/134 tasks done · 114/633 effort-hours (18%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 19 | 6 | 1 | 0 | 24% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 19 | 7 | 0 | 0 | 27% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 13 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
@@ -53,7 +53,7 @@
 | INF Infrastructure, CI/CD, hosting | 10 | 5 | 50% |
 | CON API contracts & shared packages | 1 | 1 | 100% |
 | DB Data layer (MongoDB, Redis) | 4 | 2 | 50% |
-| AUTH Authentication & authorization | 5 | 2 | 57% |
+| AUTH Authentication & authorization | 5 | 3 | 71% |
 | GW Gateway API | 17 | 1 | 6% |
 | WRK Worker & async jobs | 3 | 0 | 0% |
 | INT GitHub integration | 2 | 0 | 0% |
