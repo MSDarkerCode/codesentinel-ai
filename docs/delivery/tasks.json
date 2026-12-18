@@ -1298,7 +1298,7 @@
       ],
       "deliverable": "ml-research/data/prepare.py + report",
       "acceptance": "No test-split duplicates in train (asserted)",
-      "status": "todo",
+      "status": "in_progress",
       "hours": 8.0
     },
     {

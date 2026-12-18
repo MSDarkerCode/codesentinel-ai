@@ -136,7 +136,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | M | T-CON-001, T-AUTH-002 | ✅ |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S | T-HUM-003 | ⬜ |
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S | T-HUM-003 | ⬜ |
-| T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | L | T-MLD-001, T-HUM-004 | ⬜ |
+| T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | L | T-MLD-001, T-HUM-004 | 🟦 |
 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | L | T-MLS-001 | ✅ |
 | T-HUM-005 | Create Google OAuth clients (dev/staging/prod) and consent screen (testing mode) | HU-OWNER | H1 | T-HUM-001 | ✅ |
 | T-HUM-006 | Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006 | HU-OWNER | H1 | T-AUTH-002 | ✅ |

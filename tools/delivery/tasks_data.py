@@ -173,7 +173,7 @@ t("T-INF-006", "SSE spike: 5-minute stream through Vercel and the chosen host; b
 t("T-MLS-002", "Language detection, tree-sitter parsing and unit segmentation (functions/methods/module)", "MLS", "DA-ML", "S2", "L", ["T-MLS-001"],
   ["FR-ML-01", "FR-ANL-02", "A-11", "DATA_PREPROCESSING"], "pipeline/detect.py, parse.py, segment.py", "Golden tests for C, C++, Python, JS incl. macros", "done")
 t("T-MLD-002", "Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only", "MLD", "DA-ML", "S2", "L", ["T-MLD-001", "T-HUM-004"],
-  ["ADR-0011", "NFR-ML-01", "DATASET_SPECIFICATION"], "ml-research/data/prepare.py + report", "No test-split duplicates in train (asserted)")
+  ["ADR-0011", "NFR-ML-01", "DATASET_SPECIFICATION"], "ml-research/data/prepare.py + report", "No Big-Vul training unit duplicates a Devign valid/test unit (asserted, MLT-22); Devign official train-vs-test overlap reported", "in_progress")
 
 # ───────────────────────── S3 ─────────────────────────
 t("T-MLD-003", "Feature extractor v1 (FEATURE_SPEC) shared by training and service", "MLD", "DA-ML", "S3", "L", ["T-MLS-002"],
@@ -186,6 +186,8 @@ t("T-HUM-007", "Run CodeBERT training sessions on free GPU notebooks; upload che
   ["A-06", "C-TEC-07"], "Checkpoints in model storage", "Best checkpoint + training log available")
 t("T-MLS-003", "Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation", "MLS", "DA-ML", "S3", "L", ["T-MLS-002", "T-HUM-004"],
   ["FR-ML-02", "ADR-0012", "ADR-0025"], "pipeline/rules/ + rule metadata", "Positive/negative fixtures per rule pass")
+t("T-MLS-009", "Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop", "MLS", "DA-ML", "S3", "S", ["T-MLS-002"],
+  ["FR-ML-01", "DATA_PREPROCESSING"], "pipeline/detect.py + tests", "Held-out detection accuracy does not drop; the held-out C miss is fixed without tuning to a new set")
 t("T-RUL-002", "Rule docs (overview, why, safe patterns, false positives) for every fast rule", "RUL", "DA-DOC", "S3", "L", ["T-MLS-003"],
   ["RAG_ARCHITECTURE", "CHUNKING_STRATEGY", "FR-RES-04"], "rules/docs/*.md", "One doc per rule; schema-validated front matter")
 t("T-GW-003", "Rate limiting (sliding window Lua), daily quotas, idempotency middleware", "GW", "DA-BE", "S3", "M", ["T-DB-002", "T-AUTH-002"],

@@ -35,7 +35,7 @@
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 20 | 11 | 0 | 0 | 50% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 20 | 11 | 1 | 0 | 50% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 16 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
@@ -70,7 +70,7 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 7 | 28% |
 
-**Ready to start now (22):** all dependencies done
+**Ready to start now (21):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
@@ -86,7 +86,6 @@
 | T-WEB-002 | App shell: sidebar, top bar (theme toggle, SignOutButton), responsive layout, error/not-found boundaries, L2 route guards | DA-FE | S2 |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |
-| T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 |
 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | S3 |
 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 |
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | S3 |

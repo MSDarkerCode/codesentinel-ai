@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**138 tasks** · agent effort ≈ **612 h** · owner tasks ≈ **29 h** · ✅ done: 32 · ⬜ todo: 84 · 🟥 blocked: 22
+**138 tasks** · agent effort ≈ **612 h** · owner tasks ≈ **29 h** · ✅ done: 32 · ⬜ todo: 83 · 🟦 in_progress: 1 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -149,7 +149,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | DA-ML | S1 | M | T-INF-002 | ADR-0011, C-BUS-04, A-07, DATASET_SPECIFICATION, DATA_PREPROCESSING, DATASET_LICENSES | ✅ |
-| T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 | L | T-MLD-001, T-HUM-004 | ADR-0011, NFR-ML-01, DATASET_SPECIFICATION | ⬜ |
+| T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 | L | T-MLD-001, T-HUM-004 | ADR-0011, NFR-ML-01, DATASET_SPECIFICATION | 🟦 |
 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | S3 | L | T-MLS-002 | FR-ML-03, SYSTEM_DESIGN, ML_MODEL_SPECIFICATION, FEATURE_ENGINEERING | ⬜ |
 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | S3 | L | T-MLD-002, T-MLD-003 | FR-ML-05, FR-ML-06, NFR-ML-05, SM-06, ML_MODEL_SPECIFICATION, XGBOOST_SPECIFICATION, GRADIENT_BOOSTING_SPECIFICATION, MODEL_TRAINING | ⬜ |
 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | S3 | L | T-MLD-002 | FR-ML-04, A-06, C-TEC-07, ML_MODEL_SPECIFICATION, CODEBERT_SPECIFICATION, MODEL_TRAINING | ⬜ |

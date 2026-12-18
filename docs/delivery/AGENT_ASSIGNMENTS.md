@@ -215,7 +215,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 |---|---|---|---|---|
 | S1 | T-MLD-001 | Dataset acquisition scripts for Devign (CodeXGLUE) and Big-Vul; licence notes; checksums | M | ✅ |
 | S1 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | M | ✅ |
-| S2 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | L | ⬜ |
+| S2 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | L | 🟦 |
 | S2 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | L | ✅ |
 | S3 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | L | ⬜ |
 | S3 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | L | ⬜ |
