@@ -9,6 +9,7 @@ dependencies = [
     "pydantic>=2.14.4,<3",
     "pydantic-settings>=2.16.4,<3",
     "pyjwt>=2.15.1,<3",
+    "pyyaml>=6.0.5,<7",
     "structlog>=26.1.0,<27",
     "tree-sitter==0.27.0",
     "tree-sitter-c==0.24.2",
@@ -24,7 +25,6 @@ dev = [
   "jsonschema>=4.26.0,<5",
   "mypy>=2.5.0,<3",
   "pytest>=9.2.0,<10",
-  "pyyaml>=6.0.5,<7",
   "ruff>=0.17.7,<0.18",
   "types-jsonschema>=4.26.0.20261006,<5",
   "types-pyyaml==6.0.12.20261215",
@@ -41,8 +41,9 @@ module-root = ""
 [tool.ruff]
 target-version = "py313"
 line-length = 100
-# Segmentation fixtures are deliberately odd, broken or unused sample code, never executed.
-extend-exclude = ["tests/golden/segment"]
+# Segmentation and rule fixtures are deliberately odd, broken, unsafe or unused sample code,
+# never executed.
+extend-exclude = ["tests/golden/segment", "tests/unit/rules/fixtures"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "S", "N"]
@@ -55,7 +56,7 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "S", "N"]
 [tool.mypy]
 python_version = "3.13"
 # Segmentation fixtures include deliberately broken Python.
-exclude = ["tests/golden/segment"]
+exclude = ["tests/golden/segment", "tests/unit/rules/fixtures"]
 strict = true
 warn_unreachable = true
 plugins = ["pydantic.mypy"]

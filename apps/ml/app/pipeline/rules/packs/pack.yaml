@@ -1,0 +1,6 @@
+# Rule pack release (STATIC_ANALYSIS_DESIGN §5). A release changes fast findings and the rule-signal
+# features, so it creates a new model set (MODEL_VERSIONING §2).
+version: "2026.12"
+packs:
+  c-core: [c, cpp]
+  py-core: [python]

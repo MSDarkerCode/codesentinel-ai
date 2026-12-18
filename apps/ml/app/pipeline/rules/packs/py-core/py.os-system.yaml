@@ -1,0 +1,26 @@
+id: py.os-system
+version: 1
+languages: [python]
+kind: security
+category: injection
+cwe: CWE-78
+severity: critical
+confidence: 0.60
+confidence_basis: prior
+origin: own
+message: "os.{fn} runs a command built from '{arg}', which can inject shell commands."
+remediation: "Pass the command as a list to subprocess.run without shell=True, and validate the values."
+query: |
+  (call
+    function: (attribute
+      object: (identifier) @mod
+      attribute: (identifier) @fn)
+    (#eq? @mod "os")
+    (#any-of? @fn "system" "popen")
+    arguments: (argument_list . (_) @arg)) @match
+predicate: arg-not-literal
+anchor: match
+references: ["https://cwe.mitre.org/data/definitions/78.html"]
+tests:
+  positive: ["py.os-system/pos_*"]
+  negative: ["py.os-system/neg_*"]

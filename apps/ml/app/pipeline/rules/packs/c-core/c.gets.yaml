@@ -1,0 +1,21 @@
+id: c.gets
+version: 1
+languages: [c, cpp]
+kind: security
+category: memory-safety
+cwe: CWE-242
+severity: critical
+confidence: 0.60
+confidence_basis: prior
+origin: own
+message: "gets() reads input with no length limit, so any long line overflows the buffer."
+remediation: "Use fgets(buffer, sizeof buffer, stdin) and strip the trailing newline."
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#eq? @fn "gets")) @match
+anchor: match
+references: ["https://cwe.mitre.org/data/definitions/242.html"]
+tests:
+  positive: ["c.gets/pos_*"]
+  negative: ["c.gets/neg_*"]

@@ -1,0 +1,22 @@
+id: c.unsafe-strcpy
+version: 1
+languages: [c, cpp]
+kind: security
+category: memory-safety
+cwe: CWE-120
+severity: high
+confidence: 0.60
+confidence_basis: prior
+origin: own
+message: "strcpy copies '{src}' into '{dst}' without checking its length."
+remediation: "Check the length first or use a bounded copy such as snprintf or strlcpy."
+query: |
+  (call_expression
+    function: (identifier) @fn
+    (#any-of? @fn "strcpy" "wcscpy")
+    arguments: (argument_list . (_) @dst . (_) @src .)) @match
+anchor: match
+references: ["https://cwe.mitre.org/data/definitions/120.html"]
+tests:
+  positive: ["c.unsafe-strcpy/pos_*"]
+  negative: ["c.unsafe-strcpy/neg_*"]
