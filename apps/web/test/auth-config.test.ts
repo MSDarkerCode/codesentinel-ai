@@ -4,6 +4,9 @@ import { MongoClient } from "mongodb";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   COOKIE_PREFIX,
+  GATEWAY_JWT_EXPIRES_IN,
+  JWKS_GRACE_PERIOD,
+  JWKS_ROTATION_INTERVAL,
   LOGIN_PATH,
   SESSION_EXPIRES_IN,
   SESSION_UPDATE_AGE,
@@ -88,15 +91,39 @@ describe("createAuth configuration", () => {
     expect(o.account?.encryptOAuthTokens).toBe(true);
   });
 
+  it("T-AUTH-002 issues 5-minute EdDSA Gateway JWTs for the Web origin, with key rotation", () => {
+    const plugins = build({ PUBLIC_WEB_URL: "http://localhost:3000/x/" }).options.plugins ?? [];
+    const jwt = plugins.find((p) => p.id === "jwt");
+    expect(jwt).toBeDefined();
+    const options = (jwt as unknown as { options: Record<string, unknown> }).options;
+    expect(options.jwt).toMatchObject({
+      issuer: "http://localhost:3000",
+      audience: "codesentinel-gateway",
+      expirationTime: GATEWAY_JWT_EXPIRES_IN,
+    });
+    expect(GATEWAY_JWT_EXPIRES_IN).toBe("5m");
+    expect(options.jwks).toMatchObject({
+      keyPairConfig: { alg: "EdDSA", crv: "Ed25519" },
+      rotationInterval: JWKS_ROTATION_INTERVAL,
+      gracePeriod: JWKS_GRACE_PERIOD,
+    });
+    expect(JWKS_ROTATION_INTERVAL).toBe(90 * 86_400);
+    expect(options.disableSettingJwtHeader).toBe(true);
+  });
+
+  it("T-AUTH-002 disables the token endpoint over HTTP", () => {
+    expect(build().options.disabledPaths).toEqual(["/token"]);
+  });
+
   it("registers no test identity provider unless test mode was accepted", () => {
-    expect(build().options.plugins ?? []).toEqual([]);
+    expect((build().options.plugins ?? []).map((p) => p.id)).toEqual(["jwt"]);
     const test = build({
       AUTH_TEST_MODE: "1",
       AUTH_TEST_IDP_URL: "http://127.0.0.1:9",
       GOOGLE_CLIENT_ID: undefined,
       GOOGLE_CLIENT_SECRET: undefined,
     }).options;
-    expect(test.plugins?.map((p) => p.id)).toEqual(["generic-oauth"]);
+    expect(test.plugins?.map((p) => p.id)).toEqual(["jwt", "generic-oauth"]);
     expect(Object.keys(test.socialProviders ?? {})).toEqual([]);
   });
 

@@ -34,6 +34,13 @@ const EnvSchema = z
     LOG_LEVEL: z.enum(LOG_LEVELS).default("info"),
     TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(10).optional(),
     PUBLIC_WEB_URL: z.url({ protocol: /^https?$/ }),
+    // JWKS of the Web's Better Auth (AUTHENTICATION §4.2); default `${PUBLIC_WEB_URL}/api/auth/jwks`.
+    JWKS_URL: z.url({ protocol: /^https?$/ }).optional(),
+    // `aud` the Gateway requires on user JWTs (SYSTEM_DESIGN §9).
+    JWT_AUDIENCE_GATEWAY: z
+      .string()
+      .regex(/^[A-Za-z0-9._-]{1,64}$/)
+      .default("codesentinel-gateway"),
     MONGODB_URI: MongoUriSchema,
     MONGODB_DB: MongoDbNameSchema.optional(),
     // Time to find a Mongo server at boot and per operation (default 10 s).
@@ -58,6 +65,9 @@ const EnvSchema = z
     if (new URL(env.PUBLIC_WEB_URL).protocol !== "https:") {
       ctx.addIssue({ code: "custom", path: ["PUBLIC_WEB_URL"], message: "https_required" });
     }
+    if (env.JWKS_URL && new URL(env.JWKS_URL).protocol !== "https:") {
+      ctx.addIssue({ code: "custom", path: ["JWKS_URL"], message: "https_required" });
+    }
     if (new URL(env.REDIS_URL).protocol !== "rediss:") {
       ctx.addIssue({ code: "custom", path: ["REDIS_URL"], message: "tls_required" });
     }
@@ -76,6 +86,8 @@ export type Config = {
   trustProxyHops: number;
   /** Origin of PUBLIC_WEB_URL: the only CORS origin. */
   publicWebOrigin: string;
+  /** User-JWT verification (AUTHENTICATION §4): issuer is the Web origin, exactly. */
+  auth: { issuer: string; audience: string; jwksUrl: string };
   redis: { url: string; keyEnv: string | undefined; connectTimeoutMs: number | undefined };
   mongo: { uri: string; dbName: string; serverSelectionTimeoutMs: number | undefined };
   build: { sha: string; builtAt: string };
@@ -119,6 +131,11 @@ export function loadConfig(env: NodeJS.ProcessEnv, startedAt: Date): Config {
     logLevel: e.LOG_LEVEL,
     trustProxyHops: e.TRUST_PROXY_HOPS ?? DEFAULT_TRUST_PROXY_HOPS,
     publicWebOrigin: new URL(e.PUBLIC_WEB_URL).origin,
+    auth: {
+      issuer: new URL(e.PUBLIC_WEB_URL).origin,
+      audience: e.JWT_AUDIENCE_GATEWAY,
+      jwksUrl: e.JWKS_URL ?? `${new URL(e.PUBLIC_WEB_URL).origin}/api/auth/jwks`,
+    },
     redis: {
       url: e.REDIS_URL,
       keyEnv: e.REDIS_KEY_ENV,

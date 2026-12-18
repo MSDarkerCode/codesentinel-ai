@@ -10,6 +10,8 @@ declare global {
       id: string;
       /** Logger bound to the request ID. */
       log: Logger;
+      /** Set by requireUser from the verified JWT; T-GW-002's ctxFrom copies it into Ctx. */
+      user?: { id: string; role: "user" | "admin" };
     }
     interface Locals {
       /** Mount prefix recorded by markMount (for the logged route template). */

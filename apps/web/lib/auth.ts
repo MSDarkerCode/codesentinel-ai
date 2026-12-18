@@ -1,9 +1,11 @@
 // The single Better Auth wrapper (ARCHITECTURE AR-6, ADR-0006): Google sign-in, MongoDB for users and
-// sessions, Redis as secondary storage. JWT and admin plugins arrive with T-AUTH-002 and T-AUTH-003.
+// sessions, Redis as secondary storage, short-lived JWTs for the Gateway (T-AUTH-002). The admin
+// plugin arrives with T-AUTH-003.
 import { betterAuth } from "better-auth";
+import { randomUUID } from "node:crypto";
 import { APIError } from "better-auth/api";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { genericOAuth } from "better-auth/plugins";
+import { genericOAuth, jwt } from "better-auth/plugins";
 import type { Redis } from "ioredis";
 import type { MongoClient } from "mongodb";
 import { loadAuthConfig, type AuthConfig } from "./auth-env";
@@ -18,6 +20,11 @@ export const COOKIE_PREFIX = "cs";
 /** Where Better Auth sends sign-in errors (`/login?error=…`, AUTHENTICATION_FLOW §2). */
 export const LOGIN_PATH = "/login";
 export const TEST_PROVIDER_ID = "test-idp";
+/** Gateway JWT lifetime: 5 minutes (AUTHENTICATION §4.1); the Gateway refuses anything longer. */
+export const GATEWAY_JWT_EXPIRES_IN = "5m";
+/** Signing keys rotate every 90 days; a retired key stays published for an hour (AUTHENTICATION §5.3). */
+export const JWKS_ROTATION_INTERVAL = 90 * 24 * 60 * 60;
+export const JWKS_GRACE_PERIOD = 60 * 60;
 
 const unverifiedEmail = () =>
   new APIError("FORBIDDEN", { code: "unverified_email", message: "Email address is not verified" });
@@ -102,24 +109,49 @@ export function createAuth(config: AuthConfig, deps: AuthDeps) {
         },
       },
     },
-    plugins: config.testIdp
-      ? [
-          // Test identity provider (AUTHENTICATION_FLOW §8). Present only when loadAuthConfig
-          // accepted AUTH_TEST_MODE, which it does only for APP_ENV local or test.
-          genericOAuth({
-            config: [
-              {
-                providerId: TEST_PROVIDER_ID,
-                clientId: "test-client",
-                clientSecret: "test-secret",
-                discoveryUrl: `${config.testIdp.baseUrl}/.well-known/openid-configuration`,
-                scopes: ["openid", "email", "profile"],
-                pkce: true,
-              },
-            ],
+    // The token endpoint would hand a browser its own Gateway JWT; JWTs are minted server-side only
+    // (ADR-0006) with auth.api.getToken, which this does not affect. JWKS stays at /api/auth/jwks.
+    disabledPaths: ["/token"],
+    plugins: [
+      jwt({
+        jwks: {
+          // EdDSA / Ed25519 is the plugin default; the Gateway pins it.
+          keyPairConfig: { alg: "EdDSA", crv: "Ed25519" },
+          rotationInterval: JWKS_ROTATION_INTERVAL,
+          gracePeriod: JWKS_GRACE_PERIOD,
+        },
+        jwt: {
+          issuer: config.origin,
+          audience: config.jwtAudience,
+          expirationTime: GATEWAY_JWT_EXPIRES_IN,
+          // `role` comes from the admin plugin once T-AUTH-003 adds it. `jti` is not set by the plugin.
+          definePayload: ({ user }) => ({
+            role: user.role === "admin" ? "admin" : "user",
+            jti: randomUUID(),
           }),
-        ]
-      : [],
+        },
+        // Never copy the JWT into a response header: the browser must not see it.
+        disableSettingJwtHeader: true,
+      }),
+      ...(config.testIdp
+        ? [
+            // Test identity provider (AUTHENTICATION_FLOW §8). Present only when loadAuthConfig
+            // accepted AUTH_TEST_MODE, which it does only for APP_ENV local or test.
+            genericOAuth({
+              config: [
+                {
+                  providerId: TEST_PROVIDER_ID,
+                  clientId: "test-client",
+                  clientSecret: "test-secret",
+                  discoveryUrl: `${config.testIdp.baseUrl}/.well-known/openid-configuration`,
+                  scopes: ["openid", "email", "profile"],
+                  pkce: true,
+                },
+              ],
+            }),
+          ]
+        : []),
+    ],
   });
 }
 

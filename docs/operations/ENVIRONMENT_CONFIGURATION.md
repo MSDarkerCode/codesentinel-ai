@@ -74,6 +74,8 @@ Redis variables (Gateway): `REDIS_URL` is required (`rediss://` in staging and p
 
 Auth variables (Web, `apps/web/lib/auth-env.ts`, read on the first auth request): `BETTER_AUTH_SECRET` (32+ characters), `PUBLIC_WEB_URL` (the only trusted origin; `https` outside local and test), `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (one client per environment), `MONGODB_URI` (user `cs_web`; no database name, the name is `MONGODB_DB`), `REDIS_URL` (`rediss://` when deployed) and `REDIS_KEY_ENV` (auth keys are `ba:` or `ba:{env}:`). `AUTH_TEST_MODE=1` plus `AUTH_TEST_IDP_URL` register a stub OpenID provider for tests; the Web refuses it unless `APP_ENV` is `local` or `test`, and without it the provider does not exist. Invalid values make the first auth request fail with the variable names only.
 
+Gateway JWT variables (T-AUTH-002): the Web signs a 5-minute EdDSA JWT per request with Better Auth's JWT plugin and publishes the public keys at `/api/auth/jwks`; the Gateway verifies it. Both derive the issuer from the origin of `PUBLIC_WEB_URL` (no path, no trailing slash) and must agree on `JWT_AUDIENCE_GATEWAY` (default `codesentinel-gateway`). The Gateway reads the key set from `JWKS_URL` (default `${PUBLIC_WEB_URL origin}/api/auth/jwks`; `https` in staging and prod) and pins `EdDSA`. The Web never exposes `/api/auth/token` over HTTP; it mints tokens server-side only. A token with a lifetime over 5 minutes, or older than 5 minutes plus a 30 s clock tolerance, is refused.
+
 Cross-checks enforced at boot: `APP_ENV=prod` ⇒ `AUTH_TEST_MODE` unset, `ML_CLIENT=http`, HTTPS URLs; `SNIPPET_MAX_*` equal in Gateway and ML (ML reports its values on `/v1/models`, Gateway warns on mismatch).
 
 ## 5. Secret Rotation Order

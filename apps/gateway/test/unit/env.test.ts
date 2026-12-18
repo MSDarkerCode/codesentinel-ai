@@ -34,6 +34,11 @@ describe("RV-8 config/env.ts", () => {
       logLevel: "info",
       trustProxyHops: 1,
       publicWebOrigin: "http://localhost:3000",
+      auth: {
+        issuer: "http://localhost:3000",
+        audience: "codesentinel-gateway",
+        jwksUrl: "http://localhost:3000/api/auth/jwks",
+      },
       redis: { url: REDIS.REDIS_URL, keyEnv: undefined, connectTimeoutMs: undefined },
       mongo: {
         uri: MONGO.MONGODB_URI,
@@ -161,6 +166,61 @@ describe("RV-8 config/env.ts", () => {
         issuesOf({ ...DEPLOYED, APP_ENV: appEnv, REDIS_URL: "redis://cache.example:6379" }),
       ).toEqual([{ variable: "REDIS_URL", issue: "tls_required" }]);
     }
+  });
+
+  it("T-AUTH-002 derives issuer and JWKS URL from the origin of PUBLIC_WEB_URL, whatever its path or slash", () => {
+    for (const url of [
+      "https://codesentinel.example",
+      "https://codesentinel.example/",
+      "https://codesentinel.example/x/y?z=1",
+    ]) {
+      expect(loadConfig({ ...DEPLOYED, PUBLIC_WEB_URL: url }, STARTED_AT).auth).toEqual({
+        issuer: "https://codesentinel.example",
+        audience: "codesentinel-gateway",
+        jwksUrl: "https://codesentinel.example/api/auth/jwks",
+      });
+    }
+  });
+
+  it("T-AUTH-002 accepts an explicit JWKS_URL and audience, and rejects a malformed audience", () => {
+    const c = loadConfig(
+      {
+        ...VALID,
+        JWKS_URL: "http://localhost:3999/api/auth/jwks",
+        JWT_AUDIENCE_GATEWAY: "gw-test",
+      },
+      STARTED_AT,
+    );
+    expect(c.auth).toMatchObject({
+      jwksUrl: "http://localhost:3999/api/auth/jwks",
+      audience: "gw-test",
+    });
+    expect(
+      issuesOf({ ...VALID, JWT_AUDIENCE_GATEWAY: "has space" }).map((i) => i.variable),
+    ).toEqual(["JWT_AUDIENCE_GATEWAY"]);
+    expect(issuesOf({ ...VALID, JWKS_URL: "ftp://x.example/jwks" }).map((i) => i.variable)).toEqual(
+      ["JWKS_URL"],
+    );
+  });
+
+  it("T-AUTH-002 JWKS_URL must be https in staging and prod, like PUBLIC_WEB_URL", () => {
+    for (const appEnv of ["staging", "prod"]) {
+      expect(
+        issuesOf({
+          ...DEPLOYED,
+          APP_ENV: appEnv,
+          JWKS_URL: "http://codesentinel.example/api/auth/jwks",
+        }),
+      ).toEqual([{ variable: "JWKS_URL", issue: "https_required" }]);
+      expect(
+        loadConfig(
+          { ...DEPLOYED, APP_ENV: appEnv, JWKS_URL: "https://codesentinel.example/api/auth/jwks" },
+          STARTED_AT,
+        ).auth.jwksUrl,
+      ).toBe("https://codesentinel.example/api/auth/jwks");
+    }
+    // The default follows PUBLIC_WEB_URL, which is already https there.
+    expect(loadConfig(DEPLOYED, STARTED_AT).auth.jwksUrl.startsWith("https://")).toBe(true);
   });
 
   it("names variables and problems but never their values", () => {

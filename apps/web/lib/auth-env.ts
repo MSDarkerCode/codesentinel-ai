@@ -41,6 +41,11 @@ const EnvSchema = z
       .string()
       .regex(/^[a-z0-9-]{1,16}$/)
       .optional(),
+    // `aud` of the Gateway JWT; must equal the Gateway's JWT_AUDIENCE_GATEWAY (SYSTEM_DESIGN §9).
+    JWT_AUDIENCE_GATEWAY: z
+      .string()
+      .regex(/^[A-Za-z0-9._-]{1,64}$/)
+      .default("codesentinel-gateway"),
     AUTH_TEST_MODE: flag,
     // Base URL of the stub OIDC provider; only read in test mode.
     AUTH_TEST_IDP_URL: z.url({ protocol: /^https?$/ }).optional(),
@@ -70,6 +75,8 @@ export type AuthConfig = {
   origin: string;
   baseURL: string;
   secret: string;
+  /** `aud` of the Gateway JWT. The `iss` is `origin`, exactly as the Gateway derives it. */
+  jwtAudience: string;
   /** Cookies carry the Secure attribute (and the `__Secure-` prefix) when the site is served over HTTPS. */
   secureCookies: boolean;
   google: { clientId: string; clientSecret: string } | undefined;
@@ -103,6 +110,7 @@ export function loadAuthConfig(source: Readonly<Record<string, string | undefine
     origin,
     baseURL: origin,
     secret: env.BETTER_AUTH_SECRET,
+    jwtAudience: env.JWT_AUDIENCE_GATEWAY,
     secureCookies: new URL(origin).protocol === "https:",
     google:
       env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
