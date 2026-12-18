@@ -1277,7 +1277,7 @@
       ],
       "deliverable": "pipeline/detect.py, parse.py, segment.py",
       "acceptance": "Golden tests for C, C++, Python, JS incl. macros",
-      "status": "in_progress",
+      "status": "done",
       "hours": 8.0
     },
     {

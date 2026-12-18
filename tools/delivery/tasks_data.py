@@ -171,7 +171,7 @@ t("T-GW-002", "/me and /config endpoints; lazy preferences creation", "GW", "DA-
 t("T-INF-006", "SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts", "INF", "DA-INFRA", "S2", "S", ["T-HUM-003"],
   ["A-18", "ADR-0008", "OQ-07"], "Spike report", "Recommendation to accept/amend ADR-0008")
 t("T-MLS-002", "Language detection, tree-sitter parsing and unit segmentation (functions/methods/module)", "MLS", "DA-ML", "S2", "L", ["T-MLS-001"],
-  ["FR-ML-01", "FR-ANL-02", "A-11", "DATA_PREPROCESSING"], "pipeline/detect.py, parse.py, segment.py", "Golden tests for C, C++, Python, JS incl. macros", "in_progress")
+  ["FR-ML-01", "FR-ANL-02", "A-11", "DATA_PREPROCESSING"], "pipeline/detect.py, parse.py, segment.py", "Golden tests for C, C++, Python, JS incl. macros", "done")
 t("T-MLD-002", "Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only", "MLD", "DA-ML", "S2", "L", ["T-MLD-001", "T-HUM-004"],
   ["ADR-0011", "NFR-ML-01", "DATASET_SPECIFICATION"], "ml-research/data/prepare.py + report", "No test-split duplicates in train (asserted)")
 

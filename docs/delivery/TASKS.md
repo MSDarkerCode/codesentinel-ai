@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**138 tasks** · agent effort ≈ **612 h** · owner tasks ≈ **29 h** · ✅ done: 31 · ⬜ todo: 84 · 🟦 in_progress: 1 · 🟥 blocked: 22
+**138 tasks** · agent effort ≈ **612 h** · owner tasks ≈ **29 h** · ✅ done: 32 · ⬜ todo: 84 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -162,7 +162,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | DA-ML | S1 | M | T-INF-002, T-CON-001 | FR-SYS-01, NFR-SEC-03, ERROR_HANDLING, ML_ARCHITECTURE, MODEL_SERVING | ✅ |
-| T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 | L | T-MLS-001 | FR-ML-01, FR-ANL-02, A-11, DATA_PREPROCESSING | 🟦 |
+| T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 | L | T-MLS-001 | FR-ML-01, FR-ANL-02, A-11, DATA_PREPROCESSING | ✅ |
 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 | L | T-MLS-002, T-HUM-004 | FR-ML-02, ADR-0012, ADR-0025 | ⬜ |
 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | DA-ML | S4 | L | T-MLD-006, T-MLD-007 | FR-ML-04, FR-ML-05, FR-ML-06, FR-ML-10, FR-ML-11, MODEL_REGISTRY, MODEL_VERSIONING | ⬜ |
 | T-MLS-005 | /v1/analyze: full pipeline, ensemble, risk score (ADR-0016), fingerprints (ADR-0015), findings | DA-ML | S4 | L | T-MLS-003, T-MLS-004 | FR-ANL-05, FR-ML-07, FR-ML-09, ADR-0015, ADR-0016, ML_MODEL_SPECIFICATION, INFERENCE_PIPELINE | ⬜ |

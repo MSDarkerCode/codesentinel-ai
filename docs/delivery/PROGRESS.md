@@ -29,13 +29,13 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 31/138 tasks done · 122/641 effort-hours (19%)
+**Overall:** 32/138 tasks done · 130/641 effort-hours (20%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 20 | 10 | 1 | 0 | 38% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 20 | 11 | 0 | 0 | 50% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 16 | 0 | 0 | 0 | 0% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 7 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
@@ -59,7 +59,7 @@
 | INT GitHub integration | 2 | 0 | 0% |
 | WEB Web frontend | 19 | 2 | 9% |
 | MLD ML data, training & benchmarks | 8 | 1 | 8% |
-| MLS ML service | 8 | 1 | 7% |
+| MLS ML service | 8 | 2 | 21% |
 | RUL Static rules & rule docs | 2 | 1 | 20% |
 | KB Knowledge base (RAG data) | 2 | 0 | 0% |
 | AI AI assistance layer | 16 | 0 | 0% |
@@ -70,7 +70,7 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 7 | 28% |
 
-**Ready to start now (20):** all dependencies done
+**Ready to start now (22):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
@@ -87,6 +87,8 @@
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |
 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 |
+| T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | S3 |
+| T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 |
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | S3 |
 | T-DB-003 | Scans, issues, feedback, suppressions, scan_sources models + index migrations | DA-BE | S3 |
 | T-QA-001 | Test infrastructure: Vitest, Supertest, Testcontainers, pytest fixtures, Playwright with seeded session | DA-QA | S3 |
