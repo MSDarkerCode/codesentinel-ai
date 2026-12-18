@@ -7,13 +7,30 @@ import { loadGatewayConfig } from "./gateway-env";
 
 const TIMEOUT_MS = 10_000;
 
+export type ServerTransportDeps = {
+  gatewayOrigin: () => string;
+  mintToken: (headers: Headers) => Promise<string | null>;
+  fetch: typeof fetch;
+};
+
+const defaults: ServerTransportDeps = {
+  gatewayOrigin: () => loadGatewayConfig(process.env).gatewayOrigin,
+  mintToken: (headers) => mintGatewayToken(headers, getAuth()),
+  fetch: (input, init) => fetch(input, init),
+};
+
+/** Only this transport decides who the caller is: a caller-supplied Authorization is dropped. */
+const withoutAuthorization = (headers: Readonly<Record<string, string>> = {}) =>
+  Object.fromEntries(
+    Object.entries(headers).filter(([name]) => name.toLowerCase() !== "authorization"),
+  );
+
 /** A transport acting for the user behind `headers` (the incoming request's headers). */
-export function serverTransport(headers: Headers): Transport {
+export function serverTransport(headers: Headers, deps: ServerTransportDeps = defaults): Transport {
   return async ({ method, path, body, headers: extra, signal }) => {
-    const { gatewayOrigin } = loadGatewayConfig(process.env);
-    const token = await mintGatewayToken(headers, getAuth());
+    const token = await deps.mintToken(headers);
     const timeout = AbortSignal.timeout(TIMEOUT_MS);
-    return fetch(new URL(`/api/v1${path}`, gatewayOrigin), {
+    return deps.fetch(new URL(`/api/v1${path}`, deps.gatewayOrigin()), {
       method,
       cache: "no-store",
       redirect: "manual",
@@ -21,8 +38,8 @@ export function serverTransport(headers: Headers): Transport {
       headers: {
         Accept: "application/json",
         ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...withoutAuthorization(extra),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        ...extra,
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
