@@ -3,7 +3,11 @@ name = "codesentinel-ml-research"
 version = "0.0.0"
 description = "Training, export and evaluation for CodeSentinel AI (not deployed)"
 requires-python = ">=3.13,<3.14"
-dependencies = ["codesentinel-ml"]
+dependencies = [
+  "codesentinel-ml",
+  "numpy==2.5.5",
+  "pyarrow==26.0.1",
+]
 
 [dependency-groups]
 dev = [
