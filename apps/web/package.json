@@ -21,6 +21,7 @@
     "better-auth": "1.7.30",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "contracts": "workspace:*",
     "ioredis": "6.2.0",
     "lucide-react": "1.93.0",
     "mongodb": "7.9.1",
