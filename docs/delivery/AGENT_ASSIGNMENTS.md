@@ -101,7 +101,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | Agent | S0 | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10 | S11 | S12 | Total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DA-LEAD | 8 | · | · | · | · | · | · | · | · | · | 2 | · | · | **10** |
-| DA-INFRA | · | 18 | 4 | 6 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **54** |
+| DA-INFRA | · | 18 | 4 | 8 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **56** |
 | DA-FE | · | 4 | 18 | 8 | · | 20 | 18 | 8 | 8 | 6 | · | 4 | · | **94** |
 | DA-BE | · | 8 | 22 | 14 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **134** |
 | DA-ML | · | 8 | 16 | 32 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **114** |
@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *8.0* | *15.0* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *92* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *8.0* | *15.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *92* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -124,7 +124,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S0 | T-PLN-004 | Phase 4 delivery plan, task inventory and agent workflow | L | ✅ |
 | S10 | T-REL-003 | Beta launch: invite 10–20 users, feedback survey, monitoring plan | S | ⬜ |
 
-### DA-INFRA: DevOps & platform agent (15 tasks, 54 h)
+### DA-INFRA: DevOps & platform agent (16 tasks, 56 h)
 
 | Sprint | ID | Task | Size | Status |
 |---|---|---|---|---|
@@ -136,6 +136,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S2 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | S | ⬜ |
 | S2 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | S | ⬜ |
 | S3 | T-INF-010 | Free-hours and sleep policy on Render free: chained wake-up, allowed uptime probes, health-check behaviour | S | ⬜ |
+| S3 | T-INF-011 | Turbo cache inputs: web#typecheck and web#test:int also depend on the apps/gateway files the Web tests import (cache gap found in T-GW-002) | S | ⬜ |
 | S3 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | M | ⬜ |
 | S5 | T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | L | ⬜ |
 | S5 | T-INF-008 | ML memory gate: re-run the hosting spike with the real ML libraries, no CodeBERT, in the Render-like profiles | M | ⬜ |
@@ -152,7 +153,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S2 | T-AUTH-004 | Route protection (proxy.ts), login page, return-to, sign-out UI | S | ⬜ |
 | S2 | T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | M | ⬜ |
 | S2 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | L | ⬜ |
-| S2 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | M | ⬜ |
+| S2 | T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | M | 🟦 |
 | S3 | T-WEB-005 | Analyze page: Monaco (dynamic), language selector, example snippets, keyboard analyze | L | ⬜ |
 | S5 | T-WEB-006 | Results panel: virtualized issue list, grouping/filters, Monaco markers + hover, issue detail drawer | L | ⬜ |
 | S5 | T-WEB-007 | Models tab: model cards, agreement matrix, ensemble breakdown, policy switch | L | ⬜ |
@@ -279,7 +280,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S0 | T-PLN-002 | Phase 2 architecture documents + ADRs 0001–0026 | XL | ✅ |
 | S0 | T-PLN-003 | Phase 3 AI/LLM documents + ADRs 0027–0035 | XL | ✅ |
 | S2 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | M | ⬜ |
-| S2 | T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads | S | ⬜ |
+| S2 | T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts) | S | ⬜ |
 | S3 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | L | ⬜ |
 | S10 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | M | ⬜ |
 

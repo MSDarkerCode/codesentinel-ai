@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**137 tasks** · agent effort ≈ **610 h** · owner tasks ≈ **29 h** · ✅ done: 29 · ⬜ todo: 86 · 🟥 blocked: 22
+**138 tasks** · agent effort ≈ **612 h** · owner tasks ≈ **29 h** · ✅ done: 29 · ⬜ todo: 86 · 🟦 in_progress: 1 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -39,7 +39,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-PLN-003 | Phase 3 AI/LLM documents + ADRs 0027–0035 | DA-DOC | S0 | XL | T-PLN-002 | ADR-0027 | ✅ |
 | T-PLN-004 | Phase 4 delivery plan, task inventory and agent workflow | DA-LEAD | S0 | L | T-PLN-003 | — | ✅ |
 
-### INF: Infrastructure, CI/CD, hosting (10)
+### INF: Infrastructure, CI/CD, hosting (11)
 
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
@@ -51,6 +51,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-INF-009 | Worker hosting on Render free: options and a Proposed ADR (no background workers on free instances) | DA-INFRA | S2 | S | T-HUM-003 | ADR-0021, ADR-0007, OQ-09, D-012, DEPLOYMENT, DOCKER_ARCHITECTURE | ⬜ |
 | T-INF-010 | Free-hours and sleep policy on Render free: chained wake-up, allowed uptime probes, health-check behaviour | DA-INFRA | S3 | S | T-HUM-003, T-INF-009 | ADR-0021, D-012, A-13, A-14, SCALABILITY, DEPLOYMENT, NFR-AVL-01 | ⬜ |
 | T-INF-008 | ML memory gate: re-run the hosting spike with the real ML libraries, no CodeBERT, in the Render-like profiles | DA-INFRA | S5 | M | T-HUM-003, T-MLS-003, T-MLS-004 | ADR-0021, D-012, A-10, OQ-09, T-INF-005 | ⬜ |
+| T-INF-011 | Turbo cache inputs: web#typecheck and web#test:int also depend on the apps/gateway files the Web tests import (cache gap found in T-GW-002) | DA-INFRA | S3 | S | T-INF-004 | T-GW-002 handoff, CI_CD_PIPELINE | ⬜ |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 | S | T-HUM-003 | A-18, ADR-0008, OQ-07 | ⬜ |
 | T-INF-007 | Staging/prod deployment pipeline: images, registry, host deploy, Vercel, migrations, smoke tests | DA-INFRA | S5 | L | T-INF-003, T-HUM-009, T-INF-008, T-INF-009 | NFR-PORT-03, NFR-PORT-04, ADR-0021, DEPLOYMENT, CI_CD_PIPELINE, ENVIRONMENT_CONFIGURATION, ROLLBACK_PLAN | ⬜ |
 
@@ -126,7 +127,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-WEB-001 | Web skeleton: Next.js 16 App Router, Tailwind 4, shadcn init, ui-tokens package, theme provider | DA-FE | S1 | M | T-INF-001 | DESIGN_SYSTEM, ADR-0022, FRONTEND_ARCHITECTURE | ✅ |
 | T-WEB-002 | App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries | DA-FE | S2 | M | T-WEB-001 | DESIGN_SYSTEM, NFR-USE-06, NFR-A11Y-02, ROUTING_SPECIFICATION, RESPONSIVE_DESIGN | ⬜ |
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 | L | T-WEB-001 | DESIGN_SYSTEM, NFR-A11Y-03, COMPONENT_ARCHITECTURE | ⬜ |
-| T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | S2 | M | T-CON-001, T-AUTH-002 | SYSTEM_DESIGN, ADR-0003, FRONTEND_API_INTEGRATION | ⬜ |
+| T-WEB-004 | BFF proxy route with allow-list + typed Gateway client (openapi-typescript) | DA-FE | S2 | M | T-CON-001, T-AUTH-002 | SYSTEM_DESIGN, ADR-0003, FRONTEND_API_INTEGRATION | 🟦 |
 | T-WEB-005 | Analyze page: Monaco (dynamic), language selector, example snippets, keyboard analyze | DA-FE | S3 | L | T-WEB-003, T-WEB-004 | FR-ANL-01, FR-ANL-02, FR-GST-03, US-004, US-005, US-042, UI_UX_SPECIFICATION, RESPONSIVE_DESIGN | ⬜ |
 | T-WEB-006 | Results panel: virtualized issue list, grouping/filters, Monaco markers + hover, issue detail drawer | DA-FE | S5 | L | T-WEB-005, T-GW-005 | FR-RES-01, FR-RES-02, FR-RES-03, FR-RES-04, FR-RES-07, US-013, US-014, US-015, COMPONENT_ARCHITECTURE, STATE_MANAGEMENT | ⬜ |
 | T-WEB-007 | Models tab: model cards, agreement matrix, ensemble breakdown, policy switch | DA-FE | S5 | L | T-WEB-006, T-GW-006 | FR-MOD-01, FR-MOD-02, FR-MOD-03, FR-MOD-04, US-019, US-020, US-021, UI_UX_SPECIFICATION, STATE_MANAGEMENT | ⬜ |
@@ -234,7 +235,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | ID | Title | Agent | Sprint | Size | Depends on | Refs | Status |
 |---|---|---|---|---|---|---|---|
 | T-DOC-002 | Align specs with ADR-0021 and D-012: public JWT-protected hosted ML, lite profile, two memory figures | DA-DOC | S2 | M | T-HUM-003 | ADR-0021, D-012, SECURITY, ARCHITECTURE, API_CONTRACTS, SERVICE_COMMUNICATION, MODEL_SERVING, THREAT_MODEL | ⬜ |
-| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads | DA-DOC | S2 | S | T-HUM-006 | ADR-0006, AUTHENTICATION, AUTHENTICATION_FLOW, ENVIRONMENT_CONFIGURATION, DOCKER_ARCHITECTURE | ⬜ |
+| T-DOC-003 | Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts) | DA-DOC | S2 | S | T-HUM-006 | ADR-0006, AUTHENTICATION, AUTHENTICATION_FLOW, ENVIRONMENT_CONFIGURATION, DOCKER_ARCHITECTURE | ⬜ |
 | T-DOC-001 | README, architecture overview, API docs, THIRD_PARTY_NOTICES, privacy page | DA-DOC | S10 | M | T-REL-002 | NFR-MNT-05, NFR-PRIV-05, OQ-17, SM-26, PRIVACY_POLICY_REQUIREMENTS, DATASET_LICENSES | ⬜ |
 
 ### REL: Releases (4)

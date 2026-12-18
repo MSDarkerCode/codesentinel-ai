@@ -153,6 +153,7 @@
         "T-INF-008",
         "T-INF-009",
         "T-INF-010",
+        "T-INF-011",
         "T-DB-001",
         "T-DB-002",
         "T-DB-003",
@@ -1034,7 +1035,7 @@
     },
     {
       "id": "T-DOC-003",
-      "title": "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads",
+      "title": "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts)",
       "ws": "DOC",
       "agent": "DA-DOC",
       "sprint": "S2",
@@ -1133,6 +1134,25 @@
       "hours": 2.0
     },
     {
+      "id": "T-INF-011",
+      "title": "Turbo cache inputs: web#typecheck and web#test:int also depend on the apps/gateway files the Web tests import (cache gap found in T-GW-002)",
+      "ws": "INF",
+      "agent": "DA-INFRA",
+      "sprint": "S3",
+      "size": "S",
+      "deps": [
+        "T-INF-004"
+      ],
+      "refs": [
+        "T-GW-002 handoff",
+        "CI_CD_PIPELINE"
+      ],
+      "deliverable": "turbo.json",
+      "acceptance": "Changing an imported Gateway file invalidates the web typecheck and integration cache (test or documented turbo --dry run)",
+      "status": "todo",
+      "hours": 2.0
+    },
+    {
       "id": "T-WEB-002",
       "title": "App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries",
       "ws": "WEB",
@@ -1192,7 +1212,7 @@
       ],
       "deliverable": "app/api/bff/[...path]/route.ts, lib/gateway.ts",
       "acceptance": "JWT never reaches the browser (test)",
-      "status": "todo",
+      "status": "in_progress",
       "hours": 4.0
     },
     {

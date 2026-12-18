@@ -148,7 +148,7 @@ t("T-HUM-006", "Confirm Better Auth spike (plugin options on pinned version); ac
   ["ADR-0006", "OQ-04"], "ADR-0006 → Accepted", "DECISIONS.md entry", "done")
 t("T-DB-004", "Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account", "DB", "DA-BE", "S2", "S", ["T-AUTH-001", "T-DB-001"],
   ["ADR-0006", "DATABASE_SCHEMA", "T-AUTH-001 handoff"], "apps/web/migrations", "Migration idempotent; indexes present after `pnpm migrate`; duplicate account link rejected (test)")
-t("T-DOC-003", "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads", "DOC", "DA-DOC", "S2", "S", ["T-HUM-006"],
+t("T-DOC-003", "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_FLOW §2 state cookie and §3.1 no JWT_ALG, web env file lib/auth-env.ts, Web needs Mongo and Redis, REDIS_DESIGN §4.4 source is user_limits.disabled, ENVIRONMENT_CONFIGURATION FLAGS row (SYSTEM_DESIGN §10 defaults everywhere, override locally with FLAGS), DATABASE_USERS cs_gateway user find also serves GET /me profile reads, AUTH-32 and AUTHORIZATION_RULES §3 (BFF answers 401 UNAUTHENTICATED for a known user route without a session, 403 FORBIDDEN for unknown paths and wrong roles), FRONTEND_API_INTEGRATION §2 (types come from packages/contracts, not lib/gateway/types.gen.ts)", "DOC", "DA-DOC", "S2", "S", ["T-HUM-006"],
   ["ADR-0006", "AUTHENTICATION", "AUTHENTICATION_FLOW", "ENVIRONMENT_CONFIGURATION", "DOCKER_ARCHITECTURE"], "docs/architecture/AUTHENTICATION*.md, docs/operations/*", "Docs match as-built config of T-AUTH-001 and T-AUTH-002; links validated")
 t("T-AUTH-005", "dev:token script and local JWKS for Gateway-only development", "AUTH", "DA-BE", "S3", "S", ["T-AUTH-002"],
   ["ADR-0006", "T-AUTH-002 handoff"], "apps/gateway/scripts/dev-token, README note", "Gateway runs and accepts a locally minted token without Web; refuses it outside local/test (test)")
@@ -158,12 +158,14 @@ t("T-AUTH-007", "Periodic denylist reconcile from user_limits.disabled (covers a
   ["REDIS_DESIGN", "T-AUTH-003 handoff"], "apps/gateway/src/modules/auth + worker or timer wiring", "After a Redis flush the denylist is restored within the interval (test with an injected clock, no sleeps)")
 t("T-GW-018", "Maintenance-mode middleware: writes return 503 DEPENDENCY_UNAVAILABLE while the maintenance flag is on", "GW", "DA-BE", "S3", "S", ["T-GW-002"],
   ["BACKUP_AND_RECOVERY", "SYSTEM_DESIGN", "T-GW-002 handoff"], "apps/gateway/src/http/middleware/maintenance.ts + registry hook", "With the flag on every write route answers 503 and reads still work; with it off nothing changes (tests)")
+t("T-INF-011", "Turbo cache inputs: web#typecheck and web#test:int also depend on the apps/gateway files the Web tests import (cache gap found in T-GW-002)", "INF", "DA-INFRA", "S3", "S", ["T-INF-004"],
+  ["T-GW-002 handoff", "CI_CD_PIPELINE"], "turbo.json", "Changing an imported Gateway file invalidates the web typecheck and integration cache (test or documented turbo --dry run)")
 t("T-WEB-002", "App shell: sidebar, top bar, theme toggle, responsive layout, error/not-found boundaries", "WEB", "DA-FE", "S2", "M", ["T-WEB-001"],
   ["DESIGN_SYSTEM", "NFR-USE-06", "NFR-A11Y-02", "ROUTING_SPECIFICATION", "RESPONSIVE_DESIGN"], "app/(app)/layout.tsx", "Keyboard navigable; collapses below lg")
 t("T-WEB-003", "Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons", "WEB", "DA-FE", "S2", "L", ["T-WEB-001"],
   ["DESIGN_SYSTEM", "NFR-A11Y-03", "COMPONENT_ARCHITECTURE"], "components/* + stories/tests", "Contrast tokens used; icon+label for severity")
 t("T-WEB-004", "BFF proxy route with allow-list + typed Gateway client (openapi-typescript)", "WEB", "DA-FE", "S2", "M", ["T-CON-001", "T-AUTH-002"],
-  ["SYSTEM_DESIGN", "ADR-0003", "FRONTEND_API_INTEGRATION"], "app/api/bff/[...path]/route.ts, lib/gateway.ts", "JWT never reaches the browser (test)")
+  ["SYSTEM_DESIGN", "ADR-0003", "FRONTEND_API_INTEGRATION"], "app/api/bff/[...path]/route.ts, lib/gateway.ts", "JWT never reaches the browser (test)", "in_progress")
 t("T-GW-002", "/me and /config endpoints; lazy preferences creation", "GW", "DA-BE", "S2", "S", ["T-AUTH-002", "T-DB-001"],
   ["FR-AUTH-03", "FR-PREF-01", "API_SPECIFICATION"], "routes/v1/me, config", "First call creates default preferences", "done")
 t("T-INF-006", "SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts", "INF", "DA-INFRA", "S2", "S", ["T-HUM-003"],
@@ -381,7 +383,7 @@ EPICS = {
               ["T-PLN-001", "T-PLN-002", "T-PLN-003", "T-PLN-004"]),
     "EP-01": ("Platform foundations", "Monorepo, skeletons, contracts, data access, CI/CD, observability, hosting",
               ["T-INF-001", "T-INF-002", "T-CON-001", "T-GW-001", "T-MLS-001", "T-WEB-001", "T-INF-003", "T-INF-004",
-               "T-INF-005", "T-INF-006", "T-INF-007", "T-INF-008", "T-INF-009", "T-INF-010", "T-DB-001", "T-DB-002", "T-DB-003", "T-OBS-001", "T-QA-001"]),
+               "T-INF-005", "T-INF-006", "T-INF-007", "T-INF-008", "T-INF-009", "T-INF-010", "T-INF-011", "T-DB-001", "T-DB-002", "T-DB-003", "T-OBS-001", "T-QA-001"]),
     "EP-02": ("Identity & access", "Google sign-in, sessions, Gateway JWTs, roles, bans",
               ["T-AUTH-001", "T-AUTH-002", "T-AUTH-003", "T-AUTH-004", "T-AUTH-005", "T-AUTH-006", "T-AUTH-007", "T-DB-004", "T-DOC-003", "T-GW-002"]),
     "EP-03": ("Detection models", "Datasets, features, training, calibration, ONNX, benchmarks, model cards",
