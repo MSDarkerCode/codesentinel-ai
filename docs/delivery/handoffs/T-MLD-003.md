@@ -44,8 +44,9 @@
 
 ### Next steps
 1. Owner reviews and squash-merges the PR.
-2. T-MLS-010 (macro-wrapped headers), T-MLS-003 (fast rules, produces the `RuleHit`s), then T-MLD-004 (first step: `features.parquet` and the MLT-07 parity test).
-3. T-DOC-003: lizard/radon rows in DEPENDENCIES.md.
+2. (T-MLD-004 scope, owner-approved) Feature-extraction failures (TIMEOUT, PAYLOAD_TOO_LARGE, PARSE_ERROR) are counted per split and source in the data report; no row is dropped silently.
+3. T-MLS-010 (macro-wrapped headers), T-MLS-003 (fast rules, produces the `RuleHit`s), then T-MLD-004 (first step: `features.parquet` and the MLT-07 parity test).
+4. T-DOC-003: lizard/radon rows in DEPENDENCIES.md.
 
 ### Watch out for
 - Never edit a table, list or the column order without a v2 plan; the golden digests will fail, and updating them needs a reason in the commit message.
