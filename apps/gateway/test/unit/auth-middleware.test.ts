@@ -19,6 +19,7 @@ function setup(denylist: Partial<Denylist> = {}) {
     isDenied: vi.fn(async () => false),
     deny: vi.fn(async () => undefined),
     undeny: vi.fn(async () => undefined),
+    replaceAll: vi.fn(async () => undefined),
     ...denylist,
   };
   const verifier = createUserJwtVerifier({ issuer: ISSUER, audience: AUDIENCE, jwksUrl: idp.url });
@@ -107,6 +108,7 @@ describe("rejections never reach the denylist and use the documented codes", () 
           isDenied: async () => false,
           deny: async () => undefined,
           undeny: async () => undefined,
+          replaceAll: async () => undefined,
         },
       }),
       (_q, r) => r.json({}),

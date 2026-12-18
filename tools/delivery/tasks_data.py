@@ -141,7 +141,7 @@ t("T-AUTH-001", "Better Auth in Web: Google provider, MongoDB adapter, Redis sec
 t("T-AUTH-002", "JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist", "AUTH", "DA-BE", "S2", "M", ["T-AUTH-001", "T-GW-001"],
   ["ADR-0006", "NFR-SEC-02", "AUTHENTICATION", "AUTHENTICATION_FLOW"], "auth middleware + tests", "Tampered/expired/wrong-aud tokens rejected (tests)", "done")
 t("T-AUTH-003", "Roles and bans: admin plugin, requireAdmin, disabled-user handling", "AUTH", "DA-BE", "S2", "S", ["T-AUTH-002"],
-  ["FR-AUTH-05", "FR-AUTH-07", "US-040", "AUTHORIZATION_RULES"], "Middleware + tests", "Non-admin 403; disabled user 403 within one request")
+  ["FR-AUTH-05", "FR-AUTH-07", "US-040", "AUTHORIZATION_RULES"], "Middleware + tests", "Non-admin 403; disabled user 403 within one request", "in_progress")
 t("T-AUTH-004", "Route protection (proxy.ts), login page, return-to, sign-out UI", "AUTH", "DA-FE", "S2", "S", ["T-AUTH-001"],
   ["FR-AUTH-04", "US-001"], "app/(auth)/login, proxy.ts", "Protected pages redirect and return correctly")
 t("T-HUM-006", "Confirm Better Auth spike (plugin options on pinned version); accept ADR-0006", "HUM", "HU-OWNER", "S2", "H1", ["T-AUTH-002"],

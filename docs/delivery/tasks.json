@@ -967,7 +967,7 @@
       ],
       "deliverable": "Middleware + tests",
       "acceptance": "Non-admin 403; disabled user 403 within one request",
-      "status": "todo",
+      "status": "in_progress",
       "hours": 2.0
     },
     {
