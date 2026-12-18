@@ -62,13 +62,13 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | DA-INFRA | · | 18 | 4 | 8 | · | 12 | 4 | · | · | 4 | 4 | · | 2 | **56** |
 | DA-FE | · | 4 | 18 | 8 | · | 20 | 18 | 8 | 8 | 6 | · | 4 | · | **94** |
 | DA-BE | · | 8 | 22 | 14 | 12 | 4 | 8 | 32 | 10 | 24 | · | · | · | **134** |
-| DA-ML | · | 8 | 16 | 32 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **114** |
+| DA-ML | · | 8 | 16 | 34 | 28 | 4 | · | 8 | 8 | · | 2 | 8 | · | **116** |
 | DA-AI | · | · | · | · | · | · | · | 10 | 40 | 16 | · | 20 | 24 | **110** |
 | DA-QA | · | · | · | 4 | · | 4 | 4 | 4 | · | · | 8 | · | · | **24** |
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *6.2* | *15.2* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *90* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *6.2* | *15.5* | *7.0* | *7.5* | *5.8* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *90* |
 <!-- /GENERATED:workload -->
 
 ## 5. Sprint Details
@@ -163,10 +163,11 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | L | T-MLD-002, T-MLD-003 | ⬜ |
 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | L | T-MLD-002 | ⬜ |
 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | L | T-MLS-002, T-HUM-004 | ⬜ |
+| T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S | T-MLS-002 | ⬜ |
 | T-QA-001 | Test infrastructure: Vitest, Supertest, Testcontainers, pytest fixtures, Playwright with seeded session | DA-QA | M | T-GW-001, T-MLS-001, T-AUTH-001 | ⬜ |
 | T-HUM-007 | Run CodeBERT training sessions on free GPU notebooks; upload checkpoints | HU-OWNER | H6 | T-MLD-005 | ⬜ |
 
-*Load:* DA-BE 14 h · DA-DOC 8 h · DA-FE 8 h · DA-INFRA 8 h · DA-ML 32 h · DA-QA 4 h · HU-OWNER 6 h · **owner time (own tasks + reviews) ≈ 15.2 h / 20 h**
+*Load:* DA-BE 14 h · DA-DOC 8 h · DA-FE 8 h · DA-INFRA 8 h · DA-ML 34 h · DA-QA 4 h · HU-OWNER 6 h · **owner time (own tasks + reviews) ≈ 15.5 h / 20 h**
 
 ### S4 · 2027-01-11 → 2027-01-17
 

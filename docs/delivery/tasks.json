@@ -202,7 +202,8 @@
         "T-MLS-004",
         "T-MLS-005",
         "T-MLS-006",
-        "T-MLS-007"
+        "T-MLS-007",
+        "T-MLS-009"
       ]
     ],
     "EP-05": [
@@ -1297,7 +1298,7 @@
         "DATASET_SPECIFICATION"
       ],
       "deliverable": "ml-research/data/prepare.py + report",
-      "acceptance": "No test-split duplicates in train (asserted)",
+      "acceptance": "No Big-Vul training unit duplicates a Devign valid/test unit (asserted, MLT-22); Devign official train-vs-test overlap reported",
       "status": "in_progress",
       "hours": 8.0
     },
@@ -1410,6 +1411,25 @@
       "acceptance": "Positive/negative fixtures per rule pass",
       "status": "todo",
       "hours": 8.0
+    },
+    {
+      "id": "T-MLS-009",
+      "title": "Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop",
+      "ws": "MLS",
+      "agent": "DA-ML",
+      "sprint": "S3",
+      "size": "S",
+      "deps": [
+        "T-MLS-002"
+      ],
+      "refs": [
+        "FR-ML-01",
+        "DATA_PREPROCESSING"
+      ],
+      "deliverable": "pipeline/detect.py + tests",
+      "acceptance": "Held-out detection accuracy does not drop; the held-out C miss is fixed without tuning to a new set",
+      "status": "todo",
+      "hours": 2.0
     },
     {
       "id": "T-RUL-002",

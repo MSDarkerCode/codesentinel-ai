@@ -391,7 +391,7 @@ EPICS = {
     "EP-03": ("Detection models", "Datasets, features, training, calibration, ONNX, benchmarks, model cards",
               ["T-MLD-001", "T-MLD-002", "T-MLD-003", "T-MLD-004", "T-MLD-005", "T-MLD-006", "T-MLD-007", "T-MLD-008"]),
     "EP-04": ("Analysis engine", "Parsing, rules, rule docs, inference runners, analyze and batch APIs, performance",
-              ["T-MLS-002", "T-MLS-003", "T-RUL-001", "T-RUL-002", "T-MLS-004", "T-MLS-005", "T-MLS-006", "T-MLS-007"]),
+              ["T-MLS-002", "T-MLS-003", "T-RUL-001", "T-RUL-002", "T-MLS-004", "T-MLS-005", "T-MLS-006", "T-MLS-007", "T-MLS-009"]),
     "EP-05": ("Snippet analysis experience", "Gateway orchestration, limits, results and model views, guest mode",
               ["T-GW-003", "T-GW-004", "T-GW-005", "T-GW-006", "T-GW-018", "T-WEB-002", "T-WEB-003", "T-WEB-004", "T-WEB-005",
                "T-WEB-006", "T-WEB-007", "T-WEB-008", "T-WEB-012"]),
