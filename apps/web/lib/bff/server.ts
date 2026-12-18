@@ -1,8 +1,16 @@
 // Production wiring of the BFF handler: real Better Auth session, JWT minting and fetch.
-import { getAuth } from "../auth";
+import { getAuth, type Auth } from "../auth";
 import { mintGatewayToken } from "../auth-gateway-token";
 import { loadGatewayConfig } from "../gateway-env";
-import { createBffHandler, defaultLog } from "./proxy";
+import { createBffHandler, defaultLog, type BffSession } from "./proxy";
+
+/** Reads the browser session behind `headers` and keeps only what the BFF needs: the role. */
+export function sessionReader(auth: Pick<Auth, "api">) {
+  return async (headers: Headers): Promise<BffSession> => {
+    const session = await auth.api.getSession({ headers });
+    return session ? { role: session.user.role === "admin" ? "admin" : "user" } : null;
+  };
+}
 
 let handler: ReturnType<typeof createBffHandler> | undefined;
 
@@ -10,10 +18,7 @@ let handler: ReturnType<typeof createBffHandler> | undefined;
 export function getBffHandler(): ReturnType<typeof createBffHandler> {
   handler ??= createBffHandler({
     config: loadGatewayConfig(process.env),
-    getSession: async (headers) => {
-      const session = await getAuth().api.getSession({ headers });
-      return session ? { role: session.user.role === "admin" ? "admin" : "user" } : null;
-    },
+    getSession: sessionReader(getAuth()),
     mintToken: (headers) => mintGatewayToken(headers, getAuth()),
     fetch,
     log: defaultLog,
