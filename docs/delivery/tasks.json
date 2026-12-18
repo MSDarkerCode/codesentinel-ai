@@ -1321,7 +1321,7 @@
       ],
       "deliverable": "pipeline/features.py + features/v1.json",
       "acceptance": "Deterministic; unit tests per feature group",
-      "status": "todo",
+      "status": "done",
       "hours": 8.0
     },
     {
@@ -1334,6 +1334,7 @@
       "deps": [
         "T-MLD-002",
         "T-MLD-003",
+        "T-MLS-003",
         "T-MLS-010"
       ],
       "refs": [
@@ -1347,7 +1348,7 @@
         "MODEL_TRAINING"
       ],
       "deliverable": "training/train_trees.py + MLflow runs",
-      "acceptance": "Runs reproducible from seed + commit",
+      "acceptance": "Runs reproducible from seed + commit; first step: write processed/{setup}/{split}.features.parquet via extract() and add the MLT-07 training/serving parity test; feature-extraction failures (TIMEOUT, PAYLOAD_TOO_LARGE, PARSE_ERROR) are counted per split and source in the data report; no row is dropped silently",
       "status": "todo",
       "hours": 8.0
     },

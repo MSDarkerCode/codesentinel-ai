@@ -1,0 +1,662 @@
+{
+  "spec": "FEATURE_SPEC",
+  "version": "v1",
+  "features": [
+    {
+      "index": 1,
+      "name": "loc",
+      "group": "Size",
+      "dtype": "float32",
+      "extractor": "size",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Lines of code"
+    },
+    {
+      "index": 2,
+      "name": "sloc",
+      "group": "Size",
+      "dtype": "float32",
+      "extractor": "size",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Lines with code"
+    },
+    {
+      "index": 3,
+      "name": "comment_ratio",
+      "group": "Size",
+      "dtype": "float32",
+      "extractor": "size",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Share of comment lines"
+    },
+    {
+      "index": 4,
+      "name": "n_params",
+      "group": "Size",
+      "dtype": "float32",
+      "extractor": "size",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Number of parameters"
+    },
+    {
+      "index": 5,
+      "name": "n_statements",
+      "group": "Size",
+      "dtype": "float32",
+      "extractor": "size",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Number of statements"
+    },
+    {
+      "index": 6,
+      "name": "n_tokens",
+      "group": "Size",
+      "dtype": "float32",
+      "extractor": "size",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Number of tokens"
+    },
+    {
+      "index": 7,
+      "name": "cyclomatic",
+      "group": "Complexity",
+      "dtype": "float32",
+      "extractor": "complexity",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Cyclomatic complexity"
+    },
+    {
+      "index": 8,
+      "name": "max_nesting",
+      "group": "Complexity",
+      "dtype": "float32",
+      "extractor": "complexity",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Deepest nesting level"
+    },
+    {
+      "index": 9,
+      "name": "n_branches",
+      "group": "Complexity",
+      "dtype": "float32",
+      "extractor": "complexity",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Number of branches"
+    },
+    {
+      "index": 10,
+      "name": "n_loops",
+      "group": "Complexity",
+      "dtype": "float32",
+      "extractor": "complexity",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Number of loops"
+    },
+    {
+      "index": 11,
+      "name": "halstead_volume",
+      "group": "Complexity",
+      "dtype": "float32",
+      "extractor": "complexity",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Halstead volume"
+    },
+    {
+      "index": 12,
+      "name": "halstead_difficulty",
+      "group": "Complexity",
+      "dtype": "float32",
+      "extractor": "complexity",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Halstead difficulty"
+    },
+    {
+      "index": 13,
+      "name": "halstead_effort",
+      "group": "Complexity",
+      "dtype": "float32",
+      "extractor": "complexity",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Halstead effort"
+    },
+    {
+      "index": 14,
+      "name": "n_returns",
+      "group": "Complexity",
+      "dtype": "float32",
+      "extractor": "complexity",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Number of return statements"
+    },
+    {
+      "index": 15,
+      "name": "n_goto",
+      "group": "Control flow",
+      "dtype": "float32",
+      "extractor": "control",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Number of goto statements"
+    },
+    {
+      "index": 16,
+      "name": "n_early_returns",
+      "group": "Control flow",
+      "dtype": "float32",
+      "extractor": "control",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Early return statements"
+    },
+    {
+      "index": 17,
+      "name": "n_unchecked_calls",
+      "group": "Control flow",
+      "dtype": "float32",
+      "extractor": "control",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Calls whose result is not checked"
+    },
+    {
+      "index": 18,
+      "name": "switch_no_default",
+      "group": "Control flow",
+      "dtype": "float32",
+      "extractor": "control",
+      "languages": [
+        "c",
+        "cpp",
+        "javascript"
+      ],
+      "label": "Switches without a default case"
+    },
+    {
+      "index": 19,
+      "name": "is_recursive",
+      "group": "Control flow",
+      "dtype": "float32",
+      "extractor": "control",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Calls itself (recursion)"
+    },
+    {
+      "index": 20,
+      "name": "n_ptr_arith",
+      "group": "Memory",
+      "dtype": "float32",
+      "extractor": "memory",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Pointer arithmetic"
+    },
+    {
+      "index": 21,
+      "name": "n_array_index",
+      "group": "Memory",
+      "dtype": "float32",
+      "extractor": "memory",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Array index expressions"
+    },
+    {
+      "index": 22,
+      "name": "n_index_unchecked",
+      "group": "Memory",
+      "dtype": "float32",
+      "extractor": "memory",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Array indexes without a bounds check"
+    },
+    {
+      "index": 23,
+      "name": "n_alloc",
+      "group": "Memory",
+      "dtype": "float32",
+      "extractor": "memory",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Memory allocations"
+    },
+    {
+      "index": 24,
+      "name": "n_free",
+      "group": "Memory",
+      "dtype": "float32",
+      "extractor": "memory",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Memory frees"
+    },
+    {
+      "index": 25,
+      "name": "alloc_free_delta",
+      "group": "Memory",
+      "dtype": "float32",
+      "extractor": "memory",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Allocations minus frees"
+    },
+    {
+      "index": 26,
+      "name": "n_sizeof_ptr",
+      "group": "Memory",
+      "dtype": "float32",
+      "extractor": "memory",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "sizeof applied to a pointer"
+    },
+    {
+      "index": 27,
+      "name": "n_casts",
+      "group": "Memory",
+      "dtype": "float32",
+      "extractor": "memory",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Explicit casts"
+    },
+    {
+      "index": 28,
+      "name": "api_copy",
+      "group": "Risky API",
+      "dtype": "float32",
+      "extractor": "risky_api",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Unbounded copy calls (strcpy, memcpy\u2026)"
+    },
+    {
+      "index": 29,
+      "name": "api_format",
+      "group": "Risky API",
+      "dtype": "float32",
+      "extractor": "risky_api",
+      "languages": [
+        "c",
+        "cpp"
+      ],
+      "label": "Format calls with a variable format"
+    },
+    {
+      "index": 30,
+      "name": "api_exec",
+      "group": "Risky API",
+      "dtype": "float32",
+      "extractor": "risky_api",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Command / code execution calls"
+    },
+    {
+      "index": 31,
+      "name": "api_deserialize",
+      "group": "Risky API",
+      "dtype": "float32",
+      "extractor": "risky_api",
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "label": "Unsafe deserialization calls"
+    },
+    {
+      "index": 32,
+      "name": "api_sql_concat",
+      "group": "Risky API",
+      "dtype": "float32",
+      "extractor": "risky_api",
+      "languages": [
+        "python",
+        "javascript"
+      ],
+      "label": "SQL built by string concatenation"
+    },
+    {
+      "index": 33,
+      "name": "api_file",
+      "group": "Risky API",
+      "dtype": "float32",
+      "extractor": "risky_api",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "File opens with a variable path"
+    },
+    {
+      "index": 34,
+      "name": "api_random",
+      "group": "Risky API",
+      "dtype": "float32",
+      "extractor": "risky_api",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Non-cryptographic random calls"
+    },
+    {
+      "index": 35,
+      "name": "api_html_sink",
+      "group": "Risky API",
+      "dtype": "float32",
+      "extractor": "risky_api",
+      "languages": [
+        "javascript"
+      ],
+      "label": "HTML injection sinks"
+    },
+    {
+      "index": 36,
+      "name": "n_unique_ids",
+      "group": "Lexical",
+      "dtype": "float32",
+      "extractor": "lexical",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Distinct identifiers"
+    },
+    {
+      "index": 37,
+      "name": "avg_id_len",
+      "group": "Lexical",
+      "dtype": "float32",
+      "extractor": "lexical",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Average identifier length"
+    },
+    {
+      "index": 38,
+      "name": "literal_ratio",
+      "group": "Lexical",
+      "dtype": "float32",
+      "extractor": "lexical",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Share of literal tokens"
+    },
+    {
+      "index": 39,
+      "name": "n_string_literals",
+      "group": "Lexical",
+      "dtype": "float32",
+      "extractor": "lexical",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "String literals"
+    },
+    {
+      "index": 40,
+      "name": "n_numeric_literals",
+      "group": "Lexical",
+      "dtype": "float32",
+      "extractor": "lexical",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Numeric literals"
+    },
+    {
+      "index": 41,
+      "name": "n_magic_numbers",
+      "group": "Lexical",
+      "dtype": "float32",
+      "extractor": "lexical",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Magic numbers"
+    },
+    {
+      "index": 42,
+      "name": "rule_low",
+      "group": "Rule signal",
+      "dtype": "float32",
+      "extractor": "rule_signal",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Low-severity rule matches"
+    },
+    {
+      "index": 43,
+      "name": "rule_medium",
+      "group": "Rule signal",
+      "dtype": "float32",
+      "extractor": "rule_signal",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Medium-severity rule matches"
+    },
+    {
+      "index": 44,
+      "name": "rule_high",
+      "group": "Rule signal",
+      "dtype": "float32",
+      "extractor": "rule_signal",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "High-severity rule matches"
+    },
+    {
+      "index": 45,
+      "name": "rule_critical",
+      "group": "Rule signal",
+      "dtype": "float32",
+      "extractor": "rule_signal",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Critical-severity rule matches"
+    },
+    {
+      "index": 46,
+      "name": "lang_c",
+      "group": "Language",
+      "dtype": "float32",
+      "extractor": "language",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Language is C"
+    },
+    {
+      "index": 47,
+      "name": "lang_cpp",
+      "group": "Language",
+      "dtype": "float32",
+      "extractor": "language",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Language is C++"
+    },
+    {
+      "index": 48,
+      "name": "lang_python",
+      "group": "Language",
+      "dtype": "float32",
+      "extractor": "language",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Language is Python"
+    },
+    {
+      "index": 49,
+      "name": "lang_javascript",
+      "group": "Language",
+      "dtype": "float32",
+      "extractor": "language",
+      "languages": [
+        "c",
+        "cpp",
+        "python",
+        "javascript"
+      ],
+      "label": "Language is JavaScript"
+    }
+  ]
+}

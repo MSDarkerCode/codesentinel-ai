@@ -5,6 +5,7 @@ description = "CodeSentinel AI ML service (FastAPI)"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi>=0.168.1,<0.169",
+    "numpy==2.5.5",
     "pydantic>=2.14.4,<3",
     "pydantic-settings>=2.16.4,<3",
     "pyjwt>=2.15.1,<3",
