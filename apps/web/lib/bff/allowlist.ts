@@ -79,7 +79,7 @@ function matches(pattern: readonly string[], segments: readonly string[]): boole
  * streamed `/assist/*`) are simply absent from the table.
  */
 export function matchRoute(method: string, rawPath: string): Match {
-  if (!rawPath.startsWith("/") || rawPath.endsWith("/")) return DENIED;
+  if (!rawPath.startsWith("/")) return DENIED;
   const segments = rawPath.slice(1).split("/");
   if (segments.length > MAX_SEGMENTS || !segments.every((s) => SEGMENT.test(s))) return DENIED;
 

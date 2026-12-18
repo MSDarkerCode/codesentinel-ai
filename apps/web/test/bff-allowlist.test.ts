@@ -73,6 +73,8 @@ describe("UT-WEB-10 BFF allow-list matcher", () => {
     `/scans/${"a".repeat(65)}`,
     "/admin/a/b/c/d/e/f/g/h/i",
     "/ME",
+    "me",
+    "xme",
   ])("refuses the tricky path %j", (path) => {
     expect(allowed("GET", path)).toBe(false);
   });
