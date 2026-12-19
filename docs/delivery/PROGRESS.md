@@ -29,14 +29,14 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 39/143 tasks done · 174/655 effort-hours (27%)
+**Overall:** 40/143 tasks done · 176/655 effort-hours (27%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 20 | 12 | 0 | 0 | 62% | — |
-| S3 | 2027-01-04 → 2027-01-10 | 19 | 6 | 1 | 0 | 42% | — |
+| S3 | 2027-01-04 → 2027-01-10 | 19 | 7 | 0 | 0 | 44% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 8 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
 | S6 | 2027-01-25 → 2027-01-31 | 12 | 0 | 0 | 0 | 0% | M3 |
@@ -59,7 +59,7 @@
 | INT GitHub integration | 2 | 0 | 0% |
 | WEB Web frontend | 19 | 2 | 9% |
 | MLD ML data, training & benchmarks | 9 | 5 | 67% |
-| MLS ML service | 11 | 5 | 39% |
+| MLS ML service | 11 | 6 | 42% |
 | RUL Static rules & rule docs | 3 | 1 | 14% |
 | KB Knowledge base (RAG data) | 2 | 0 | 0% |
 | AI AI assistance layer | 16 | 0 | 0% |

@@ -1435,7 +1435,7 @@
       ],
       "deliverable": "pipeline/detect.py + tests",
       "acceptance": "Held-out detection accuracy does not drop; the held-out C miss is fixed without tuning to a new set",
-      "status": "in_progress",
+      "status": "done",
       "hours": 2.0
     },
     {
