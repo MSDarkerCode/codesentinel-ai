@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -47,6 +48,26 @@ def _dataset(folder: Path, train_rows: int = 48, valid_rows: int = 16) -> Path:
     fingerprints = {}
     for split, count, seed in (("train", train_rows, 1), ("valid", valid_rows, 2)):
         rows, ids = _rows(count, seed)
+        tokens._write_tokens(folder / f"{split}.tokens.arrow", rows, ids, [len(r) for r in ids])
+        fingerprints[split] = tokens._fingerprint(rows, ids)
+    manifest = {"version": VERSION, "setup": "S-A", "tokens": {"fingerprints": fingerprints}}
+    (folder / f"{VERSION}.json").write_text(json.dumps(manifest), encoding="utf-8")
+    return folder
+
+
+def _separable_dataset(folder: Path) -> Path:
+    """Label 1 rows use tokens 8-29 and label 0 rows tokens 31-58: a tiny model must learn it."""
+    folder.mkdir(parents=True, exist_ok=True)
+    fingerprints = {}
+    for split, count, seed in (("train", 96, 1), ("valid", 32, 2)):
+        rng = random.Random(seed)  # noqa: S311 - synthetic test data
+        rows, ids = [], []
+        for index in range(count):
+            label = index % 2
+            low, high = (8, 30) if label else (31, 59)
+            body = [rng.randrange(low, high) for _ in range(rng.randrange(4, 20))]
+            rows.append((f"devign:{seed}-{index}", label, "c"))
+            ids.append([0, *body, 2])
         tokens._write_tokens(folder / f"{split}.tokens.arrow", rows, ids, [len(r) for r in ids])
         fingerprints[split] = tokens._fingerprint(rows, ids)
     manifest = {"version": VERSION, "setup": "S-A", "tokens": {"fingerprints": fingerprints}}
@@ -215,6 +236,34 @@ def test_resume_after_a_crash_gives_exactly_the_uninterrupted_run(
         assert x == y
     pred_a = pq.read_table(tmp_path / "straight" / "valid_pred.parquet").to_pydict()
     assert pred_a == pq.read_table(interrupted / "valid_pred.parquet").to_pydict()
+
+
+def test_the_labels_reach_the_loss_the_right_way_round(tmp_path: Path) -> None:
+    data = _separable_dataset(tmp_path / "data")
+    out = tmp_path / "run"
+    done = _train(
+        data,
+        out,
+        "--epochs",
+        "3",
+        "--lr",
+        "3e-3",
+        "--batch",
+        "8",
+        "--accumulation",
+        "1",
+        "--no-mlflow",
+    )
+    assert done.returncode == 0, done.stderr[-2000:]
+    valid = json.loads((out / "metrics.json").read_text())["valid"]
+    assert valid["roc_auc"] > 0.95 and valid["f1_at_0.5"] > 0.9
+
+
+def test_checkpoints_load_without_pickle_code_execution() -> None:
+    source = TRAINER.read_text(encoding="utf-8")
+    calls = re.findall(r"torch\.load\([^)]*\)", source)
+    assert calls and all("weights_only=True" in call for call in calls)
+    assert "import pickle" not in source and "safe_serialization=True" in source
 
 
 def test_early_stopping_ends_after_one_epoch_without_improvement(tmp_path: Path) -> None:
