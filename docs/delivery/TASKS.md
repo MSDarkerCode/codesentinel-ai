@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**143 tasks** · agent effort ≈ **626 h** · owner tasks ≈ **29 h** · ✅ done: 39 · ⬜ todo: 82 · 🟥 blocked: 22
+**143 tasks** · agent effort ≈ **626 h** · owner tasks ≈ **29 h** · ✅ done: 39 · ⬜ todo: 81 · 🟦 in_progress: 1 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -165,7 +165,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-MLS-001 | ML service skeleton: FastAPI lifespan, health/ready, error envelope, service-JWT verification, structlog | DA-ML | S1 | M | T-INF-002, T-CON-001 | FR-SYS-01, NFR-SEC-03, ERROR_HANDLING, ML_ARCHITECTURE, MODEL_SERVING | ✅ |
 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | DA-ML | S2 | L | T-MLS-001 | FR-ML-01, FR-ANL-02, A-11, DATA_PREPROCESSING | ✅ |
 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | S3 | L | T-MLS-002, T-HUM-004 | FR-ML-02, ADR-0012, ADR-0025 | ✅ |
-| T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S3 | S | T-MLS-002 | FR-ML-01, DATA_PREPROCESSING | ⬜ |
+| T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S3 | S | T-MLS-002 | FR-ML-01, DATA_PREPROCESSING | 🟦 |
 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | DA-ML | S3 | S | T-MLS-002, T-MLD-002 | FR-ML-01, DATA_PREPROCESSING | ✅ |
 | T-MLS-011 | features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit | DA-ML | S3 | S | T-MLD-003, T-MLS-010 | FR-ML-03, FEATURE_ENGINEERING | ✅ |
 | T-MLS-004 | Model registry/manifest loader + inference runners (ORT, XGBoost, sklearn) + calibrators | DA-ML | S4 | L | T-MLD-006, T-MLD-007 | FR-ML-04, FR-ML-05, FR-ML-06, FR-ML-10, FR-ML-11, MODEL_REGISTRY, MODEL_VERSIONING | ⬜ |

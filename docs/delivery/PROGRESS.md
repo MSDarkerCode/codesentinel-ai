@@ -36,7 +36,7 @@
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
 | S2 | 2026-12-28 → 2027-01-03 | 20 | 12 | 0 | 0 | 62% | — |
-| S3 | 2027-01-04 → 2027-01-10 | 19 | 6 | 0 | 0 | 42% | — |
+| S3 | 2027-01-04 → 2027-01-10 | 19 | 6 | 1 | 0 | 42% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 8 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
 | S6 | 2027-01-25 → 2027-01-31 | 12 | 0 | 0 | 0 | 0% | M3 |
@@ -70,7 +70,7 @@
 | REL Releases | 4 | 0 | 0% |
 | HUM Human-owned tasks | 16 | 7 | 28% |
 
-**Ready to start now (24):** all dependencies done
+**Ready to start now (23):** all dependencies done
 
 | ID | Task | Agent | Sprint |
 |---|---|---|---|
@@ -87,7 +87,6 @@
 | T-WEB-003 | Design-system components: SeverityBadge, RiskScore, ModelChip, AgreementBadge, KpiTile, EmptyState, Skeletons | DA-FE | S2 |
 | T-INF-006 | SSE spike: 5-minute stream through Vercel and the chosen host; buffering/timeouts | DA-INFRA | S2 |
 | T-HUM-007 | Run CodeBERT training sessions on free GPU notebooks; upload checkpoints | HU-OWNER | S3 |
-| T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S3 |
 | T-RUL-002 | Rule docs (overview, why, safe patterns, false positives) for every fast rule | DA-DOC | S3 |
 | T-RUL-003 | Rule backlog: c.signed-length, c.fopen-no-fclose, c.malloc-no-free, c.uninitialized-local, c.int-overflow-alloc, c.toctou-access, py.shadowed-builtin; each with fixtures; new pack version | DA-ML | S6 |
 | T-GW-003 | Rate limiting (sliding window Lua), daily quotas, idempotency middleware | DA-BE | S3 |
