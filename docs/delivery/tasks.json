@@ -1096,7 +1096,7 @@
       ],
       "deliverable": "apps/web/scripts/admin-grant, README note",
       "acceptance": "Grants and revokes admin by email; refuses an unknown email; never prints secrets; role shows in the next minted JWT (test)",
-      "status": "todo",
+      "status": "done",
       "hours": 2.0
     },
     {
