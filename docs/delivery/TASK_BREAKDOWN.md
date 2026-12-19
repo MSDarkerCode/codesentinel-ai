@@ -36,7 +36,7 @@ Objective (OBJ-n)                      → why       (PROJECT_BRIEF)
 |---|---|---|---|---|---|
 | EP-00 | Planning | 4 | 48 | 4 | S0–S0 |
 | EP-01 | Platform foundations | 20 | 72 | 11 | S1–S5 |
-| EP-02 | Identity & access | 10 | 24 | 5 | S2–S3 |
+| EP-02 | Identity & access | 10 | 24 | 6 | S2–S3 |
 | EP-03 | Detection models | 9 | 54 | 5 | S1–S10 |
 | EP-04 | Analysis engine | 12 | 64 | 6 | S1–S7 |
 | EP-05 | Snippet analysis experience | 13 | 70 | 1 | S2–S6 |
