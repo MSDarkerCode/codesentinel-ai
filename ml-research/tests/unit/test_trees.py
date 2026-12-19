@@ -137,6 +137,17 @@ def test_ml_threshold_metrics_report_mcc_flagged_share_and_the_flag_everything_f
     assert scores["mcc_at_best_f1"] == 0.0
 
 
+def test_ml_mcc_and_flagged_share_are_taken_at_the_best_f1_threshold_not_at_half() -> None:
+    y = np.array([1, 1, 1, 0, 0, 0, 0, 0], dtype=np.int8)
+    p = np.array([0.40, 0.35, 0.30, 0.20, 0.15, 0.10, 0.05, 0.01])  # perfect order, all below 0.5
+    scores = trees._scores(y, p)
+    assert scores["best_f1"] == pytest.approx(1.0)
+    assert scores["best_f1_threshold"] == pytest.approx(0.30)
+    assert scores["flagged_share_at_best_f1"] == pytest.approx(3 / 8)
+    assert scores["mcc_at_best_f1"] == pytest.approx(1.0)
+    assert scores["f1_at_0.5"] == 0.0
+
+
 def test_early_stopping_uses_pr_auc_and_fifty_rounds() -> None:
     model = trees.make_xgboost({"scale_pos_weight_mode": "none"}, 1, 1.0)
     assert model.get_params()["eval_metric"][-1] == "aucpr"

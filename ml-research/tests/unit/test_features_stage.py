@@ -74,6 +74,10 @@ def test_unit_rule_uses_the_module_unit_when_there_is_no_function() -> None:
     assert row.vector[names.index("is_module")] == 1 if "is_module" in names else True
 
 
+def test_unit_rule_excludes_a_module_unit_the_service_does_not_score() -> None:
+    assert _features.featurize("int a = 1;\nint b = 2;\n", "c").reason == _features.NO_UNIT
+
+
 def test_unit_rule_excludes_text_with_no_unit() -> None:
     assert _features.featurize(COMMENT_ONLY, "c").reason == "NO_UNIT"
 
