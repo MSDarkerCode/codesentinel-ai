@@ -132,6 +132,8 @@ flowchart LR
 
 **The Devign test and validation splits are never filtered**, so results remain comparable with published numbers.
 
+**Rows the service cannot score (T-MLD-004).** Devign valid and test rows that the serving path refuses or never model-scores (`prepare()` errors such as SYNTAX, LINES, MINIFIED, and units that are too small) are excluded from the tree-model matrices and counted per split, source and reason in the data report. Their uids are kept under `processed/` (git-ignored). The official split itself stays intact, so T-MLD-006 can still report the comparable full-split number with a documented fallback.
+
 ### 5.4 Deduplication and leakage control
 
 | Step | Method | Scope |
