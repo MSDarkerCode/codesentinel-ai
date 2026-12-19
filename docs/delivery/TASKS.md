@@ -27,7 +27,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 ## 2. Inventory by Workstream
 
 <!-- GENERATED:inventory -->
-**143 tasks** · agent effort ≈ **626 h** · owner tasks ≈ **29 h** · ✅ done: 38 · ⬜ todo: 83 · 🟥 blocked: 22
+**143 tasks** · agent effort ≈ **626 h** · owner tasks ≈ **29 h** · ✅ done: 38 · ⬜ todo: 82 · 🟦 in_progress: 1 · 🟥 blocked: 22
 
 
 ### PLN: Planning & documentation (4)
@@ -152,7 +152,7 @@ Detailed per-task fields (deliverable, acceptance) are in `tasks.json`. When a t
 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | DA-ML | S2 | L | T-MLD-001, T-HUM-004 | ADR-0011, NFR-ML-01, DATASET_SPECIFICATION | ✅ |
 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | S3 | L | T-MLS-002 | FR-ML-03, SYSTEM_DESIGN, ML_MODEL_SPECIFICATION, FEATURE_ENGINEERING | ✅ |
 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | S3 | L | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010, T-MLS-011 | FR-ML-05, FR-ML-06, NFR-ML-05, SM-06, ML_MODEL_SPECIFICATION, XGBOOST_SPECIFICATION, GRADIENT_BOOSTING_SPECIFICATION, MODEL_TRAINING | ✅ |
-| T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | S3 | L | T-MLD-002 | FR-ML-04, A-06, C-TEC-07, ML_MODEL_SPECIFICATION, CODEBERT_SPECIFICATION, MODEL_TRAINING | ⬜ |
+| T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | S3 | L | T-MLD-002 | FR-ML-04, A-06, C-TEC-07, ML_MODEL_SPECIFICATION, CODEBERT_SPECIFICATION, MODEL_TRAINING | 🟦 |
 | T-MLD-009 | DS-3/DS-4 known-bad / known-good suites (synthetic, own code, committed under ml-research/project/): ≥ 60 known-bad and ≥ 60 known-good units per DATASET_SPECIFICATION §3; measure rule hits per rule on known-good (≤ 1) and replace the 0.60 priors with measured values in a new pack version | DA-ML | S4 | M | T-MLS-003 | NFR-ML-06, MLT-31, AC-F03-7, DATASET_SPECIFICATION, STATIC_ANALYSIS_DESIGN | ⬜ |
 | T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | DA-ML | S4 | L | T-MLD-004, T-HUM-007, T-MLD-009 | FR-ML-07, FR-ML-08, ADR-0010, SM-06, SM-07, SM-08, SM-09, MODEL_EVALUATION, MODEL_COMPARISON | ⬜ |
 | T-MLD-007 | ONNX export + dynamic INT8 quantization; F1 and latency comparison | DA-ML | S4 | M | T-HUM-007 | ADR-0009, NFR-ML-04, NFR-PERF-03, SM-10, A-09, MODEL_EVALUATION, CODEBERT_SPECIFICATION | ⬜ |

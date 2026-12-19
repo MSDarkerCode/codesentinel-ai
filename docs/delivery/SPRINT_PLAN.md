@@ -161,7 +161,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-OBS-001 | Observability baseline: OTel in all services, pino/structlog with trace IDs, redaction tests | DA-INFRA | M | T-GW-001, T-MLS-001, T-WEB-001 | ⬜ |
 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | DA-ML | L | T-MLS-002 | ✅ |
 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | DA-ML | L | T-MLD-002, T-MLD-003, T-MLS-003, T-MLS-010, T-MLS-011 | ✅ |
-| T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | L | T-MLD-002 | ⬜ |
+| T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | DA-ML | L | T-MLD-002 | 🟦 |
 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | DA-ML | L | T-MLS-002, T-HUM-004 | ✅ |
 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | DA-ML | S | T-MLS-002 | ⬜ |
 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | DA-ML | S | T-MLS-002, T-MLD-002 | ✅ |
