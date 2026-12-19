@@ -24,6 +24,8 @@
 ### Known issues / limitations
 - Real C++ that calls `delete(p)` with no other C++ construct now reads as C. The snippet is valid in both languages.
 - A-11 (real-repository detection accuracy) is still unmeasured; it needs DS-5.
+- The held-out set was read after its first run (39/40 = 97.5%) and the fix was written with that miss in view, so 40/40 is a regression result, not an unbiased accuracy figure. The honest estimate is still 97.5% until DS-5 (A-11) exists.
+- The first entry of `C_KEYWORD_NAMES` in `tests/unit/pipeline/test_detect.py` is the same snippet as the held-out miss; the other five are new.
 
 ### Next steps
 1. Owner reviews and squash-merges the PR.
