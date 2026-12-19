@@ -1376,7 +1376,7 @@
       ],
       "deliverable": "training/train_codebert.py + notebook",
       "acceptance": "1-epoch dry run on a subset completes; resume works",
-      "status": "todo",
+      "status": "done",
       "hours": 8.0
     },
     {

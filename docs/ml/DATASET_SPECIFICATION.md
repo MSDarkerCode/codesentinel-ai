@@ -178,7 +178,7 @@ S-A is near balanced. S-B is ~10–15% positive after merging (estimate; measure
 
 - Features: FEATURE_SPEC v1 → `processed/{setup}/{split}.features.parquet` (T-MLD-004, `ml-research/data/features.py`). Each row gets exactly the vector the service would compute for the unit it would score: `prepare(code, "c")` (the language hint), the fast rules, then the first non-module unit; the `<module>` unit when there is no function; otherwise the row is excluded (`NO_UNIT`). A first unit the service never model-scores is excluded (`TOO_SMALL`, `UNIT_CAP`), and so is a row `prepare()` refuses (`PARSE_ERROR:SYNTAX`, `PAYLOAD_TOO_LARGE:LINES`, `PARSE_ERROR:MINIFIED`). The same rule holds for train, valid and test. Counts per split, source and reason are in the data report (`rows_in = rows_out + excluded`); the excluded uids are in `{split}.excluded.parquet` (git-ignored). The stage stops training when more than 10% of a split is excluded.
 - Exclusions are not random: on the S-A train split the excluded rows are 60.7% positive against 46.3% for all rows, so the kept train positive rate is 45.3% (data-2026.12.3).
-- Tokens: CodeBERT tokenizer, first 512 tokens → `processed/{setup}/{split}.tokens.arrow` (training); windowing is applied only at inference and in the windowing ablation.
+- Tokens: CodeBERT tokenizer, `<s>` + first 510 tokens + `</s>` → `processed/{setup}/{train,valid}.tokens.arrow` (training; T-MLD-005, `ml-research/data/tokens.py`); windowing is applied only at inference and in the windowing ablation. The rows are the features stage's kept rows; a row whose model text is empty after cleaning is excluded and counted. The test split is never tokenized for training, and its tokens never leave the laptop.
 
 ---
 

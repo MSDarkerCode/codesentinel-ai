@@ -96,6 +96,9 @@ def render_report(manifest: Mapping[str, Any]) -> str:
     features = manifest.get("features")
     if features:
         lines += _features_section(features)
+    tokens = manifest.get("tokens")
+    if tokens:
+        lines += _tokens_section(tokens)
     lines += ["", "## Removed and flagged", "", "| Step | Count |", "|---|---|"]
     for step, count in sorted(manifest["counts"].items()):
         lines.append(f"| {step} | {count} |")
@@ -173,6 +176,37 @@ def _features_section(features: Mapping[str, Any]) -> list[str]:
             lines += [f"| {split} | {source} | {name} |" for name in names]
             if not names:
                 lines.append(f"| {split} | {source} | none |")
+    return lines
+
+
+def _tokens_section(tokens: Mapping[str, Any]) -> list[str]:
+    """Rows, exclusions and token lengths of the CodeBERT token files (T-MLD-005)."""
+    lines = [
+        "",
+        "## Tokens (CodeBERT)",
+        "",
+        f"Tokenizer {tokens['base_source']} at revision {tokens['base_revision']}. "
+        f"Training uses the first window of {tokens['window_tokens']} tokens. "
+        f"Splits written: {' '.join(tokens['splits_written'])} (test is never tokenized here).",
+        "",
+        "| Split | Source | Rows in | Rows out | Excluded | Cut to window | p50 | p95 | Max |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for split, sources in tokens["splits"].items():
+        for source, entry in sources.items():
+            lines.append(
+                f"| {split} | {source} | {entry['rows_in']} | {entry['rows_out']} "
+                f"| {entry['excluded_total']} | {entry['rows_cut_to_first_window']} "
+                f"| {entry['n_tokens_p50']} | {entry['n_tokens_p95']} | {entry['n_tokens_max']} |"
+            )
+    reasons = [
+        f"| {split} | {source} | {reason} | {count} |"
+        for split, sources in tokens["splits"].items()
+        for source, entry in sources.items()
+        for reason, count in entry["excluded"].items()
+    ]
+    if reasons:
+        lines += ["", "| Split | Source | Exclusion reason | Rows |", "|---|---|---|---|", *reasons]
     return lines
 
 

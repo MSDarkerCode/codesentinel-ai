@@ -11,6 +11,8 @@ dependencies = [
   "scikit-learn==1.10.0",
   "optuna>=5.1.0,<6",
   "mlflow-skinny>=3.18.2,<4",
+  "torch==2.15.0",
+  "transformers==5.27.1",
 ]
 
 [dependency-groups]
@@ -22,10 +24,19 @@ dev = [
 
 [tool.uv]
 package = false
+# Transitive releases under two days old when torch and transformers were added (T-MLD-005).
+constraint-dependencies = ["regex<2026.12.19", "filelock<4.7.0", "typer<0.29.5"]
 
 # Shared preprocessing comes from the serving code, never a copy (ML_ARCHITECTURE AR-1).
 [tool.uv.sources]
 codesentinel-ml = { path = "../apps/ml", editable = true }
+# Linux CI would otherwise pull several GB of CUDA wheels. Only torch may come from this index.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.ruff]
 extend = "../apps/ml/pyproject.toml"
@@ -33,6 +44,9 @@ extend = "../apps/ml/pyproject.toml"
 # Paths in the extended file resolve against apps/ml, so repeat the test exception here.
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
+# The GPU notebook runs git and pip with fixed arguments and downloads pinned, hash-checked files;
+# its settings come first, so imports follow them, and the one trainer call is a single long line.
+"notebooks/*.ipynb" = ["S603", "S607", "S310", "E402", "E501"]
 
 [tool.mypy]
 python_version = "3.13"

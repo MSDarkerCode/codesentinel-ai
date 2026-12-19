@@ -136,6 +136,14 @@ Anything an agent decides that changes a documented behaviour must become a *Pro
 - **Consequences:** OQ-04 is Decided. Three follow-up tasks are logged: T-DB-004 (identity index migration), T-DOC-003 (auth doc refresh), T-AUTH-005 (`dev:token` and local JWKS).
 - **Links:** T-HUM-006 · OQ-04 · ADR-0006 · T-AUTH-001 · T-AUTH-002
 
+### D-015: CodeBERT base weights (L-03) accepted for use under MIT
+- **Date:** 2026-12-19 · **Decider:** HU-OWNER · **Status:** Accepted
+- **Context:** The Hugging Face model card for `microsoft/codebert-base` states no licence. The `microsoft/CodeBERT` GitHub repository, from the same authors, is MIT. T-MLD-005 fine-tunes the model and the derivative ships in the ML image.
+- **Decision:** L-03 is used under MIT, the licence of the `microsoft/CodeBERT` repository. The owner accepts the residual risk that the model card is silent. The pinned revision is `3b0952fe…` (`ml-research/data/sources.yaml`).
+- **Alternatives:** Ask the authors for written confirmation (not pursued now); drop CodeBERT (rejected, it is one of the three models).
+- **Consequences:** `DATASET_LICENSES.md` L-03 is updated. The MIT notice for CodeBERT goes into `THIRD_PARTY_NOTICES.md` (LIC-5, DA-SEC follow-up).
+- **Links:** T-MLD-005 · L-03 · LIC-5
+
 ---
 
 ## 4. Architecture Decisions (summary)

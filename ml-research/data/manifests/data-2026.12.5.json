@@ -1,0 +1,232 @@
+{
+  "assertions": {
+    "bigvul_leakage_units_checked": 0,
+    "bigvul_leakage_violations": 0,
+    "checksums": "pass",
+    "devign_split_sizes": "pass",
+    "labels_are_0_or_1": "pass"
+  },
+  "counts": {
+    "devign_partial_parse": 840,
+    "devign_train_dropped_exact_duplicates": 782,
+    "devign_train_dropped_label_conflict_rows": 516,
+    "devign_unparsed": 0,
+    "devign_unsegmented": 782
+  },
+  "created": "2026-12-19",
+  "derived_from": "data-2026.12.4",
+  "features": {
+    "feature_count": 49,
+    "feature_spec": "v1",
+    "fingerprints": {
+      "test": "8f744feb50a7ce21bb2d388fefac0eb88abd6e8bb6a36997e580440efb62f7b0",
+      "train": "115291d21b74a5aa76ba942a56e96394d7d50b7dcca962f0550b413f23271022",
+      "valid": "3d1152ce06b292786619b07b415295bf4931f9809d1f68c3d5d7ee0032d24b32"
+    },
+    "language_hint": "record language",
+    "max_excluded_share": 0.1,
+    "pipeline_commit": "7caffdc4832ba48a5da6e0422e922d84ae0a5ce5",
+    "rule_pack": "2026.12",
+    "serving_languages": {
+      "c": 24296
+    },
+    "splits": {
+      "test": {
+        "devign": {
+          "constant_features": [
+            "api_deserialize",
+            "api_sql_concat",
+            "api_random",
+            "api_html_sink",
+            "lang_c",
+            "lang_cpp",
+            "lang_python",
+            "lang_javascript"
+          ],
+          "excluded": {
+            "NO_UNIT": 1,
+            "PARSE_ERROR:SYNTAX": 68,
+            "PAYLOAD_TOO_LARGE:LINES": 5,
+            "TOO_SMALL": 119
+          },
+          "excluded_share": 0.0706,
+          "excluded_total": 193,
+          "rows_in": 2732,
+          "rows_out": 2539
+        }
+      },
+      "train": {
+        "devign": {
+          "constant_features": [
+            "api_deserialize",
+            "api_sql_concat",
+            "api_html_sink",
+            "lang_c",
+            "lang_cpp",
+            "lang_python",
+            "lang_javascript"
+          ],
+          "excluded": {
+            "NO_UNIT": 14,
+            "PARSE_ERROR:MINIFIED": 1,
+            "PARSE_ERROR:SYNTAX": 582,
+            "PAYLOAD_TOO_LARGE:LINES": 43,
+            "TOO_SMALL": 683
+          },
+          "excluded_share": 0.0644,
+          "excluded_total": 1323,
+          "rows_in": 20556,
+          "rows_out": 19233
+        }
+      },
+      "valid": {
+        "devign": {
+          "constant_features": [
+            "api_deserialize",
+            "api_sql_concat",
+            "api_html_sink",
+            "lang_c",
+            "lang_cpp",
+            "lang_python",
+            "lang_javascript"
+          ],
+          "excluded": {
+            "NO_UNIT": 2,
+            "PARSE_ERROR:SYNTAX": 73,
+            "PAYLOAD_TOO_LARGE:LINES": 3,
+            "TOO_SMALL": 130
+          },
+          "excluded_share": 0.0761,
+          "excluded_total": 208,
+          "rows_in": 2732,
+          "rows_out": 2524
+        }
+      }
+    },
+    "unit_rule": "first non-module unit then module unit else excluded"
+  },
+  "outputs_fingerprint": "8014e6ce93e34cb8d07d2ef54560f2b19cde3bb52f3963a51e1077e62a6cd771",
+  "overlap": {
+    "train_vs_test": {
+      "exact_rows": 335,
+      "near_rows": 377
+    },
+    "train_vs_valid": {
+      "exact_rows": 374,
+      "near_rows": 402
+    },
+    "valid_vs_test": {
+      "exact_rows": 29,
+      "near_rows": 45
+    }
+  },
+  "pipeline": {
+    "commit": "2b9bfe4e9c63dd856fe3443206470925dab5b45d",
+    "grammars": {
+      "tree-sitter": "0.27.0",
+      "tree-sitter-c": "0.24.2",
+      "tree-sitter-cpp": "0.23.4",
+      "tree-sitter-javascript": "0.25.0",
+      "tree-sitter-python": "0.25.0"
+    },
+    "minhash": {
+      "gram": 5,
+      "permutations": 128,
+      "prefilter": 0.7,
+      "threshold": 0.9
+    }
+  },
+  "seed": 42,
+  "setup": "S-A",
+  "signature_fingerprint": "ffef7663d428f2bedda82fed58270955b01054f2721def85cb1f1ed891217a26",
+  "sources": {
+    "devign": {
+      "files": {
+        "test-00000-of-00001.parquet": {
+          "sha256": "259c944eb4f8689e83895de476a00fe4cadf4839636769e725d3744fc36cfcd5",
+          "size": 2227970
+        },
+        "train-00000-of-00001.parquet": {
+          "sha256": "e319c83e2e816a10aeeebe78668aa95b757b04e555700bf5f826766b0e80bb06",
+          "size": 17847670
+        },
+        "validation-00000-of-00001.parquet": {
+          "sha256": "a17a76ed040d7f8657d1ff741f967b44704c008101ac958e2990ad468203cfa4",
+          "size": 2214315
+        }
+      },
+      "licence_id": "L-01",
+      "revision": "69bd48c03223c2104342acd9a807caf61ac3efb8",
+      "rows_read": 27318
+    }
+  },
+  "splits": {
+    "test": {
+      "positive_rate": 0.45937,
+      "rows": 2732
+    },
+    "train": {
+      "positive_rate": 0.463222,
+      "rows": 20556
+    },
+    "valid": {
+      "positive_rate": 0.43448,
+      "rows": 2732
+    }
+  },
+  "timings_seconds": {
+    "devign_overlap_report": 9.41,
+    "devign_train_dedup": 0.02,
+    "features_stage": 108.66,
+    "gate_and_checksums": 0.02,
+    "leakage_assertion": 0.0,
+    "read_and_digest_devign": 46.25,
+    "tokens_stage": 20.14,
+    "total": 55.78
+  },
+  "tokens": {
+    "base_files_digest": "31e439d57d1225fdf79c665b49904a8f37aed25ea7e6ec7a184e03b975f708cb",
+    "base_revision": "3b0952feddeffad0063f274080e3c23d75e7eb39",
+    "base_source": "codebert_base",
+    "bpe_json_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+    "fingerprints": {
+      "train": "2f294361482403f627c8821f400758dbb08c5307ae07c4303d3ff43b74e726dd",
+      "valid": "06fd9b69e4fd2d0215f061062523ad6bfb083aaa2df4254a130fffbec1afcc90"
+    },
+    "splits": {
+      "train": {
+        "devign": {
+          "excluded": {},
+          "excluded_total": 0,
+          "n_tokens_max": 12103,
+          "n_tokens_p50": 299,
+          "n_tokens_p95": 1880,
+          "rows_cut_to_first_window": 6012,
+          "rows_in": 19233,
+          "rows_out": 19233
+        }
+      },
+      "valid": {
+        "devign": {
+          "excluded": {},
+          "excluded_total": 0,
+          "n_tokens_max": 8340,
+          "n_tokens_p50": 284,
+          "n_tokens_p95": 1970,
+          "rows_cut_to_first_window": 771,
+          "rows_in": 2524,
+          "rows_out": 2524
+        }
+      }
+    },
+    "splits_written": [
+      "train",
+      "valid"
+    ],
+    "window_tokens": 510
+  },
+  "version": "data-2026.12.5",
+  "warnings": [
+    "train: 7 features are constant over the kept rows"
+  ]
+}

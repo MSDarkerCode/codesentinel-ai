@@ -18,7 +18,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from app.pipeline import prepare
+from app.pipeline import Prepared, prepare
 from app.pipeline.errors import PipelineError
 from app.pipeline.features import contexts_for, extract
 from app.pipeline.rules import run_rules
@@ -42,24 +42,28 @@ def error_reason(error: PipelineError) -> str:
     return f"{error.code}:{error.reason}"
 
 
+def select_unit(prepared: Prepared) -> tuple[int | None, str | None]:
+    """Index of the unit the service would score (rule above) or the reason there is none."""
+    units = prepared.segmentation.units
+    function = next((i for i, unit in enumerate(units) if unit.kind != "module"), None)
+    if function is not None:
+        reason = units[function].unscored_reason
+        return (None, reason) if reason is not None else (function, None)
+    module = next((i for i, unit in enumerate(units) if unit.kind == "module"), None)
+    if module is None or not units[module].scored:
+        return None, NO_UNIT
+    return module, None
+
+
 def featurize(code: str, language: str) -> RowFeatures:
     """The serving-path vector of a row, or why the service would not score it."""
     try:
         prepared = prepare(code, language)
         hits = [hit.to_rule_hit() for hit in run_rules(prepared).hits]
         contexts = contexts_for(prepared, hits, scored_only=False)
-        units = prepared.segmentation.units
-        function = next((i for i, unit in enumerate(units) if unit.kind != "module"), None)
-        if function is not None:
-            reason = units[function].unscored_reason
-            if reason is not None:
-                return RowFeatures(None, reason, prepared.parsed.language)
-            chosen = function
-        else:
-            module = next((i for i, unit in enumerate(units) if unit.kind == "module"), None)
-            if module is None or not units[module].scored:
-                return RowFeatures(None, NO_UNIT, prepared.parsed.language)
-            chosen = module
+        chosen, reason = select_unit(prepared)
+        if chosen is None:
+            return RowFeatures(None, reason, prepared.parsed.language)
         vector = extract([contexts[chosen]])[0]
     except PipelineError as error:
         return RowFeatures(None, error_reason(error))

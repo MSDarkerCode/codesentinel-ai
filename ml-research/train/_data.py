@@ -16,22 +16,25 @@ from typing import Any
 
 import numpy as np
 import pyarrow.parquet as pq
+from _metrics import TrainError
 from app.pipeline.features import FEATURE_SPEC
 from numpy.typing import NDArray
 
 FEATURE_NAMES = tuple(f.name for f in FEATURE_SPEC)
 TRAINING_SPLITS = ("train", "valid")
 MAX_EXCLUDED_SHARE = 0.10
+__all__ = [
+    "FEATURE_NAMES",
+    "MAX_EXCLUDED_SHARE",
+    "TRAINING_SPLITS",
+    "Split",
+    "TrainError",
+    "check_excluded_share",
+    "data_manifest",
+    "fingerprint",
+    "load_split",
+]
 _VERSION = re.compile(r"^data-(\d{4}\.\d{2})\.(\d+)\.json$")
-
-
-class TrainError(Exception):
-    """A refusal with a code and numbers, never a row's content."""
-
-    def __init__(self, code: str, **details: object) -> None:
-        extra = " ".join(f"{k}={v}" for k, v in sorted(details.items()))
-        super().__init__(f"{code} {extra}".strip())
-        self.code = code
 
 
 @dataclass(frozen=True)

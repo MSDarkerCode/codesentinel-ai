@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import _data
+import _metrics
 import joblib
 import numpy as np
 import optuna
@@ -39,13 +40,7 @@ from app.pipeline.rules import pack_version
 from numpy.typing import NDArray
 from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.metrics import (
-    accuracy_score,
     average_precision_score,
-    f1_score,
-    log_loss,
-    matthews_corrcoef,
-    precision_recall_curve,
-    roc_auc_score,
 )
 from sklearn.model_selection import StratifiedGroupKFold
 
@@ -54,12 +49,7 @@ SEED = 42
 FOLDS = 5
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RESEARCH_ROOT = Path(__file__).resolve().parents[1]
-#: Early stopping (and later calibration and thresholds) use the valid split, so its metrics are
-#: optimistic. The unbiased number is the single test run of T-MLD-006 (EP-1).
-VALID_NOTE = (
-    "valid metrics are optimistic: early stopping and later calibration use the valid split; "
-    "the unbiased number is the single final test run"
-)
+VALID_NOTE = _metrics.VALID_NOTE
 _PRUNER_STARTUP = 5
 _PRUNER_WARMUP_STEPS = (
     1  # the first fold report is not judged; pruning starts after the 2nd fold (MODEL_TRAINING §5)
@@ -270,28 +260,6 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _scores(y: NDArray[np.int8], p: NDArray[np.float64]) -> dict[str, float]:
-    precision, recall, thresholds = precision_recall_curve(y, p)
-    f1 = 2 * precision * recall / np.maximum(precision + recall, 1e-12)
-    best = int(np.nanargmax(f1[:-1]))
-    at_half = (p >= 0.5).astype(int)
-    at_best = (p >= thresholds[best]).astype(int)
-    base_rate = float(np.mean(y))
-    return {
-        "pr_auc": float(average_precision_score(y, p)),
-        "roc_auc": float(roc_auc_score(y, p)),
-        "log_loss": float(log_loss(y, np.clip(p, 1e-7, 1 - 1e-7))),
-        "f1_at_0.5": float(f1_score(y, at_half)),
-        "accuracy_at_0.5": float(accuracy_score(y, at_half)),
-        "best_f1": float(f1[best]),
-        "best_f1_threshold": float(thresholds[best]),
-        "mcc_at_best_f1": float(matthews_corrcoef(y, at_best)),
-        "flagged_share_at_best_f1": float(np.mean(at_best)),
-        "no_skill_pr_auc": base_rate,
-        "no_skill_f1": 2 * base_rate / (1 + base_rate),
-    }
-
-
 def fit_final(
     config: TreeConfig, params: dict[str, Any], train: _data.Split, valid: _data.Split
 ) -> tuple[NDArray[np.float64], dict[str, Any], Path, dict[str, float]]:
@@ -359,7 +327,7 @@ def run(config: TreeConfig) -> TreeResult:
     best = study.best_trial
     search_done = config.clock()
     probabilities, extra, model_path, importance = fit_final(config, best.params, train, valid)
-    metrics = _scores(valid.y, probabilities)
+    metrics = _metrics.scores(valid.y, probabilities)
     metrics["cv_mean_pr_auc"] = float(best.value) if best.value is not None else float("nan")
     metrics["trials_complete"] = float(len(complete))
     metrics["trials_pruned"] = float(sum(1 for t in study.trials if t.state.name == "PRUNED"))
