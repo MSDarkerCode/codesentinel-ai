@@ -185,7 +185,7 @@ def _tokens_section(tokens: Mapping[str, Any]) -> list[str]:
         "",
         "## Tokens (CodeBERT)",
         "",
-        f"Tokenizer {tokens['tokenizer_source']} at revision {tokens['tokenizer_revision']}. "
+        f"Tokenizer {tokens['base_source']} at revision {tokens['base_revision']}. "
         f"Training uses the first window of {tokens['window_tokens']} tokens. "
         f"Splits written: {' '.join(tokens['splits_written'])} (test is never tokenized here).",
         "",

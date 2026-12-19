@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -166,6 +167,17 @@ def test_the_stage_is_deterministic_and_makes_a_new_data_version(tmp_path: Path)
     assert second.manifest["version"] != first.manifest["version"]
     assert second.manifest["derived_from"] == first.manifest["version"]
     assert "features" in second.manifest and "tokens" in second.manifest
+
+
+def test_the_manifest_has_no_hex_value_under_a_token_like_key(tmp_path: Path) -> None:
+    """Gitleaks reads a hex value under a key containing "token" as an API key (T-MLD-005)."""
+    config = _ready(tmp_path, [(fn(i), i % 2) for i in range(1, 5)], [(fn(30), 0), (fn(31), 1)])
+    tokens.run(config, _tokenizer(tmp_path))
+    version = sorted(config.manifest_dir.glob("data-*.json"))[-1]
+    for line in version.read_text(encoding="utf-8").splitlines():
+        if re.search(r"[0-9a-f]{20,}", line):
+            key = line.split(":", 1)[0].lower()
+            assert not re.search(r"token|key|secret|auth|passw|credential", key), key
 
 
 def test_manifest_and_report_hold_counts_only(tmp_path: Path) -> None:

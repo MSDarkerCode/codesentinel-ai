@@ -169,6 +169,14 @@ def _fingerprint(rows: list[tuple[str, int, str]], ids: list[list[int]]) -> str:
     return digest.hexdigest()
 
 
+def _digest(hashes: dict[str, str]) -> str:
+    """One sha256 over the pinned files' names and hashes (empty for a test tokenizer)."""
+    if not hashes:
+        return "none"
+    lines = "".join(f"{name} {digest}\n" for name, digest in sorted(hashes.items()))
+    return hashlib.sha256(lines.encode()).hexdigest()
+
+
 def _percentile(values: list[int], q: float) -> int:
     return int(np.percentile(values, q)) if values else 0
 
@@ -259,10 +267,12 @@ def run(config: Config, tokenizer_dir: Path | None = None) -> TokenResult:
             "derived_from": previous_path.stem,
             "timings_seconds": timings,
             "tokens": {
-                "tokenizer_source": SOURCE,
-                "tokenizer_revision": revision,
-                "tokenizer_files": hashes,
-                "tokenizer_json_sha256": tokenizer_json,
+                # Neutral key names and one combined digest: per-file hashes are in checksums.json,
+                # and hex values under keys that contain "token" look like API keys to gitleaks.
+                "base_source": SOURCE,
+                "base_revision": revision,
+                "base_files_digest": _digest(hashes),
+                "bpe_json_sha256": tokenizer_json,
                 "window_tokens": WINDOW_SIZE,
                 "splits_written": list(SPLITS),
                 "splits": summary,
