@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
+import subprocess
 import sys
 import time
 from collections import Counter
@@ -37,7 +39,7 @@ from _report import write_manifest, write_report
 from _schema import DataError, Split, read_devign_split
 from app.pipeline.tokenize import CLS_ID, PAD_ID, SEP_ID, WINDOW_SIZE
 from prepare import Config
-from transformers import AutoTokenizer
+from tokenizers import Tokenizer
 
 #: Training and validation only. Test tokens are made by T-MLD-006 on the laptop when it needs them.
 SPLITS: tuple[Split, ...] = ("train", "valid")
@@ -75,19 +77,57 @@ def _tokenizer_dir(config: Config) -> tuple[Path, str, dict[str, str]]:
     return folder, str(source.revision), hashes
 
 
-def _load_tokenizer(folder: Path) -> Any:
-    tokenizer = AutoTokenizer.from_pretrained(
-        str(folder),
-        local_files_only=True,
-        model_max_length=1_000_000,  # windows are cut here
+#: Runs in a child process: transformers imports torch, whose OpenMP runtime must never share a
+#: process with xgboost's (macOS segfault). The child saves the fast tokenizer's own backend, so
+#: `tokenizers` gives exactly the ids `transformers` would, and prints the special token ids.
+_EXPORT = (
+    "import json, sys\n"
+    "from transformers import AutoTokenizer\n"
+    "t = AutoTokenizer.from_pretrained(sys.argv[1], local_files_only=True)\n"
+    "t.backend_tokenizer.save(sys.argv[2])\n"
+    "print(json.dumps([t.cls_token_id, t.pad_token_id, t.sep_token_id]))\n"
+)
+TOKENIZER_JSON = "tokenizer.json"
+_STAMP = ".tokenizer.json.stamp"
+
+
+def _source_hashes(folder: Path) -> dict[str, str]:
+    return {
+        p.name: _acquire.sha256_file(p)
+        for p in sorted(folder.iterdir())
+        if p.is_file() and p.name != TOKENIZER_JSON and not p.name.startswith(".")
+    }
+
+
+def export_tokenizer_json(folder: Path) -> tuple[Path, list[int]]:
+    """`folder/tokenizer.json` and the special ids, rebuilt whenever the pinned files change."""
+    target = folder / TOKENIZER_JSON
+    stamp = folder / _STAMP
+    sources = _source_hashes(folder)
+    if target.is_file() and stamp.is_file():
+        recorded = json.loads(stamp.read_text(encoding="utf-8"))
+        if recorded["sources"] == sources and recorded["json"] == _acquire.sha256_file(target):
+            return target, list(recorded["special"])
+    temporary = folder / (TOKENIZER_JSON + ".part")
+    child = subprocess.run(  # noqa: S603 - fixed interpreter and script, paths as arguments
+        [sys.executable, "-I", "-c", _EXPORT, str(folder), str(temporary)],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=300,
     )
-    if (tokenizer.cls_token_id, tokenizer.pad_token_id, tokenizer.sep_token_id) != (
-        CLS_ID,
-        PAD_ID,
-        SEP_ID,
-    ):
+    special = [int(i) for i in json.loads(child.stdout.strip().splitlines()[-1])]
+    temporary.replace(target)
+    record = {"sources": sources, "json": _acquire.sha256_file(target), "special": special}
+    stamp.write_text(json.dumps(record, sort_keys=True), encoding="utf-8")
+    return target, special
+
+
+def _load_tokenizer(folder: Path) -> Tokenizer:
+    path, special = export_tokenizer_json(folder)
+    if tuple(special) != (CLS_ID, PAD_ID, SEP_ID):
         raise DataError("TOKENIZER_SPECIAL_IDS")
-    return tokenizer
+    return Tokenizer.from_file(str(path))
 
 
 def _kept_rows(path: Path) -> dict[str, tuple[int, str]]:
@@ -146,6 +186,7 @@ def run(config: Config, tokenizer_dir: Path | None = None) -> TokenResult:
     else:  # tests bring their own tokenizer folder
         revision, hashes = "test", {}
     tokenizer = _load_tokenizer(tokenizer_dir)
+    tokenizer_json = _acquire.sha256_file(tokenizer_dir / TOKENIZER_JSON)
     previous_path, previous = features._latest_manifest(config.manifest_dir, config.setup)
     if "features" not in previous:
         raise DataError("NO_FEATURES_STAGE", version=previous_path.stem)
@@ -183,8 +224,9 @@ def run(config: Config, tokenizer_dir: Path | None = None) -> TokenResult:
         ids: list[list[int]] = []
         lengths: list[int] = []
         for start in range(0, len(texts), BATCH):
-            encoded = tokenizer(texts[start : start + BATCH], add_special_tokens=False)["input_ids"]
-            for full in encoded:
+            encoded = tokenizer.encode_batch(texts[start : start + BATCH], add_special_tokens=False)
+            for item in encoded:
+                full = item.ids
                 lengths.append(len(full))
                 ids.append([CLS_ID, *full[:WINDOW_SIZE], SEP_ID])
         fingerprints[split] = _fingerprint(rows, ids)
@@ -220,6 +262,7 @@ def run(config: Config, tokenizer_dir: Path | None = None) -> TokenResult:
                 "tokenizer_source": SOURCE,
                 "tokenizer_revision": revision,
                 "tokenizer_files": hashes,
+                "tokenizer_json_sha256": tokenizer_json,
                 "window_tokens": WINDOW_SIZE,
                 "splits_written": list(SPLITS),
                 "splits": summary,

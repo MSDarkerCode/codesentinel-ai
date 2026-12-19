@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -23,16 +26,24 @@ from prepare import run as run_prepare
 from synth import make_function
 from test_prepare import fn, workspace
 from tinytok import build_tiny_tokenizer
-from transformers import AutoTokenizer
+from tokenizers import Tokenizer
 
 TINY = "int tiny(void)\n{\n    return 1;\n}\n"
 GARBAGE = "}}}} ((( int ;; ]] ]] ))) {{{ ,, ,, ~~\n" * 20
 MARKER = "zz_test_split_marker_zz"
 
 
+_BUILT: dict[str, Path] = {}
+
+
 def _tokenizer(tmp_path: Path) -> Path:
-    corpus = [fn(i) for i in range(1, 12)] + [make_function(99, statements=200)]
-    return build_tiny_tokenizer(tmp_path / "tok", corpus)
+    """A private copy of one tiny tokenizer (its tokenizer.json export is reused, not rebuilt)."""
+    if "tok" not in _BUILT:
+        corpus = [fn(i) for i in range(1, 12)] + [make_function(99, statements=200)]
+        built = build_tiny_tokenizer(tmp_path / "tok-original", corpus)
+        tokens.export_tokenizer_json(built)
+        _BUILT["tok"] = built
+    return Path(shutil.copytree(_BUILT["tok"], tmp_path / "tok"))
 
 
 def _ready(tmp_path: Path, train: Any, valid: Any, test: Any = None) -> Config:
@@ -54,7 +65,7 @@ def test_mlt_07_token_ids_equal_the_serving_model_text_tokenized(tmp_path: Path)
     config = _ready(tmp_path, train, valid)
     folder = _tokenizer(tmp_path)
     tokens.run(config, folder)
-    tokenizer = AutoTokenizer.from_pretrained(str(folder), local_files_only=True)
+    tokenizer = Tokenizer.from_file(str(folder / tokens.TOKENIZER_JSON))
     rows = _rows(config, "train")
     assert len(rows) == 6
     for (code, label), row in zip(train, rows, strict=True):
@@ -63,7 +74,7 @@ def test_mlt_07_token_ids_equal_the_serving_model_text_tokenized(tmp_path: Path)
             prepared.parsed, prepared.segmentation.units[0], prepared.segmentation.units
         )
         assert text is not None
-        full = tokenizer(text, add_special_tokens=False)["input_ids"]
+        full = tokenizer.encode(text, add_special_tokens=False).ids
         assert row["input_ids"] == [CLS_ID, *full[:WINDOW_SIZE], SEP_ID]
         assert row["label"] == label
         assert row["n_tokens"] == len(full)
@@ -242,3 +253,49 @@ def test_an_approved_and_verified_tokenizer_source_returns_folder_and_revision(
     folder, revision, hashes = tokens._tokenizer_dir(config)
     assert folder == config.raw_dir / "codebert_base"
     assert revision == "a" * 40 and len(hashes) == 5
+
+
+PARITY = (
+    "import json, sys\n"
+    "from tokenizers import Tokenizer\n"
+    "from transformers import AutoTokenizer\n"
+    "folder, texts = sys.argv[1], json.loads(sys.argv[2])\n"
+    "slow = AutoTokenizer.from_pretrained(folder, local_files_only=True)\n"
+    "fast = Tokenizer.from_file(folder + '/tokenizer.json')\n"
+    "a = [slow(t, add_special_tokens=False)['input_ids'] for t in texts]\n"
+    "b = [e.ids for e in fast.encode_batch(texts, add_special_tokens=False)]\n"
+    "print(json.dumps(a == b))\n"
+)
+
+
+def test_mlt_07_the_exported_tokenizer_gives_the_transformers_ids(tmp_path: Path) -> None:
+    """Checked in a child process: torch must not load next to xgboost in the test process."""
+    folder = _tokenizer(tmp_path)
+    tokens.export_tokenizer_json(folder)
+    texts = [fn(1), 'char *s = "<s> </s> <pad> <mask>";', "x  =\t\ty ;", "", "\u00e9t\u00e9 = 1;"]
+    child = subprocess.run(  # noqa: S603 - fixed interpreter and script
+        [sys.executable, "-I", "-c", PARITY, str(folder), json.dumps(texts)],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    assert child.stdout.strip() == "true"
+
+
+def test_the_exported_tokenizer_is_reused_until_a_pinned_file_changes(tmp_path: Path) -> None:
+    folder = _tokenizer(tmp_path)
+    path, _ = tokens.export_tokenizer_json(folder)
+    first = path.stat().st_mtime_ns
+    assert tokens.export_tokenizer_json(folder)[0].stat().st_mtime_ns == first
+    merges = folder / "merges.txt"
+    merges.write_text(merges.read_text() + "\n")
+    tokens.export_tokenizer_json(folder)
+    stamp = json.loads((folder / ".tokenizer.json.stamp").read_text())
+    assert stamp["sources"]["merges.txt"] == sha256_file(merges)
+
+
+def test_torch_is_not_loaded_by_the_token_stage(tmp_path: Path) -> None:
+    config = _ready(tmp_path, [(fn(i), i % 2) for i in range(1, 5)], [(fn(30), 0), (fn(31), 1)])
+    tokens.run(config, _tokenizer(tmp_path))
+    assert "torch" not in sys.modules
