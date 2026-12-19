@@ -1353,7 +1353,7 @@
       ],
       "deliverable": "training/train_trees.py + MLflow runs",
       "acceptance": "Runs reproducible from seed + commit; first step: write processed/{setup}/{split}.features.parquet via extract() and add the MLT-07 training/serving parity test; feature-extraction failures (TIMEOUT, PAYLOAD_TOO_LARGE, PARSE_ERROR) are counted per split and source in the data report; no row is dropped silently; features and rule hits use the serving prepare() path (same limits as /v1/analyze); rows it rejects (SYNTAX, LINES, MINIFIED; 626 of 20,556 train rows in T-MLS-003's measurement) are excluded and counted per split in the data report",
-      "status": "todo",
+      "status": "done",
       "hours": 8.0
     },
     {
@@ -1683,7 +1683,7 @@
         "MODEL_COMPARISON"
       ],
       "deliverable": "reports/benchmark-*.md + manifest thresholds",
-      "acceptance": "Table filled from real runs; ECE reported; also test accuracy/F1 on the clean test subset (test rows with no exact or near copy in train), next to the official full-test numbers",
+      "acceptance": "Table filled from real runs; ECE reported; also test accuracy/F1 on the clean test subset (test rows with no exact or near copy in train), next to the official full-test numbers; report metrics on the common scoreable row set (all models) and on the full official test split with a documented fallback for rows the service can't score (comparability with published Devign numbers)",
       "status": "todo",
       "hours": 8.0
     },

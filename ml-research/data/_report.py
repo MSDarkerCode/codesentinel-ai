@@ -93,6 +93,9 @@ def render_report(manifest: Mapping[str, Any]) -> str:
     lines += ["", "## Splits", "", "| Split | Rows | Positive rate |", "|---|---|---|"]
     for split, entry in sorted(manifest["splits"].items()):
         lines.append(f"| {split} | {entry['rows']} | {_rate(entry['positive_rate'])} |")
+    features = manifest.get("features")
+    if features:
+        lines += _features_section(features)
     lines += ["", "## Removed and flagged", "", "| Step | Count |", "|---|---|"]
     for step, count in sorted(manifest["counts"].items()):
         lines.append(f"| {step} | {count} |")
@@ -133,6 +136,44 @@ def render_report(manifest: Mapping[str, Any]) -> str:
     text = "\n".join(lines) + "\n"
     validate_report_text(text)
     return text
+
+
+def _features_section(features: Mapping[str, Any]) -> list[str]:
+    """Rows in, rows out and exclusions per split, source and reason (T-MLD-004)."""
+    lines = [
+        "",
+        "## Features (serving path)",
+        "",
+        f"FEATURE_SPEC {features['feature_spec']}, {features['feature_count']} features, "
+        f"rule pack {features['rule_pack']}. Unit rule: {features['unit_rule']}.",
+        "",
+        "| Split | Source | Rows in | Rows out | Excluded | Excluded share |",
+        "|---|---|---|---|---|---|",
+    ]
+    reasons: list[str] = []
+    for split, sources in features["splits"].items():
+        for source, entry in sources.items():
+            lines.append(
+                f"| {split} | {source} | {entry['rows_in']} | {entry['rows_out']} "
+                f"| {entry['excluded_total']} | {_rate(entry['excluded_share'])} |"
+            )
+            reasons += [
+                f"| {split} | {source} | {reason} | {count} |"
+                for reason, count in entry["excluded"].items()
+            ]
+    lines += ["", "| Split | Source | Exclusion reason | Rows |", "|---|---|---|---|", *reasons]
+    lines += [
+        "",
+        "| Split | Source | Constant feature (one value over the kept rows) |",
+        "|---|---|---|",
+    ]
+    for split, sources in features["splits"].items():
+        for source, entry in sources.items():
+            names = entry.get("constant_features", [])
+            lines += [f"| {split} | {source} | {name} |" for name in names]
+            if not names:
+                lines.append(f"| {split} | {source} | none |")
+    return lines
 
 
 def validate_report_text(text: str) -> None:

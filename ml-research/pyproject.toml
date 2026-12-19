@@ -7,6 +7,10 @@ dependencies = [
   "codesentinel-ml",
   "numpy==2.5.5",
   "pyarrow==26.0.1",
+  "xgboost==3.4.1",
+  "scikit-learn==1.10.0",
+  "optuna>=5.1.0,<6",
+  "mlflow-skinny>=3.18.2,<4",
 ]
 
 [dependency-groups]
@@ -33,14 +37,14 @@ extend = "../apps/ml/pyproject.toml"
 [tool.mypy]
 python_version = "3.13"
 strict = true
-mypy_path = "data"
+mypy_path = "data:train"
 
 # pyarrow ships no type stubs.
 [[tool.mypy.overrides]]
-module = ["pyarrow", "pyarrow.*"]
+module = ["pyarrow", "pyarrow.*", "xgboost", "xgboost.*", "sklearn", "sklearn.*", "optuna", "optuna.*", "mlflow", "mlflow.*", "joblib"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["data"]
+pythonpath = ["data", "train"]
 addopts = ["--strict-markers", "--strict-config", "-ra"]
