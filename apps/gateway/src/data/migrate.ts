@@ -47,6 +47,8 @@ export class MigrationError extends Error {
 
 export type RunOptions = {
   dir: string;
+  /** Collection that records applied migrations. The Web keeps its own: `migrations_web`. */
+  records?: string;
   db: Db;
   log: Logger;
   gitSha: string;
@@ -77,12 +79,11 @@ async function load(file: MigrationFile): Promise<Migration> {
   return mod as Migration;
 }
 
-async function appliedRecords(db: Db): Promise<MigrationRecord[]> {
-  await db
-    .collection(MIGRATIONS_COLLECTION)
-    .createIndex({ name: 1 }, { unique: true, name: "name_1" });
-  return db
-    .collection<MigrationRecord>(MIGRATIONS_COLLECTION)
+async function appliedRecords(opts: RunOptions): Promise<MigrationRecord[]> {
+  const records = opts.records ?? MIGRATIONS_COLLECTION;
+  await opts.db.collection(records).createIndex({ name: 1 }, { unique: true, name: "name_1" });
+  return opts.db
+    .collection<MigrationRecord>(records)
     .find({}, { projection: { _id: 0 } })
     .sort({ name: 1 })
     .toArray();
@@ -145,14 +146,14 @@ export async function withLock<T>(opts: RunOptions, fn: () => Promise<T>): Promi
 export async function migrateUp(opts: RunOptions): Promise<string[]> {
   return withLock(opts, async () => {
     const files = listMigrationFiles(opts.dir);
-    const pending = verifyHistory(files, await appliedRecords(opts.db));
+    const pending = verifyHistory(files, await appliedRecords(opts));
     const applied: string[] = [];
     for (const file of pending) {
       const migration = await load(file);
       const started = Date.now();
       opts.log.info({ migration: file.name, kind: migration.kind }, "migration_started");
       await migration.up({ db: opts.db, log: opts.log });
-      await opts.db.collection<MigrationRecord>(MIGRATIONS_COLLECTION).insertOne({
+      await opts.db.collection<MigrationRecord>(opts.records ?? MIGRATIONS_COLLECTION).insertOne({
         name: file.name,
         appliedAt: (opts.now ?? (() => new Date()))(),
         durationMs: Date.now() - started,
@@ -173,7 +174,7 @@ export type MigrationStatus = { name: string; state: "applied" | "pending"; appl
 
 export async function migrationStatus(opts: RunOptions): Promise<MigrationStatus[]> {
   const files = listMigrationFiles(opts.dir);
-  const applied = await appliedRecords(opts.db);
+  const applied = await appliedRecords(opts);
   const pending = new Set(verifyHistory(files, applied).map((f) => f.name));
   const appliedAt = new Map(applied.map((r) => [r.name, r.appliedAt]));
   return files.map((f) =>
@@ -187,7 +188,7 @@ export async function migrationStatus(opts: RunOptions): Promise<MigrationStatus
 export async function migrateDown(opts: RunOptions): Promise<string | undefined> {
   return withLock(opts, async () => {
     const files = listMigrationFiles(opts.dir);
-    const applied = await appliedRecords(opts.db);
+    const applied = await appliedRecords(opts);
     verifyHistory(files, applied);
     const last = applied.at(-1);
     if (!last) return undefined;
@@ -196,7 +197,7 @@ export async function migrateDown(opts: RunOptions): Promise<string | undefined>
     if (!migration?.down)
       throw new MigrationError(`${last.name} has no down(); roll forward instead`);
     await migration.down({ db: opts.db, log: opts.log });
-    await opts.db.collection(MIGRATIONS_COLLECTION).deleteOne({ name: last.name });
+    await opts.db.collection(opts.records ?? MIGRATIONS_COLLECTION).deleteOne({ name: last.name });
     opts.log.info({ migration: last.name }, "migration_reverted");
     return last.name;
   });

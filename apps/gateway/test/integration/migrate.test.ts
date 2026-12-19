@@ -1,5 +1,6 @@
 // IT-GW-14, IT-GW-15, MG-4 (DATA_MIGRATION §8), DATABASE_INDEXING §6: migrations on a real MongoDB.
-import { writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { StartedMongoDBContainer } from "@testcontainers/mongodb";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -167,6 +168,27 @@ describe("DATA_MIGRATION §2 checksum, order and failure", () => {
       "0002_ok.ts": `export const kind = "data";\nexport async function up() {}\n`,
     });
     expect(await migrateUp(runOptions(t.db, fixed, { lockWaitMs: 300 }))).toEqual(["0002_ok"]);
+  });
+
+  it("T-DB-004 keeps the records of another service in its own collection and leaves the Gateway's untouched", async () => {
+    await fresh();
+    const dir = mkdtempSync(join(tmpdir(), "cs-web-migrations-"));
+    writeFileSync(
+      join(dir, "0001_web_one.ts"),
+      `export const kind = "index";\nexport async function up() {}\nexport async function down() {}\n`,
+    );
+    const web = { ...runOptions(t.db, dir), records: "migrations_web" };
+    expect(await migrateUp(web)).toEqual(["0001_web_one"]);
+    expect(await migrateUp(web)).toEqual([]);
+    expect(await t.db.collection("migrations_web").countDocuments()).toBe(1);
+    expect(await t.db.collection(MIGRATIONS_COLLECTION).countDocuments()).toBe(0);
+    expect(await migrationStatus(web)).toEqual([
+      expect.objectContaining({ name: "0001_web_one", state: "applied" }),
+    ]);
+    expect(await migrateDown(web)).toBe("0001_web_one");
+    expect(await t.db.collection("migrations_web").countDocuments()).toBe(0);
+    // The Gateway's own history is separate: its 0001 still applies on the same database.
+    expect(await migrateUp(runOptions(t.db, REAL_MIGRATIONS))).toEqual(["0001_base_collections"]);
   });
 
   it("rejects a file that does not export kind and up()", async () => {

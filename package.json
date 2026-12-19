@@ -12,7 +12,7 @@
     "test": "turbo run test",
     "test:int": "turbo run test:int",
     "test:contract": "turbo run test:contract",
-    "migrate": "pnpm --filter gateway migrate",
+    "migrate": "pnpm --filter gateway migrate && pnpm --filter web migrate",
     "e2e": "turbo run e2e",
     "e2e:smoke": "turbo run e2e:smoke",
     "format": "prettier --write .",
