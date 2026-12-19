@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *5.2* | *13.5* | *7.5* | *7.5* | *6.2* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *88* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *5.2* | *12.5* | *7.5* | *7.5* | *6.2* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *88* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -218,7 +218,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S2 | T-MLD-002 | Dedup + split pipeline: normalization hash, MinHash near-dups, official Devign split, Big-Vul train-only | L | ✅ |
 | S2 | T-MLS-002 | Language detection, tree-sitter parsing and unit segmentation (functions/methods/module) | L | ✅ |
 | S3 | T-MLD-003 | Feature extractor v1 (FEATURE_SPEC) shared by training and service | L | ✅ |
-| S3 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | L | 🟦 |
+| S3 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | L | ✅ |
 | S3 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | L | ⬜ |
 | S3 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | L | ✅ |
 | S3 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | S | ⬜ |
