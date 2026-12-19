@@ -43,6 +43,7 @@ from sklearn.metrics import (
     average_precision_score,
     f1_score,
     log_loss,
+    matthews_corrcoef,
     precision_recall_curve,
     roc_auc_score,
 )
@@ -274,6 +275,8 @@ def _scores(y: NDArray[np.int8], p: NDArray[np.float64]) -> dict[str, float]:
     f1 = 2 * precision * recall / np.maximum(precision + recall, 1e-12)
     best = int(np.nanargmax(f1[:-1]))
     at_half = (p >= 0.5).astype(int)
+    at_best = (p >= thresholds[best]).astype(int)
+    base_rate = float(np.mean(y))
     return {
         "pr_auc": float(average_precision_score(y, p)),
         "roc_auc": float(roc_auc_score(y, p)),
@@ -282,7 +285,10 @@ def _scores(y: NDArray[np.int8], p: NDArray[np.float64]) -> dict[str, float]:
         "accuracy_at_0.5": float(accuracy_score(y, at_half)),
         "best_f1": float(f1[best]),
         "best_f1_threshold": float(thresholds[best]),
-        "no_skill_pr_auc": float(np.mean(y)),
+        "mcc_at_best_f1": float(matthews_corrcoef(y, at_best)),
+        "flagged_share_at_best_f1": float(np.mean(at_best)),
+        "no_skill_pr_auc": base_rate,
+        "no_skill_f1": 2 * base_rate / (1 + base_rate),
     }
 
 

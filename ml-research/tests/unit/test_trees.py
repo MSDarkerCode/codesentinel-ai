@@ -127,6 +127,16 @@ def test_the_no_skill_baseline_is_the_valid_positive_rate(data: Config, tmp_path
     assert result.metrics["no_skill_pr_auc"] == pytest.approx(sum(labels) / len(labels))
 
 
+def test_ml_threshold_metrics_report_mcc_flagged_share_and_the_flag_everything_f1() -> None:
+    y = np.array([1, 0, 1, 0, 0, 1, 0, 0], dtype=np.int8)
+    scores = trees._scores(y, np.full(8, 0.5))  # a constant score flags every row
+    rate = float(y.mean())
+    assert scores["no_skill_f1"] == pytest.approx(2 * rate / (1 + rate))
+    assert scores["best_f1"] == pytest.approx(scores["no_skill_f1"])
+    assert scores["flagged_share_at_best_f1"] == 1.0
+    assert scores["mcc_at_best_f1"] == 0.0
+
+
 def test_early_stopping_uses_pr_auc_and_fifty_rounds() -> None:
     model = trees.make_xgboost({"scale_pos_weight_mode": "none"}, 1, 1.0)
     assert model.get_params()["eval_metric"][-1] == "aucpr"

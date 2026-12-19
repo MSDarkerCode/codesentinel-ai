@@ -122,6 +122,14 @@ def _fingerprint(uids: Sequence[str], matrix: np.ndarray) -> str:
     return digest.hexdigest()
 
 
+def constant_features(matrix: np.ndarray) -> list[str]:
+    """Names of feature columns with one single value over all rows (needs at least one row)."""
+    if matrix.shape[0] == 0:
+        return []
+    flat = np.all(matrix == matrix[0], axis=0)
+    return [name for name, is_flat in zip(FEATURE_COLUMNS, flat, strict=True) if is_flat]
+
+
 def run(config: Config) -> FeatureResult:
     """Build the features of every kept row. Raises `DataError`; never echoes dataset content."""
     started = config.clock()
@@ -177,6 +185,10 @@ def run(config: Config) -> FeatureResult:
                 f"{split}: excluded share {share * 100:.2f} percent is over the 10 percent limit"
             )
         fingerprints[split] = _fingerprint([r[0] for r in kept], matrix)
+        constant = constant_features(matrix)
+        split_summary[split]["devign"]["constant_features"] = constant
+        if split == "train" and constant:
+            warnings.append(f"train: {len(constant)} features are constant over the kept rows")
         if config.write_outputs:
             features_file = features_path(config.processed_dir, config.setup, split)
             excluded_file = excluded_path(config.processed_dir, config.setup, split)

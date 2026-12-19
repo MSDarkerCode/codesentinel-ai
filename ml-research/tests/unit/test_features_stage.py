@@ -175,3 +175,19 @@ def test_a_missing_meta_row_is_a_typed_error(tmp_path: Path) -> None:
     pq.write_table(ghost, meta)
     with pytest.raises(DataError):
         features.run(config)
+
+
+def test_constant_features_are_listed_per_split_and_warned_for_train(tmp_path: Path) -> None:
+    train = [(fn(i), i % 2) for i in range(1, 7)]
+    config = workspace(tmp_path, train, train[:3], train[:3])
+    run_prepare(config)
+    result = features.run(config)
+    train_constant = result.manifest["features"]["splits"]["train"]["devign"]["constant_features"]
+    assert {"lang_cpp", "lang_python", "lang_javascript"} <= set(train_constant)
+    assert "lang_c" in train_constant  # every kept row is language c
+    assert any(w.startswith("train: ") and "constant" in w for w in result.manifest["warnings"])
+    assert (
+        "| train | devign | lang_cpp |"
+        in (config.report_dir / f"{result.manifest['version']}.md").read_text()
+    )
+    assert features.constant_features(np.zeros((0, 49), np.float32)) == []

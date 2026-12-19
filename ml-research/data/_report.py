@@ -162,6 +162,17 @@ def _features_section(features: Mapping[str, Any]) -> list[str]:
                 for reason, count in entry["excluded"].items()
             ]
     lines += ["", "| Split | Source | Exclusion reason | Rows |", "|---|---|---|---|", *reasons]
+    lines += [
+        "",
+        "| Split | Source | Constant feature (one value over the kept rows) |",
+        "|---|---|---|",
+    ]
+    for split, sources in features["splits"].items():
+        for source, entry in sources.items():
+            names = entry.get("constant_features", [])
+            lines += [f"| {split} | {source} | {name} |" for name in names]
+            if not names:
+                lines.append(f"| {split} | {source} | none |")
     return lines
 
 
