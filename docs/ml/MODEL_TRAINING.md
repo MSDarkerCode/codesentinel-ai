@@ -92,6 +92,21 @@ Outputs: `data/processed/{setup}/{train,valid,test}.{features.parquet,tokens.arr
 
 Budget plan: S-A first (needed for M1). S-B only if free GPU quota remains; otherwise S-B is trained with a subsample of Big-Vul negatives and the report states it (A-06).
 
+**As built (T-MLD-005).**
+
+| Topic | Detail |
+|---|---|
+| Tokens | `uv run python data/download_codebert_tokenizer.py --record` (once; the 5 tokenizer files of `microsoft/codebert-base` at the pinned revision, checked against `checksums.json`), then `uv run python data/tokens.py --setup S-A`. It writes `processed/S-A/{train,valid}.tokens.arrow` (uid, label, commit_id, input_ids, n_tokens) and a new data version. The **test split is never tokenized** by this stage |
+| Rows | The rows the features stage kept (same unit, T-MLD-004 rule); a row whose model text is empty after cleaning is excluded and counted (`EMPTY_AFTER_CLEANING`). Text: `app.pipeline.tokenize.model_text`, the function serving calls (MLT-07) |
+| Tokenizer | `transformers` exports the fast tokenizer to `tokenizer.json` once, in a child process; the stage encodes with `tokenizers`. Torch never loads in the same process as xgboost (their OpenMP runtimes crash together on macOS), so every test that needs torch runs the trainer as a child process |
+| Window | Training uses the first window: `<s>` + the first 510 tokens + `</s>`. Windowing for inference is `app.pipeline.tokenize.windows` (MLT-06) |
+| Upload set | `uv run python data/upload_bundle.py --setup S-A` copies the two token files and the data manifest (never test) to `processed/S-A/upload-{version}/`, checked against the manifest fingerprints. They go to private storage only (Devign C-UDA) |
+| Trainer | `train/codebert.py`, a plain PyTorch loop with the §4 settings: AdamW lr 2e-5, weight decay 0.01 (not on biases and LayerNorm), linear decay with 10% warm-up, batch 8 x 4, gradient norm 1.0, fp16 autocast on CUDA only, seed 42, at most 5 epochs, early stopping on valid F1 at 0.5 with patience 1, `--class-weights none` for S-A (`balanced` = `[1, neg/pos]`) |
+| Resume | A checkpoint every 500 optimizer steps and at each epoch end, written atomically (model in safetensors; optimizer, scheduler, scaler, torch RNG states, step, position in the epoch, best F1, early-stop counter in `trainer_state.pt`, loaded with `weights_only=True`). The epoch order is a permutation seeded with `seed + epoch`, so a resumed run is identical to an uninterrupted one (tested). A checkpoint from another configuration is refused |
+| Refusals | No GPU for the real base model (unless `--allow-cpu`); a dirty git tree (R-2); a token file that does not match the manifest fingerprint; a `test*` file in the data folder; a base weights file whose sha256 differs from `sources.yaml` |
+| Outputs | `best/` (safetensors and config), `metrics.json` (valid metrics, optimistic, with the no-skill baselines), `history.json` (per epoch), `valid_pred.parquet`, `stage.json` (commit, data version, fingerprints, run settings, libraries, device), `mlruns/` and `mlruns.zip`. The time per epoch is estimated after the first 50 steps |
+| Notebook | `notebooks/codebert_finetune.ipynb`: settings first (Colab: Google Drive; Kaggle: `/kaggle/input` and `/kaggle/working`), stops without a GPU, clones the repository at a fixed commit, installs the pinned libraries, downloads the base model and checks every file's sha256, runs the trainer (resumes automatically) and zips the results |
+
 ---
 
 ## 5. Stage 2: Tree Models

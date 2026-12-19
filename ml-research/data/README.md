@@ -40,3 +40,19 @@ Verifies checksums, digests every function with the shared pipeline, drops label
 | Report | `../reports/data-YYYY.MM.n.md` | Yes: same rule |
 
 `git status` must show nothing under `raw/`, `interim/` or `processed/` before any commit. The manifest and report writers refuse code-like values.
+
+## Features and tokens (T-MLD-004, T-MLD-005)
+
+```
+uv run python data/features.py --setup S-A                  # FEATURE_SPEC v1 matrices, new data version
+uv run python data/download_codebert_tokenizer.py --record  # once: 5 tokenizer files, pinned revision
+uv run python data/tokens.py --setup S-A                    # CodeBERT tokens (train, valid), new data version
+uv run python data/upload_bundle.py --setup S-A             # the files for the GPU notebook (never test)
+```
+
+| Output | Where | Committed |
+|---|---|---|
+| Feature matrices and excluded uids | `processed/{setup}/{split}.features.parquet`, `{split}.excluded.parquet` | No (git-ignored) |
+| Token files (train and valid only) | `processed/{setup}/{train,valid}.tokens.arrow` | No (git-ignored) |
+| Upload set | `processed/{setup}/upload-{version}/`: the two token files and the manifest | No. Private storage only (Devign C-UDA) |
+| Tokenizer files and `tokenizer.json` | `raw/codebert_base/` | No (git-ignored) |
