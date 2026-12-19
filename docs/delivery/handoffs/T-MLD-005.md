@@ -69,6 +69,7 @@
    4. In the first cell set:
       - `PLATFORM`.
       - `REPO_COMMIT`: the merge commit of this PR on `main`, 40 characters, from `git rev-parse HEAD` after pulling.
+      - The pin is `05d7759` (full hash `05d77597d8b3b65f92dde8aebf13fde52a194630`, the T-MLD-005 merge commit on `main`) and is already set in the notebook.
       - `DATA_VERSION = "data-2026.12.5"`.
       - `RUN_NAME`, for example `codebert-sa-lr2e-5`.
       - `LR`: start with 2e-5; the grid is 1e-5, 2e-5, 3e-5, one run name each.
