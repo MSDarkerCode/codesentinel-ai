@@ -76,7 +76,7 @@ uv run python data/prepare.py --setup S-A
 uv run python data/prepare.py --setup S-B
 ```
 
-Outputs: `data/processed/{setup}/{train,valid,test}.{features.parquet,tokens.arrow,meta.parquet}` (T-MLD-002 writes `meta.parquet`; features and tokens follow with T-MLD-003 and T-MLD-005), `data/manifests/data-YYYY.MM.n.json`, `reports/data-{version}.md`. Rules: [DATASET_SPECIFICATION §5–§7](DATASET_SPECIFICATION.md).
+Outputs: `data/processed/{setup}/{train,valid,test}.{features.parquet,tokens.arrow,meta.parquet}` (T-MLD-002 writes `meta.parquet`; T-MLD-004 writes `features.parquet` with `uv run python data/features.py --setup S-A`, then a new data version; tokens follow with T-MLD-005), `data/manifests/data-YYYY.MM.n.json`, `reports/data-{version}.md`. Rules: [DATASET_SPECIFICATION §5–§7](DATASET_SPECIFICATION.md).
 
 ---
 
@@ -107,7 +107,22 @@ uv run python train/trees.py --model gboost  --setup S-A --trials 30 --out build
 | Objective | Mean PR-AUC across folds |
 | Pruning | Optuna `MedianPruner` after 2 folds |
 | Output | Final model, `params.json`, `cv_results.csv`, Optuna study DB (`optuna.db`), valid predictions `valid_pred.parquet` |
-| Setups | Run S-A and S-B; the better setup on **validation** F1 is chosen per model and recorded |
+| Setups | Run S-A and S-B; the better setup on **validation** F1 is chosen per model and recorded (S-B is deferred with Big-Vul, D-013) |
+
+**As built (T-MLD-004).**
+
+| Topic | Detail |
+|---|---|
+| Inputs | Only `train` and `valid` features; the loader refuses `test` (EP-1). It checks the FEATURE_SPEC v1 column order, the fingerprint recorded in the data manifest, and that no split has more than 10% excluded rows |
+| Pruner | `MedianPruner(n_startup_trials=5, n_warmup_steps=1)`: a fold score is reported after each fold and a trial can be pruned after its second fold |
+| Threads | Tuning fits use all cores (`--jobs 0`, XGBoost `hist` is deterministic on CPU; two runs with all cores gave identical outputs). The final fit uses one thread |
+| Resume | The study is `optuna.db`; `--trials N` means N finished trials in total, so a rerun continues |
+| Early stopping (XGBoost) | PR-AUC (`aucpr`), 50 rounds, on the fold's validation part during tuning and on the valid split in the final fit. `n_trees = best_iteration + 1`; serving predicts with `iteration_range=(0, n_trees)` |
+| Valid metrics | Optimistic: early stopping (and later calibration and thresholds) use the valid split. The unbiased number is the single test run of T-MLD-006. `metrics.json` carries this note and the no-skill PR-AUC (the valid positive rate) |
+| Tracking | MLflow file store `ml-research/mlruns` through `mlflow-skinny`; the file store needs `MLFLOW_ALLOW_FILE_STORE=true`, which the script sets (MLflow marks the file store as maintenance mode) |
+| Refusals | Dirty git tree (R-2), features that do not match the manifest fingerprint, more than 10% excluded rows, any `test` request |
+| Files | `model.ubj` or `model.joblib`, `params.json`, `metrics.json`, `importance.json` (gain or impurity), `cv_results.csv`, `optuna.db`, `valid_pred.parquet`, `stage.json` (inputs with hashes, library versions, timings). `calibrator.json`, SHAP importance and `card.md` come with T-MLD-006 and T-MLD-008 |
+| scikit-learn | `model.joblib` loads only with the exact scikit-learn version in `stage.json` (1.10.0); serving must pin the same version |
 
 ---
 
