@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 import _data
+import _metrics
 import features
 import numpy as np
 import optuna
@@ -129,7 +130,7 @@ def test_the_no_skill_baseline_is_the_valid_positive_rate(data: Config, tmp_path
 
 def test_ml_threshold_metrics_report_mcc_flagged_share_and_the_flag_everything_f1() -> None:
     y = np.array([1, 0, 1, 0, 0, 1, 0, 0], dtype=np.int8)
-    scores = trees._scores(y, np.full(8, 0.5))  # a constant score flags every row
+    scores = _metrics.scores(y, np.full(8, 0.5))  # a constant score flags every row
     rate = float(y.mean())
     assert scores["no_skill_f1"] == pytest.approx(2 * rate / (1 + rate))
     assert scores["best_f1"] == pytest.approx(scores["no_skill_f1"])
@@ -140,7 +141,7 @@ def test_ml_threshold_metrics_report_mcc_flagged_share_and_the_flag_everything_f
 def test_ml_mcc_and_flagged_share_are_taken_at_the_best_f1_threshold_not_at_half() -> None:
     y = np.array([1, 1, 1, 0, 0, 0, 0, 0], dtype=np.int8)
     p = np.array([0.40, 0.35, 0.30, 0.20, 0.15, 0.10, 0.05, 0.01])  # perfect order, all below 0.5
-    scores = trees._scores(y, p)
+    scores = _metrics.scores(y, p)
     assert scores["best_f1"] == pytest.approx(1.0)
     assert scores["best_f1_threshold"] == pytest.approx(0.30)
     assert scores["flagged_share_at_best_f1"] == pytest.approx(3 / 8)
