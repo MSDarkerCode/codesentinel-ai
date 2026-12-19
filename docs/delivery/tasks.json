@@ -1035,7 +1035,7 @@
       ],
       "deliverable": "apps/web/migrations",
       "acceptance": "Migration idempotent; indexes present after `pnpm migrate`; duplicate account link rejected (test)",
-      "status": "in_progress",
+      "status": "done",
       "hours": 2.0
     },
     {

@@ -29,13 +29,13 @@
 ## 2. Generated Progress
 
 <!-- GENERATED:progress -->
-**Overall:** 41/143 tasks done · 178/655 effort-hours (27%)
+**Overall:** 42/143 tasks done · 180/655 effort-hours (27%)
 
 | Sprint | Dates | Tasks | Done | In progress | Blocked | Effort done | Milestone |
 |---|---|---|---|---|---|---|---|
 | S0 | 2026-12-14 → 2026-12-20 | 4 | 4 | 0 | 0 | 100% | — |
 | S1 | 2026-12-21 → 2026-12-27 | 16 | 16 | 0 | 0 | 100% | M0 |
-| S2 | 2026-12-28 → 2027-01-03 | 20 | 13 | 1 | 0 | 65% | — |
+| S2 | 2026-12-28 → 2027-01-03 | 20 | 14 | 0 | 0 | 68% | — |
 | S3 | 2027-01-04 → 2027-01-10 | 19 | 7 | 0 | 0 | 44% | — |
 | S4 | 2027-01-11 → 2027-01-17 | 8 | 0 | 0 | 0 | 0% | M1 |
 | S5 | 2027-01-18 → 2027-01-24 | 9 | 0 | 0 | 0 | 0% | M2 |
@@ -52,7 +52,7 @@
 | PLN Planning & documentation | 4 | 4 | 100% |
 | INF Infrastructure, CI/CD, hosting | 11 | 5 | 47% |
 | CON API contracts & shared packages | 1 | 1 | 100% |
-| DB Data layer (MongoDB, Redis) | 4 | 2 | 50% |
+| DB Data layer (MongoDB, Redis) | 4 | 3 | 67% |
 | AUTH Authentication & authorization | 7 | 5 | 78% |
 | GW Gateway API | 18 | 2 | 8% |
 | WRK Worker & async jobs | 3 | 0 | 0% |
