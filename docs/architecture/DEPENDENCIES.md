@@ -126,6 +126,10 @@ Licences in the tables below are the ones commonly published for each project. *
 | optimum, onnx | 2.3.x / 1.23.x | build (export) | ONNX export + INT8 | Apache-2.0 |
 | datasets, mlflow, optuna | 5.2.x / 3.18.x / 5.1.x | research | Data, tracking, tuning | Apache-2.0 / Apache-2.0 / MIT |
 | pyarrow | 26.0.1 (exact) | research (`ml-research` only) | Reads the Devign Parquet files and writes the split meta files (T-MLD-002) | Apache-2.0 |
+| xgboost | 3.4.1 (exact; released 2026-08-15) | research (`ml-research` only) | XGBoost training (T-MLD-004); serving adds it in T-MLS-004 / T-MLD-008 | Apache-2.0 |
+| scikit-learn | 1.10.0 (exact; released 2026-12-09) | research (`ml-research` only) | Gradient Boosting, grouped CV, metrics (T-MLD-004). `model.joblib` loads only with this exact version, so serving must pin the same one | BSD-3-Clause |
+| optuna | >=5.1.0,<6 (5.1.0 released 2026-11-16) | research (`ml-research` only) | Hyperparameter search with an SQLite study (T-MLD-004) | MIT |
+| mlflow-skinny | >=3.18.2,<4 (3.18.2 released 2026-12-17) | research (`ml-research` only) | Local run tracking (`mlruns/`, git-ignored; the file store needs `MLFLOW_ALLOW_FILE_STORE=true`) (T-MLD-004) | Apache-2.0 |
 | numpy (research pin) | 2.5.5 (exact) | research (`ml-research` only) | MinHash signatures and the exhaustive overlap scan (T-MLD-002) | BSD-3-Clause (the wheel also bundles 0BSD, MIT, Zlib and CC0 parts) |
 
 **Image size:** installing the full `torch` wheel pushes the ML image past NFR-PORT-05 (≤ 2.5 GB). Options: (a) the CPU-only wheel index; (b) build a separate `ml-explain` image with torch and keep the main `ml` image torch-free. **(b) is preferred** ([ADR-0017](ADR/0017-codebert-attribution.md)).
