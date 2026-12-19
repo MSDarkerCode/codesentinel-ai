@@ -36,5 +36,5 @@
 2. T-DB-004, T-DOC-003 and the admin screens (T-GW-016) build on the `role` field.
 
 ### Watch out for
-- Keep the `.ts` extension on imports that the script loads (`lib/auth.ts` and the files it imports). A new extensionless import there breaks the script but not `next build` or the tests that use vitest.
+- Keep the `.ts` extension on imports that the script loads (`lib/auth.ts` and the files it imports). A new extensionless import there breaks the script; `next build` and the vitest unit tests still pass, and only the integration test that runs the real script catches it.
 - The integration test starts `node scripts/admin-grant.ts` with a clean environment; it fails if the script needs a variable that the harness does not set.
