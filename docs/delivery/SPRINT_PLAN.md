@@ -123,7 +123,7 @@ Holiday note: S1–S2 span 25 Dec and 1 Jan. Owner tasks in those sprints are ke
 | T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | DA-BE | M | T-WEB-001, T-HUM-005, T-DB-002 | ✅ |
 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | DA-BE | M | T-AUTH-001, T-GW-001 | ✅ |
 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | DA-BE | S | T-AUTH-002 | ✅ |
-| T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | DA-BE | S | T-AUTH-003 | ⬜ |
+| T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | DA-BE | S | T-AUTH-003 | 🟦 |
 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | DA-BE | M | T-GW-001 | ✅ |
 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | DA-BE | S | T-GW-001 | ✅ |
 | T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | DA-BE | S | T-AUTH-001, T-DB-001 | ⬜ |

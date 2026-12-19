@@ -179,7 +179,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S2 | T-AUTH-001 | Better Auth in Web: Google provider, MongoDB adapter, Redis secondary storage, session config | M | ✅ |
 | S2 | T-AUTH-002 | JWT plugin + JWKS; Gateway jose verification middleware; Redis denylist | M | ✅ |
 | S2 | T-AUTH-003 | Roles and bans: admin plugin, requireAdmin, disabled-user handling | S | ✅ |
-| S2 | T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | S | ⬜ |
+| S2 | T-AUTH-006 | admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand | S | 🟦 |
 | S2 | T-DB-001 | MongoDB connection, migration runner, per-service DB users doc, base models (preferences, user_limits) | M | ✅ |
 | S2 | T-DB-002 | Redis clients (cmd/pub/sub), key builders with cs: prefix, TTL policy helper | S | ✅ |
 | S2 | T-DB-004 | Web migration for identity indexes: TTL on session.expiresAt and verification.expiresAt, unique {providerId, accountId} on account | S | ⬜ |

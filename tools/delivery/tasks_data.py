@@ -153,7 +153,7 @@ t("T-DOC-003", "Auth doc refresh: AUTHENTICATION §3.1 as-built, AUTHENTICATION_
 t("T-AUTH-005", "dev:token script and local JWKS for Gateway-only development", "AUTH", "DA-BE", "S3", "S", ["T-AUTH-002"],
   ["ADR-0006", "T-AUTH-002 handoff"], "apps/gateway/scripts/dev-token, README note", "Gateway runs and accepts a locally minted token without Web; refuses it outside local/test (test)")
 t("T-AUTH-006", "admin:grant script (`pnpm --filter web admin:grant --email ...`) so the owner can grant the first admin without editing MongoDB by hand", "AUTH", "DA-BE", "S2", "S", ["T-AUTH-003"],
-  ["AUTHORIZATION_RULES", "ADR-0006", "T-AUTH-003 handoff"], "apps/web/scripts/admin-grant, README note", "Grants and revokes admin by email; refuses an unknown email; never prints secrets; role shows in the next minted JWT (test)")
+  ["AUTHORIZATION_RULES", "ADR-0006", "T-AUTH-003 handoff"], "apps/web/scripts/admin-grant, README note", "Grants and revokes admin by email; refuses an unknown email; never prints secrets; role shows in the next minted JWT (test)", "in_progress")
 t("T-AUTH-007", "Periodic denylist reconcile from user_limits.disabled (covers a runtime Redis flush)", "AUTH", "DA-BE", "S3", "S", ["T-AUTH-003"],
   ["REDIS_DESIGN", "T-AUTH-003 handoff"], "apps/gateway/src/modules/auth + worker or timer wiring", "After a Redis flush the denylist is restored within the interval (test with an injected clock, no sleeps)")
 t("T-GW-018", "Maintenance-mode middleware: writes return 503 DEPENDENCY_UNAVAILABLE while the maintenance flag is on", "GW", "DA-BE", "S3", "S", ["T-GW-002"],

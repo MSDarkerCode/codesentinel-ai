@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "admin:grant": "node --env-file-if-exists=.env.local scripts/admin-grant.ts",
     "test:int": "vitest run --config vitest.int.config.ts"
   },
   "dependencies": {

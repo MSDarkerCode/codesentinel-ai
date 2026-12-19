@@ -8,10 +8,10 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { admin, genericOAuth, jwt } from "better-auth/plugins";
 import type { Redis } from "ioredis";
 import type { MongoClient } from "mongodb";
-import { loadAuthConfig, type AuthConfig } from "./auth-env";
-import { authDb, authMongoClient } from "./auth-mongo";
-import { authKeyPrefix, connectAuthRedis, redisSecondaryStorage } from "./auth-redis";
-import { COOKIE_PREFIX, LOGIN_PATH } from "./auth-paths";
+import { loadAuthConfig, type AuthConfig } from "./auth-env.ts";
+import { authDb, authMongoClient } from "./auth-mongo.ts";
+import { authKeyPrefix, connectAuthRedis, redisSecondaryStorage } from "./auth-redis.ts";
+import { COOKIE_PREFIX, LOGIN_PATH } from "./auth-paths.ts";
 
 export { COOKIE_PREFIX, LOGIN_PATH };
 

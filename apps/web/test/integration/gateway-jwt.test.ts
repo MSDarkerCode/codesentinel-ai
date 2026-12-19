@@ -10,9 +10,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { GATEWAY_JWT_EXPIRES_IN } from "../../lib/auth";
 import { mintGatewayToken } from "../../lib/auth-gateway-token";
 // The Gateway's code, imported as it is (tests only): both files depend on `jose` and `zod` alone.
-// @ts-expect-error TS5097 the Gateway imports with .ts extensions; the Web's tsconfig does not allow them
 import { loadConfig as loadGatewayConfig } from "../../../gateway/src/config/env.ts";
-// @ts-expect-error TS5097 see above
 import { createUserJwtVerifier } from "../../../gateway/src/modules/auth/jwt.ts";
 import type { StubIdentity } from "../support/oidc-stub";
 import { Jar, MONGO_IMAGE, signIn, startHarness, startRedis, type Harness } from "./helpers";
