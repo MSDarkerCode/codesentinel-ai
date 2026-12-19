@@ -93,6 +93,35 @@ _CPP_ONLY = frozenset(
         "nullptr",
     }
 )
+#: C++ reserved words that C allows as names.
+_CPP_KEYWORDS = frozenset(
+    {
+        "catch",
+        "class",
+        "delete",
+        "explicit",
+        "export",
+        "friend",
+        "mutable",
+        "namespace",
+        "new",
+        "nullptr",
+        "operator",
+        "private",
+        "protected",
+        "public",
+        "template",
+        "this",
+        "throw",
+        "try",
+        "typename",
+        "using",
+        "virtual",
+    }
+)
+#: C tree nodes that name a value or member. A keyword read as a type name (`class A {};`,
+#: `delete p;`) is a C++ construct, not a C identifier.
+_NAME_NODES = frozenset({"identifier", "field_identifier"})
 _MARKERS: dict[Language, frozenset[str]] = {
     "python": frozenset(
         {
@@ -156,8 +185,16 @@ class Detection:
     parsed: Parsed | None = None
 
 
-def marker_hits(parsed: Parsed, markers: Iterable[str] | None = None) -> int:
-    """Count marker node types and tokens in the tree, outside error, comment and string nodes."""
+def marker_hits(
+    parsed: Parsed,
+    markers: Iterable[str] | None = None,
+    *,
+    skip_starts: frozenset[int] = frozenset(),
+) -> int:
+    """Count marker node types and tokens in the tree, outside error, comment and string nodes.
+
+    A marker node that starts at a byte offset in `skip_starts` does not count.
+    """
     wanted = frozenset(markers) if markers is not None else _MARKERS[parsed.language]
     hits = 0
     stack = [parsed.root]
@@ -165,7 +202,7 @@ def marker_hits(parsed: Parsed, markers: Iterable[str] | None = None) -> int:
         node = stack.pop()
         if node.type in _OPAQUE or node.is_error or node.is_missing:
             continue
-        if node.type in wanted:
+        if node.type in wanted and node.start_byte not in skip_starts:
             hits += 1
         stack.extend(node.children)
     return hits
@@ -184,8 +221,30 @@ def _score_all(clean: CleanSource, deadline: Deadline) -> dict[Language, Parsed]
     }
 
 
+def keyword_identifiers(c: Parsed) -> frozenset[int]:
+    """Start offsets of C++ keywords that the C tree reads as plain identifiers.
+
+    `int new = 1;` and `return delete(p);` are valid C: the C++ keyword is just a name. The C++
+    grammar reads the same token as a keyword and builds a C++-only node (`new_expression`,
+    `delete_expression`) that starts there.
+    """
+    starts: set[int] = set()
+    stack = [c.root]
+    while stack:
+        node = stack.pop()
+        if node.type in _OPAQUE or node.is_error:
+            continue
+        if node.type in _NAME_NODES:
+            if c.source[node.start_byte : node.end_byte].decode("ascii", "ignore") in _CPP_KEYWORDS:
+                starts.add(node.start_byte)
+        else:
+            stack.extend(node.children)
+    return frozenset(starts)
+
+
 def _tiebreak_c_cpp(c: Parsed, cpp: Parsed) -> Language:
-    return "cpp" if marker_hits(cpp, _CPP_ONLY) > 0 else "c"
+    """C++ needs a C++-only node that is not just a C identifier spelled like a C++ keyword."""
+    return "cpp" if marker_hits(cpp, _CPP_ONLY, skip_starts=keyword_identifiers(c)) > 0 else "c"
 
 
 def detect(
@@ -269,4 +328,4 @@ def _from_extension(filename: str | None) -> Language | None:
     return _EXTENSIONS.get(filename[dot:].lower()) if dot >= 0 else None
 
 
-__all__ = ["Detection", "detect", "marker_hits"]
+__all__ = ["Detection", "detect", "keyword_identifiers", "marker_hits"]

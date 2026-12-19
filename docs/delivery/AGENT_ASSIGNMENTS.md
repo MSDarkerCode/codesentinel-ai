@@ -110,7 +110,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | DA-SEC | · | 4 | · | · | · | · | 4 | · | · | · | 4 | · | · | **12** |
 | DA-DOC | 40 | · | 6 | 8 | · | · | · | · | · | · | 4 | · | · | **58** |
 | HU-OWNER | · | 5 | 2 | 6 | 2 | 2 | 1 | 3 | · | · | 6 | · | 2 | **29** |
-| *Owner incl. reviews* | *0.0* | *5.0* | *5.2* | *11.5* | *7.5* | *7.5* | *6.2* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *86* |
+| *Owner incl. reviews* | *0.0* | *5.0* | *5.2* | *11.2* | *7.5* | *7.5* | *6.2* | *10.8* | *8.2* | *6.2* | *9.0* | *4.0* | *5.2* | *86* |
 <!-- /GENERATED:workload -->
 
 ## 7. Task Lists by Agent
@@ -221,7 +221,7 @@ Handoff format: [HANDOFF](HANDOFF.md).
 | S3 | T-MLD-004 | Train XGBoost and Gradient Boosting with Optuna; MLflow tracking | L | ✅ |
 | S3 | T-MLD-005 | CodeBERT fine-tuning script: resumable checkpoints, windowing, class weights, notebook wrapper | L | ✅ |
 | S3 | T-MLS-003 | Fast rules engine (tree-sitter queries) + top-20 rules per language with CWE/severity/remediation | L | ✅ |
-| S3 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | S | ⬜ |
+| S3 | T-MLS-009 | Detector: C code that uses C++ keywords as identifiers (new, class) is read as C++; add a keyword-as-identifier check on the C tree; held-out set must not drop | S | ✅ |
 | S3 | T-MLS-010 | segment.py: emit a unit for macro-wrapped C function headers (parenthesized_declarator, FUNC(name)(args)); re-run S-A and report the new UNSEGMENTED count; segmentation golden set and detection held-out set must not regress | S | ✅ |
 | S3 | T-MLS-011 | features: units from T-MLS-010 header pairs get n_params from the header's argument list and n_early_returns judged against their block; owner-approved v1 correction before any model is trained (record it in FEATURE_ENGINEERING §3.2); update golden digests with the reason in the commit | S | ✅ |
 | S4 | T-MLD-006 | Calibration, ensemble weights/thresholds and benchmark report (Devign test split) | L | ⬜ |
