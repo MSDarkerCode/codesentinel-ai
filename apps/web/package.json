@@ -14,6 +14,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "migrate": "node --env-file-if-exists=.env.local ../gateway/src/data/migrate-cli.ts up --dir migrations --records migrations_web",
+    "migrate:status": "node --env-file-if-exists=.env.local ../gateway/src/data/migrate-cli.ts status --dir migrations --records migrations_web",
     "admin:grant": "node --env-file-if-exists=.env.local scripts/admin-grant.ts",
     "test:int": "vitest run --config vitest.int.config.ts"
   },

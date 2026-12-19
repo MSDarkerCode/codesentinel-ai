@@ -6,7 +6,7 @@
 | Version | 1.0 (Draft) |
 | Owner | DA-BE (MongoDB/Redis) · DA-AI (search/vector indexes) · DA-INFRA (deploy order) |
 | Date | 2026-12-16 |
-| Code | `apps/gateway/migrations/`, `apps/gateway/src/data/migrate.ts` |
+| Code | `apps/gateway/migrations/`, `apps/gateway/src/data/migrate.ts`, `apps/web/migrations/` |
 | Related | [DATABASE_SCHEMA §10](../architecture/DATABASE_SCHEMA.md) · [DATABASE_INDEXING](DATABASE_INDEXING.md) · [VECTOR_DATABASE §6](../ai/VECTOR_DATABASE.md) · [MERGE_STRATEGY](../delivery/MERGE_STRATEGY.md) · T-DB-001, T-DB-003 |
 
 ---
@@ -132,9 +132,9 @@ The Better Auth MongoDB adapter manages `user`, `session`, `account`, `verificat
 
 | Task | Command |
 |---|---|
-| Apply pending migrations | `pnpm migrate` (alias of `pnpm --filter gateway migrate`); in the deploy image `node dist/data/migrate-cli.js up` |
+| Apply pending migrations | `pnpm migrate` (runs the Gateway's, then the Web's); in the deploy image `node dist/data/migrate-cli.js up` |
 | Status | `pnpm --filter gateway migrate:status` |
 | Create a migration file | `pnpm --filter gateway migrate:new issues_min_policy` |
 | Roll back the last one (local and test only; refused when `APP_ENV` is `staging` or `prod`) | `pnpm --filter gateway migrate:down` |
-| Web (Better Auth) migrations | `pnpm --filter web migrate` |
+| Web (Better Auth) migrations | `pnpm --filter web migrate` and `pnpm --filter web migrate:status`: the same runner (`apps/gateway/src/data/migrate-cli.ts`) with `--dir migrations --records migrations_web`; files in `apps/web/migrations/`, records in `migrations_web`, one shared `migrations_lock`. `migrate:new` is for the Gateway only; a Web file is written by hand with `import type { Db } from "mongodb"` |
 | Backup before destructive change | `infra/scripts/backup-mongo.sh` (owner) |
