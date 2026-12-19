@@ -1,6 +1,26 @@
 {
   "schema": 1,
   "files": {
+    "codebert_base/config.json": {
+      "sha256": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+      "size": 498
+    },
+    "codebert_base/merges.txt": {
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "size": 456318
+    },
+    "codebert_base/special_tokens_map.json": {
+      "sha256": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+      "size": 150
+    },
+    "codebert_base/tokenizer_config.json": {
+      "sha256": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+      "size": 25
+    },
+    "codebert_base/vocab.json": {
+      "sha256": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+      "size": 898822
+    },
     "devign/test-00000-of-00001.parquet": {
       "sha256": "259c944eb4f8689e83895de476a00fe4cadf4839636769e725d3744fc36cfcd5",
       "size": 2227970

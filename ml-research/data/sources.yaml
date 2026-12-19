@@ -1,5 +1,5 @@
 {
-  "_note": "JSON is valid YAML; the file stays stdlib-parsable. LIC-3: a source is downloadable only when approved is true. devign approved by the owner (T-HUM-004, D-013, L-01). bigvul stays false until a new decision entry exists (D-013, LIC-6). Each file entry is {name, url}; https only.",
+  "_note": "JSON is valid YAML; the file stays stdlib-parsable. LIC-3: a source is downloadable only when approved is true. devign approved by the owner (T-HUM-004, D-013, L-01). bigvul stays false until a new decision entry exists (D-013, LIC-6). Each file entry is {name, url}; https only. codebert_base (L-03, T-MLD-005): the tokenizer files are downloaded here; the 498 MB weights file is fetched by the GPU notebook and verified against weights_file.sha256 before loading.",
   "sources": {
     "devign": {
       "title": "Devign via CodeXGLUE defect detection (Hugging Face mirror google/code_x_glue_cc_defect_detection)",
@@ -29,6 +29,41 @@
       "pinning": "sha256",
       "revision": null,
       "files": []
+    },
+    "codebert_base": {
+      "title": "microsoft/codebert-base tokenizer files (Hugging Face), pinned revision",
+      "licence_id": "L-03",
+      "approved": true,
+      "pinning": "revision",
+      "revision": "3b0952feddeffad0063f274080e3c23d75e7eb39",
+      "files": [
+        {
+          "name": "config.json",
+          "url": "https://huggingface.co/microsoft/codebert-base/resolve/3b0952feddeffad0063f274080e3c23d75e7eb39/config.json"
+        },
+        {
+          "name": "merges.txt",
+          "url": "https://huggingface.co/microsoft/codebert-base/resolve/3b0952feddeffad0063f274080e3c23d75e7eb39/merges.txt"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "url": "https://huggingface.co/microsoft/codebert-base/resolve/3b0952feddeffad0063f274080e3c23d75e7eb39/special_tokens_map.json"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "url": "https://huggingface.co/microsoft/codebert-base/resolve/3b0952feddeffad0063f274080e3c23d75e7eb39/tokenizer_config.json"
+        },
+        {
+          "name": "vocab.json",
+          "url": "https://huggingface.co/microsoft/codebert-base/resolve/3b0952feddeffad0063f274080e3c23d75e7eb39/vocab.json"
+        }
+      ],
+      "weights_file": {
+        "name": "pytorch_model.bin",
+        "url": "https://huggingface.co/microsoft/codebert-base/resolve/3b0952feddeffad0063f274080e3c23d75e7eb39/pytorch_model.bin",
+        "size": 498627950,
+        "sha256": "28b61fd8fa069f6bc966f4cb9572a4026ab2a784fca8fb224020d91b744e32d6"
+      }
     }
   }
 }
