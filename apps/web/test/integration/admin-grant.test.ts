@@ -11,7 +11,15 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { setUserRole } from "../../lib/auth-admin-grant";
 import { mintGatewayToken } from "../../lib/auth-gateway-token";
 import type { StubIdentity } from "../support/oidc-stub";
-import { Jar, MONGO_IMAGE, SECRET, signIn, startHarness, startRedis, type Harness } from "./helpers";
+import {
+  Jar,
+  MONGO_IMAGE,
+  SECRET,
+  signIn,
+  startHarness,
+  startRedis,
+  type Harness,
+} from "./helpers";
 
 const run = promisify(execFile);
 const SCRIPT = path.resolve(import.meta.dirname, "../../scripts/admin-grant.ts");
@@ -67,7 +75,9 @@ const envFor = (h: Harness): Record<string, string | undefined> => ({
 
 async function command(h: Harness, args: string[]) {
   try {
-    const { stdout, stderr } = await run(process.execPath, [SCRIPT, ...args], { env: envFor(h) as NodeJS.ProcessEnv });
+    const { stdout, stderr } = await run(process.execPath, [SCRIPT, ...args], {
+      env: envFor(h) as NodeJS.ProcessEnv,
+    });
     return { code: 0, stdout, stderr };
   } catch (error) {
     const e = error as { code: number; stdout: string; stderr: string };
