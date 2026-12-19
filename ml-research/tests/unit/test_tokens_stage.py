@@ -299,3 +299,33 @@ def test_torch_is_not_loaded_by_the_token_stage(tmp_path: Path) -> None:
     config = _ready(tmp_path, [(fn(i), i % 2) for i in range(1, 5)], [(fn(30), 0), (fn(31), 1)])
     tokens.run(config, _tokenizer(tmp_path))
     assert "torch" not in sys.modules
+
+
+def test_the_upload_bundle_holds_train_valid_and_the_manifest_only(tmp_path: Path) -> None:
+    import upload_bundle
+
+    train = [(fn(i), i % 2) for i in range(1, 6)]
+    valid = [(fn(30), 0), (fn(31), 1)]
+    test = [(f"int {MARKER}(int a)\n{{\n    int b = a + 1;\n    return b * 2;\n}}\n", 1)]
+    config = _ready(tmp_path, train, valid, test)
+    result = tokens.run(config, _tokenizer(tmp_path))
+    folder = upload_bundle.build(config)
+    names = sorted(p.name for p in folder.iterdir())
+    assert names == sorted(
+        ["train.tokens.arrow", "valid.tokens.arrow", f"{result.manifest['version']}.json"]
+    )
+    for path in folder.iterdir():
+        assert MARKER.encode() not in path.read_bytes()
+
+
+def test_the_upload_bundle_refuses_a_changed_token_file(tmp_path: Path) -> None:
+    import upload_bundle
+
+    config = _ready(tmp_path, [(fn(i), i % 2) for i in range(1, 6)], [(fn(30), 0), (fn(31), 1)])
+    tokens.run(config, _tokenizer(tmp_path))
+    rows = [("devign:0", 1, "c")]
+    tokens._write_tokens(
+        tokens.tokens_path(config.processed_dir, "S-A", "valid"), rows, [[0, 5, 2]], [1]
+    )
+    with pytest.raises(DataError, match="FINGERPRINT_MISMATCH"):
+        upload_bundle.build(config)
